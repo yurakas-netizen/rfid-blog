@@ -798,6 +798,7 @@ export interface CatalogSaveEntryInput {
   description: string;
   highlights: string[];
   tags: string[];
+  specs?: CatalogSpecRow[];
   body: string;
 }
 
@@ -817,7 +818,7 @@ export interface CatalogSaveConstantsInput {
   priceUnit: string;
   commentsMode: CommentsMode;
   draft?: boolean;
-  specs: CatalogSpecRow[];
+  specs?: CatalogSpecRow[];
   documents: CatalogDocument[];
   linkedArticles: CatalogLinkedArticleRef[];
 }
@@ -869,9 +870,10 @@ function serializeCatalogMarkdown(c: CatalogSaveConstantsInput, e: CatalogSaveEn
     lines.push('tags:');
     e.tags.forEach((t) => lines.push(`  - ${formatYamlScalar(t)}`));
   }
-  if (c.specs.length > 0) {
+  const specsToWrite = Array.isArray(e.specs) ? e.specs : (Array.isArray(c.specs) ? c.specs : []);
+  if (specsToWrite.length > 0) {
     lines.push('specs:');
-    c.specs.forEach((s) => {
+    specsToWrite.forEach((s) => {
       lines.push(`  - group: ${formatYamlScalar(s.group || 'General')}`);
       lines.push(`    label: ${formatYamlScalar(s.label)}`);
       lines.push(`    value: ${formatYamlScalar(s.value)}`);
@@ -964,6 +966,16 @@ export function saveMultilangCatalogBundle(payload: CatalogSavePayload): {
       return { ok: false, status: 409, error: `Карточка ${relPath} уже существует (включите перезапись или измените слаг)` };
     }
 
+    const rawSpecs = Array.isArray(entry.specs) ? entry.specs : (Array.isArray(c.specs) ? c.specs : []);
+    const cleanSpecs: CatalogSpecRow[] = rawSpecs
+      .map((s) => ({
+        group: cleanStr(s?.group, 80) || 'General',
+        label: cleanStr(s?.label, 120),
+        value: cleanStr(s?.value, 240),
+        unit: cleanStr(s?.unit, 40) || undefined,
+      }))
+      .filter((s) => Boolean(s.label && s.value));
+
     const md = serializeCatalogMarkdown(
       {
         ...c,
@@ -980,6 +992,7 @@ export function saveMultilangCatalogBundle(payload: CatalogSavePayload): {
         description: cleanStr(entry.description, 600),
         highlights: (entry.highlights || []).map((h) => cleanStr(h, 240)).filter(Boolean),
         tags: (entry.tags || []).map((t) => cleanStr(t, 80)).filter(Boolean),
+        specs: cleanSpecs,
         body,
       },
       dateIso

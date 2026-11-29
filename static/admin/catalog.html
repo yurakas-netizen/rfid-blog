@@ -434,24 +434,7 @@
 
         <div class="panel-section">
           <div class="section-head">
-            <h2 class="section-title">5. Технические характеристики</h2>
-            <div class="inline-row">
-              <select id="specTemplateSelect" class="select" style="width:140px; height:27px; font-size:11.5px;">
-                <option value="">Шаблон specs...</option>
-                <option value="reader">4-портовый Reader</option>
-                <option value="antenna">UHF Антенна</option>
-                <option value="tag">On-Metal Метка</option>
-                <option value="software">RFID Middleware</option>
-              </select>
-              <button type="button" id="addSpecBtn" class="btn btn-sm">+ Строка</button>
-            </div>
-          </div>
-          <div id="specsList" class="dyn-list"></div>
-        </div>
-
-        <div class="panel-section">
-          <div class="section-head">
-            <h2 class="section-title">6. Даташиты, мануалы, CAD</h2>
+            <h2 class="section-title">5. Даташиты, мануалы, CAD</h2>
             <label class="btn btn-sm btn-accent-soft" style="cursor:pointer;">
               + Файл (PDF/STEP/ZIP)
               <input type="file" id="uploadDocInput" accept=".pdf,.zip,.step,.stp,.dwg,.dxf,.doc,.docx,.txt,.json,.csv" style="display:none;" />
@@ -463,7 +446,7 @@
 
         <div class="panel-section">
           <div class="section-head">
-            <h2 class="section-title">7. Связанные статьи, обзоры, сравнения</h2>
+            <h2 class="section-title">6. Связанные статьи, обзоры, сравнения</h2>
             <button type="button" id="addArticleLinkBtn" class="btn btn-sm">+ Привязать статью</button>
           </div>
           <p class="section-note">Выбирайте материал по ключу связки — на сайте он автоматически откроется на языке читателя.</p>
@@ -517,6 +500,28 @@
               <label class="field-label" for="entryTagsInput">Теги (через запятую)</label>
               <textarea id="entryTagsInput" class="textarea" rows="4" placeholder="UHF RFID, PoE+, EPC Gen2, LLRP, EPCIS 2.0"></textarea>
             </div>
+          </div>
+
+          <div style="border:1px solid var(--border-soft); border-radius:9px; padding:12px 14px; background:#f8fafc;">
+            <div class="section-head" style="margin-bottom:6px;">
+              <div class="inline-row" style="gap:8px; flex-wrap:wrap;">
+                <h3 class="section-title" style="margin:0;">Технические характеристики (ТТХ)</h3>
+                <span id="specsLangBadge" class="badge-pill badge-ok" style="font-family:var(--mono);"></span>
+              </div>
+              <div class="inline-row" style="flex-wrap:wrap;">
+                <button type="button" id="copyAnchorSpecsBtn" class="btn btn-sm btn-accent-soft" style="display:none;" title="Скопировать характеристики с якоря и перевести стандартные термины на текущий язык">Из якоря (+ авто-перевод)</button>
+                <select id="specTemplateSelect" class="select" style="width:155px; height:27px; font-size:11.5px;">
+                  <option value="">Шаблон specs...</option>
+                  <option value="reader">4-портовый Reader</option>
+                  <option value="antenna">UHF Антенна</option>
+                  <option value="tag">On-Metal Метка</option>
+                  <option value="software">RFID Middleware</option>
+                </select>
+                <button type="button" id="addSpecBtn" class="btn btn-sm">+ Строка</button>
+              </div>
+            </div>
+            <p class="section-note" style="margin-bottom:8px;">Группы, названия параметров и единицы измерения хранятся и переводятся отдельно для каждого языка.</p>
+            <div id="specsList" class="dyn-list"></div>
           </div>
 
           <div class="field">
@@ -594,8 +599,9 @@
           <label class="checkbox-row"><input type="checkbox" data-imp-field="description" checked /><span>Описание</span></label>
           <label class="checkbox-row"><input type="checkbox" data-imp-field="highlights" checked /><span>Особенности</span></label>
           <label class="checkbox-row"><input type="checkbox" data-imp-field="tags" checked /><span>Теги</span></label>
+          <label class="checkbox-row"><input type="checkbox" data-imp-field="specs" checked /><span>Характеристики (ТТХ)</span></label>
           <label class="checkbox-row"><input type="checkbox" data-imp-field="body" checked /><span>Текст (Markdown)</span></label>
-          <label class="checkbox-row" id="importConstantsWrap"><input type="checkbox" id="importConstantsCheck" checked /><span>Константы и ТТХ (только для якоря)</span></label>
+          <label class="checkbox-row" id="importConstantsWrap"><input type="checkbox" id="importConstantsCheck" checked /><span>Общие константы (только для якоря)</span></label>
         </div>
         <textarea id="importRawTextarea" class="textarea is-mono" rows="12" spellcheck="false" placeholder="Вставьте содержимое экспортированного .md (с --- YAML ---) или .json файла, либо выберите файл выше..."></textarea>
         <div id="importPreviewStatus" style="font-size:12px; color:var(--text-muted);"></div>
@@ -805,7 +811,7 @@
           <div class="inline-row" style="justify-content:space-between; flex-wrap:wrap;">
             <div>
               <strong style="font-size:12.5px;">Шаг 1. Выгрузить пакет карточек для перевода</strong>
-              <div style="font-size:11.5px; color:var(--text-muted);">Выгружаются только текстовые поля (title, slug, description, highlights, tags, body) без ТТХ и цен.</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Выгружаются переводимые поля (title, slug, description, highlights, tags, specs, body) без цен и медиафайлов.</div>
             </div>
             <div class="inline-row" style="flex-wrap:wrap;">
               <select id="trExportLangSelect" class="select" style="width:160px;"></select>
@@ -923,6 +929,114 @@
         ]
       };
 
+      var SPEC_GLOSSARY = [
+        // Groups
+        { en: 'RF Architecture', ru: 'RF-архитектура', uk: 'RF-архітектура', de: 'RF-Architektur', pl: 'Architektura RF', fr: 'Architecture RF', es: 'Arquitectura RF', it: 'Architettura RF', da: 'RF-arkitektur' },
+        { en: 'RF Performance', ru: 'RF-параметры', uk: 'RF-параметри', de: 'RF-Leistung', pl: 'Parametry RF', fr: 'Performances RF', es: 'Rendimiento RF', it: 'Prestazioni RF', da: 'RF-ydelse' },
+        { en: 'Edge Compute & Memory', ru: 'Вычисления и память', uk: 'Обчислення та пам’ять', de: 'Edge-Computing & Speicher', pl: 'Obliczenia brzegowe i pamięć', fr: 'Calcul Edge et mémoire', es: 'Cómputo Edge y memoria', it: 'Edge Compute e memoria', da: 'Edge-compute & hukommelse' },
+        { en: 'Power & Interfaces', ru: 'Питание и интерфейсы', uk: 'Живлення та інтерфейси', de: 'Stromversorgung & Schnittstellen', pl: 'Zasilanie i interfejsy', fr: 'Alimentation et interfaces', es: 'Alimentación e interfaces', it: 'Alimentazione e interfacce', da: 'Strøm & grænseflader' },
+        { en: 'Power & Mechanics', ru: 'Питание и корпус', uk: 'Живлення та корпус', de: 'Strom & Mechanik', pl: 'Zasilanie i obudowa', fr: 'Alimentation et mécanique', es: 'Alimentación y mecánica', it: 'Alimentazione e meccanica', da: 'Strøm & mekanik' },
+        { en: 'Mechanical & Environmental', ru: 'Механика и защита среды', uk: 'Механіка та захист середовища', de: 'Mechanik & Schutzart', pl: 'Mechanika i środowisko', fr: 'Mécanique et environnement', es: 'Mecánica y entorno', it: 'Meccanica e ambiente', da: 'Mekanik & miljø' },
+        { en: 'Mechanics', ru: 'Механика и корпус', uk: 'Механіка та корпус', de: 'Mechanik', pl: 'Mechanika', fr: 'Mécanique', es: 'Mecánica', it: 'Meccanica', da: 'Mekanik' },
+        { en: 'Edge & Protocols', ru: 'Edge и протоколы', uk: 'Edge та протоколи', de: 'Edge & Protokolle', pl: 'Edge i protokoły', fr: 'Edge et protocoles', es: 'Edge y protocolos', it: 'Edge e protocolli', da: 'Edge & protokoller' },
+        { en: 'Transponder IC', ru: 'Чип транспондера', uk: 'Чіп транспондера', de: 'Transponder-IC', pl: 'Układ transpondera', fr: 'Puce transpondeur', es: 'Chip transpondedor', it: 'Chip transponder', da: 'Transponder-IC' },
+        { en: 'RF & Substrate', ru: 'RF и подложка', uk: 'RF та підкладка', de: 'RF & Trägermaterial', pl: 'RF i podłoże', fr: 'RF et substrat', es: 'RF y sustrato', it: 'RF e substrato', da: 'RF & substrat' },
+        { en: 'Environment', ru: 'Условия эксплуатации', uk: 'Умови експлуатації', de: 'Umgebungsbedingungen', pl: 'Warunki pracy', fr: 'Environnement', es: 'Entorno', it: 'Ambiente', da: 'Miljø' },
+        { en: 'Core Engine', ru: 'Ядро и среда исполнения', uk: 'Ядро та середовище виконання', de: 'Core-Engine', pl: 'Silnik główny', fr: 'Moteur principal', es: 'Motor principal', it: 'Motore principale', da: 'Kerne-engine' },
+        { en: 'Filtering', ru: 'Фильтрация и DSP', uk: 'Фільтрація та DSP', de: 'Filterung & DSP', pl: 'Filtrowanie i DSP', fr: 'Filtrage et DSP', es: 'Filtrado y DSP', it: 'Filtraggio e DSP', da: 'Filtrering & DSP' },
+        { en: 'Throughput', ru: 'Производительность', uk: 'Продуктивність', de: 'Durchsatz', pl: 'Przepustowość', fr: 'Débit', es: 'Rendimiento', it: 'Capacità di elaborazione', da: 'Gennemstrømning' },
+        { en: 'Security', ru: 'Безопасность', uk: 'Безпека', de: 'Sicherheit', pl: 'Bezpieczeństwo', fr: 'Sécurité', es: 'Seguridad', it: 'Sicurezza', da: 'Sikkerhed' },
+        { en: 'General', ru: 'Общие параметры', uk: 'Загальні параметри', de: 'Allgemein', pl: 'Ogólne', fr: 'Général', es: 'General', it: 'Generale', da: 'Generelt' },
+
+        // Parameter Labels
+        { en: 'Air Interface Protocols', ru: 'Протоколы радиоинтерфейса', uk: 'Протоколи радіоінтерфейсу', de: 'Luftschnittstellenprotokolle', pl: 'Protokoły interfejsu radiowego', fr: 'Protocoles d’interface radio', es: 'Protocolos de interfaz aérea', it: 'Protocolli di interfaccia radio', da: 'Radiogrænsefladeprotokoller' },
+        { en: 'Air Protocol', ru: 'Радиопротокол', uk: 'Радіопротокол', de: 'Luftschnittstellenprotokoll', pl: 'Protokół radiowy', fr: 'Protocole radio', es: 'Protocolo aéreo', it: 'Protocollo radio', da: 'Radioprotokol' },
+        { en: 'Antenna Configuration', ru: 'Конфигурация антенн', uk: 'Конфігурація антен', de: 'Antennenkonfiguration', pl: 'Konfiguracja anten', fr: 'Configuration d’antenne', es: 'Configuración de antena', it: 'Configurazione antenna', da: 'Antennekonfiguration' },
+        { en: 'Antenna Ports', ru: 'Антенные порты', uk: 'Антенні порти', de: 'Antennenanschlüsse', pl: 'Porty antenowe', fr: 'Ports d’antenne', es: 'Puertos de antena', it: 'Porte antenna', da: 'Antenneporte' },
+        { en: 'SoC / OS / Memory', ru: 'Процессор / ОС / Память', uk: 'Процесор / ОС / Пам’ять', de: 'SoC / OS / Speicher', pl: 'SoC / OS / Pamięć', fr: 'SoC / OS / Mémoire', es: 'SoC / SO / Memoria', it: 'SoC / OS / Memoria', da: 'SoC / OS / Hukommelse' },
+        { en: 'SoC & System Memory', ru: 'Процессор и системная память', uk: 'Процесор та системна пам’ять', de: 'SoC & Systemspeicher', pl: 'SoC i pamięć systemowa', fr: 'SoC et mémoire système', es: 'SoC y memoria del sistema', it: 'SoC e memoria di sistema', da: 'SoC & systemhukommelse' },
+        { en: 'Host & Network Interfaces', ru: 'Сетевые и хост-интерфейсы', uk: 'Мережеві та хост-інтерфейси', de: 'Host- & Netzwerkschnittstellen', pl: 'Interfejsy hosta i sieciowe', fr: 'Interfaces hôte et réseau', es: 'Interfaces de red y host', it: 'Interfacce host e di rete', da: 'Værts- & netværksgrænseflader' },
+        { en: 'Host Integration Protocols', ru: 'Протоколы интеграции с хостом', uk: 'Протоколи інтеграції з хостом', de: 'Host-Integrationsprotokolle', pl: 'Protokoły integracji z hostem', fr: 'Protocoles d’intégration hôte', es: 'Protocolos de integración de host', it: 'Protocolli di integrazione host', da: 'Værtsintegrationsprotokoller' },
+        { en: 'Integration APIs', ru: 'API интеграции', uk: 'API інтеграції', de: 'Integrations-APIs', pl: 'Interfejsy API integracji', fr: 'API d’intégration', es: 'APIs de integración', it: 'API di integrazione', da: 'Integrations-API’er' },
+        { en: 'Operating Band', ru: 'Рабочий диапазон частот', uk: 'Робочий діапазон частот', de: 'Betriebsfrequenzband', pl: 'Pasmo pracy', fr: 'Bande de fréquences', es: 'Banda operativa', it: 'Banda operativa', da: 'Driftsfrekvensbånd' },
+        { en: 'Frequency Band', ru: 'Частотный диапазон', uk: 'Частотний діапазон', de: 'Frequenzband', pl: 'Pasmo częstotliwości', fr: 'Bande de fréquence', es: 'Banda de frecuencia', it: 'Banda di frequenza', da: 'Frekvensbånd' },
+        { en: 'Frequency Range', ru: 'Диапазон частот', uk: 'Діапазон частот', de: 'Frequenzbereich', pl: 'Zakres częstotliwości', fr: 'Plage de fréquences', es: 'Rango de frecuencia', it: 'Gamma di frequenza', da: 'Frekvensområde' },
+        { en: 'TX Conducted Power', ru: 'Выходная мощность TX (проводимая)', uk: 'Вихідна потужність TX (провідна)', de: 'Leitungsgeführte TX-Leistung', pl: 'Moc wyjściowa TX (przewodowa)', fr: 'Puissance TX conduite', es: 'Potencia TX conducida', it: 'Potenza TX condotta', da: 'Ledet TX-udgangseffekt' },
+        { en: 'Conducted TX Output Power', ru: 'Выходная мощность передатчика (TX)', uk: 'Вихідна потужність передавача (TX)', de: 'Leitungsgeführte TX-Ausgangsleistung', pl: 'Przewodowa moc wyjściowa TX', fr: 'Puissance de sortie TX conduite', es: 'Potencia de salida TX conducida', it: 'Potenza di uscita TX condotta', da: 'Ledet TX-effekt' },
+        { en: 'RX Sensitivity', ru: 'Чувствительность приёмника (RX)', uk: 'Чутливість приймача (RX)', de: 'Empfangsempfindlichkeit (RX)', pl: 'Czułość odbiornika (RX)', fr: 'Sensibilité de réception (RX)', es: 'Sensibilidad de recepción (RX)', it: 'Sensibilità di ricezione (RX)', da: 'Modtagerfølsomhed (RX)' },
+        { en: 'Receiver Sensitivity', ru: 'Чувствительность приёмника', uk: 'Чутливість приймача', de: 'Empfängerempfindlichkeit', pl: 'Czułość odbiornika', fr: 'Sensibilité du récepteur', es: 'Sensibilidad del receptor', it: 'Sensibilità del ricevitore', da: 'Modtagerfølsomhed' },
+        { en: 'Peak Read Rate', ru: 'Пиковая скорость чтения', uk: 'Пікова швидкість читання', de: 'Maximale Leserate', pl: 'Szczytowa szybkość odczytu', fr: 'Vitesse de lecture maximale', es: 'Tasa máxima de lectura', it: 'Velocità di lettura massima', da: 'Maksimal læsehastighed' },
+        { en: 'Offline Store-and-Forward', ru: 'Автономный буфер (Store-and-Forward)', uk: 'Автономний буфер (Store-and-Forward)', de: 'Offline-Zwischenspeicher', pl: 'Buforowanie offline', fr: 'Mise en cache hors ligne', es: 'Almacenamiento y reenvío offline', it: 'Buffer offline Store-and-Forward', da: 'Offline Store-and-Forward' },
+        { en: 'Supply', ru: 'Питание', uk: 'Живлення', de: 'Stromversorgung', pl: 'Zasilanie', fr: 'Alimentation', es: 'Alimentación', it: 'Alimentazione', da: 'Strømforsyning' },
+        { en: 'Power Supply', ru: 'Питание', uk: 'Живлення', de: 'Stromversorgung', pl: 'Zasilanie', fr: 'Alimentation', es: 'Fuente de alimentación', it: 'Alimentazione', da: 'Strømforsyning' },
+        { en: 'Network & PoE', ru: 'Сеть и питание PoE', uk: 'Мережа та живлення PoE', de: 'Netzwerk & PoE', pl: 'Sieć i zasilanie PoE', fr: 'Réseau et PoE', es: 'Red y PoE', it: 'Rete e PoE', da: 'Netværk & PoE' },
+        { en: 'Auxiliary DC Input', ru: 'Внешнее питание DC', uk: 'Зовнішнє живлення DC', de: 'Zusätzlicher DC-Eingang', pl: 'Zewnętrzne zasilanie DC', fr: 'Entrée CC auxiliaire', es: 'Entrada CC auxiliar', it: 'Ingresso CC ausiliario', da: 'Ekstern DC-indgang' },
+        { en: 'Opto-Isolated GPIO', ru: 'Оптоизолированный GPIO', uk: 'Оптоізольований GPIO', de: 'Optoisoliertes GPIO', pl: 'Optoizolowane GPIO', fr: 'GPIO opto-isolé', es: 'GPIO optoaislado', it: 'GPIO optoisolato', da: 'Optoisoleret GPIO' },
+        { en: 'Ingress Protection', ru: 'Степень защиты корпуса (IP)', uk: 'Ступінь захисту корпусу (IP)', de: 'Schutzart (IP)', pl: 'Stopień ochrony (IP)', fr: 'Indice de protection (IP)', es: 'Grado de protección (IP)', it: 'Grado di protezione (IP)', da: 'Kapslingsklasse (IP)' },
+        { en: 'Operating Temperature', ru: 'Рабочая температура', uk: 'Робоча температура', de: 'Betriebstemperatur', pl: 'Temperatura pracy', fr: 'Température de fonctionnement', es: 'Temperatura de operación', it: 'Temperatura operativa', da: 'Driftstemperatur' },
+        { en: 'Dimensions & Weight', ru: 'Габариты и масса', uk: 'Габарити та маса', de: 'Abmessungen & Gewicht', pl: 'Wymiary i waga', fr: 'Dimensions et poids', es: 'Dimensiones y peso', it: 'Dimensioni e peso', da: 'Dimensioner & vægt' },
+        { en: 'Polarization', ru: 'Поляризация', uk: 'Поляризація', de: 'Polarisation', pl: 'Polaryzacja', fr: 'Polarisation', es: 'Polarización', it: 'Polarizzazione', da: 'Polarisering' },
+        { en: 'Peak Gain', ru: 'Максимальное усиление', uk: 'Максимальне підсилення', de: 'Maximaler Gewinn', pl: 'Zysk szczytowy', fr: 'Gain maximal', es: 'Ganancia máxima', it: 'Guadagno massimo', da: 'Maksimal forstærkning' },
+        { en: '3 dB Beamwidth', ru: 'Ширина диаграммы (-3 дБ)', uk: 'Ширина діаграми (-3 дБ)', de: '3-dB-Öffnungswinkel', pl: 'Szerokość wiązki 3 dB', fr: 'Largeur de faisceau 3 dB', es: 'Ancho de haz 3 dB', it: 'Ampiezza fascio 3 dB', da: '3 dB strålebredde' },
+        { en: 'Max VSWR', ru: 'Макс. КСВ (VSWR)', uk: 'Макс. КСХ (VSWR)', de: 'Max. VSWR', pl: 'Maks. WFS (VSWR)', fr: 'ROS max (VSWR)', es: 'ROE máx. (VSWR)', it: 'ROS max (VSWR)', da: 'Maks. VSWR' },
+        { en: 'Connector', ru: 'ВЧ-разъём', uk: 'ВЧ-роз’єм', de: 'HF-Anschluss', pl: 'Złącze RF', fr: 'Connecteur RF', es: 'Conector RF', it: 'Connettore RF', da: 'RF-stik' },
+        { en: 'Enclosure', ru: 'Корпус', uk: 'Корпус', de: 'Gehäuse', pl: 'Obudowa', fr: 'Boîtier', es: 'Carcasa', it: 'Involucro', da: 'Kabinet' },
+        { en: 'Silicon / IC', ru: 'Микросхема (IC)', uk: 'Мікросхема (IC)', de: 'Chip / IC', pl: 'Układ / IC', fr: 'Puce / IC', es: 'Chip / IC', it: 'Chip / IC', da: 'Chip / IC' },
+        { en: 'EPC Memory', ru: 'Память EPC', uk: 'Пам’ять EPC', de: 'EPC-Speicher', pl: 'Pamięć EPC', fr: 'Mémoire EPC', es: 'Memoria EPC', it: 'Memoria EPC', da: 'EPC-hukommelse' },
+        { en: 'Substrate', ru: 'Подложка / материал', uk: 'Підкладка / матеріал', de: 'Trägermaterial', pl: 'Podłoże', fr: 'Substrat', es: 'Sustrato', it: 'Substrato', da: 'Substrat' },
+        { en: 'Mount Surface', ru: 'Поверхность монтажа', uk: 'Поверхня монтажу', de: 'Montageoberfläche', pl: 'Powierzchnia montażu', fr: 'Surface de montage', es: 'Superficie de montaje', it: 'Superficie di montaggio', da: 'Monteringsoverflade' },
+        { en: 'Read Range on Steel', ru: 'Дальность чтения на металле', uk: 'Дальність читання на металі', de: 'Lesereichweite auf Stahl', pl: 'Zasięg odczytu na stali', fr: 'Portée sur acier', es: 'Alcance sobre acero', it: 'Portata su acciaio', da: 'Læseafstand på stål' },
+        { en: 'Thermal Rating', ru: 'Температурный режим', uk: 'Температурний режим', de: 'Temperaturbereich', pl: 'Zakres temperatur', fr: 'Plage thermique', es: 'Rango térmico', it: 'Intervallo termico', da: 'Temperaturområde' },
+        { en: 'IP Rating', ru: 'Класс защиты IP', uk: 'Клас захисту IP', de: 'IP-Schutzart', pl: 'Stopień ochrony IP', fr: 'Indice IP', es: 'Grado IP', it: 'Grado IP', da: 'IP-klasse' },
+        { en: 'Runtime', ru: 'Среда исполнения', uk: 'Середовище виконання', de: 'Laufzeitumgebung', pl: 'Środowisko uruchomieniowe', fr: 'Environnement d’exécution', es: 'Entorno de ejecución', it: 'Ambiente di esecuzione', da: 'Kørselsmiljø' },
+        { en: 'Standards', ru: 'Стандарты', uk: 'Стандарти', de: 'Standards', pl: 'Standardy', fr: 'Normes', es: 'Estándares', it: 'Standard', da: 'Standarder' },
+        { en: 'DSP Smoothing', ru: 'DSP-фильтрация', uk: 'DSP-фільтрація', de: 'DSP-Glättung', pl: 'Wygładzanie DSP', fr: 'Lissage DSP', es: 'Suavizado DSP', it: 'Filtro DSP', da: 'DSP-udjævning' },
+        { en: 'Peak Event Rate', ru: 'Пиковая нагрузка (событий/с)', uk: 'Пікове навантаження (подій/с)', de: 'Spitzenereignisrate', pl: 'Szczytowa liczba zdarzeń', fr: 'Taux d’événements maximal', es: 'Tasa máxima de eventos', it: 'Frequenza massima eventi', da: 'Maksimal hændelsesrate' },
+        { en: 'Transport', ru: 'Транспорт и шифрование', uk: 'Транспорт та шифрування', de: 'Transport & Verschlüsselung', pl: 'Transport i szyfrowanie', fr: 'Transport et chiffrement', es: 'Transporte y cifrado', it: 'Trasporto e crittografia', da: 'Transport & kryptering' },
+
+        // Common spec values & units
+        { en: 'Integrated internal UHF antenna', ru: 'Встроенная внутренняя UHF-антенна', uk: 'Вбудована внутрішня UHF-антена', de: 'Integrierte interne UHF-Antenne', pl: 'Zintegrowana wewnętrzna antena UHF', fr: 'Antenne UHF interne intégrée', es: 'Antena UHF interna integrada', it: 'Antenna UHF interna integrata', da: 'Integreret intern UHF-antenne' },
+        { en: 'Circular RHCP', ru: 'Круговая RHCP', uk: 'Кругова RHCP', de: 'Zirkular RHCP', pl: 'Kołowa RHCP', fr: 'Circulaire RHCP', es: 'Circular RHCP', it: 'Circolare RHCP', da: 'Cirkulær RHCP' },
+        { en: '4× RP-TNC Female (50 Ω)', ru: '4× RP-TNC розетка (50 Ом)', uk: '4× RP-TNC розетка (50 Ом)', de: '4× RP-TNC-Buchse (50 Ω)', pl: '4× RP-TNC żeńskie (50 Ω)', fr: '4× RP-TNC femelle (50 Ω)', es: '4× RP-TNC hembra (50 Ω)', it: '4× RP-TNC femmina (50 Ω)', da: '4× RP-TNC hun (50 Ω)' },
+        { en: 'N-Type Female (Rear)', ru: 'N-Type розетка (тыльный вывод)', uk: 'N-Type розетка (тильний вивід)', de: 'N-Typ-Buchse (Rückseite)', pl: 'Złącze żeńskie typu N (tył)', fr: 'N-Type femelle (arrière)', es: 'N-Type hembra (trasero)', it: 'N-Type femmina (posteriore)', da: 'N-Type hun (bagside)' },
+        { en: 'IP67 Die-Cast Aluminum', ru: 'IP67 литой алюминиевый корпус', uk: 'IP67 литий алюмінієвий корпус', de: 'IP67 Aluminium-Druckguss', pl: 'IP67 odlew aluminiowy', fr: 'IP67 aluminium moulé sous pression', es: 'IP67 aluminio fundido', it: 'IP67 alluminio pressofuso', da: 'IP67 trykstøbt aluminium' },
+        { en: 'IP67 UV-Stabilized ASA', ru: 'IP67 УФ-стойкий пластик ASA', uk: 'IP67 УФ-стійкий пластик ASA', de: 'IP67 UV-stabilisiertes ASA', pl: 'IP67 ASA odporne na UV', fr: 'IP67 ASA résistant aux UV', es: 'IP67 ASA resistente a UV', it: 'IP67 ASA resistente ai raggi UV', da: 'IP67 UV-stabiliseret ASA' },
+        { en: 'Sintered Al₂O₃ Ceramic / Ferrite', ru: 'Спечённая керамика Al₂O₃ / феррит', uk: 'Спечена кераміка Al₂O₃ / ферит', de: 'Gesinterte Al₂O₃-Keramik / Ferrit', pl: 'Spiekana ceramika Al₂O₃ / ferryt', fr: 'Céramique Al₂O₃ frittée / ferrite', es: 'Cerámica Al₂O₃ sinterizada / ferrita', it: 'Ceramica Al₂O₃ sinterizzata / ferrite', da: 'Sintret Al₂O₃-keramik / ferrit' },
+        { en: 'up to 6.8', ru: 'до 6.8', uk: 'до 6.8', de: 'bis 6,8', pl: 'do 6,8', fr: 'jusqu’à 6,8', es: 'hasta 6,8', it: 'fino a 6,8', da: 'op til 6,8' },
+        { en: 'events/s', ru: 'событий/с', uk: 'подій/с', de: 'Ereignisse/s', pl: 'zdarzeń/s', fr: 'événements/s', es: 'eventos/s', it: 'eventi/s', da: 'hændelser/s' },
+        { en: 'tags/s', ru: 'меток/с', uk: 'міток/с', de: 'Tags/s', pl: 'tagów/s', fr: 'tags/s', es: 'etiquetas/s', it: 'tag/s', da: 'tags/s' },
+        { en: 'bit', ru: 'бит', uk: 'біт', de: 'Bit', pl: 'bit', fr: 'bits', es: 'bits', it: 'bit', da: 'bit' },
+        { en: 'deg', ru: '°', uk: '°', de: '°', pl: '°', fr: '°', es: '°', it: '°', da: '°' },
+        { en: 'pcs', ru: 'шт.', uk: 'шт.', de: 'Stk.', pl: 'szt.', fr: 'pcs', es: 'uds.', it: 'pz.', da: 'stk.' }
+      ];
+
+      var SPEC_GLOSSARY_INDEX = {};
+      SPEC_GLOSSARY.forEach(function (entry) {
+        Object.keys(entry).forEach(function (langKey) {
+          var keyNorm = String(entry[langKey] || '').trim().toLowerCase();
+          if (keyNorm && !SPEC_GLOSSARY_INDEX[keyNorm]) SPEC_GLOSSARY_INDEX[keyNorm] = entry;
+        });
+      });
+
+      function translateSpecText(text, targetLang) {
+        var raw = String(text || '').trim();
+        if (!raw) return '';
+        var entry = SPEC_GLOSSARY_INDEX[raw.toLowerCase()];
+        if (entry) {
+          return entry[targetLang] || entry.en || raw;
+        }
+        return raw;
+      }
+
+      function translateSpecRow(row, targetLang) {
+        return {
+          group: translateSpecText((row && row.group) || 'General', targetLang),
+          label: translateSpecText(row && row.label, targetLang),
+          value: translateSpecText(row && row.value, targetLang),
+          unit: row && row.unit ? translateSpecText(row.unit, targetLang) : ''
+        };
+      }
+
       var SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
       var CYR_MAP = {
         а:'a',б:'b',в:'v',г:'g',ґ:'g',д:'d',е:'e',ё:'yo',є:'ye',ж:'zh',з:'z',и:'i',і:'i',ї:'yi',й:'y',
@@ -984,9 +1098,24 @@
 
       function ensureEntry(lang) {
         if (!state.entries[lang]) {
-          state.entries[lang] = { lang: lang, title: '', slug: '', description: '', highlights: [], tags: [], body: '' };
+          state.entries[lang] = { lang: lang, title: '', slug: '', description: '', highlights: [], tags: [], specs: [], body: '' };
+        }
+        if (!Array.isArray(state.entries[lang].specs)) {
+          state.entries[lang].specs = [];
         }
         return state.entries[lang];
+      }
+
+      function seedFollowerSpecsIfEmpty(lang) {
+        var e = ensureEntry(lang);
+        if (lang !== state.anchorLang && e.specs.length === 0 && !e._specsCleared) {
+          var anchorSpecs = ensureEntry(state.anchorLang).specs;
+          if (!anchorSpecs || anchorSpecs.length === 0) anchorSpecs = state.constants.specs || [];
+          if (anchorSpecs.length > 0) {
+            e.specs = anchorSpecs.map(function (r) { return translateSpecRow(r, lang); });
+          }
+        }
+        return e.specs;
       }
 
       function toast(msg) {
@@ -1044,8 +1173,12 @@
           btn.disabled = isAnchor;
           btn.addEventListener('click', function () {
             var idx = state.followerLangs.indexOf(l.code);
-            if (idx === -1) state.followerLangs.push(l.code);
-            else state.followerLangs.splice(idx, 1);
+            if (idx === -1) {
+              state.followerLangs.push(l.code);
+              seedFollowerSpecsIfEmpty(l.code);
+            } else {
+              state.followerLangs.splice(idx, 1);
+            }
             if (targetLangs().indexOf(state.activeTabLang) === -1) state.activeTabLang = state.anchorLang;
             renderAll();
           });
@@ -1055,16 +1188,32 @@
 
       function renderSpecs() {
         var wrap = document.getElementById('specsList');
+        var lc = state.activeTabLang;
+        var isFollower = lc !== state.anchorLang;
+        var e = ensureEntry(lc);
+        seedFollowerSpecsIfEmpty(lc);
+        if (!isFollower) state.constants.specs = e.specs;
+
+        var badge = document.getElementById('specsLangBadge');
+        if (badge) {
+          badge.textContent = lc.toUpperCase() + (isFollower ? ' · ПЕРЕВОД' : ' · ЯКОРЬ');
+          badge.className = 'badge-pill ' + (isFollower ? 'badge-warn' : 'badge-ok');
+        }
+        var copyBtn = document.getElementById('copyAnchorSpecsBtn');
+        if (copyBtn) copyBtn.style.display = isFollower ? 'inline-flex' : 'none';
+
         wrap.innerHTML = '';
-        if (state.constants.specs.length === 0) {
+        if (e.specs.length === 0) {
           var p = document.createElement('div');
           p.style.fontSize = '12px';
           p.style.color = 'var(--text-soft)';
-          p.textContent = 'Нет строк. Выберите инженерный шаблон выше или нажмите «+ Строка».';
+          p.textContent = isFollower
+            ? 'Нет строк ТТХ для ' + lc.toUpperCase() + '. Нажмите «Из якоря (+ авто-перевод)» или выберите шаблон.'
+            : 'Нет строк. Выберите инженерный шаблон выше или нажмите «+ Строка».';
           wrap.appendChild(p);
           return;
         }
-        state.constants.specs.forEach(function (row, idx) {
+        e.specs.forEach(function (row, idx) {
           var box = document.createElement('div');
           box.className = 'dyn-row';
           var top = document.createElement('div');
@@ -1072,13 +1221,13 @@
 
           var gIn = document.createElement('input');
           gIn.className = 'input';
-          gIn.placeholder = 'Группа (напр. RF Architecture)';
+          gIn.placeholder = 'Группа (напр. RF-архитектура)';
           gIn.value = row.group || '';
           gIn.addEventListener('input', function () { row.group = gIn.value; });
 
           var lIn = document.createElement('input');
           lIn.className = 'input';
-          lIn.placeholder = 'Параметр (напр. TX Power)';
+          lIn.placeholder = 'Параметр (напр. Выходная мощность TX)';
           lIn.value = row.label || '';
           lIn.addEventListener('input', function () { row.label = lIn.value; });
           top.appendChild(gIn);
@@ -1106,7 +1255,9 @@
           del.className = 'btn btn-sm btn-danger';
           del.textContent = '×';
           del.addEventListener('click', function () {
-            state.constants.specs.splice(idx, 1);
+            e.specs.splice(idx, 1);
+            if (e.specs.length === 0) e._specsCleared = true;
+            if (!isFollower) state.constants.specs = e.specs;
             renderSpecs();
           });
 
@@ -1270,7 +1421,6 @@
         } else {
           thumb.style.display = 'none';
         }
-        renderSpecs();
         renderDocs();
         renderLinkedArticles();
       }
@@ -1303,7 +1453,7 @@
         var e = ensureEntry(lc);
         var langObj = SITE_LANGUAGES.find(function (x) { return x.code === lc; });
         document.getElementById('currentLangBanner').textContent =
-          (lc === state.anchorLang ? 'Якорная карточка: ' : 'Ведомый перевод (константы синхронизированы): ') + (langObj ? langObj.label : lc.toUpperCase());
+          (lc === state.anchorLang ? 'Якорная карточка: ' : 'Ведомый перевод (константы синхронизированы, ТТХ переводимые): ') + (langObj ? langObj.label : lc.toUpperCase());
 
         document.getElementById('entryTitleInput').value = e.title;
         document.getElementById('entrySlugInput').value = e.slug;
@@ -1312,6 +1462,7 @@
         document.getElementById('entryTagsInput').value = (e.tags || []).join(', ');
         document.getElementById('entryBodyInput').value = e.body;
 
+        renderSpecs();
         if (state.rightMode === 'preview') renderPreview();
         updateReadiness();
       }
@@ -1364,10 +1515,11 @@
         hero.appendChild(right);
         card.appendChild(hero);
 
-        if (c.specs.length > 0) {
+        var previewSpecs = (e.specs && e.specs.length) ? e.specs : (ensureEntry(state.anchorLang).specs || c.specs || []);
+        if (previewSpecs.length > 0) {
           var sp = document.createElement('div');
           sp.className = 'preview-specs';
-          c.specs.slice(0, 8).forEach(function (row) {
+          previewSpecs.slice(0, 8).forEach(function (row) {
             var item = document.createElement('div');
             item.style.display = 'flex';
             item.style.justifyContent = 'space-between';
@@ -1429,15 +1581,35 @@
       document.getElementById('specTemplateSelect').addEventListener('change', function () {
         var key = this.value;
         if (key && SPEC_TEMPLATES[key]) {
-          state.constants.specs = SPEC_TEMPLATES[key].map(function (r) { return Object.assign({}, r); });
+          var lc = state.activeTabLang;
+          var e = ensureEntry(lc);
+          e.specs = SPEC_TEMPLATES[key].map(function (r) { return translateSpecRow(r, lc); });
+          e._specsCleared = false;
+          if (lc === state.anchorLang) state.constants.specs = e.specs;
           renderSpecs();
-          toast('Шаблон характеристик применён');
+          toast('Шаблон характеристик применён (' + lc.toUpperCase() + ')');
         }
         this.value = '';
       });
       document.getElementById('addSpecBtn').addEventListener('click', function () {
-        state.constants.specs.push({ group: 'General', label: '', value: '', unit: '' });
+        var lc = state.activeTabLang;
+        var e = ensureEntry(lc);
+        e.specs.push({ group: translateSpecText('General', lc), label: '', value: '', unit: '' });
+        e._specsCleared = false;
+        if (lc === state.anchorLang) state.constants.specs = e.specs;
         renderSpecs();
+      });
+      document.getElementById('copyAnchorSpecsBtn').addEventListener('click', function () {
+        var lc = state.activeTabLang;
+        if (lc === state.anchorLang) return;
+        var anchorSpecs = ensureEntry(state.anchorLang).specs;
+        if (!anchorSpecs || anchorSpecs.length === 0) anchorSpecs = state.constants.specs || [];
+        if (!anchorSpecs.length) { toast('У якоря пока нет характеристик'); return; }
+        var e = ensureEntry(lc);
+        e.specs = anchorSpecs.map(function (r) { return translateSpecRow(r, lc); });
+        e._specsCleared = false;
+        renderSpecs();
+        toast('ТТХ скопированы с якоря и переведены на ' + lc.toUpperCase());
       });
       document.getElementById('addDocBtn').addEventListener('click', function () {
         state.constants.documents.push({ title: '', docType: 'datasheet', file: '', version: '', lang: 'EN' });
@@ -1452,7 +1624,8 @@
       document.getElementById('genPromptBtn').addEventListener('click', function () {
         var e = ensureEntry(state.anchorLang);
         var c = state.constants;
-        var specsSummary = c.specs.slice(0, 4).map(function (s) { return s.label + ' ' + s.value + (s.unit || ''); }).join(', ');
+        var anchorSpecs = (e.specs && e.specs.length) ? e.specs : (c.specs || []);
+        var specsSummary = anchorSpecs.slice(0, 4).map(function (s) { return s.label + ' ' + s.value + (s.unit || ''); }).join(', ');
         var kindDesc = {
           reader: 'rugged die-cast anodized gunmetal aluminum UHF RFID industrial fixed reader with machined heatsink fins, gold-plated RP-TNC coaxial antenna ports and M12 Ethernet PoE connector',
           antenna: 'weatherproof IP67 industrial flat-panel UHF RFID directional antenna in matte dark gray ASA housing with N-type coaxial connector and articulated heavy-duty mounting bracket',
@@ -1653,6 +1826,7 @@
             description: String(obj.description || ''),
             highlights: Array.isArray(obj.highlights) ? obj.highlights.map(String) : [],
             tags: Array.isArray(obj.tags) ? obj.tags.map(String) : [],
+            specs: Array.isArray(obj.specs) ? obj.specs : (Array.isArray(c.specs) ? c.specs : []),
             body: String(obj.body || obj.content || ''),
             constants: {
               translationKey: c.translationKey || '',
@@ -1670,7 +1844,7 @@
               priceUnit: c.priceUnit || '',
               commentsMode: c.commentsMode || '',
               draft: Boolean(c.draft),
-              specs: Array.isArray(c.specs) ? c.specs : undefined,
+              specs: Array.isArray(obj.specs) ? obj.specs : (Array.isArray(c.specs) ? c.specs : undefined),
               documents: Array.isArray(c.documents) ? c.documents : undefined,
               linkedArticles: Array.isArray(c.linkedArticles) ? c.linkedArticles : undefined
             }
@@ -1681,7 +1855,7 @@
         if (!fmMatch) {
           return {
             isJson: false,
-            title: '', slug: '', description: '', highlights: [], tags: [],
+            title: '', slug: '', description: '', highlights: [], tags: [], specs: [],
             body: clean.trim(), constants: {}
           };
         }
@@ -1693,6 +1867,7 @@
           description: String(fm.description || ''),
           highlights: Array.isArray(fm.highlights) ? fm.highlights.map(String) : [],
           tags: Array.isArray(fm.tags) ? fm.tags.map(String) : [],
+          specs: Array.isArray(fm.specs) ? fm.specs : [],
           body: fmMatch[2].trim(),
           constants: {
             translationKey: fm.translationKey || fm.translationkey || '',
@@ -1729,6 +1904,8 @@
       document.getElementById('exportLangJsonBtn').addEventListener('click', function () {
         var e = ensureEntry(state.activeTabLang);
         var baseSlug = e.slug || state.constants.translationKey || 'catalog-item';
+        var constCopy = JSON.parse(JSON.stringify(state.constants));
+        constCopy.specs = (e.specs && e.specs.length) ? e.specs : (constCopy.specs || []);
         var payload = {
           format: 'rfid-catalog-item-v1',
           lang: state.activeTabLang,
@@ -1738,8 +1915,9 @@
           description: e.description,
           highlights: e.highlights || [],
           tags: e.tags || [],
+          specs: e.specs || [],
           body: e.body,
-          constants: JSON.parse(JSON.stringify(state.constants))
+          constants: constCopy
         };
         downloadTextFile(baseSlug + '.' + state.activeTabLang + '.json', JSON.stringify(payload, null, 2) + '\n', 'application/json;charset=utf-8');
         toast('Экспортирован файл ' + baseSlug + '.' + state.activeTabLang + '.json');
@@ -1775,7 +1953,7 @@
           notice.style.color = '#1e3a8a';
           strong.textContent = 'Ведомый язык (' + state.activeTabLang.toUpperCase() + '): ';
           notice.appendChild(strong);
-          notice.appendChild(document.createTextNode('импортируются только переводимые поля (Название, Слаг, Описание, Особенности, Теги, Текст). Все константы якоря (SKU, цена, фото, ТТХ, даташиты, translationKey) сохраняются без изменений.'));
+          notice.appendChild(document.createTextNode('импортируются переводимые поля (Название, Слаг, Описание, Особенности, Теги, Характеристики ТТХ, Текст). Все общие константы якоря (SKU, цена, фото, даташиты, translationKey) сохраняются без изменений.'));
           constCheck.checked = false;
           constCheck.disabled = true;
           constWrap.style.opacity = '0.5';
@@ -1785,7 +1963,7 @@
           notice.style.color = '#166534';
           strong.textContent = 'Якорный язык (' + state.activeTabLang.toUpperCase() + '): ';
           notice.appendChild(strong);
-          notice.appendChild(document.createTextNode('можно импортировать как переводимые поля, так и общие константы / ТТХ из файла.'));
+          notice.appendChild(document.createTextNode('можно импортировать как переводимые поля (включая ТТХ), так и общие константы из файла.'));
           constCheck.disabled = false;
           constCheck.checked = true;
           constWrap.style.opacity = '1';
@@ -1797,22 +1975,25 @@
       document.getElementById('openImportModalBtn').addEventListener('click', openImportModal);
 
       document.getElementById('downloadImportSampleBtn').addEventListener('click', function () {
+        var activeEntry = ensureEntry(state.activeTabLang);
+        var anchorSpecs = ensureEntry(state.anchorLang).specs || state.constants.specs || [];
         var sampleConst = Object.assign({}, state.constants, {
           translationKey: state.constants.translationKey || 'rfid-sample-device',
           sku: state.constants.sku || 'XR-SAMPLE-01',
           manufacturer: state.constants.manufacturer || 'RFID Lab Engineering'
         });
         var sampleEntry = {
-          title: ensureEntry(state.activeTabLang).title || 'Sample Industrial UHF RFID Reader',
-          slug: ensureEntry(state.activeTabLang).slug || 'rfid-sample-device',
-          description: ensureEntry(state.activeTabLang).description || 'Short engineering summary of the unit.',
-          highlights: (ensureEntry(state.activeTabLang).highlights && ensureEntry(state.activeTabLang).highlights.length)
-            ? ensureEntry(state.activeTabLang).highlights
+          title: activeEntry.title || 'Sample Industrial UHF RFID Reader',
+          slug: activeEntry.slug || 'rfid-sample-device',
+          description: activeEntry.description || 'Short engineering summary of the unit.',
+          highlights: (activeEntry.highlights && activeEntry.highlights.length)
+            ? activeEntry.highlights
             : ['4 RP-TNC antenna ports', 'IEEE 802.3at PoE+ and IP67 enclosure'],
-          tags: (ensureEntry(state.activeTabLang).tags && ensureEntry(state.activeTabLang).tags.length)
-            ? ensureEntry(state.activeTabLang).tags
+          tags: (activeEntry.tags && activeEntry.tags.length)
+            ? activeEntry.tags
             : ['UHF RFID', 'PoE+', 'IP67'],
-          body: ensureEntry(state.activeTabLang).body || '## Engineering Overview\n\nDetailed architecture and RF link budget ($\\text{EIRP} = P_{\\text{TX}} - L_{\\text{cable}} + G_{\\text{ant}}$).\n'
+          specs: (activeEntry.specs && activeEntry.specs.length) ? activeEntry.specs : anchorSpecs,
+          body: activeEntry.body || '## Engineering Overview\n\nDetailed architecture and RF link budget ($\\text{EIRP} = P_{\\text{TX}} - L_{\\text{cable}} + G_{\\text{ant}}$).\n'
         };
         downloadTextFile('catalog-import-template.md', serializeMdClient(sampleConst, sampleEntry), 'text/markdown;charset=utf-8');
         toast('Скачан шаблон формата .md');
@@ -1823,11 +2004,12 @@
         if (!txt.trim()) { document.getElementById('importPreviewStatus').textContent = ''; return; }
         try {
           var parsed = parseCatalogDocumentClient(txt);
+          var specsCount = (parsed.specs && parsed.specs.length) ? parsed.specs.length : (parsed.constants.specs ? parsed.constants.specs.length : 0);
           document.getElementById('importPreviewStatus').textContent =
             'Распознано: заголовок=' + (parsed.title ? 'да' : 'нет') +
             ', особенностей=' + parsed.highlights.length +
             ', тегов=' + parsed.tags.length +
-            ', ТТХ=' + (parsed.constants.specs ? parsed.constants.specs.length : 0);
+            ', ТТХ=' + specsCount;
         } catch (err) {
           document.getElementById('importPreviewStatus').textContent = 'Ошибка разбора: ' + err.message;
         }
@@ -1874,6 +2056,22 @@
         if (checked.tags && parsed.tags.length) e.tags = parsed.tags.slice();
         if (checked.body && parsed.body) e.body = parsed.body;
 
+        var importedSpecs = Array.isArray(parsed.specs) && parsed.specs.length
+          ? parsed.specs
+          : (parsed.constants && Array.isArray(parsed.constants.specs) ? parsed.constants.specs : []);
+        if (checked.specs && importedSpecs.length) {
+          e.specs = importedSpecs.map(function (s) {
+            return {
+              group: String(s && s.group ? s.group : 'General'),
+              label: String(s && s.label ? s.label : ''),
+              value: String(s && s.value ? s.value : ''),
+              unit: s && s.unit ? String(s.unit) : ''
+            };
+          });
+          e._specsCleared = false;
+          if (!isFollower) state.constants.specs = e.specs;
+        }
+
         if (!isFollower && document.getElementById('importConstantsCheck').checked) {
           var pc = parsed.constants || {};
           if (pc.translationKey) state.constants.translationKey = String(pc.translationKey).trim();
@@ -1890,14 +2088,13 @@
           if (pc.currency) state.constants.currency = String(pc.currency);
           if (pc.priceUnit !== undefined && pc.priceUnit !== '') state.constants.priceUnit = String(pc.priceUnit);
           if (pc.commentsMode) state.constants.commentsMode = String(pc.commentsMode);
-          if (Array.isArray(pc.specs) && pc.specs.length) state.constants.specs = pc.specs;
           if (Array.isArray(pc.documents) && pc.documents.length) state.constants.documents = pc.documents;
           if (Array.isArray(pc.linkedArticles) && pc.linkedArticles.length) state.constants.linkedArticles = pc.linkedArticles;
         }
 
         closeModal('importModal');
         renderAll();
-        toast(isFollower ? 'Импортированы только языковые поля (константы якоря сохранены)' : 'Импортировано в якорную карточку');
+        toast(isFollower ? 'Импортированы языковые поля и ТТХ (общие константы якоря сохранены)' : 'Импортировано в якорную карточку');
       });
 
       // Upload Image or Datasheet Document
@@ -1984,7 +2181,12 @@
       // Publish / Save Multilang Bundle
       document.getElementById('publishBtn').addEventListener('click', async function () {
         var langs = targetLangs();
-        var entries = langs.map(function (lc) { return ensureEntry(lc); });
+        var anchorEntry = ensureEntry(state.anchorLang);
+        state.constants.specs = (anchorEntry.specs && anchorEntry.specs.length) ? anchorEntry.specs.slice() : (state.constants.specs || []);
+        var entries = langs.map(function (lc) {
+          seedFollowerSpecsIfEmpty(lc);
+          return ensureEntry(lc);
+        });
         var payload = {
           anchorLang: state.anchorLang,
           followerLangs: state.followerLangs.slice(),
@@ -2088,9 +2290,10 @@
           lines.push('tags:');
           e.tags.forEach(function (t) { lines.push('  - ' + yamlStr(t)); });
         }
-        if (c.specs && c.specs.length) {
+        var specsList = (Array.isArray(e.specs) && e.specs.length) ? e.specs : (Array.isArray(c.specs) ? c.specs : []);
+        if (specsList.length) {
           lines.push('specs:');
-          c.specs.forEach(function (s) {
+          specsList.forEach(function (s) {
             lines.push('  - group: ' + yamlStr(s.group || 'General'));
             lines.push('    label: ' + yamlStr(s.label));
             lines.push('    value: ' + yamlStr(s.value));
@@ -2567,6 +2770,7 @@
               description: detail.description || '',
               highlights: (detail.highlights || []).slice(),
               tags: (detail.tags || []).slice(),
+              specs: (detail.specs || []).map(function (s) { return Object.assign({}, s); }),
               body: detail.body || ''
             };
           }
@@ -3401,6 +3605,7 @@
             description: detail.description || '',
             highlights: detail.highlights || [],
             tags: detail.tags || [],
+            specs: detail.specs || [],
             body: detail.body || ''
           });
         }
@@ -3464,6 +3669,7 @@
             description: String(row.description || '').trim(),
             highlights: Array.isArray(row.highlights) ? row.highlights.map(String) : [],
             tags: Array.isArray(row.tags) ? row.tags.map(String) : [],
+            specs: Array.isArray(row.specs) ? row.specs : null,
             body: body,
             anchorRelPath: anchor ? anchor.relPath : ''
           });
@@ -3547,6 +3753,9 @@
               documents: detail.documents || [],
               linkedArticles: detail.linkedArticles || []
             };
+            var localizedSpecs = (Array.isArray(r.specs) && r.specs.length)
+              ? r.specs
+              : (detail.specs || []).map(function (s) { return translateSpecRow(s, r.targetLang); });
             var entObj = {
               lang: r.targetLang,
               title: r.title,
@@ -3554,6 +3763,7 @@
               description: r.description,
               highlights: r.highlights,
               tags: r.tags,
+              specs: localizedSpecs,
               body: r.body
             };
             if (state.mode === 'local') {
