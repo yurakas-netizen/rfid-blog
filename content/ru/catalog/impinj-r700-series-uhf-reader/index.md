@@ -9,7 +9,7 @@ catalogType: "reader"
 sku: "IPJ-R700-341 / IPJ-R700-341-B / IPJ-R720-343"
 manufacturer: "Impinj"
 availability: "order"
-image: "/uploads/catalog/impinj-r700-series-uhf-reader/Image01.webp"
+image: "/uploads/catalog/impinj-r700-series-uhf-reader/Image01_1.webp"
 showPrice: false
 currency: "EUR"
 commentsMode: "all"
