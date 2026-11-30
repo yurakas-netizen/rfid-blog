@@ -9,7 +9,7 @@ catalogType: "reader"
 sku: "B-HH83-UHF-US / B-HH85-UHF-US"
 manufacturer: "Brady Corporation"
 availability: "order"
-image: "/uploads/catalog/brady-hh83-hh85-uhf-handheld/Image01.webp"
+image: "/uploads/catalog/brady-hh83-hh85-uhf-handheld/Image01_1.webp"
 showPrice: false
 currency: "EUR"
 commentsMode: "all"
