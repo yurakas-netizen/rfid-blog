@@ -85,14 +85,14 @@ specs:
     value: "195.6 × 149.9 × 43.2 · 0.86 kg"
     unit: "mm"
 documents:
-  - title: "FXR90-RFID-Quick-Reference-Guide-EN"
+  - title: "fx7500-spec-sheet-en-us"
     docType: "datasheet"
-    file: "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/FXR90-RFID-Quick-Reference-Guide-EN.pdf"
+    file: "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf"
     version: "v1.0"
     lang: "EN"
-  - title: "fxr90-spec-sheet-en-us"
+  - title: "fxseries-ig-en"
     docType: "datasheet"
-    file: "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxr90-spec-sheet-en-us.pdf"
+    file: "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf"
     version: "v1.0"
     lang: "EN"
 linkedArticles:
