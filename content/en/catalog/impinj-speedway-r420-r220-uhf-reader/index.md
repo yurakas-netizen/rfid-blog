@@ -9,7 +9,7 @@ catalogType: "reader"
 sku: "Speedway R420 / Speedway R220"
 manufacturer: "Impinj"
 availability: "order"
-image: "/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Image01.webp"
+image: "/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Image01_1.webp"
 showPrice: false
 currency: "EUR"
 commentsMode: "all"
