@@ -9,7 +9,7 @@ catalogType: "reader"
 sku: "FX7500-42325A50-WR"
 manufacturer: "Zebra Technologies"
 availability: "in_stock"
-image: "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/Image01.webp"
+image: "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/Image01_1.webp"
 showPrice: false
 price: 0
 currency: "EUR"
