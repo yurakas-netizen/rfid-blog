@@ -9,7 +9,7 @@ catalogType: "handheld"
 sku: "RFD9090-G00B700-E8"
 manufacturer: "Zebra Technologies"
 availability: "in_stock"
-image: "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/Image01.webp"
+image: "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/Image01_1.webp"
 showPrice: false
 price: 0
 currency: "EUR"
