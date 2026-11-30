@@ -26,8 +26,9 @@
 {{- end -}}
 {{- $cMode := default "all" .Params.commentsMode -}}
 
+{{- $catalogListUrl := "catalog/" | relLangURL -}}
 <div class="rfid-cat-crumb">
-  <a href="{{ printf "/%s/catalog/" $lang | strings.TrimPrefix (printf "/%s" (cond (eq $lang "uk") "uk" "")) }}">&larr; {{ if eq $lang "uk" }}Весь каталог обладнання{{ else if eq $lang "ru" }}Весь каталог оборудования{{ else }}All Catalog Equipment{{ end }}</a>
+  <a href="{{ $catalogListUrl }}">&larr; {{ if eq $lang "uk" }}Весь каталог обладнання{{ else if eq $lang "ru" }}Весь каталог оборудования{{ else }}All Catalog Equipment{{ end }}</a>
   <span class="rfid-cat-crumb__sep">/</span>
   <span class="rfid-cat-mono">{{ upper $ctype }}</span>
   {{- if $sku -}}<span class="rfid-cat-crumb__sep">/</span><span class="rfid-cat-mono">{{ $sku }}</span>{{- end -}}
