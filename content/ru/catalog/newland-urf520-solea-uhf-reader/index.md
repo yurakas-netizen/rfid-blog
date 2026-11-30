@@ -10,7 +10,7 @@ sku: "URF520-SOLEA-4CH"
 manufacturer: "Newland AIDC EMEA"
 availability: "order"
 image: "/uploads/catalog/newland-urf520-solea-uhf-reader/Image01.webp"
-showPrice: true
+showPrice: false
 price: 890
 currency: "EUR"
 priceUnit: "/ unit"
