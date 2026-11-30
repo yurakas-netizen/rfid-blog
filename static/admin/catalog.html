@@ -2248,8 +2248,23 @@
         var res = await fetch('https://api.github.com' + url, Object.assign({}, opts, { headers: headers }));
         if (!res.ok) {
           if (res.status === 401) throw new Error('GitHub HTTP 401 — сессия устарела, перелогиньтесь или введите PAT');
-          throw new Error('GitHub HTTP ' + res.status);
+          var errMsg = '';
+          try {
+            var errBody = await res.json();
+            if (errBody && errBody.message) {
+              errMsg = errBody.message;
+              if (Array.isArray(errBody.errors) && errBody.errors.length) {
+                errMsg += ' (' + errBody.errors.map(function (er) {
+                  return er.message || [er.resource, er.field, er.code].filter(Boolean).join(':');
+                }).filter(Boolean).join('; ') + ')';
+              }
+            }
+          } catch (_) {}
+          var e = new Error('GitHub HTTP ' + res.status + (errMsg ? ' — ' + errMsg : ''));
+          e.status = res.status;
+          throw e;
         }
+        if (res.status === 204) return null;
         return res.json();
       }
 
@@ -2556,31 +2571,79 @@
           } else {
             if (!state.ghToken) throw new Error('Подключите токен GitHub или сессию CMS');
             var repo = state.ghRepo, br = state.ghBranch;
-            var ref = await ghApi('/repos/' + repo + '/git/ref/heads/' + encodeURIComponent(br));
-            var headSha = ref.object.sha;
-            var commitObj = await ghApi('/repos/' + repo + '/git/commits/' + headSha);
-            var treeItems = relPaths.map(function (p) {
-              return { path: p, mode: '100644', type: 'blob', sha: null };
-            });
-            var tree = await ghApi('/repos/' + repo + '/git/trees', {
-              method: 'POST',
-              body: JSON.stringify({ base_tree: commitObj.tree.sha, tree: treeItems })
-            });
-            var newCommit = await ghApi('/repos/' + repo + '/git/commits', {
-              method: 'POST',
-              body: JSON.stringify({
-                message: 'chore(catalog): delete ' + label,
-                tree: tree.sha,
-                parents: [headSha]
-              })
-            });
-            await ghApi('/repos/' + repo + '/git/refs/heads/' + encodeURIComponent(br), {
-              method: 'PATCH',
-              body: JSON.stringify({ sha: newCommit.sha })
-            });
-            closeModal('deleteModal');
-            toast('Удалено в GitHub: ' + label);
-            await loadFromGithub();
+            var cleanPaths = relPaths.map(function (p) { return String(p || '').replace(/^\/+/, ''); }).filter(Boolean);
+
+            async function deleteViaContentsApi(filePath) {
+              var encPath = filePath.split('/').map(encodeURIComponent).join('/');
+              var fileMeta;
+              try {
+                fileMeta = await ghApi('/repos/' + repo + '/contents/' + encPath + '?ref=' + encodeURIComponent(br));
+              } catch (metaErr) {
+                if (metaErr && metaErr.status === 404) return false;
+                throw metaErr;
+              }
+              if (!fileMeta || !fileMeta.sha) return false;
+              await ghApi('/repos/' + repo + '/contents/' + encPath, {
+                method: 'DELETE',
+                body: JSON.stringify({
+                  message: 'chore(catalog): delete ' + filePath,
+                  sha: fileMeta.sha,
+                  branch: br
+                })
+              });
+              return true;
+            }
+
+            if (cleanPaths.length === 1) {
+              var deletedOne = await deleteViaContentsApi(cleanPaths[0]);
+              closeModal('deleteModal');
+              toast(deletedOne ? ('Удалено в GitHub: ' + label) : 'Файл уже отсутствовал в GitHub — обновляю список');
+              await loadFromGithub();
+            } else {
+              var ref = await ghApi('/repos/' + repo + '/git/ref/heads/' + encodeURIComponent(br));
+              var headSha = ref.object.sha;
+              var commitObj = await ghApi('/repos/' + repo + '/git/commits/' + headSha);
+              var treeObj = await ghApi('/repos/' + repo + '/git/trees/' + commitObj.tree.sha + '?recursive=1');
+              var delSet = {};
+              cleanPaths.forEach(function (p) { delSet[p] = true; });
+              var existingCount = (treeObj.tree || []).filter(function (n) { return n.type === 'blob' && delSet[n.path]; }).length;
+
+              if (existingCount === 0) {
+                closeModal('deleteModal');
+                toast('Файлы уже удалены в GitHub — обновляю список');
+                await loadFromGithub();
+              } else if (!treeObj.truncated) {
+                var remainingTree = (treeObj.tree || [])
+                  .filter(function (n) { return (n.type === 'blob' || n.type === 'commit') && !delSet[n.path]; })
+                  .map(function (n) { return { path: n.path, mode: n.mode, type: n.type, sha: n.sha }; });
+                var newTree = await ghApi('/repos/' + repo + '/git/trees', {
+                  method: 'POST',
+                  body: JSON.stringify({ tree: remainingTree })
+                });
+                var newCommit = await ghApi('/repos/' + repo + '/git/commits', {
+                  method: 'POST',
+                  body: JSON.stringify({
+                    message: 'chore(catalog): delete ' + label,
+                    tree: newTree.sha,
+                    parents: [headSha]
+                  })
+                });
+                await ghApi('/repos/' + repo + '/git/refs/heads/' + encodeURIComponent(br), {
+                  method: 'PATCH',
+                  body: JSON.stringify({ sha: newCommit.sha })
+                });
+                closeModal('deleteModal');
+                toast('Удалено в GitHub: ' + label);
+                await loadFromGithub();
+              } else {
+                for (var k = 0; k < cleanPaths.length; k++) {
+                  await deleteViaContentsApi(cleanPaths[k]);
+                }
+                closeModal('deleteModal');
+                toast('Удалено в GitHub: ' + label);
+                await loadFromGithub();
+              }
+            }
           }
 
           if (state.pendingDelete && relPaths.length >= state.pendingDelete.group.length) {
