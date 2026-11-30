@@ -151,11 +151,6 @@ documents:
     docType: "datasheet"
     file: "/uploads/catalog/brady-hh83-hh85-uhf-handheld/Brady_HH83_HH85_RFID_infosheet_FNL.pdf"
     lang: "EN"
-  - title: "Brady_HH83_HH85_RFID_infosheet_FNL"
-    docType: "datasheet"
-    file: "/uploads/catalog/brady-hh83-hh85-uhf-handheld/Brady_HH83_HH85_RFID_infosheet_FNL.pdf"
-    version: "v1.0"
-    lang: "EN"
 linkedArticles:
   - kind: "guide"
     translationKey: "rfid-antenna-polarization-gain-beamwidth"
