@@ -1,5 +1,5 @@
 ---
-title: "Zebra RFD90 — надміцна кишенькова насадка UHF RFID (Standard та Long-Range)"
+title: "Zebra RFD90 — надміцна портативна насадка UHF RFID (Standard та Long-Range)"
 slug: "zebra-rfd90-ultra-rugged-uhf-rfid-sled"
 description: "Надміцна кишенькова насадка RAIN UHF RFID з подвійним захистом IP65/IP67, швидкістю зчитування понад 1300 міток/с, стандартною (6,7 м) або далекобійною (22,9 м) антеною, Wi-Fi 6, Bluetooth 5.3 та акумулятором на 7000 мА·год."
 translationKey: "zebra-rfd90-ultra-rugged-uhf-rfid-sled"
