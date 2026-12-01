@@ -55,7 +55,11 @@
     </div>
 
     {{- if $mfg -}}
-      <a href="{{ $catalogListUrl }}?brand={{ lower (strings.TrimSpace $mfg) | urlquery }}" class="rfid-cat-detail__brand">{{ $mfg }}</a>
+      <a href="{{ $catalogListUrl }}?brand={{ lower (strings.TrimSpace $mfg) | urlquery }}" class="rfid-cat-detail__brand">
+        <span class="rfid-cat-detail__brand-k">{{ if eq $lang "uk" }}Бренд{{ else if eq $lang "ru" }}Бренд{{ else if eq $lang "de" }}Marke{{ else if eq $lang "pl" }}Marka{{ else if eq $lang "fr" }}Marque{{ else if eq $lang "da" }}Mærke{{ else }}Brand{{ end }}:</span>
+        <span>{{ $mfg }}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
     {{- end -}}
 
     <h1 class="rfid-cat-detail__title">{{ .Title }}</h1>

@@ -2440,17 +2440,31 @@ html[data-scheme="dark"] .rfid-cat-detail-hero {
 
 .rfid-cat-detail__brand {
     align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    background: rgba(56, 189, 248, 0.08);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--accent-color);
     text-decoration: none;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
 
     &:hover {
-        text-decoration: underline;
+        border-color: var(--accent-color);
+        background: rgba(56, 189, 248, 0.16);
     }
+}
+
+.rfid-cat-detail__brand-k {
+    color: var(--card-text-color-secondary);
+    font-weight: 600;
 }
 
 .rfid-cat-detail__title {

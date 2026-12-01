@@ -122,7 +122,11 @@ item.galleryUrls.forEach(function(g) {
       </div>
 
       <% if (item.manufacturer) { %>
-        <a href="<%= langPrefix %>/catalog/?brand=<%= encodeURIComponent(item.manufacturer.trim().toLowerCase()) %>" class="rfid-cat-detail__brand"><%= item.manufacturer %></a>
+        <a href="<%= langPrefix %>/catalog/?brand=<%= encodeURIComponent(item.manufacturer.trim().toLowerCase()) %>" class="rfid-cat-detail__brand">
+          <span class="rfid-cat-detail__brand-k"><%= catalogUi.manufacturerLabel %>:</span>
+          <span><%= item.manufacturer %></span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       <% } %>
 
       <h1 class="rfid-cat-detail__title"><%= item.title %></h1>
