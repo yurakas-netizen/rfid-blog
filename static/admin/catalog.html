@@ -550,7 +550,7 @@
       </div>
       <div class="modal-body">
         <div class="inline-row" style="flex-wrap:wrap;">
-          <input type="search" id="registrySearchInput" class="input" style="flex:1; min-width:220px;" placeholder="Фильтр по названию, SKU или translationKey..." />
+          <input type="search" id="registrySearchInput" class="input" style="flex:1; min-width:220px;" placeholder="Фильтр по названию, бренду, SKU или translationKey..." />
           <select id="registryFilterSelect" class="select" style="width:220px;">
             <option value="all">Все позиции</option>
             <option value="draft">Черновики / Карантин</option>
@@ -563,7 +563,7 @@
             <thead>
               <tr>
                 <th>Язык</th>
-                <th>SKU / Класс</th>
+                <th>SKU / Бренд / Класс</th>
                 <th>Название</th>
                 <th>Связка</th>
                 <th>Цена / Комм.</th>
@@ -2687,7 +2687,7 @@
           if (modeFilter === 'published' && it.draft) return false;
           if (modeFilter === 'no_image' && it.image) return false;
           if (!q) return true;
-          return (it.title + ' ' + it.sku + ' ' + it.translationKey + ' ' + it.lang).toLowerCase().indexOf(q) !== -1;
+          return (it.title + ' ' + it.sku + ' ' + (it.manufacturer || '') + ' ' + it.translationKey + ' ' + it.lang).toLowerCase().indexOf(q) !== -1;
         });
 
         if (filtered.length === 0) {
@@ -2722,7 +2722,7 @@
           tr.appendChild(tdLang);
           var tdSku = document.createElement('td');
           tdSku.style.fontFamily = 'var(--mono)';
-          tdSku.textContent = (it.sku || '—') + ' · ' + it.catalogType;
+          tdSku.textContent = (it.sku || '—') + (it.manufacturer ? (' · ' + it.manufacturer) : '') + ' · ' + it.catalogType;
 
           var tdTitle = document.createElement('td');
           tdTitle.textContent = it.title;

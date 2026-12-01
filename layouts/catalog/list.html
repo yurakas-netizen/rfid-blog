@@ -12,6 +12,24 @@
 {{- $title := .Title | default "Catalog: Hardware, Tags & Software" -}}
 {{- $subtitle := .Description | default "Industrial UHF RFID readers, directional antennas, specialized transponders, and middleware SDKs." -}}
 {{- $pages := sort .RegularPages "Weight" "asc" -}}
+{{- $brandDisplay := dict -}}
+{{- $brandCounts := dict -}}
+{{- $brandKeys := slice -}}
+{{- range $pages -}}
+  {{- $rawMfg := strings.TrimSpace (default "" .Params.manufacturer) -}}
+  {{- if $rawMfg -}}
+    {{- $bKey := lower $rawMfg -}}
+    {{- if not (in $brandKeys $bKey) -}}
+      {{- $brandKeys = $brandKeys | append $bKey -}}
+      {{- $brandDisplay = merge $brandDisplay (dict $bKey $rawMfg) -}}
+      {{- $brandCounts = merge $brandCounts (dict $bKey 1) -}}
+    {{- else -}}
+      {{- $cur := index $brandCounts $bKey -}}
+      {{- $brandCounts = merge $brandCounts (dict $bKey (add $cur 1)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $brandKeys = sort $brandKeys -}}
 
 <section class="rfid-cat-hero">
   <div class="rfid-cat-hero__head">
@@ -22,7 +40,7 @@
     </div>
     <div class="rfid-cat-hero__counter">
       <span class="rfid-cat-hero__count" id="catVisibleCount">{{ len $pages }}</span>
-      <span class="rfid-cat-hero__count-label">items</span>
+      <span class="rfid-cat-hero__count-label">{{ if eq $lang "uk" }}позицій{{ else if eq $lang "ru" }}позиций{{ else }}items{{ end }}</span>
     </div>
   </div>
 
@@ -43,6 +61,23 @@
       <input type="search" id="catSearchInput" placeholder="{{ if eq $lang "uk" }}Пошук за моделлю, артикулом...{{ else if eq $lang "ru" }}Поиск по модели, артикулу...{{ else }}Filter by model, SKU, protocol...{{ end }}" />
     </div>
   </div>
+
+  {{- if gt (len $brandKeys) 0 -}}
+    <div class="rfid-cat-brands" role="region" aria-label="{{ if eq $lang "uk" }}Бренди{{ else if eq $lang "ru" }}Бренды{{ else if eq $lang "de" }}Marken{{ else if eq $lang "pl" }}Marki{{ else if eq $lang "fr" }}Marques{{ else if eq $lang "da" }}Mærker{{ else }}Brands{{ end }}">
+      <span class="rfid-cat-brands__label">{{ if eq $lang "uk" }}Бренди{{ else if eq $lang "ru" }}Бренды{{ else if eq $lang "de" }}Marken{{ else if eq $lang "pl" }}Marki{{ else if eq $lang "fr" }}Marques{{ else if eq $lang "da" }}Mærker{{ else }}Brands{{ end }}</span>
+      <div class="rfid-cat-brands__list" id="catBrandTabs">
+        <button type="button" class="rfid-cat-brand-btn is-active" data-brand="all">{{ if eq $lang "uk" }}Усі бренди{{ else if eq $lang "ru" }}Все бренды{{ else if eq $lang "de" }}Alle Marken{{ else if eq $lang "pl" }}Wszystkie marki{{ else if eq $lang "fr" }}Toutes les marques{{ else if eq $lang "da" }}Alle mærker{{ else }}All Brands{{ end }}</button>
+        {{- range $bk := $brandKeys -}}
+          {{- $bName := index $brandDisplay $bk -}}
+          {{- $bCnt := index $brandCounts $bk -}}
+          <button type="button" class="rfid-cat-brand-btn" data-brand="{{ $bk }}">
+            <span>{{ $bName }}</span>
+            <span class="rfid-cat-brand-btn__count">{{ $bCnt }}</span>
+          </button>
+        {{- end -}}
+      </div>
+    </div>
+  {{- end -}}
 </section>
 
 <div class="rfid-cat-grid" id="catGrid">
@@ -50,7 +85,8 @@
     {{- $p := . -}}
     {{- $ctype := default "reader" .Params.catalogType -}}
     {{- $sku := default "" .Params.sku -}}
-    {{- $mfg := default "" .Params.manufacturer -}}
+    {{- $mfg := strings.TrimSpace (default "" .Params.manufacturer) -}}
+    {{- $brandKey := lower $mfg -}}
     {{- $avail := default "order" .Params.availability -}}
     {{- $showPrice := false -}}
     {{- if isset .Params "price" -}}
@@ -64,7 +100,7 @@
     {{- $specSearch := "" -}}
     {{- range .Params.specs -}}{{- $specSearch = printf "%s %s %s" $specSearch .label .value -}}{{- end -}}
     {{- $searchText := lower (printf "%s %s %s %s %s" .Title $sku $mfg .Description $specSearch) -}}
-    <article class="rfid-cat-card" data-type="{{ $ctype }}" data-search="{{ $searchText }}">
+    <article class="rfid-cat-card" data-type="{{ $ctype }}" data-brand="{{ $brandKey }}" data-search="{{ $searchText }}">
       <a href="{{ .RelPermalink }}" class="rfid-cat-card__media">
         {{- if .Params.image -}}
           <img src="{{ .Params.image | relURL }}" alt="{{ .Title }}" loading="lazy" />
@@ -75,10 +111,12 @@
       <div class="rfid-cat-card__body">
         <div class="rfid-cat-card__meta">
           <span class="rfid-cat-mono">{{ $sku | default (upper $ctype) }}</span>
-          {{- if $mfg -}}<span>&middot;</span><span>{{ $mfg }}</span>{{- end -}}
           <span>&middot;</span>
           <span class="rfid-cat-status is-{{ $avail }}"><i class="rfid-cat-dot" aria-hidden="true"></i>{{ $avail }}</span>
         </div>
+        {{- if $mfg -}}
+          <button type="button" class="rfid-cat-card__brand" data-filter-brand="{{ $brandKey }}">{{ $mfg }}</button>
+        {{- end -}}
         <h2 class="rfid-cat-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
         <p class="rfid-cat-card__desc">{{ .Description | default .Summary }}</p>
         {{- with .Params.specs -}}
@@ -105,23 +143,41 @@
     </article>
   {{- end -}}
 </div>
+<p id="catNoMatch" class="rfid-cat-empty__text" style="display:none; padding: 18px 0;">{{ if eq $lang "uk" }}За обраним фільтром позицій у каталозі не знайдено.{{ else if eq $lang "ru" }}По заданному фильтру позиции в каталоге не найдены.{{ else }}No catalog items match the selected filter.{{ end }}</p>
 
 <script>
 (function () {
   var tabs = document.querySelectorAll('#catTypeTabs .rfid-cat-tab');
+  var brandBtns = document.querySelectorAll('#catBrandTabs .rfid-cat-brand-btn');
+  var cardBrandBtns = document.querySelectorAll('#catGrid .rfid-cat-card__brand');
   var input = document.getElementById('catSearchInput');
   var cards = document.querySelectorAll('#catGrid .rfid-cat-card');
   var countEl = document.getElementById('catVisibleCount');
+  var emptyEl = document.getElementById('catNoMatch');
   var activeType = 'all';
+  var activeBrand = 'all';
+
+  function setBrandFilter(brand) {
+    activeBrand = brand || 'all';
+    brandBtns.forEach(function (b) {
+      b.classList.toggle('is-active', (b.getAttribute('data-brand') || '') === activeBrand);
+    });
+    applyFilter();
+  }
+
   function applyFilter() {
     var q = (input ? input.value : '').trim().toLowerCase();
     var shown = 0;
     cards.forEach(function (card) {
-      var vis = (activeType === 'all' || card.getAttribute('data-type') === activeType) && (!q || (card.getAttribute('data-search') || '').indexOf(q) !== -1);
+      var okType = activeType === 'all' || card.getAttribute('data-type') === activeType;
+      var okBrand = activeBrand === 'all' || (card.getAttribute('data-brand') || '') === activeBrand;
+      var okSearch = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+      var vis = okType && okBrand && okSearch;
       card.style.display = vis ? '' : 'none';
       if (vis) shown++;
     });
     if (countEl) countEl.textContent = String(shown);
+    if (emptyEl) emptyEl.style.display = cards.length > 0 && shown === 0 ? 'block' : 'none';
   }
   tabs.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -131,7 +187,29 @@
       applyFilter();
     });
   });
+  brandBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setBrandFilter(btn.getAttribute('data-brand') || 'all');
+    });
+  });
+  cardBrandBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('data-filter-brand') || 'all';
+      setBrandFilter(activeBrand === next ? 'all' : next);
+    });
+  });
   if (input) input.addEventListener('input', applyFilter);
+
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var urlBrand = (params.get('brand') || '').trim().toLowerCase();
+    if (urlBrand) {
+      var hasMatch = Array.prototype.some.call(brandBtns, function (b) {
+        return (b.getAttribute('data-brand') || '') === urlBrand;
+      });
+      if (hasMatch) setBrandFilter(urlBrand);
+    }
+  } catch (_e) {}
 })();
 </script>
 

@@ -2024,6 +2024,76 @@ html:not([data-scheme="dark"]) .rfid-cat-tab.is-active {
     }
 }
 
+.rfid-cat-brands {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-separator-color);
+}
+
+.rfid-cat-brands__label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--card-text-color-tertiary);
+    flex-shrink: 0;
+}
+
+.rfid-cat-brands__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.rfid-cat-brand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--card-separator-color);
+    border-radius: 7px;
+    background: var(--card-background-selected);
+    color: var(--card-text-color-secondary);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+
+    &:hover {
+        border-color: var(--accent-color);
+        color: var(--card-text-color-main);
+    }
+
+    &.is-active {
+        background: var(--accent-color);
+        border-color: var(--accent-color);
+        color: #08101c;
+        font-weight: 700;
+
+        .rfid-cat-brand-btn__count {
+            opacity: 0.85;
+            color: inherit;
+        }
+    }
+}
+
+html:not([data-scheme="dark"]) .rfid-cat-brand-btn.is-active {
+    color: #ffffff;
+}
+
+.rfid-cat-brand-btn__count {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    color: var(--card-text-color-tertiary);
+    font-variant-numeric: tabular-nums;
+}
+
 .rfid-cat-empty {
     padding: 20px 24px;
     background: var(--card-background);
@@ -2144,6 +2214,26 @@ html[data-scheme="dark"] .rfid-cat-card {
 .rfid-cat-status.is-order .rfid-cat-dot { background: #0ea5e9; }
 .rfid-cat-status.is-software_license .rfid-cat-dot { background: #38bdf8; }
 .rfid-cat-status.is-discontinued .rfid-cat-dot { background: #f59e0b; }
+
+.rfid-cat-card__brand {
+    align-self: flex-start;
+    padding: 0;
+    margin: 2px 0 -2px;
+    border: 0;
+    background: transparent;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    cursor: pointer;
+    text-align: left;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
 
 .rfid-cat-card__title {
     margin: 0;
@@ -2346,6 +2436,21 @@ html[data-scheme="dark"] .rfid-cat-detail-hero {
     flex-direction: column;
     gap: 12px;
     min-width: 0;
+}
+
+.rfid-cat-detail__brand {
+    align-self: flex-start;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
 }
 
 .rfid-cat-detail__title {

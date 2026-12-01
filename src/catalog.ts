@@ -198,6 +198,8 @@ export interface CatalogUiStrings {
   downloadFile: string;
   skuLabel: string;
   manufacturerLabel: string;
+  brandsLabel: string;
+  allBrands: string;
   availabilityLabel: string;
   itemsCountLabel: string;
   noItemsFound: string;
@@ -1560,7 +1562,9 @@ const EN_UI: CatalogUiStrings = {
   backToCatalog: 'All Catalog Equipment',
   downloadFile: 'Download',
   skuLabel: 'SKU / Part No.',
-  manufacturerLabel: 'Platform',
+  manufacturerLabel: 'Brand',
+  brandsLabel: 'Brands',
+  allBrands: 'All Brands',
   availabilityLabel: 'Status',
   itemsCountLabel: 'items',
   noItemsFound: 'No catalog items match the selected filter.',
@@ -1613,7 +1617,9 @@ const CATALOG_UI: Partial<Record<LangCode, CatalogUiStrings>> = {
     backToCatalog: 'Весь каталог обладнання',
     downloadFile: 'Завантажити',
     skuLabel: 'Артикул / SKU',
-    manufacturerLabel: 'Платформа',
+    manufacturerLabel: 'Бренд',
+    brandsLabel: 'Бренди',
+    allBrands: 'Усі бренди',
     availabilityLabel: 'Статус',
     itemsCountLabel: 'позицій',
     noItemsFound: 'За обраним фільтром позицій у каталозі не знайдено.',
@@ -1664,7 +1670,9 @@ const CATALOG_UI: Partial<Record<LangCode, CatalogUiStrings>> = {
     backToCatalog: 'Весь каталог оборудования',
     downloadFile: 'Скачать',
     skuLabel: 'Артикул / SKU',
-    manufacturerLabel: 'Платформа',
+    manufacturerLabel: 'Бренд',
+    brandsLabel: 'Бренды',
+    allBrands: 'Все бренды',
     availabilityLabel: 'Статус',
     itemsCountLabel: 'позиций',
     noItemsFound: 'По заданному фильтру позиции в каталоге не найдены.',
@@ -1707,6 +1715,8 @@ const CATALOG_UI: Partial<Record<LangCode, CatalogUiStrings>> = {
     backToCatalog: 'Wróć do katalogu',
     downloadFile: 'Pobierz',
     commentsHeading: 'Notatki inżynieryjne i dyskusja',
+    brandsLabel: 'Marki',
+    allBrands: 'Wszystkie marki',
   },
   de: {
     ...EN_UI,
@@ -1725,6 +1735,8 @@ const CATALOG_UI: Partial<Record<LangCode, CatalogUiStrings>> = {
     backToCatalog: 'Zurück zum Katalog',
     downloadFile: 'Herunterladen',
     commentsHeading: 'Technische Hinweise & Diskussion',
+    brandsLabel: 'Marken',
+    allBrands: 'Alle Marken',
   },
   fr: {
     ...EN_UI,
@@ -1736,6 +1748,8 @@ const CATALOG_UI: Partial<Record<LangCode, CatalogUiStrings>> = {
     articlesHeading: 'Analyses techniques & comparatifs',
     backToCatalog: 'Tout le catalogue',
     downloadFile: 'Télécharger',
+    brandsLabel: 'Marques',
+    allBrands: 'Toutes les marques',
   },
   da: {
     ...EN_UI,
@@ -1746,6 +1760,8 @@ const CATALOG_UI: Partial<Record<LangCode, CatalogUiStrings>> = {
     articlesHeading: 'Tekniske anmeldelser og sammenligninger',
     backToCatalog: 'Tilbage til kataloget',
     downloadFile: 'Hent',
+    brandsLabel: 'Mærker',
+    allBrands: 'Alle mærker',
   },
 };
 

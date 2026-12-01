@@ -52,8 +52,11 @@
       <span>&middot;</span>
       <span class="rfid-cat-mono">{{ upper $ctype }}</span>
       {{- if $sku -}}<span>&middot;</span><span class="rfid-cat-mono">{{ $sku }}</span>{{- end -}}
-      {{- if $mfg -}}<span>&middot;</span><span>{{ $mfg }}</span>{{- end -}}
     </div>
+
+    {{- if $mfg -}}
+      <a href="{{ $catalogListUrl }}?brand={{ lower (strings.TrimSpace $mfg) | urlquery }}" class="rfid-cat-detail__brand">{{ $mfg }}</a>
+    {{- end -}}
 
     <h1 class="rfid-cat-detail__title">{{ .Title }}</h1>
     {{- with .Description -}}<p class="rfid-cat-detail__desc">{{ . }}</p>{{- end -}}
