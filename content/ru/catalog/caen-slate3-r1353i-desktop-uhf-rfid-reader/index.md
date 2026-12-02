@@ -75,11 +75,11 @@ specs:
     value: "178 × 140 × 17 · 220"
     unit: "г"
 documents:
-  - title: "Caen_R4320P_Proton_datasheet"
+  - title: "CAENRFID_R1353_Slate3_datasheet"
     docType: "datasheet"
-    file: "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf"
+    file: "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf"
     version: "v1.0"
-    lang: "EN"
+    lang: "DE"
 linkedArticles:
   - kind: "comparison"
     translationKey: "rfid-readers-poe-protocols-classification"
