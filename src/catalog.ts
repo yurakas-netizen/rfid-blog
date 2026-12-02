@@ -943,6 +943,24 @@ export function saveMultilangCatalogBundle(payload: CatalogSavePayload): {
     entryMap.set(rawEntry.lang, rawEntry);
   }
 
+  const { allItems: existingCatalogItems } = loadAllCatalogItems({ includeDrafts: true });
+  const normalizedIncomingSku = cleanStr(c.sku, 80).toLowerCase();
+  if (normalizedIncomingSku) {
+    const skuCollision = existingCatalogItems.find(
+      (it) =>
+        it.translationKey === translationKey &&
+        it.sku.trim() !== '' &&
+        it.sku.trim().toLowerCase() !== normalizedIncomingSku
+    );
+    if (skuCollision) {
+      return {
+        ok: false,
+        status: 409,
+        error: `Ключ translationKey «${translationKey}» уже закреплён за другим SKU (${skuCollision.sku}, ${skuCollision.relPath}). Нажмите «Новая позиция» или задайте уникальный translationKey.`,
+      };
+    }
+  }
+
   const prepared: Array<{ lang: LangCode; relPath: string; absPath: string; md: string; permalink: string }> = [];
   for (const lang of targetLangs) {
     const entry = entryMap.get(lang);
@@ -960,6 +978,17 @@ export function saveMultilangCatalogBundle(payload: CatalogSavePayload): {
     }
     if (!body) {
       return { ok: false, status: 400, error: `[${lang.toUpperCase()}] Заполните инженерное описание карточки` };
+    }
+
+    const keyCollision = existingCatalogItems.find(
+      (it) => it.translationKey === translationKey && it.lang === lang && it.folder !== slug
+    );
+    if (keyCollision) {
+      return {
+        ok: false,
+        status: 409,
+        error: `Конфликт связки: translationKey «${translationKey}» уже используется карточкой ${keyCollision.relPath}. Сгенерируйте отдельный translationKey для нового товара.`,
+      };
     }
 
     const relPath = `content/${lang}/catalog/${slug}/index.md`;

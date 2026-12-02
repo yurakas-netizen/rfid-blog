@@ -1138,14 +1138,21 @@
       }
 
       function updateReadiness() {
-        var tkOk = SLUG_RE.test(state.constants.translationKey.trim());
+        var tk = state.constants.translationKey.trim();
+        var tkOk = SLUG_RE.test(tk);
         var langs = targetLangs();
-        var readyCount = langs.filter(isEntryReady).length;
-        var allOk = tkOk && readyCount === langs.length;
+        var missing = langs.filter(function (lc) { return !isEntryReady(lc); });
+        var readyCount = langs.length - missing.length;
+        var allOk = tkOk && missing.length === 0;
         var el = document.getElementById('readinessSummary');
-        el.textContent = allOk
-          ? ('Готово к публикации: ' + readyCount + '/' + langs.length + ' яз.')
-          : ('Заполнено ' + readyCount + '/' + langs.length + ' яз.' + (tkOk ? '' : ' · нужен translationKey'));
+        if (allOk) {
+          el.textContent = 'Готово к публикации: ' + readyCount + '/' + langs.length + ' яз.';
+        } else {
+          var hints = [];
+          if (!tkOk) hints.push('нужен translationKey');
+          if (missing.length) hints.push('дозаполните: ' + missing.map(function (l) { return l.toUpperCase(); }).join(', '));
+          el.textContent = 'Заполнено ' + readyCount + '/' + langs.length + ' яз. · ' + hints.join(' · ');
+        }
         el.className = 'readiness-summary ' + (allOk ? 'is-ok' : 'is-err');
         document.getElementById('publishBtn').disabled = !allOk;
       }
@@ -2045,20 +2052,68 @@
         });
 
         var isFollower = state.activeTabLang !== state.anchorLang;
+        var importConstants = !isFollower && document.getElementById('importConstantsCheck').checked;
+        var pc = parsed.constants || {};
+        var currentTk = String(state.constants.translationKey || '').trim();
+        var currentSlug = String(ensureEntry(state.anchorLang).slug || '').trim();
+        var incomingTk = String(pc.translationKey || '').trim();
+        var incomingSlug = String(parsed.slug || '').trim().toLowerCase();
+        var isDifferentProduct = importConstants && (
+          (incomingTk && currentTk && incomingTk !== currentTk) ||
+          (!incomingTk && incomingSlug && currentSlug && incomingSlug !== currentSlug)
+        );
+
+        if (isDifferentProduct) {
+          // Reset all previous product constants and follower translations so old item data never leaks
+          state.constants = {
+            translationKey: incomingTk || toLatinSlug(incomingSlug || parsed.title || pc.sku || ''),
+            catalogType: 'reader',
+            sku: '',
+            manufacturer: '',
+            availability: 'in_stock',
+            date: new Date().toISOString(),
+            weight: 100,
+            image: '',
+            gallery: [],
+            showPrice: false,
+            price: null,
+            currency: 'EUR',
+            priceUnit: '',
+            commentsMode: 'all',
+            draft: false,
+            specs: [],
+            documents: [],
+            linkedArticles: []
+          };
+          state.entries = {};
+          state.followerLangs = [];
+          state.loadedOriginals = {};
+          state.stagedUploads = {};
+        }
+
         var e = ensureEntry(state.activeTabLang);
         if (checked.title && parsed.title) e.title = parsed.title;
         if (checked.slug) {
           if (parsed.slug) e.slug = parsed.slug.trim().toLowerCase();
           else if (e.title && !e.slug) e.slug = toLatinSlug(e.title);
         }
-        if (checked.description && parsed.description !== undefined && parsed.description !== '') e.description = parsed.description;
-        if (checked.highlights && parsed.highlights.length) e.highlights = parsed.highlights.slice();
-        if (checked.tags && parsed.tags.length) e.tags = parsed.tags.slice();
+        if (checked.description) {
+          if (parsed.description !== undefined && parsed.description !== '') e.description = parsed.description;
+          else if (isDifferentProduct) e.description = '';
+        }
+        if (checked.highlights) {
+          if (parsed.highlights.length) e.highlights = parsed.highlights.slice();
+          else if (isDifferentProduct) e.highlights = [];
+        }
+        if (checked.tags) {
+          if (parsed.tags.length) e.tags = parsed.tags.slice();
+          else if (isDifferentProduct) e.tags = [];
+        }
         if (checked.body && parsed.body) e.body = parsed.body;
 
         var importedSpecs = Array.isArray(parsed.specs) && parsed.specs.length
           ? parsed.specs
-          : (parsed.constants && Array.isArray(parsed.constants.specs) ? parsed.constants.specs : []);
+          : (pc && Array.isArray(pc.specs) ? pc.specs : []);
         if (checked.specs && importedSpecs.length) {
           e.specs = importedSpecs.map(function (s) {
             return {
@@ -2070,14 +2125,17 @@
           });
           e._specsCleared = false;
           if (!isFollower) state.constants.specs = e.specs;
+        } else if (isDifferentProduct && checked.specs) {
+          e.specs = [];
+          if (!isFollower) state.constants.specs = [];
         }
 
-        if (!isFollower && document.getElementById('importConstantsCheck').checked) {
-          var pc = parsed.constants || {};
+        if (importConstants) {
           if (pc.translationKey) state.constants.translationKey = String(pc.translationKey).trim();
+          else if (!state.constants.translationKey) state.constants.translationKey = toLatinSlug(e.slug || pc.sku || e.title);
           if (pc.catalogType) state.constants.catalogType = String(pc.catalogType);
-          if (pc.sku) state.constants.sku = String(pc.sku);
-          if (pc.manufacturer) state.constants.manufacturer = String(pc.manufacturer);
+          if (pc.sku !== undefined && (pc.sku || isDifferentProduct)) state.constants.sku = String(pc.sku || '');
+          if (pc.manufacturer !== undefined && (pc.manufacturer || isDifferentProduct)) state.constants.manufacturer = String(pc.manufacturer || '');
           if (pc.availability) state.constants.availability = String(pc.availability);
           if (pc.date) state.constants.date = String(pc.date);
           if (typeof pc.weight === 'number' && Number.isFinite(pc.weight)) state.constants.weight = pc.weight;
@@ -2088,43 +2146,69 @@
           if (pc.currency) state.constants.currency = String(pc.currency);
           if (pc.priceUnit !== undefined && pc.priceUnit !== '') state.constants.priceUnit = String(pc.priceUnit);
           if (pc.commentsMode) state.constants.commentsMode = String(pc.commentsMode);
-          if (Array.isArray(pc.documents) && pc.documents.length) state.constants.documents = pc.documents;
-          if (Array.isArray(pc.linkedArticles) && pc.linkedArticles.length) state.constants.linkedArticles = pc.linkedArticles;
+          if (typeof pc.draft === 'boolean') state.constants.draft = pc.draft;
+          if (Array.isArray(pc.documents) && (pc.documents.length || isDifferentProduct)) state.constants.documents = pc.documents;
+          if (Array.isArray(pc.linkedArticles) && (pc.linkedArticles.length || isDifferentProduct)) state.constants.linkedArticles = pc.linkedArticles;
         }
 
         closeModal('importModal');
         renderAll();
+        updateDeleteButtonVisibility();
         toast(isFollower ? 'Импортированы языковые поля и ТТХ (общие константы якоря сохранены)' : 'Импортировано в якорную карточку');
       });
 
       // Upload Image or Datasheet Document
       function handleBinaryUpload(file, kind) {
-        var folder = toLatinSlug(state.constants.translationKey || state.constants.sku || 'rfid-unit') || 'rfid-unit';
+        var anchorEntry = ensureEntry(state.anchorLang);
+        var folder = toLatinSlug(state.constants.translationKey || anchorEntry.slug || state.constants.sku || anchorEntry.title);
+        if (!folder) {
+          toast('Сначала укажите translationKey, URL-слаг или название товара — файлы сохраняются в папку товара');
+          return;
+        }
+        if (!state.constants.translationKey.trim()) {
+          state.constants.translationKey = folder;
+          document.getElementById('tkInput').value = folder;
+          updateReadiness();
+        }
+
+        toast('Загрузка файла ' + file.name + '...');
         var reader = new FileReader();
+        reader.onerror = function () {
+          toast('Не удалось прочитать файл ' + file.name);
+        };
         reader.onload = async function () {
           var base64 = String(reader.result || '');
           if (state.mode === 'local') {
-            var res = await fetch('/api/catalog/upload', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ folder: folder, filename: file.name, base64: base64 })
-            });
-            var data = await res.json();
-            if (!data.ok) { toast(data.error || 'Ошибка загрузки'); return; }
-            if (kind === 'image') {
-              state.constants.image = data.url;
-            } else {
-              state.constants.documents.push({
-                title: file.name.replace(/\.[^.]+$/, ''),
-                docType: file.name.toLowerCase().endsWith('.pdf') ? 'datasheet' : 'sdk',
-                file: data.url,
-                version: 'v1.0',
-                size: data.size,
-                lang: state.activeTabLang.toUpperCase()
+            try {
+              var res = await fetch('/api/catalog/upload', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ folder: folder, filename: file.name, base64: base64 })
               });
+              var rawText = await res.text();
+              var data;
+              try { data = JSON.parse(rawText); } catch (_) { data = { ok: false, error: 'HTTP ' + res.status + ': ' + rawText.slice(0, 120) }; }
+              if (!res.ok || !data.ok) {
+                toast(data.error || ('Ошибка загрузки (HTTP ' + res.status + ')'));
+                return;
+              }
+              if (kind === 'image') {
+                state.constants.image = data.url;
+              } else {
+                state.constants.documents.push({
+                  title: file.name.replace(/\.[^.]+$/, ''),
+                  docType: file.name.toLowerCase().endsWith('.pdf') ? 'datasheet' : 'sdk',
+                  file: data.url,
+                  version: 'v1.0',
+                  size: data.size,
+                  lang: state.activeTabLang.toUpperCase()
+                });
+              }
+              renderConstantsFields();
+              toast('Файл загружен: ' + data.url);
+            } catch (err) {
+              toast('Ошибка загрузки файла: ' + (err && err.message ? err.message : String(err)));
             }
-            renderConstantsFields();
-            toast('Файл загружен: ' + data.url);
           } else {
             // GitHub mode stages binary upload for atomic commit
             var url = '/uploads/catalog/' + folder + '/' + file.name.replace(/[^a-zA-Z0-9._-]+/g, '-');
@@ -2173,6 +2257,7 @@
         };
         state.entries = {};
         state.loadedOriginals = {};
+        state.stagedUploads = {};
         renderAll();
         updateDeleteButtonVisibility();
         toast('Форма очищена для новой позиции');
@@ -2180,6 +2265,7 @@
 
       // Publish / Save Multilang Bundle
       document.getElementById('publishBtn').addEventListener('click', async function () {
+        var btn = this;
         var langs = targetLangs();
         var anchorEntry = ensureEntry(state.anchorLang);
         state.constants.specs = (anchorEntry.specs && anchorEntry.specs.length) ? anchorEntry.specs.slice() : (state.constants.specs || []);
@@ -2187,6 +2273,20 @@
           seedFollowerSpecsIfEmpty(lc);
           return ensureEntry(lc);
         });
+
+        var tk = String(state.constants.translationKey || '').trim();
+        var skuNorm = String(state.constants.sku || '').trim().toLowerCase();
+        var clientCollision = state.catalogItems.find(function (it) {
+          if (it.translationKey !== tk) return false;
+          if (skuNorm && it.sku && it.sku.trim().toLowerCase() !== skuNorm) return true;
+          var matchingEntry = entries.find(function (ent) { return ent.lang === it.lang; });
+          return Boolean(matchingEntry && it.folder !== matchingEntry.slug);
+        });
+        if (clientCollision) {
+          toast('Конфликт: translationKey «' + tk + '» уже занят карточкой ' + clientCollision.relPath + '. Измените translationKey для нового товара.');
+          return;
+        }
+
         var payload = {
           anchorLang: state.anchorLang,
           followerLangs: state.followerLangs.slice(),
@@ -2195,19 +2295,34 @@
           entries: entries
         };
 
-        if (state.mode === 'local') {
-          var res = await fetch('/api/catalog/save', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          var data = await res.json();
-          if (!data.ok) { toast(data.error || 'Ошибка сохранения'); return; }
-          toast('Сохранено позиций: ' + (data.created ? data.created.length : langs.length));
-          await loadLocalState();
-          updateDeleteButtonVisibility();
-        } else {
-          await commitCatalogToGithub(payload);
+        btn.disabled = true;
+        var prevLabel = btn.textContent;
+        btn.textContent = 'Сохранение...';
+        try {
+          if (state.mode === 'local') {
+            var res = await fetch('/api/catalog/save', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            var rawText = await res.text();
+            var data;
+            try { data = JSON.parse(rawText); } catch (_) { data = { ok: false, error: 'HTTP ' + res.status + ': ' + rawText.slice(0, 120) }; }
+            if (!res.ok || !data.ok) {
+              toast(data.error || ('Ошибка сохранения (HTTP ' + res.status + ')'));
+              return;
+            }
+            toast('Сохранено позиций: ' + (data.created ? data.created.length : langs.length));
+            await loadLocalState();
+            updateDeleteButtonVisibility();
+          } else {
+            await commitCatalogToGithub(payload);
+          }
+        } catch (err) {
+          toast('Ошибка сохранения: ' + (err && err.message ? err.message : String(err)));
+        } finally {
+          btn.textContent = prevLabel;
+          updateReadiness();
         }
       });
 
@@ -2738,7 +2853,7 @@
           tdAct.style.whiteSpace = 'nowrap';
           var loadBtn = document.createElement('button');
           loadBtn.type = 'button'; loadBtn.className = 'btn btn-sm btn-accent-soft'; loadBtn.textContent = 'Редактировать';
-          loadBtn.addEventListener('click', function () { loadCatalogGroup(it.translationKey, it.lang); closeModal('registryModal'); });
+          loadBtn.addEventListener('click', function () { loadCatalogGroup(it.translationKey, it.lang, it.slug); closeModal('registryModal'); });
           var openLink = document.createElement('a');
           openLink.href = it.permalink; openLink.target = '_blank'; openLink.rel = 'noopener noreferrer';
           openLink.className = 'btn btn-sm'; openLink.style.marginLeft = '4px'; openLink.textContent = '↗';
@@ -2782,15 +2897,34 @@
         toast('Выгружен весь каталог (' + fullItems.length + ' карточек)');
       });
 
-      async function loadCatalogGroup(translationKey, preferredAnchor) {
-        var group = state.catalogItems.filter(function (it) { return it.translationKey === translationKey; });
-        if (!group.length) return;
+      async function loadCatalogGroup(translationKey, preferredAnchor, preferredSlug) {
+        var allMatches = state.catalogItems.filter(function (it) { return it.translationKey === translationKey; });
+        if (!allMatches.length) return;
+        var group = allMatches;
+        var seenLangs = {};
+        var hasCollision = allMatches.some(function (it) {
+          if (seenLangs[it.lang]) return true;
+          seenLangs[it.lang] = true;
+          return false;
+        });
+        if (hasCollision && preferredSlug) {
+          var bySlug = allMatches.filter(function (it) { return it.slug === preferredSlug || it.folder === preferredSlug; });
+          if (bySlug.length) group = bySlug;
+        }
+        // Deduplicate per language cleanly so one card never overwrites another
+        var dedupMap = {};
+        group.forEach(function (it) {
+          if (!dedupMap[it.lang]) dedupMap[it.lang] = it;
+        });
+        group = Object.keys(dedupMap).map(function (k) { return dedupMap[k]; });
+
         var anchor = group.find(function (g) { return g.lang === preferredAnchor; }) || group[0];
         state.anchorLang = anchor.lang;
         state.followerLangs = group.filter(function (g) { return g.lang !== anchor.lang; }).map(function (g) { return g.lang; });
         state.activeTabLang = anchor.lang;
         state.entries = {};
         state.loadedOriginals = {};
+        state.stagedUploads = {};
 
         for (var i = 0; i < group.length; i++) {
           var g = group[i];
@@ -2987,10 +3121,7 @@
           await loadFromGithub().catch(function (err) {
             document.getElementById('ghAuthStatus').textContent = 'Ошибка: ' + err.message;
           });
-          if (state.catalogItems.length > 0 && !state.constants.translationKey) {
-            await loadCatalogGroup(state.catalogItems[0].translationKey, 'uk');
-          }
-          toast('Токен из сессии CMS загружен');
+          toast('Токен из сессии CMS загружен (откройте «Реестр позиций» или создайте новую карточку)');
         } else {
           toast('Сессия CMS не найдена в localStorage');
         }
@@ -2999,9 +3130,6 @@
         await loadFromGithub().catch(function (err) {
           document.getElementById('ghAuthStatus').textContent = 'Ошибка: ' + err.message;
         });
-        if (state.catalogItems.length > 0 && !state.constants.translationKey) {
-          await loadCatalogGroup(state.catalogItems[0].translationKey, 'uk');
-        }
       });
 
       async function loadLocalState() {
@@ -3898,10 +4026,11 @@
       });
 
       (async function init() {
+        var editKey = new URLSearchParams(window.location.search).get('edit') || '';
         try {
           await loadLocalState();
-          if (state.catalogItems.length > 0 && !state.constants.translationKey) {
-            await loadCatalogGroup(state.catalogItems[0].translationKey, 'uk');
+          if (editKey) {
+            await loadCatalogGroup(editKey, 'uk');
           }
         } catch (_) {
           state.mode = 'github';
@@ -3914,8 +4043,8 @@
               document.getElementById('ghAuthStatus').textContent = 'Ошибка: ' + err.message;
               renderAll();
             });
-            if (state.catalogItems.length > 0 && !state.constants.translationKey) {
-              await loadCatalogGroup(state.catalogItems[0].translationKey, 'uk');
+            if (editKey) {
+              await loadCatalogGroup(editKey, 'uk');
             }
           } else {
             document.getElementById('ghAuthStatus').textContent = 'Войдите в CMS или введите GitHub Token';
