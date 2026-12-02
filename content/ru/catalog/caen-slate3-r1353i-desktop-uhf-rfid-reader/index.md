@@ -75,11 +75,6 @@ specs:
     value: "178 × 140 × 17 · 220"
     unit: "г"
 documents:
-  - title: "CAEN Slate3 (Model R1353I) — Technical Information Manual"
-    docType: "manual"
-    file: "https://manuals.plus"
-    version: "Rev 0"
-    lang: "EN"
   - title: "Caen_R4320P_Proton_datasheet"
     docType: "datasheet"
     file: "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf"
