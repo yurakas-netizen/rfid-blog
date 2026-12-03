@@ -9,7 +9,7 @@ catalogType: "tag"
 sku: "X2525-HF011-FM1108"
 manufacturer: "Xerafy"
 availability: "order"
-image: "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf"
+image: "/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ шт."
