@@ -9,6 +9,7 @@ catalogType: "tag"
 sku: "X1114-EU101-H3"
 manufacturer: "Xerafy"
 availability: "order"
+image: "/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ шт."
@@ -54,6 +55,11 @@ specs:
     label: "Operating Temp"
     value: "'-40 to +250"
     unit: "°C"
+documents:
+  - title: ""
+    docType: "datasheet"
+    file: "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf"
+    lang: "EN"
 ---
 ## Engineering Overview
 
