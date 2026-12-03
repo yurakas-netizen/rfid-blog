@@ -9,6 +9,7 @@ catalogType: "tag"
 sku: "X51A0-EU100-U9"
 manufacturer: "Xerafy"
 availability: "order"
+image: "/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ шт."
@@ -48,12 +49,17 @@ specs:
     value: "IP68"
   - group: "Mechanics & Env"
     label: "Dimensions"
-    value: "101.6 x 38 x 1.0"
+    value: "95 x 22 x 1.25 "
     unit: "mm"
   - group: "Mechanics & Env"
     label: "Operating Temp"
     value: "'-40 to +85"
     unit: "°C"
+documents:
+  - title: ""
+    docType: "datasheet"
+    file: "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf"
+    lang: "EN"
 ---
 ## Engineering Overview
 
@@ -67,5 +73,5 @@ specs:
 - **Peak Read Range:** 8.0 m
 - **Mount Surface:** On-Metal (Ferrite/Ceramic)
 - **IP Rating:** IP68
-- **Dimensions:** 101.6 x 38 x 1.0 mm
+- **Dimensions:** 95 x 22 x 1.25  mm
 - **Operating Temp:** '-40 to +85 °C
