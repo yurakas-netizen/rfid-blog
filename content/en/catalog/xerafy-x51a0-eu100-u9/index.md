@@ -9,7 +9,6 @@ catalogType: "tag"
 sku: "X51A0-EU100-U9"
 manufacturer: "Xerafy"
 availability: "order"
-image: "https://xerafy.com"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ шт."

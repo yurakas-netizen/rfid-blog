@@ -9,7 +9,6 @@ catalogType: "tag"
 sku: "X1114-EU101-H3"
 manufacturer: "Xerafy"
 availability: "order"
-image: "https://xerafy.com"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ шт."

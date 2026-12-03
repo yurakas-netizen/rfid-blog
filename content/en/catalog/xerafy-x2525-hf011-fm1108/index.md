@@ -9,7 +9,6 @@ catalogType: "tag"
 sku: "X2525-HF011-FM1108"
 manufacturer: "Xerafy"
 availability: "order"
-image: "https://xerafy.com"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ шт."

@@ -9,7 +9,6 @@ catalogType: "tag"
 sku: "X0330-GL021-M4QT"
 manufacturer: "Xerafy"
 availability: "order"
-image: "https://xerafy.com"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ шт."

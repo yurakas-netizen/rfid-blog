@@ -14,11 +14,15 @@
 
 ## Coverage Summary
 
-- Total Indexed Entities: 202 (72 products, 130 technical articles)
-- Languages (16 active): UK (30), EN (41), DA (20), DE (28), FR (7), RU (29), PL (5), ES (7), IT (7), NL (7), PT (1), SV (6), NO (7), FI (3), CS (3), RO (1)
+- Total Indexed Entities: 222 (92 products, 130 technical articles)
+- Languages (16 active): UK (32), EN (48), DA (22), DE (30), FR (7), RU (36), PL (5), ES (7), IT (7), NL (7), PT (1), SV (6), NO (7), FI (3), CS (3), RO (1)
 
 ## Catalog Equipment & Software (Primary Languages)
 
+- [Brady FR22 — стаціонарний UHF RFID-зчитувач (4 порти, PoE/PoE+, Linux)](https://rfid.org.ua/catalog/brady-fr22-fixed-uhf-rfid-reader/) — `UK` | `reader` | SKU: `B-FR22-EU-4P` | Langs: uk,en,da,de,ru | Docs: 2
+  Модульний промисловий 4-портовий стаціонарний RAIN UHF RFID-зчитувач із провідною вихідною потужністю передавача +30/+33 дБм, чутливістю приймача до -84 дБм, швидкістю зчитування 1000 міток/с, живленням IEEE 802.3af/at…
+  - DATASHEET: [Nordic-ID-FR22-datasheet-1v5](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf) (706 KB)
+  - MANUAL: [BRADY_FR22_RFID_Fixed_Reader_User_Guide](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf) (2.5 MB)
 - [Brady HH83 / HH85 — промисловий UHF RFID-сканер (Android 10, IP65, NFC/HF)](https://rfid.org.ua/catalog/brady-hh83-hh85-uhf-handheld/) — `UK` | `reader` | SKU: `B-HH83-UHF-US / B-HH85-UHF-US` | Langs: uk,en,da,de,ru | Docs: 1
   Промисловий UHF RFID-термінал на модулі Nordic ID NUR2-1W: ISO/IEC 18000-63 Gen2v2, програмно керована поляризація антени, 2 Вт ERP / 3.3 Вт EIRP, 1D/2D-іміджер, NFC/HF, гаряча заміна Li-Ion 6700/10050 мА·год, IP65.
   - DATASHEET: [Brady HH83 / HH85 RFID & Barcode Scanners — Infosheet](https://rfid.org.ua/uploads/catalog/brady-hh83-hh85-uhf-handheld/Brady_HH83_HH85_RFID_infosheet_FNL.pdf) (424 KB)
@@ -39,6 +43,8 @@
 - [CAEN Slate3 — настільний UHF RFID-зчитувач (модель R1353I, USB-C)](https://rfid.org.ua/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/) — `UK` | `reader` | SKU: `WR1353IEXAAA` | Langs: uk,en,da,de,ru | Docs: 1
   Тонкий настільний RAIN UHF RFID-зчитувач із живленням від USB-C, інтегрованою кругово-поляризованою антеною, РЧ-ядром Impinj E310 (Lepton3), нативною емуляцією клавіатури HID, фізичним/зовнішнім входом тригера та…
   - DATASHEET: [CAEN Slate3 (R1353I) — Datasheet](https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf) (522 KB)
+- [Chainway C72 — надміцний мобільний комп'ютер UHF RFID (Impinj E710, Android, IP65)](https://rfid.org.ua/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/) — `UK` | `reader` | SKU: `C72-UHF-E710-EU` | Langs: uk,en,da,de,ru | Docs: 0
+  Промисловий кишеньковий комп'ютер на базі Android з РЧ-ядром RAIN UHF RFID Impinj E710, кругово-поляризованою антеною 4 dBic (дальність зчитування до 30 м), піковою швидкістю зчитування 1300+ міток/с, акумулятором 8000…
 - [Impinj R700 Series — промислові 4-портові RAIN RFID-зчитувачі (PoE/PoE+, IP50)](https://rfid.org.ua/catalog/impinj-r700-series-uhf-reader/) — `UK` | `reader` | SKU: `IPJ-R700-341 / IPJ-R700-341-B / IPJ-R720-343` | Langs: uk,en,da,de,ru | Docs: 1
   Зчитувачі корпоративного рівня (R700v1, R700v2, R720) з підтримкою EPC Gen2v2 та Impinj Gen2X™, вбудованою обробкою на базі Linux, живленням PoE/PoE+ та швидкістю до 1100 міток/с.
   - DATASHEET: [Impinj R700 Series — Datasheet (v2.4)](https://rfid.org.ua/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf) (790 KB)
@@ -68,6 +74,10 @@
 - [Zebra RFD90 — надміцна портативна насадка UHF RFID (Standard та Long-Range)](https://rfid.org.ua/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/) — `UK` | `reader` | SKU: `RFD9090-G00B700-E8` | Langs: uk,en,da,de,ru | Docs: 1
   Надміцна кишенькова насадка RAIN UHF RFID з подвійним захистом IP65/IP67, швидкістю зчитування понад 1300 міток/с, стандартною (6,7 м) або далекобійною (22,9 м) антеною, Wi-Fi 6, Bluetooth 5.3 та акумулятором на 7000…
   - MANUAL: [Zebra RFD90 — Product Reference Guide (EN)](https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf) (1.9 MB)
+- [Brady FR22 Fixed UHF RFID Reader (4-Port, PoE/PoE+, Linux)](https://rfid.org.ua/en/catalog/brady-fr22-fixed-uhf-rfid-reader/) — `EN` | `reader` | SKU: `B-FR22-EU-4P` | Langs: uk,en,da,de,ru | Docs: 2
+  Modular industrial 4-port RAIN UHF RFID fixed reader featuring +30/+33 dBm conducted TX power, up to -84 dBm receive sensitivity, 1,000 tags/s read rate, IEEE 802.3af/at PoE+, Linux Docker runtime, and optional…
+  - DATASHEET: [Nordic-ID-FR22-datasheet-1v5](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf) (706 KB)
+  - MANUAL: [BRADY_FR22_RFID_Fixed_Reader_User_Guide](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf) (2.5 MB)
 - [Brady HH83 / HH85 Industrial UHF RFID Handheld Scanner (Android 10, IP65, NFC/HF)](https://rfid.org.ua/en/catalog/brady-hh83-hh85-uhf-handheld/) — `EN` | `reader` | SKU: `B-HH83-UHF-US / B-HH85-UHF-US` | Langs: uk,en,da,de,ru | Docs: 1
   Industrial UHF RFID handheld built on the Nordic ID NUR2-1W engine: ISO/IEC 18000-63 Gen2v2, software-switchable antenna polarization, 2 W ERP / 3.3 W EIRP, 1D/2D imager, NFC/HF, hot-swap Li-Ion 6700/10050 mAh, IP65.
   - DATASHEET: [Brady HH83 / HH85 RFID & Barcode Scanners — Infosheet](https://rfid.org.ua/uploads/catalog/brady-hh83-hh85-uhf-handheld/Brady_HH83_HH85_RFID_infosheet_FNL.pdf) (424 KB)
@@ -88,6 +98,8 @@
 - [CAEN Slate3 Desktop UHF RFID Reader (Model R1353I, USB-C)](https://rfid.org.ua/en/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/) — `EN` | `reader` | SKU: `WR1353IEXAAA` | Langs: uk,en,da,de,ru | Docs: 1
   Slim USB-C powered RAIN UHF RFID desktop reader featuring an integrated circularly polarized antenna, Impinj E310 RF core (Lepton3), native HID keyboard emulation, physical/external trigger input, and up to 1 m read…
   - DATASHEET: [CAEN Slate3 (R1353I) — Datasheet](https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf) (522 KB)
+- [Chainway C72 Rugged UHF RFID Mobile Computer (Impinj E710, Android, IP65)](https://rfid.org.ua/en/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/) — `EN` | `reader` | SKU: `C72-UHF-E710-EU` | Langs: uk,en,da,de,ru | Docs: 0
+  Industrial Android handheld computer powered by the Impinj E710 RAIN UHF RFID engine, featuring a 4 dBic circularly polarized antenna (up to 30 m read range), 1,300+ tags/s peak read rate, 8,000 mAh battery, optional…
 - [Impinj R700 Series Industrial 4-Port RAIN RFID Readers (PoE/PoE+, IP50)](https://rfid.org.ua/en/catalog/impinj-r700-series-uhf-reader/) — `EN` | `reader` | SKU: `IPJ-R700-341 / IPJ-R700-341-B / IPJ-R720-343` | Langs: uk,en,da,de,ru | Docs: 1
   Enterprise-grade readers (R700v1, R700v2, R720) featuring EPC Gen2v2 and Impinj Gen2X™ support, Linux-based edge processing, PoE/PoE+ power, and up to 1100 tags/s read rate.
   - DATASHEET: [Impinj R700 Series — Datasheet (v2.4)](https://rfid.org.ua/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf) (790 KB)
@@ -101,6 +113,16 @@
   Industrial 4-port RAIN UHF RFID fixed reader featuring an embedded Linux GS1 EPCIS 2.0 edge engine, IEEE 802.3at PoE+ power, and rugged IP67 die-cast enclosure.
   - DATASHEET: [XR400 UHF Reader — Technical Datasheet (ETSI / FCC)](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-UHF-Reader-Datasheet-v2.4.pdf) (2 KB)
   - MANUAL: [XR400 PoE+ & Opto-GPIO Wiring Integration Guide](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-Integration-Wiring-Guide-v1.2.pdf) (1 KB)
+- [Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/en/catalog/xerafy-x0330-gl021-m4qt/) — `EN` | `tag` | SKU: `X0330-GL021-M4QT` | Langs: en,ru | Docs: 0
+  Компактная полимерная метка для инвентаризации серверного оборудования в ЦОД и складских активов на металле и пластике.
+- [Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1114-eu101-h3/) — `EN` | `tag` | SKU: `X1114-EU101-H3` | Langs: en,ru | Docs: 0
+  Индустриальная метка в алюминиевом корпусе с сертификацией ATEX для нефтегазовой отрасли и экстремальных условий.
+- [Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1115-eu101-h3/) — `EN` | `tag` | SKU: `X1115-EU101-H3` | Langs: en,ru | Docs: 0
+  Сверхпрочная метка из нержавеющей стали 316L для встраивания в бурильные трубы и скважинное оборудование.
+- [Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/en/catalog/xerafy-x2525-hf011-fm1108/) — `EN` | `tag` | SKU: `X2525-HF011-FM1108` | Langs: en,ru | Docs: 0
+  Компактная печатная HF-этикетка для маркировки металлических и пластиковых активов с поддержкой считывания смартфоном.
+- [Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/en/catalog/xerafy-x51a0-eu100-u9/) — `EN` | `tag` | SKU: `X51A0-EU100-U9` | Langs: en,ru | Docs: 0
+  Дальнобойная гибкая RFID-этикетка для термотрансферной печати и кодирования на металлических и изогнутых поверхностях.
 - [Zebra FX7500 Fixed UHF RFID Reader (2/4-Port, IP53)](https://rfid.org.ua/en/catalog/zebra-fx7500-fixed-uhf-rfid-reader/) — `EN` | `reader` | SKU: `FX7500-42325A50-WR` | Langs: uk,en,da,de,ru | Docs: 1
   Compact 2-port and 4-port RAIN UHF RFID fixed reader with -82 dBm monostatic sensitivity, PoE/PoE+ power, Plenum rating, and embedded Linux architecture.
   - DATASHEET: [Zebra FX7500 — Spec Sheet (EN)](https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf) (341 KB)
@@ -117,6 +139,10 @@
 - [Zebra RFD90 Ultra-Rugged UHF RFID Sled (Standard & Long-Range)](https://rfid.org.ua/en/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/) — `EN` | `reader` | SKU: `RFD9090-G00B700-E8` | Langs: uk,en,da,de,ru | Docs: 1
   Ultra-rugged handheld RAIN UHF RFID sled with dual IP65/IP67 sealing, 1,300+ tags/s read rate, standard (6.7 m) or long-range (22.9 m) antenna, Wi-Fi 6, Bluetooth 5.3, and 7,000 mAh battery.
   - MANUAL: [Zebra RFD90 — Product Reference Guide (EN)](https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf) (1.9 MB)
+- [Brady FR22 — стационарный UHF RFID-считыватель (4 порта, PoE/PoE+, Linux)](https://rfid.org.ua/ru/catalog/brady-fr22-fixed-uhf-rfid-reader/) — `RU` | `reader` | SKU: `B-FR22-EU-4P` | Langs: uk,en,da,de,ru | Docs: 2
+  Модульный промышленный 4-портовый стационарный RAIN UHF RFID-считыватель с проводимой выходной мощностью передатчика +30/+33 дБм, чувствительностью приемника до -84 дБм, скоростью считывания 1000 меток/с, питанием IEEE…
+  - DATASHEET: [Nordic-ID-FR22-datasheet-1v5](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf) (706 KB)
+  - MANUAL: [BRADY_FR22_RFID_Fixed_Reader_User_Guide](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf) (2.5 MB)
 - [Brady HH83 / HH85 — промышленный UHF RFID-сканер (Android 10, IP65, NFC/HF)](https://rfid.org.ua/ru/catalog/brady-hh83-hh85-uhf-handheld/) — `RU` | `reader` | SKU: `B-HH83-UHF-US / B-HH85-UHF-US` | Langs: uk,en,da,de,ru | Docs: 1
   Промышленный UHF RFID-терминал на модуле Nordic ID NUR2-1W: ISO/IEC 18000-63 Gen2v2, программно управляемая поляризация антенны, 2 Вт ERP / 3.3 Вт EIRP, 1D/2D-имиджер, NFC/HF, горячая замена Li-Ion 6700/10050 мА·ч, IP65.
   - DATASHEET: [Brady HH83 / HH85 RFID & Barcode Scanners — Infosheet](https://rfid.org.ua/uploads/catalog/brady-hh83-hh85-uhf-handheld/Brady_HH83_HH85_RFID_infosheet_FNL.pdf) (424 KB)
@@ -137,6 +163,8 @@
 - [CAEN Slate3 — настольный UHF RFID-считыватель (модель R1353I, USB-C)](https://rfid.org.ua/ru/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/) — `RU` | `reader` | SKU: `WR1353IEXAAA` | Langs: uk,en,da,de,ru | Docs: 1
   Тонкий настольный RAIN UHF RFID-считыватель с питанием от USB-C, встроенной циркулярно-поляризованной антенной, РЧ-ядром Impinj E310 (Lepton3), нативной эмуляцией клавиатуры HID, физическим/внешним входом триггера и…
   - DATASHEET: [CAEN Slate3 (R1353I) — Datasheet](https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf) (522 KB)
+- [Chainway C72 — сверхпрочный мобильный компьютер UHF RFID (Impinj E710, Android, IP65)](https://rfid.org.ua/ru/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/) — `RU` | `reader` | SKU: `C72-UHF-E710-EU` | Langs: uk,en,da,de,ru | Docs: 0
+  Промышленный портативный компьютер на базе Android с РЧ-ядром RAIN UHF RFID Impinj E710, циркулярно-поляризованной антенной 4 dBic (дальность считывания до 30 м), пиковой скоростью считывания 1300+ меток/с…
 - [Impinj R700 Series — промышленные 4-портовые RAIN RFID-считыватели (PoE/PoE+, IP50)](https://rfid.org.ua/ru/catalog/impinj-r700-series-uhf-reader/) — `RU` | `reader` | SKU: `IPJ-R700-341 / IPJ-R700-341-B / IPJ-R720-343` | Langs: uk,en,da,de,ru | Docs: 1
   Считыватели корпоративного уровня (R700v1, R700v2, R720) с поддержкой EPC Gen2v2 и Impinj Gen2X™, встроенной обработкой на базе Linux, питанием PoE/PoE+ и скоростью до 1100 меток/с.
   - DATASHEET: [Impinj R700 Series — Datasheet (v2.4)](https://rfid.org.ua/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf) (790 KB)
@@ -146,6 +174,16 @@
 - [Newland URF520 Solea — промышленный UHF RFID-считыватель (4 порта, PoE+, IP53)](https://rfid.org.ua/ru/catalog/newland-urf520-solea-uhf-reader/) — `RU` | `reader` | SKU: `URF520-SOLEA-4CH` | Langs: uk,en,da,de,ru | Docs: 1
   Промышленный 4-портовый UHF RFID-считыватель на базе чипа Impinj E710 с поддержкой PoE/PoE+, оптоизолированными GPIO, кэшем на 1000 меток и автоматическим обнаружением неисправностей антенн.
   - DATASHEET: [Newland URF520 Solea — Datasheet](https://rfid.org.ua/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf) (1.9 MB)
+- [Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/ru/catalog/xerafy-x0330-gl021-m4qt/) — `RU` | `tag` | SKU: `X0330-GL021-M4QT` | Langs: en,ru | Docs: 0
+  Компактная полимерная метка для инвентаризации серверного оборудования в ЦОД и складских активов на металле и пластике.
+- [Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1114-eu101-h3/) — `RU` | `tag` | SKU: `X1114-EU101-H3` | Langs: en,ru | Docs: 0
+  Индустриальная метка в алюминиевом корпусе с сертификацией ATEX для нефтегазовой отрасли и экстремальных условий.
+- [Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1115-eu101-h3/) — `RU` | `tag` | SKU: `X1115-EU101-H3` | Langs: en,ru | Docs: 0
+  Сверхпрочная метка из нержавеющей стали 316L для встраивания в бурильные трубы и скважинное оборудование.
+- [Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/ru/catalog/xerafy-x2525-hf011-fm1108/) — `RU` | `tag` | SKU: `X2525-HF011-FM1108` | Langs: en,ru | Docs: 0
+  Компактная печатная HF-этикетка для маркировки металлических и пластиковых активов с поддержкой считывания смартфоном.
+- [Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/ru/catalog/xerafy-x51a0-eu100-u9/) — `RU` | `tag` | SKU: `X51A0-EU100-U9` | Langs: en,ru | Docs: 0
+  Дальнобойная гибкая RFID-этикетка для термотрансферной печати и кодирования на металлических и изогнутых поверхностях.
 - [Zebra FX7500 — стационарный UHF RFID-считыватель (2/4 порта, IP53)](https://rfid.org.ua/ru/catalog/zebra-fx7500-fixed-uhf-rfid-reader/) — `RU` | `reader` | SKU: `FX7500-42325A50-WR` | Langs: uk,en,da,de,ru | Docs: 1
   Компактный 2- или 4-портовый стационарный RAIN UHF RFID-считыватель с чувствительностью приемника -82 дБм (моностатическая), питанием PoE/PoE+, рейтингом для воздухопроводов (Plenum) и архитектурой на базе встроенного…
   - DATASHEET: [Zebra FX7500 — Spec Sheet (EN)](https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf) (341 KB)

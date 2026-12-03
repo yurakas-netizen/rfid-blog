@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-03T05:36:33.349Z",
+  "generatedAt": "2026-12-03T12:48:32.373Z",
   "origin": "https://rfid.org.ua",
   "endpoints": {
     "jsonl": "https://rfid.org.ua/site-manifest.jsonl",
@@ -12,15 +12,15 @@
     "sitemapXml": "https://rfid.org.ua/sitemap.xml"
   },
   "stats": {
-    "totalEntities": 207,
-    "products": 77,
+    "totalEntities": 222,
+    "products": 92,
     "articles": 130,
     "byLang": {
-      "uk": 31,
-      "en": 42,
-      "da": 21,
-      "de": 29,
-      "ru": 30,
+      "uk": 32,
+      "en": 48,
+      "da": 22,
+      "de": 30,
+      "ru": 36,
       "pl": 5,
       "pt": 1,
       "sv": 6,
@@ -34,19 +34,20 @@
       "no": 7
     },
     "byEntityType": {
-      "reader": 77,
+      "reader": 82,
+      "tag": 10,
       "guide": 7,
       "article": 94,
       "case": 25,
       "comparison": 4
     },
-    "withImages": 207,
+    "withImages": 212,
     "withDocs": 77,
-    "withFaqSchema": 141,
-    "orphansCount": 198,
+    "withFaqSchema": 146,
+    "orphansCount": 210,
     "brokenDocsCount": 0,
-    "missingImagesCount": 0,
-    "translationGapsCount": 101,
+    "missingImagesCount": 10,
+    "translationGapsCount": 107,
     "potentialDuplicatesCount": 1
   },
   "audit": {
@@ -125,6 +126,14 @@
         "title": "CAEN Slate3 — настільний UHF RFID-зчитувач (модель R1353I, USB-C)",
         "url": "/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
         "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader"
+      },
+      {
+        "id": "product:uk:chainway-c72-rugged-uhf-rfid-mobile-computer",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Chainway C72 — надміцний мобільний комп'ютер UHF RFID (Impinj E710, Android, IP65)",
+        "url": "/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+        "translationKey": "chainway-c72-rugged-uhf-rfid-mobile-computer"
       },
       {
         "id": "product:uk:impinj-r700-series-uhf-reader",
@@ -255,6 +264,14 @@
         "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader"
       },
       {
+        "id": "product:en:chainway-c72-rugged-uhf-rfid-mobile-computer",
+        "kind": "product",
+        "lang": "en",
+        "title": "Chainway C72 Rugged UHF RFID Mobile Computer (Impinj E710, Android, IP65)",
+        "url": "/en/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+        "translationKey": "chainway-c72-rugged-uhf-rfid-mobile-computer"
+      },
+      {
         "id": "product:en:impinj-r700-series-uhf-reader",
         "kind": "product",
         "lang": "en",
@@ -285,6 +302,46 @@
         "title": "RFID-Gate XR400 PoE+ UHF Reader (4-Port, IP67)",
         "url": "/en/catalog/rfid-gate-xr400-uhf-reader/",
         "translationKey": "rfid-gate-xr400-uhf-reader"
+      },
+      {
+        "id": "product:en:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "en",
+        "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/en/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:en:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "en",
+        "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/en/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:en:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "en",
+        "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/en/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:en:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "en",
+        "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/en/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:en:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "en",
+        "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/en/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
       },
       {
         "id": "product:en:zebra-fx7500-fixed-uhf-rfid-reader",
@@ -381,6 +438,14 @@
         "title": "CAEN Slate3 skrivebords UHF RFID-læser (model R1353I, USB-C)",
         "url": "/da/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
         "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader"
+      },
+      {
+        "id": "product:da:chainway-c72-rugged-uhf-rfid-mobile-computer",
+        "kind": "product",
+        "lang": "da",
+        "title": "Chainway C72 robust UHF RFID mobilcomputer (Impinj E710, Android, IP65)",
+        "url": "/da/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+        "translationKey": "chainway-c72-rugged-uhf-rfid-mobile-computer"
       },
       {
         "id": "product:da:impinj-r700-series-uhf-reader",
@@ -503,6 +568,14 @@
         "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader"
       },
       {
+        "id": "product:de:chainway-c72-rugged-uhf-rfid-mobile-computer",
+        "kind": "product",
+        "lang": "de",
+        "title": "Chainway C72 robuster UHF-RFID-Mobilcomputer (Impinj E710, Android, IP65)",
+        "url": "/de/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+        "translationKey": "chainway-c72-rugged-uhf-rfid-mobile-computer"
+      },
+      {
         "id": "product:de:impinj-r700-series-uhf-reader",
         "kind": "product",
         "lang": "de",
@@ -623,6 +696,14 @@
         "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader"
       },
       {
+        "id": "product:ru:chainway-c72-rugged-uhf-rfid-mobile-computer",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Chainway C72 — сверхпрочный мобильный компьютер UHF RFID (Impinj E710, Android, IP65)",
+        "url": "/ru/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+        "translationKey": "chainway-c72-rugged-uhf-rfid-mobile-computer"
+      },
+      {
         "id": "product:ru:impinj-r700-series-uhf-reader",
         "kind": "product",
         "lang": "ru",
@@ -645,6 +726,46 @@
         "title": "Newland URF520 Solea — промышленный UHF RFID-считыватель (4 порта, PoE+, IP53)",
         "url": "/ru/catalog/newland-urf520-solea-uhf-reader/",
         "translationKey": "newland-urf520-solea-uhf-reader"
+      },
+      {
+        "id": "product:ru:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/ru/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:ru:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/ru/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:ru:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/ru/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:ru:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/ru/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:ru:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/ru/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
       },
       {
         "id": "product:ru:zebra-fx7500-fixed-uhf-rfid-reader",
@@ -1215,14 +1336,6 @@
         "translationKey": "rfid-commercial-laundry-loss-reduction"
       },
       {
-        "id": "article:uk:rfid-v-riteyli-pidvishchennya-tochnosti-inventarizatsiyi-do-99-dosvid-zara-roi",
-        "kind": "article",
-        "lang": "uk",
-        "title": "RFID в рітейлі: підвищення точності інвентаризації до 99% | Досвід Zara, ROI 25%",
-        "url": "/p/rfid-v-riteyli-pidvishchennya-tochnosti-inventarizatsiyi-do-99-dosvid-zara-roi/",
-        "translationKey": "rfid-retail-inventory-accuracy-roi"
-      },
-      {
         "id": "article:uk:uhf-rfid-dlya-markuvannya-shin-svitoviy-dosvid-standarti-ta-tekhnologiyi",
         "kind": "article",
         "lang": "uk",
@@ -1295,14 +1408,6 @@
         "translationKey": "rfid-railways-aar-s918-automation"
       },
       {
-        "id": "article:en:rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi",
-        "kind": "article",
-        "lang": "en",
-        "title": "RFID in Retail: Inventory Accuracy to 99% | Zara, Decathlon Case Studies, 25% ROI",
-        "url": "/en/p/rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi/",
-        "translationKey": "rfid-retail-inventory-accuracy-roi"
-      },
-      {
         "id": "article:en:rfid-in-sports-and-events-e-ticketing-access-control-and-participant-tracking",
         "kind": "article",
         "lang": "en",
@@ -1373,14 +1478,6 @@
         "title": "RFID в производстве: контроль компонентов, управление качеством и снижение брака",
         "url": "/ru/p/rfid-v-proizvodstve-kontrol-komponentov-upravlenie-kachestvom-i-snizhenie-braka/",
         "translationKey": "rfid-manufacturing-component-tracking-quality"
-      },
-      {
-        "id": "article:ru:rfid-v-riteyle-povyshenie-tochnosti-inventarizatsii-do-99-opyt-zara-decathlon",
-        "kind": "article",
-        "lang": "ru",
-        "title": "RFID в ритейле: повышение точности инвентаризации до 99% | Опыт Zara, Decathlon, ROI 25%",
-        "url": "/ru/p/rfid-v-riteyle-povyshenie-tochnosti-inventarizatsii-do-99-opyt-zara-decathlon/",
-        "translationKey": "rfid-retail-inventory-accuracy-roi"
       },
       {
         "id": "article:ru:rfid-v-sporte-i-iventakh-elektronnye-bilety-kontrol-dostupa-i-treking",
@@ -1655,7 +1752,78 @@
         "translationKey": "defense-rfid-vibration-shock-mil-std-810h"
       }
     ],
-    "missingImages": [],
+    "missingImages": [
+      {
+        "id": "product:en:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "en",
+        "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/en/catalog/xerafy-x0330-gl021-m4qt/"
+      },
+      {
+        "id": "product:en:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "en",
+        "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/en/catalog/xerafy-x1114-eu101-h3/"
+      },
+      {
+        "id": "product:en:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "en",
+        "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/en/catalog/xerafy-x1115-eu101-h3/"
+      },
+      {
+        "id": "product:en:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "en",
+        "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/en/catalog/xerafy-x2525-hf011-fm1108/"
+      },
+      {
+        "id": "product:en:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "en",
+        "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/en/catalog/xerafy-x51a0-eu100-u9/"
+      },
+      {
+        "id": "product:ru:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/ru/catalog/xerafy-x0330-gl021-m4qt/"
+      },
+      {
+        "id": "product:ru:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/ru/catalog/xerafy-x1114-eu101-h3/"
+      },
+      {
+        "id": "product:ru:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/ru/catalog/xerafy-x1115-eu101-h3/"
+      },
+      {
+        "id": "product:ru:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/ru/catalog/xerafy-x2525-hf011-fm1108/"
+      },
+      {
+        "id": "product:ru:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/ru/catalog/xerafy-x51a0-eu100-u9/"
+      }
+    ],
     "brokenDocs": [],
     "missingFaq": [
       {
@@ -1737,6 +1905,46 @@
         "title": "Newland URF520 Solea Industrial UHF RFID Reader (4-Port, PoE+, IP53)",
         "url": "/en/catalog/newland-urf520-solea-uhf-reader/",
         "translationKey": "newland-urf520-solea-uhf-reader"
+      },
+      {
+        "id": "product:en:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "en",
+        "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/en/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:en:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "en",
+        "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/en/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:en:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "en",
+        "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/en/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:en:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "en",
+        "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/en/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:en:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "en",
+        "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/en/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
       },
       {
         "id": "product:da:brady-hh83-hh85-uhf-handheld",
@@ -1857,6 +2065,46 @@
         "title": "Newland URF520 Solea — промышленный UHF RFID-считыватель (4 порта, PoE+, IP53)",
         "url": "/ru/catalog/newland-urf520-solea-uhf-reader/",
         "translationKey": "newland-urf520-solea-uhf-reader"
+      },
+      {
+        "id": "product:ru:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/ru/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:ru:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/ru/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:ru:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/ru/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:ru:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/ru/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:ru:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/ru/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
       },
       {
         "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
@@ -2365,6 +2613,31 @@
       },
       {
         "kind": "product",
+        "translationKey": "chainway-c72-rugged-uhf-rfid-mobile-computer",
+        "presentLangs": [
+          "uk",
+          "en",
+          "da",
+          "de",
+          "ru"
+        ],
+        "missingLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Chainway C72 — надміцний мобільний комп'ютер UHF RFID (Impinj E710, Android, IP65)"
+      },
+      {
+        "kind": "product",
         "translationKey": "impinj-r700-series-uhf-reader",
         "presentLangs": [
           "uk",
@@ -2587,6 +2860,131 @@
           "ro"
         ],
         "sampleTitle": "Zebra RFD90 — надміцна портативна насадка UHF RFID (Standard та Long-Range)"
+      },
+      {
+        "kind": "product",
+        "translationKey": "xerafy-x0330-gl021-m4qt",
+        "presentLangs": [
+          "en",
+          "ru"
+        ],
+        "missingLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)"
+      },
+      {
+        "kind": "product",
+        "translationKey": "xerafy-x1114-eu101-h3",
+        "presentLangs": [
+          "en",
+          "ru"
+        ],
+        "missingLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)"
+      },
+      {
+        "kind": "product",
+        "translationKey": "xerafy-x1115-eu101-h3",
+        "presentLangs": [
+          "en",
+          "ru"
+        ],
+        "missingLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)"
+      },
+      {
+        "kind": "product",
+        "translationKey": "xerafy-x2525-hf011-fm1108",
+        "presentLangs": [
+          "en",
+          "ru"
+        ],
+        "missingLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)"
+      },
+      {
+        "kind": "product",
+        "translationKey": "xerafy-x51a0-eu100-u9",
+        "presentLangs": [
+          "en",
+          "ru"
+        ],
+        "missingLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)"
       },
       {
         "kind": "article",
@@ -5511,6 +5909,110 @@
       }
     },
     {
+      "id": "product:uk:chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "uk",
+      "translationKey": "chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "url": "/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+      "canonicalUrl": "https://rfid.org.ua/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+      "relPath": "content/uk/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/index.md",
+      "date": "2026-12-03T07:25:00.000Z",
+      "title": "Chainway C72 — надміцний мобільний комп'ютер UHF RFID (Impinj E710, Android, IP65)",
+      "summary": "Промисловий кишеньковий комп'ютер на базі Android з РЧ-ядром RAIN UHF RFID Impinj E710, кругово-поляризованою антеною 4 dBic (дальність зчитування до 30 м), піковою швидкістю зчитування 1300+ міток/с, акумулятором 8000…",
+      "tags": [
+        "UHF RFID",
+        "Chainway",
+        "Impinj E710",
+        "Універсальний термінал",
+        "Android",
+        "IP65"
+      ],
+      "manufacturer": "Chainway",
+      "sku": "C72-UHF-E710-EU",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Частотний діапазон (ETSI / FCC): 865–868 / 902–928 MHz",
+        "Провідна вихідна РЧ-потужність: +1.0 … +33.0 (крок 1 дБ) dBm",
+        "Архітектура РЧ-ядра: Модуль CM710-1 на базі Impinj E710 (готовий до Gen2X)",
+        "Пікова швидкість зчитування міток: 1300+ міток/с",
+        "Інтегрована антена та дальність: Кругова поляризація 4 dBic · до 30 м (відкрите повітря)",
+        "Протоколи повітряного інтерфейсу: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 677,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "665x618",
+        "sizeBytes": 27940,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Chainway C72 — надміцний мобільний комп'ютер UHF RFID (Impinj E710, Android, IP65)"
+      },
+      "documents": [],
+      "outboundLinks": [
+        {
+          "id": "article:uk:rfid-v-logistitsi-zastosuvannya-perevagi-ta-vprovadzhennya",
+          "kind": "article",
+          "entityType": "case",
+          "lang": "uk",
+          "url": "/p/rfid-v-logistitsi-zastosuvannya-perevagi-ta-vprovadzhennya/",
+          "title": "RFID в логістиці: Застосування, переваги та впровадження",
+          "via": "explicit"
+        },
+        {
+          "id": "article:uk:rfid-v-riteyli-pidvishchennya-tochnosti-inventarizatsiyi-do-99-dosvid-zara-roi",
+          "kind": "article",
+          "entityType": "case",
+          "lang": "uk",
+          "url": "/p/rfid-v-riteyli-pidvishchennya-tochnosti-inventarizatsiyi-do-99-dosvid-zara-roi/",
+          "title": "RFID в рітейлі: підвищення точності інвентаризації до 99% | Досвід Zara, ROI 25%",
+          "via": "explicit"
+        },
+        {
+          "id": "article:uk:vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "uk",
+          "url": "/p/vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti/",
+          "title": "Вибір RFID-антен: поляризація, підсилення та діаграма спрямованості",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
       "id": "product:uk:impinj-r700-series-uhf-reader",
       "kind": "product",
       "entityType": "reader",
@@ -7243,6 +7745,110 @@
       }
     },
     {
+      "id": "product:en:chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "en",
+      "translationKey": "chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "url": "/en/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+      "canonicalUrl": "https://rfid.org.ua/en/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+      "relPath": "content/en/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/index.md",
+      "date": "2026-12-03T07:25:00.000Z",
+      "title": "Chainway C72 Rugged UHF RFID Mobile Computer (Impinj E710, Android, IP65)",
+      "summary": "Industrial Android handheld computer powered by the Impinj E710 RAIN UHF RFID engine, featuring a 4 dBic circularly polarized antenna (up to 30 m read range), 1,300+ tags/s peak read rate, 8,000 mAh battery, optional…",
+      "tags": [
+        "UHF RFID",
+        "Chainway",
+        "Impinj E710",
+        "All-in-One Terminal",
+        "Android",
+        "IP65"
+      ],
+      "manufacturer": "Chainway",
+      "sku": "C72-UHF-E710-EU",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Frequency Band (ETSI / FCC): 865–868 / 902–928 MHz",
+        "Conducted RF Output Power: +1.0 … +33.0 (1 dB step) dBm",
+        "RF Engine Architecture: CM710-1 Module based on Impinj E710 (Gen2X ready)",
+        "Peak Tag Read Rate: 1,300+ tags/s",
+        "Integrated Antenna & Range: 4 dBic Circularly Polarized · up to 30 m (open air)",
+        "Air Interface Protocols: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 648,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "665x618",
+        "sizeBytes": 27940,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Chainway C72 Rugged UHF RFID Mobile Computer (Impinj E710, Android, IP65)"
+      },
+      "documents": [],
+      "outboundLinks": [
+        {
+          "id": "article:en:rfid-in-logistics-implementation-guide-roi",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-in-logistics-implementation-guide-roi/",
+          "title": "RFID in Logistics: Implementation Guide & ROI",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi",
+          "kind": "article",
+          "entityType": "case",
+          "lang": "en",
+          "url": "/en/p/rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi/",
+          "title": "RFID in Retail: Inventory Accuracy to 99% | Zara, Decathlon Case Studies, 25% ROI",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
       "id": "product:en:impinj-r700-series-uhf-reader",
       "kind": "product",
       "entityType": "reader",
@@ -7648,6 +8254,361 @@
           "de",
           "fr",
           "ru",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:en:xerafy-x0330-gl021-m4qt",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "en",
+      "translationKey": "xerafy-x0330-gl021-m4qt",
+      "availableLangs": [
+        "en",
+        "ru"
+      ],
+      "slug": "xerafy-x0330-gl021-m4qt",
+      "url": "/en/catalog/xerafy-x0330-gl021-m4qt/",
+      "canonicalUrl": "https://rfid.org.ua/en/catalog/xerafy-x0330-gl021-m4qt/",
+      "relPath": "content/en/catalog/xerafy-x0330-gl021-m4qt/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
+      "summary": "Компактная полимерная метка для инвентаризации серверного оборудования в ЦОД и складских активов на металле и пластике.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Data-Center",
+        "IP68",
+        "IT-Assets",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X0330-GL021-M4QT",
+      "availability": "order",
+      "specsSummary": [
+        "Frequency Band: 860–960 MHz",
+        "IC / Chip: Impinj Monza 4QT",
+        "Air Protocol: EPC Gen2v2 / ISO 18000-6C",
+        "Peak Read Range: 2.5 m",
+        "Mount Surface: On-Metal (Ferrite/Ceramic)",
+        "IP Rating: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 65,
+      "media": {
+        "hasImage": false,
+        "existsOnDisk": false,
+        "galleryCount": 0,
+        "inlineImagesCount": 0
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": true,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:en:xerafy-x1114-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "en",
+      "translationKey": "xerafy-x1114-eu101-h3",
+      "availableLangs": [
+        "en",
+        "ru"
+      ],
+      "slug": "xerafy-x1114-eu101-h3",
+      "url": "/en/catalog/xerafy-x1114-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/en/catalog/xerafy-x1114-eu101-h3/",
+      "relPath": "content/en/catalog/xerafy-x1114-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
+      "summary": "Индустриальная метка в алюминиевом корпусе с сертификацией ATEX для нефтегазовой отрасли и экстремальных условий.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "ATEX",
+        "IP69K",
+        "Extreme-Temp",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1114-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Frequency Band: 865–868 MHz",
+        "IC / Chip: Alien Higgs-3",
+        "Air Protocol: EPC Gen2v2 / ISO 18000-6C",
+        "Peak Read Range: 5.0 m",
+        "Mount Surface: On-Metal (Ferrite/Ceramic)",
+        "IP Rating: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 63,
+      "media": {
+        "hasImage": false,
+        "existsOnDisk": false,
+        "galleryCount": 0,
+        "inlineImagesCount": 0
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": true,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:en:xerafy-x1115-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "en",
+      "translationKey": "xerafy-x1115-eu101-h3",
+      "availableLangs": [
+        "en",
+        "ru"
+      ],
+      "slug": "xerafy-x1115-eu101-h3",
+      "url": "/en/catalog/xerafy-x1115-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/en/catalog/xerafy-x1115-eu101-h3/",
+      "relPath": "content/en/catalog/xerafy-x1115-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
+      "summary": "Сверхпрочная метка из нержавеющей стали 316L для встраивания в бурильные трубы и скважинное оборудование.",
+      "tags": [
+        "UHF",
+        "Embed-in-Metal",
+        "Oil-Gas",
+        "IP69K",
+        "Stainless-Steel",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1115-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Frequency Band: 865–868 MHz",
+        "IC / Chip: Alien Higgs-3",
+        "Air Protocol: EPC Gen2v2 / ISO 18000-6C",
+        "Peak Read Range: 1.5 m",
+        "Mount Surface: Embed-in-Metal",
+        "IP Rating: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 61,
+      "media": {
+        "hasImage": false,
+        "existsOnDisk": false,
+        "galleryCount": 0,
+        "inlineImagesCount": 0
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": true,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:en:xerafy-x2525-hf011-fm1108",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "en",
+      "translationKey": "xerafy-x2525-hf011-fm1108",
+      "availableLangs": [
+        "en",
+        "ru"
+      ],
+      "slug": "xerafy-x2525-hf011-fm1108",
+      "url": "/en/catalog/xerafy-x2525-hf011-fm1108/",
+      "canonicalUrl": "https://rfid.org.ua/en/catalog/xerafy-x2525-hf011-fm1108/",
+      "relPath": "content/en/catalog/xerafy-x2525-hf011-fm1108/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
+      "summary": "Компактная печатная HF-этикетка для маркировки металлических и пластиковых активов с поддержкой считывания смартфоном.",
+      "tags": [
+        "HF",
+        "NFC",
+        "On-Metal",
+        "Label",
+        "Xerafy",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X2525-HF011-FM1108",
+      "availability": "order",
+      "specsSummary": [
+        "Frequency Band: 13.56 MHz",
+        "IC / Chip: Fudan FM1108",
+        "Air Protocol: ISO 14443A",
+        "Peak Read Range: 0.05 m",
+        "Mount Surface: On-Metal (Ferrite/Ceramic)",
+        "IP Rating: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 58,
+      "media": {
+        "hasImage": false,
+        "existsOnDisk": false,
+        "galleryCount": 0,
+        "inlineImagesCount": 0
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": true,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:en:xerafy-x51a0-eu100-u9",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "en",
+      "translationKey": "xerafy-x51a0-eu100-u9",
+      "availableLangs": [
+        "en",
+        "ru"
+      ],
+      "slug": "xerafy-x51a0-eu100-u9",
+      "url": "/en/catalog/xerafy-x51a0-eu100-u9/",
+      "canonicalUrl": "https://rfid.org.ua/en/catalog/xerafy-x51a0-eu100-u9/",
+      "relPath": "content/en/catalog/xerafy-x51a0-eu100-u9/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
+      "summary": "Дальнобойная гибкая RFID-этикетка для термотрансферной печати и кодирования на металлических и изогнутых поверхностях.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Label",
+        "UCODE9",
+        "Long-Range",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X51A0-EU100-U9",
+      "availability": "order",
+      "specsSummary": [
+        "Frequency Band: 865–868 MHz",
+        "IC / Chip: NXP UCODE 9",
+        "Air Protocol: EPC Gen2v2 / ISO 18000-6C",
+        "Peak Read Range: 8.0 m",
+        "Mount Surface: On-Metal (Ferrite/Ceramic)",
+        "IP Rating: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 63,
+      "media": {
+        "hasImage": false,
+        "existsOnDisk": false,
+        "galleryCount": 0,
+        "inlineImagesCount": 0
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": true,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
           "pl",
           "es",
           "it",
@@ -8940,6 +9901,110 @@
           "lang": "en",
           "url": "/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/",
           "title": "Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:da:chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "da",
+      "translationKey": "chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "url": "/da/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+      "canonicalUrl": "https://rfid.org.ua/da/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+      "relPath": "content/da/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/index.md",
+      "date": "2026-12-03T07:25:00.000Z",
+      "title": "Chainway C72 robust UHF RFID mobilcomputer (Impinj E710, Android, IP65)",
+      "summary": "Industriel Android-håndholdt computer drevet af Impinj E710 RAIN UHF RFID-motor, med 4 dBic cirkulært polariseret antenne (op til 30 m læserækkevidde), 1.300+ tags/s maksimal læsehastighed, 8.000 mAh batteri, valgfri…",
+      "tags": [
+        "UHF RFID",
+        "Chainway",
+        "Impinj E710",
+        "Alt-i-en terminal",
+        "Android",
+        "IP65"
+      ],
+      "manufacturer": "Chainway",
+      "sku": "C72-UHF-E710-EU",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Frekvensbånd (ETSI / FCC): 865–868 / 902–928 MHz",
+        "Ledet RF-udgangseffekt: +1.0 … +33.0 (1 dB-trin) dBm",
+        "RF-kernearkitektur: CM710-1-modul baseret på Impinj E710 (Gen2X-klar)",
+        "Maksimal læsehastighed for tags: 1.300+ tags/s",
+        "Integreret antenne og rækkevidde: Cirkulær polarisation 4 dBic · op til 30 m (åbent område)",
+        "Luftgrænsefladeprotokoller: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 597,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "665x618",
+        "sizeBytes": 27940,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Chainway C72 robust UHF RFID mobilcomputer (Impinj E710, Android, IP65)"
+      },
+      "documents": [],
+      "outboundLinks": [
+        {
+          "id": "article:en:rfid-in-logistics-implementation-guide-roi",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-in-logistics-implementation-guide-roi/",
+          "title": "RFID in Logistics: Implementation Guide & ROI",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi",
+          "kind": "article",
+          "entityType": "case",
+          "lang": "en",
+          "url": "/en/p/rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi/",
+          "title": "RFID in Retail: Inventory Accuracy to 99% | Zara, Decathlon Case Studies, 25% ROI",
           "via": "explicit"
         },
         {
@@ -10589,6 +11654,110 @@
       }
     },
     {
+      "id": "product:de:chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "de",
+      "translationKey": "chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "url": "/de/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+      "canonicalUrl": "https://rfid.org.ua/de/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+      "relPath": "content/de/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/index.md",
+      "date": "2026-12-03T07:25:00.000Z",
+      "title": "Chainway C72 robuster UHF-RFID-Mobilcomputer (Impinj E710, Android, IP65)",
+      "summary": "Industrieller Android-Handheld-Computer mit Impinj E710 RAIN UHF-RFID-Kern, 4 dBic zirkular polarisierter Antenne (bis zu 30 m Lesereichweite), 1.300+ Tags/s Spitzenleserate, 8.000-mAh-Akku, optionalem…",
+      "tags": [
+        "UHF RFID",
+        "Chainway",
+        "Impinj E710",
+        "All-in-One-Terminal",
+        "Android",
+        "IP65"
+      ],
+      "manufacturer": "Chainway",
+      "sku": "C72-UHF-E710-EU",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Frequenzband (ETSI / FCC): 865–868 / 902–928 MHz",
+        "Leitungsgebundene HF-Ausgangsleistung: +1.0 … +33.0 (1-dB-Schritt) dBm",
+        "HF-Kernarchitektur: CM710-1-Modul basierend auf Impinj E710 (Gen2X-fähig)",
+        "Spitzen-Leserate für Tags: 1.300+ Tags/s",
+        "Integrierte Antenne & Reichweite: Zirkulare Polarisation 4 dBic · bis zu 30 m (Freiraum)",
+        "Luftschnittstellen-Protokolle: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 655,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "665x618",
+        "sizeBytes": 27940,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Chainway C72 robuster UHF-RFID-Mobilcomputer (Impinj E710, Android, IP65)"
+      },
+      "documents": [],
+      "outboundLinks": [
+        {
+          "id": "article:en:rfid-in-logistics-implementation-guide-roi",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-in-logistics-implementation-guide-roi/",
+          "title": "RFID in Logistics: Implementation Guide & ROI",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi",
+          "kind": "article",
+          "entityType": "case",
+          "lang": "en",
+          "url": "/en/p/rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi/",
+          "title": "RFID in Retail: Inventory Accuracy to 99% | Zara, Decathlon Case Studies, 25% ROI",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
       "id": "product:de:impinj-r700-series-uhf-reader",
       "kind": "product",
       "entityType": "reader",
@@ -12203,6 +13372,110 @@
       }
     },
     {
+      "id": "product:ru:chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "ru",
+      "translationKey": "chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "chainway-c72-rugged-uhf-rfid-mobile-computer",
+      "url": "/ru/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+      "canonicalUrl": "https://rfid.org.ua/ru/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+      "relPath": "content/ru/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/index.md",
+      "date": "2026-12-03T07:25:00.000Z",
+      "title": "Chainway C72 — сверхпрочный мобильный компьютер UHF RFID (Impinj E710, Android, IP65)",
+      "summary": "Промышленный портативный компьютер на базе Android с РЧ-ядром RAIN UHF RFID Impinj E710, циркулярно-поляризованной антенной 4 dBic (дальность считывания до 30 м), пиковой скоростью считывания 1300+ меток/с…",
+      "tags": [
+        "UHF RFID",
+        "Chainway",
+        "Impinj E710",
+        "Универсальный терминал",
+        "Android",
+        "IP65"
+      ],
+      "manufacturer": "Chainway",
+      "sku": "C72-UHF-E710-EU",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Частотный диапазон (ETSI / FCC): 865–868 / 902–928 MHz",
+        "Проводимая выходная РЧ-мощность: +1.0 … +33.0 (шаг 1 дБ) dBm",
+        "Архитектура РЧ-ядра: Модуль CM710-1 на базе Impinj E710 (готов к Gen2X)",
+        "Пиковая скорость считывания меток: 1300+ меток/с",
+        "Интегрированная антенна и дальность: Круговая поляризация 4 dBic · до 30 м (открытое пространство)",
+        "Протоколы воздушного интерфейса: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 681,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "665x618",
+        "sizeBytes": 27940,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Chainway C72 — сверхпрочный мобильный компьютер UHF RFID (Impinj E710, Android, IP65)"
+      },
+      "documents": [],
+      "outboundLinks": [
+        {
+          "id": "article:ru:rfid-v-logistike-primenenie-preimushchestva-i-vnedrenie",
+          "kind": "article",
+          "entityType": "case",
+          "lang": "ru",
+          "url": "/ru/p/rfid-v-logistike-primenenie-preimushchestva-i-vnedrenie/",
+          "title": "RFID в логистике: Применение, преимущества и внедрение",
+          "via": "explicit"
+        },
+        {
+          "id": "article:ru:rfid-v-riteyle-povyshenie-tochnosti-inventarizatsii-do-99-opyt-zara-decathlon",
+          "kind": "article",
+          "entityType": "case",
+          "lang": "ru",
+          "url": "/ru/p/rfid-v-riteyle-povyshenie-tochnosti-inventarizatsii-do-99-opyt-zara-decathlon/",
+          "title": "RFID в ритейле: повышение точности инвентаризации до 99% | Опыт Zara, Decathlon, ROI 25%",
+          "via": "explicit"
+        },
+        {
+          "id": "article:ru:vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "ru",
+          "url": "/ru/p/vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti/",
+          "title": "Выбор RFID-антенн: поляризация, усиление и диаграмма направленности",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
       "id": "product:ru:impinj-r700-series-uhf-reader",
       "kind": "product",
       "entityType": "reader",
@@ -12489,6 +13762,361 @@
         "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:ru:xerafy-x0330-gl021-m4qt",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "ru",
+      "translationKey": "xerafy-x0330-gl021-m4qt",
+      "availableLangs": [
+        "en",
+        "ru"
+      ],
+      "slug": "xerafy-x0330-gl021-m4qt",
+      "url": "/ru/catalog/xerafy-x0330-gl021-m4qt/",
+      "canonicalUrl": "https://rfid.org.ua/ru/catalog/xerafy-x0330-gl021-m4qt/",
+      "relPath": "content/ru/catalog/xerafy-x0330-gl021-m4qt/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
+      "summary": "Компактная полимерная метка для инвентаризации серверного оборудования в ЦОД и складских активов на металле и пластике.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Data-Center",
+        "IP68",
+        "IT-Assets",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X0330-GL021-M4QT",
+      "availability": "order",
+      "specsSummary": [
+        "Frequency Band: 860–960 MHz",
+        "IC / Chip: Impinj Monza 4QT",
+        "Air Protocol: EPC Gen2v2 / ISO 18000-6C",
+        "Peak Read Range: 2.5 m",
+        "Mount Surface: On-Metal (Ferrite/Ceramic)",
+        "IP Rating: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 65,
+      "media": {
+        "hasImage": false,
+        "existsOnDisk": false,
+        "galleryCount": 0,
+        "inlineImagesCount": 0
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": true,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:ru:xerafy-x1114-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "ru",
+      "translationKey": "xerafy-x1114-eu101-h3",
+      "availableLangs": [
+        "en",
+        "ru"
+      ],
+      "slug": "xerafy-x1114-eu101-h3",
+      "url": "/ru/catalog/xerafy-x1114-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/ru/catalog/xerafy-x1114-eu101-h3/",
+      "relPath": "content/ru/catalog/xerafy-x1114-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
+      "summary": "Индустриальная метка в алюминиевом корпусе с сертификацией ATEX для нефтегазовой отрасли и экстремальных условий.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "ATEX",
+        "IP69K",
+        "Extreme-Temp",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1114-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Frequency Band: 865–868 MHz",
+        "IC / Chip: Alien Higgs-3",
+        "Air Protocol: EPC Gen2v2 / ISO 18000-6C",
+        "Peak Read Range: 5.0 m",
+        "Mount Surface: On-Metal (Ferrite/Ceramic)",
+        "IP Rating: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 63,
+      "media": {
+        "hasImage": false,
+        "existsOnDisk": false,
+        "galleryCount": 0,
+        "inlineImagesCount": 0
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": true,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:ru:xerafy-x1115-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "ru",
+      "translationKey": "xerafy-x1115-eu101-h3",
+      "availableLangs": [
+        "en",
+        "ru"
+      ],
+      "slug": "xerafy-x1115-eu101-h3",
+      "url": "/ru/catalog/xerafy-x1115-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/ru/catalog/xerafy-x1115-eu101-h3/",
+      "relPath": "content/ru/catalog/xerafy-x1115-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
+      "summary": "Сверхпрочная метка из нержавеющей стали 316L для встраивания в бурильные трубы и скважинное оборудование.",
+      "tags": [
+        "UHF",
+        "Embed-in-Metal",
+        "Oil-Gas",
+        "IP69K",
+        "Stainless-Steel",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1115-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Frequency Band: 865–868 MHz",
+        "IC / Chip: Alien Higgs-3",
+        "Air Protocol: EPC Gen2v2 / ISO 18000-6C",
+        "Peak Read Range: 1.5 m",
+        "Mount Surface: Embed-in-Metal",
+        "IP Rating: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 61,
+      "media": {
+        "hasImage": false,
+        "existsOnDisk": false,
+        "galleryCount": 0,
+        "inlineImagesCount": 0
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": true,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:ru:xerafy-x2525-hf011-fm1108",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "ru",
+      "translationKey": "xerafy-x2525-hf011-fm1108",
+      "availableLangs": [
+        "en",
+        "ru"
+      ],
+      "slug": "xerafy-x2525-hf011-fm1108",
+      "url": "/ru/catalog/xerafy-x2525-hf011-fm1108/",
+      "canonicalUrl": "https://rfid.org.ua/ru/catalog/xerafy-x2525-hf011-fm1108/",
+      "relPath": "content/ru/catalog/xerafy-x2525-hf011-fm1108/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
+      "summary": "Компактная печатная HF-этикетка для маркировки металлических и пластиковых активов с поддержкой считывания смартфоном.",
+      "tags": [
+        "HF",
+        "NFC",
+        "On-Metal",
+        "Label",
+        "Xerafy",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X2525-HF011-FM1108",
+      "availability": "order",
+      "specsSummary": [
+        "Frequency Band: 13.56 MHz",
+        "IC / Chip: Fudan FM1108",
+        "Air Protocol: ISO 14443A",
+        "Peak Read Range: 0.05 m",
+        "Mount Surface: On-Metal (Ferrite/Ceramic)",
+        "IP Rating: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 58,
+      "media": {
+        "hasImage": false,
+        "existsOnDisk": false,
+        "galleryCount": 0,
+        "inlineImagesCount": 0
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": true,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "uk",
+          "da",
+          "de",
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:ru:xerafy-x51a0-eu100-u9",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "ru",
+      "translationKey": "xerafy-x51a0-eu100-u9",
+      "availableLangs": [
+        "en",
+        "ru"
+      ],
+      "slug": "xerafy-x51a0-eu100-u9",
+      "url": "/ru/catalog/xerafy-x51a0-eu100-u9/",
+      "canonicalUrl": "https://rfid.org.ua/ru/catalog/xerafy-x51a0-eu100-u9/",
+      "relPath": "content/ru/catalog/xerafy-x51a0-eu100-u9/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
+      "summary": "Дальнобойная гибкая RFID-этикетка для термотрансферной печати и кодирования на металлических и изогнутых поверхностях.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Label",
+        "UCODE9",
+        "Long-Range",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X51A0-EU100-U9",
+      "availability": "order",
+      "specsSummary": [
+        "Frequency Band: 865–868 MHz",
+        "IC / Chip: NXP UCODE 9",
+        "Air Protocol: EPC Gen2v2 / ISO 18000-6C",
+        "Peak Read Range: 8.0 m",
+        "Mount Surface: On-Metal (Ferrite/Ceramic)",
+        "IP Rating: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 63,
+      "media": {
+        "hasImage": false,
+        "existsOnDisk": false,
+        "galleryCount": 0,
+        "inlineImagesCount": 0
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": true,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "uk",
+          "da",
+          "de",
           "fr",
           "pl",
           "es",
@@ -13325,6 +14953,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:uk:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "uk",
+          "url": "/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 — надміцний мобільний комп'ютер UHF RFID (Impinj E710, Android, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:uk:impinj-r700-series-uhf-reader",
           "kind": "product",
           "entityType": "reader",
@@ -13406,7 +15043,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 16,
+      "inboundCount": 17,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,
@@ -13909,6 +15546,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:en:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "en",
+          "url": "/en/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 Rugged UHF RFID Mobile Computer (Impinj E710, Android, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:en:impinj-r700-series-uhf-reader",
           "kind": "product",
           "entityType": "reader",
@@ -14053,6 +15699,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:da:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "da",
+          "url": "/da/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 robust UHF RFID mobilcomputer (Impinj E710, Android, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:da:impinj-r700-series-uhf-reader",
           "kind": "product",
           "entityType": "reader",
@@ -14188,6 +15843,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:de:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "de",
+          "url": "/de/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 robuster UHF-RFID-Mobilcomputer (Impinj E710, Android, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:de:impinj-r700-series-uhf-reader",
           "kind": "product",
           "entityType": "reader",
@@ -14260,7 +15924,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 46,
+      "inboundCount": 49,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
@@ -14560,6 +16224,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:ru:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "ru",
+          "url": "/ru/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 — сверхпрочный мобильный компьютер UHF RFID (Impinj E710, Android, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:ru:impinj-r700-series-uhf-reader",
           "kind": "product",
           "entityType": "reader",
@@ -14632,7 +16305,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 15,
+      "inboundCount": 16,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,
@@ -19121,9 +20794,18 @@
           "url": "/catalog/brady-fr22-fixed-uhf-rfid-reader/",
           "title": "Brady FR22 — стаціонарний UHF RFID-зчитувач (4 порти, PoE/PoE+, Linux)",
           "via": "explicit"
+        },
+        {
+          "id": "product:uk:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "uk",
+          "url": "/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 — надміцний мобільний комп'ютер UHF RFID (Impinj E710, Android, IP65)",
+          "via": "explicit"
         }
       ],
-      "inboundCount": 1,
+      "inboundCount": 2,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
@@ -19252,9 +20934,19 @@
       },
       "documents": [],
       "outboundLinks": [],
-      "inboundLinks": [],
-      "inboundCount": 0,
-      "isOrphan": true,
+      "inboundLinks": [
+        {
+          "id": "product:uk:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "uk",
+          "url": "/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 — надміцний мобільний комп'ютер UHF RFID (Impinj E710, Android, IP65)",
+          "via": "explicit"
+        }
+      ],
+      "inboundCount": 1,
+      "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
         "missingMedia": false,
@@ -19785,12 +21477,30 @@
           "via": "explicit"
         },
         {
+          "id": "product:en:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "en",
+          "url": "/en/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 Rugged UHF RFID Mobile Computer (Impinj E710, Android, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:da:brady-fr22-fixed-uhf-rfid-reader",
           "kind": "product",
           "entityType": "reader",
           "lang": "da",
           "url": "/da/catalog/brady-fr22-fixed-uhf-rfid-reader/",
           "title": "Brady FR22 stationær UHF RFID-læser (4 porte, PoE/PoE+, Linux)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:da:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "da",
+          "url": "/da/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 robust UHF RFID mobilcomputer (Impinj E710, Android, IP65)",
           "via": "explicit"
         },
         {
@@ -19801,9 +21511,18 @@
           "url": "/de/catalog/brady-fr22-fixed-uhf-rfid-reader/",
           "title": "Brady FR22 stationäres UHF-RFID-Lesegerät (4-Port, PoE/PoE+, Linux)",
           "via": "explicit"
+        },
+        {
+          "id": "product:de:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "de",
+          "url": "/de/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 robuster UHF-RFID-Mobilcomputer (Impinj E710, Android, IP65)",
+          "via": "explicit"
         }
       ],
-      "inboundCount": 3,
+      "inboundCount": 6,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
@@ -20001,9 +21720,37 @@
       },
       "documents": [],
       "outboundLinks": [],
-      "inboundLinks": [],
-      "inboundCount": 0,
-      "isOrphan": true,
+      "inboundLinks": [
+        {
+          "id": "product:en:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "en",
+          "url": "/en/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 Rugged UHF RFID Mobile Computer (Impinj E710, Android, IP65)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:da:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "da",
+          "url": "/da/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 robust UHF RFID mobilcomputer (Impinj E710, Android, IP65)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:de:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "de",
+          "url": "/de/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 robuster UHF-RFID-Mobilcomputer (Impinj E710, Android, IP65)",
+          "via": "explicit"
+        }
+      ],
+      "inboundCount": 3,
+      "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
         "missingMedia": false,
@@ -20483,9 +22230,18 @@
           "url": "/ru/catalog/brady-fr22-fixed-uhf-rfid-reader/",
           "title": "Brady FR22 — стационарный UHF RFID-считыватель (4 порта, PoE/PoE+, Linux)",
           "via": "explicit"
+        },
+        {
+          "id": "product:ru:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "ru",
+          "url": "/ru/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 — сверхпрочный мобильный компьютер UHF RFID (Impinj E710, Android, IP65)",
+          "via": "explicit"
         }
       ],
-      "inboundCount": 1,
+      "inboundCount": 2,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
@@ -20756,9 +22512,19 @@
       },
       "documents": [],
       "outboundLinks": [],
-      "inboundLinks": [],
-      "inboundCount": 0,
-      "isOrphan": true,
+      "inboundLinks": [
+        {
+          "id": "product:ru:chainway-c72-rugged-uhf-rfid-mobile-computer",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "ru",
+          "url": "/ru/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/",
+          "title": "Chainway C72 — сверхпрочный мобильный компьютер UHF RFID (Impinj E710, Android, IP65)",
+          "via": "explicit"
+        }
+      ],
+      "inboundCount": 1,
+      "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
         "missingMedia": false,
@@ -22104,11 +23870,11 @@
       "wordCount": 1578,
       "media": {
         "hasImage": true,
-        "imageUrl": "/da/p/ambient-iot-i-dansk-gron-logistik-2026-2027-ble-vs-3gpp-tco-og-csrd/image01_2.webp",
+        "imageUrl": "/da/p/ambient-iot-i-dansk-gron-logistik-2026-2027-ble-vs-3gpp-tco-og-csrd/ambient-iot-i-dansk-gron-logistik-2026-2027-ble-vs-3gpp-tco-og-csrd-cover.webp",
         "existsOnDisk": true,
         "format": "webp",
         "dimensions": "1440x720",
-        "sizeBytes": 146842,
+        "sizeBytes": 155182,
         "galleryCount": 0,
         "inlineImagesCount": 0,
         "caption": "Ambient IoT i dansk grøn logistik 2026–2027: BLE vs. 3GPP, TCO og CSRD"

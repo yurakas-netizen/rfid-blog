@@ -220,6 +220,7 @@ var brandsList = Object.keys(brandDisplayMap)
   <script>
     (function () {
       var tabs = document.querySelectorAll('#catTypeTabs .rfid-cat-tab');
+      var brandsBar = document.querySelector('.rfid-cat-brands');
       var brandBtns = document.querySelectorAll('#catBrandTabs .rfid-cat-brand-btn');
       var cardBrandBtns = document.querySelectorAll('#catGrid .rfid-cat-card__brand');
       var input = document.getElementById('catSearchInput');
@@ -229,11 +230,49 @@ var brandsList = Object.keys(brandDisplayMap)
       var activeType = 'all';
       var activeBrand = 'all';
 
-      function setBrandFilter(brand) {
-        activeBrand = brand || 'all';
+      function updateBrandButtonsState() {
         brandBtns.forEach(function (b) {
           b.classList.toggle('is-active', (b.getAttribute('data-brand') || '') === activeBrand);
         });
+      }
+
+      function updateBrandsForActiveType() {
+        var countsByBrand = {};
+        cards.forEach(function (card) {
+          var t = card.getAttribute('data-type') || '';
+          if (activeType !== 'all' && t !== activeType) return;
+          var b = card.getAttribute('data-brand') || '';
+          if (!b) return;
+          countsByBrand[b] = (countsByBrand[b] || 0) + 1;
+        });
+
+        var visibleBrandCount = 0;
+        brandBtns.forEach(function (b) {
+          var bk = b.getAttribute('data-brand') || 'all';
+          if (bk === 'all') {
+            b.style.display = '';
+            return;
+          }
+          var cnt = countsByBrand[bk] || 0;
+          var cntEl = b.querySelector('.rfid-cat-brand-btn__count');
+          if (cntEl) cntEl.textContent = String(cnt);
+          b.style.display = cnt > 0 ? '' : 'none';
+          if (cnt > 0) visibleBrandCount++;
+        });
+
+        if (activeBrand !== 'all' && !(countsByBrand[activeBrand] > 0)) {
+          activeBrand = 'all';
+        }
+        updateBrandButtonsState();
+
+        if (brandsBar) {
+          brandsBar.style.display = visibleBrandCount > 0 ? '' : 'none';
+        }
+      }
+
+      function setBrandFilter(brand) {
+        activeBrand = brand || 'all';
+        updateBrandButtonsState();
         applyFilter();
       }
 
@@ -260,6 +299,7 @@ var brandsList = Object.keys(brandDisplayMap)
           tabs.forEach(function (b) { b.classList.remove('is-active'); });
           btn.classList.add('is-active');
           activeType = btn.getAttribute('data-type') || 'all';
+          updateBrandsForActiveType();
           applyFilter();
         });
       });
@@ -283,14 +323,27 @@ var brandsList = Object.keys(brandDisplayMap)
 
       try {
         var params = new URLSearchParams(window.location.search);
+        var urlType = (params.get('type') || '').trim().toLowerCase();
+        if (urlType) {
+          tabs.forEach(function (tb) {
+            if ((tb.getAttribute('data-type') || '') === urlType) {
+              tabs.forEach(function (b) { b.classList.remove('is-active'); });
+              tb.classList.add('is-active');
+              activeType = urlType;
+            }
+          });
+        }
         var urlBrand = (params.get('brand') || '').trim().toLowerCase();
         if (urlBrand) {
           var hasMatch = Array.prototype.some.call(brandBtns, function (b) {
             return (b.getAttribute('data-brand') || '') === urlBrand;
           });
-          if (hasMatch) setBrandFilter(urlBrand);
+          if (hasMatch) activeBrand = urlBrand;
         }
       } catch (_e) {}
+
+      updateBrandsForActiveType();
+      applyFilter();
     })();
   </script>
 

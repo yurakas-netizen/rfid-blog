@@ -774,9 +774,13 @@
                 <option value="software">ПО / Software & SDK</option>
                 <option value="accessory">Аксессуары</option>
               </select>
-              <select id="batchAnchorLangSelect" class="select" style="width:165px;"></select>
+              <select id="batchAnchorLangSelect" class="select" style="width:185px;"></select>
               <button type="button" id="downloadVendorTemplateBtn" class="btn btn-sm btn-accent-soft">Скачать шаблон CSV</button>
             </div>
+          </div>
+          <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #bae6fd; display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span style="font-size:11.5px; font-weight:600; color:#0369a1;">Также создать в языках (заготовки для витрины):</span>
+            <div id="batchExtraLangChips" class="lang-chips"></div>
           </div>
         </div>
 
@@ -791,12 +795,12 @@
           </div>
           <div class="field" style="justify-content:flex-end; gap:6px;">
             <label class="checkbox-row">
-              <input type="checkbox" id="batchAsDraftCheck" checked />
+              <input type="checkbox" id="batchAsDraftCheck" />
               <span>Загрузить новые как черновики (карантин draft: true, скрыть с витрины)</span>
             </label>
             <label class="checkbox-row">
               <input type="checkbox" id="batchAutoCleanCheck" checked />
-              <span>Авто-нормализация мусора (CAPS LOCK, запятые в цене, IP, обрезка формул Excel)</span>
+              <span>Авто-нормализация мусора (CAPS LOCK, запятые в цене, IP, пустой URL сайта в image_url)</span>
             </label>
           </div>
         </div>
@@ -814,6 +818,7 @@
 
         <textarea id="batchRawInput" class="textarea is-mono" rows="5" spellcheck="false" placeholder="Вставьте CSV (разделитель , ; или Tab) или JSON-массив позиций, либо выберите файл выше..."></textarea>
 
+        <div id="batchLangWarningBanner" class="dyn-row" style="display:none; background:#fffbeb; border-color:#fcd34d; color:#92400e; font-size:12px;"></div>
         <div id="batchSummaryBar" class="batch-stats" style="display:none;"></div>
 
         <div id="batchPreviewWrap" style="display:none; overflow:auto; max-height:36vh; border:1px solid var(--border-soft); border-radius:8px;">
@@ -3656,10 +3661,44 @@
         return '';
       }
 
+      function getBatchExtraLangs(anchorLang) {
+        var out = [];
+        var btns = document.querySelectorAll('#batchExtraLangChips .lang-chip.is-follower');
+        btns.forEach(function (b) {
+          var lc = b.getAttribute('data-lang') || '';
+          if (lc && lc !== anchorLang && out.indexOf(lc) === -1) out.push(lc);
+        });
+        return out;
+      }
+
+      function renderBatchExtraLangChips() {
+        var wrap = document.getElementById('batchExtraLangChips');
+        var anchorLang = document.getElementById('batchAnchorLangSelect').value || 'ru';
+        if (!wrap) return;
+        var prevSelected = {};
+        wrap.querySelectorAll('.lang-chip.is-follower').forEach(function (b) {
+          prevSelected[b.getAttribute('data-lang') || ''] = true;
+        });
+        wrap.innerHTML = '';
+        SITE_LANGUAGES.forEach(function (l) {
+          if (l.code === anchorLang) return;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lang-chip' + (prevSelected[l.code] ? ' is-follower' : '');
+          btn.setAttribute('data-lang', l.code);
+          btn.textContent = l.shortLabel;
+          btn.addEventListener('click', function () {
+            btn.classList.toggle('is-follower');
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
       function analyzeVendorBatch() {
         var raw = document.getElementById('batchRawInput').value.trim();
         if (!raw) { toast('Загрузите файл или вставьте CSV/JSON данные'); return; }
-        var anchorLang = document.getElementById('batchAnchorLangSelect').value || 'en';
+        var anchorLang = document.getElementById('batchAnchorLangSelect').value || 'ru';
+        var extraLangs = getBatchExtraLangs(anchorLang);
         var defaultType = document.getElementById('batchTemplateType').value || 'tag';
         var importMode = document.getElementById('batchImportMode').value || 'create_only';
         var asDraft = document.getElementById('batchAsDraftCheck').checked;
@@ -3764,6 +3803,18 @@
           if (!isSafeAssetUrl(imgUrl)) errors.push('Опасный/невалидный image_url');
           if (!isSafeAssetUrl(dsUrl)) errors.push('Опасный/невалидный datasheet_url');
 
+          if (imgUrl && /^https?:\/\/[^/]+\/?$/i.test(imgUrl)) {
+            if (autoClean) {
+              warnings.push('image_url (' + imgUrl + ') — это главная сайта, а не фото → очищено');
+              imgUrl = '';
+            } else {
+              warnings.push('image_url похож на главную сайта без файла картинки');
+            }
+          }
+          if (dsUrl && /^https?:\/\/[^/]+\/?$/i.test(dsUrl)) {
+            warnings.push('datasheet_url ведёт на корень сайта, а не на PDF');
+          }
+
           // Build normalized specs from vendor technical columns
           var specs = [];
           function addSpec(grp, lbl, rawVal, unit, normalizer) {
@@ -3802,8 +3853,13 @@
           var slug = toLatinSlug(rawSlug || tk || rawTitle);
           if (!tk || !SLUG_RE.test(tk)) errors.push('Не удалось сформировать валидный translationKey');
 
-          var existing = (sku && existingBySku[sku.toLowerCase()]) || (tk && existingByTk[tk]) || null;
-          var targetTk = existing ? existing.translationKey : tk;
+          var existingAny = (sku && existingBySku[sku.toLowerCase()]) || (tk && existingByTk[tk]) || null;
+          var targetTk = existingAny ? existingAny.translationKey : tk;
+          var existingInTargetLang = state.catalogItems.find(function (it) {
+            if (it.lang !== anchorLang) return false;
+            if (sku && it.sku && it.sku.trim().toLowerCase() === sku.toLowerCase()) return true;
+            return it.translationKey === targetTk;
+          }) || null;
 
           var desc = stripDangerPrefix(pickAlias(obj, ['short_description', 'description', 'desc', 'описание']), false);
           var rawHl = stripDangerPrefix(pickAlias(obj, ['highlights', 'features', 'особенности']), false);
@@ -3833,22 +3889,47 @@
 
           if (errors.length > 0) {
             status = 'ERROR';
-          } else if (importMode === 'create_only' && existing) {
+          } else if (importMode === 'create_only' && existingInTargetLang) {
             status = 'SKIP';
-            warnings.push('Уже существует в каталоге (' + existing.translationKey + ')');
+            warnings.push('Уже существует в ' + anchorLang.toUpperCase() + ' (' + existingInTargetLang.translationKey + ')');
           } else if (importMode === 'price_only') {
-            if (!existing) {
+            if (!existingAny) {
               status = 'SKIP';
               warnings.push('SKU не найден в каталоге (пропущено)');
             } else {
               status = 'PRICE';
-              var oldP = existing.showPrice && existing.price !== null ? (existing.currency + ' ' + existing.price) : 'Запрос';
+              var oldP = existingAny.showPrice && existingAny.price !== null ? (existingAny.currency + ' ' + existingAny.price) : 'Запрос';
               var newP = showPrice && priceVal !== null ? (currency + ' ' + priceVal) : 'Запрос';
-              diffText = oldP + ' → ' + newP + ' | ' + existing.availability + ' → ' + availCheck.value;
+              diffText = oldP + ' → ' + newP + ' | ' + existingAny.availability + ' → ' + availCheck.value;
             }
-          } else if (importMode === 'full_upsert' && existing) {
+          } else if (importMode === 'full_upsert' && existingInTargetLang) {
             status = 'UPDATE';
+          } else if (existingAny && !existingInTargetLang) {
+            warnings.push('Добавит перевод ' + anchorLang.toUpperCase() + ' к существующему ключу ' + existingAny.translationKey);
           }
+
+          var existing = existingInTargetLang || existingAny;
+
+          var baseEntry = {
+            lang: anchorLang,
+            title: rawTitle || (existing ? existing.title : sku),
+            slug: existing ? existing.slug : slug,
+            description: desc,
+            highlights: highlights,
+            tags: tags,
+            body: bodyMd
+          };
+          var batchEntries = [baseEntry].concat(extraLangs.map(function (elc) {
+            return {
+              lang: elc,
+              title: baseEntry.title,
+              slug: baseEntry.slug,
+              description: baseEntry.description,
+              highlights: baseEntry.highlights.slice(),
+              tags: baseEntry.tags.slice(),
+              body: baseEntry.body
+            };
+          }));
 
           analyzed.push({
             rowNum: rowNum,
@@ -3864,7 +3945,7 @@
             errors: errors,
             payload: {
               anchorLang: anchorLang,
-              followerLangs: [],
+              followerLangs: extraLangs.slice(),
               overwrite: importMode === 'full_upsert',
               constants: {
                 translationKey: targetTk,
@@ -3886,15 +3967,7 @@
                 documents: documents,
                 linkedArticles: []
               },
-              entries: [{
-                lang: anchorLang,
-                title: rawTitle || (existing ? existing.title : sku),
-                slug: existing ? existing.slug : slug,
-                description: desc,
-                highlights: highlights,
-                tags: tags,
-                body: bodyMd
-              }]
+              entries: batchEntries
             },
             pricePatch: {
               translationKey: targetTk,
@@ -3906,6 +3979,26 @@
             }
           });
         });
+
+        var langWarnEl = document.getElementById('batchLangWarningBanner');
+        var hasCyrillic = analyzed.some(function (r) { return /[а-яёіїєґ]/i.test(r.title || ''); });
+        var hasUkLetters = analyzed.some(function (r) { return /[іїєґ]/i.test(r.title || ''); });
+        var langNotes = [];
+        if (hasCyrillic && ['uk', 'ru', 'bg'].indexOf(anchorLang) === -1) {
+          langNotes.push('В таблице кириллические названия, а выбран «Якорь: ' + anchorLang.toUpperCase() + '». Карточки создадутся в разделе /' + anchorLang + '/catalog/ и не появятся в /ru/ или /uk/! Переключите «Якорь» на нужный язык или отметьте дополнительные языки выше.');
+        } else if (!hasCyrillic && ['uk', 'ru'].indexOf(anchorLang) !== -1 && analyzed.length > 0) {
+          langNotes.push('Названия на латинице, а выбран «Якорь: ' + anchorLang.toUpperCase() + '». Проверьте, в тот ли языковой раздел вы загружаете прайс.');
+        }
+        if (hasUkLetters && anchorLang === 'ru') {
+          langNotes.push('В названиях найдены украинские буквы (і/ї/є/ґ) при выбранном якоре RU.');
+        }
+        if (langNotes.length > 0) {
+          langWarnEl.style.display = 'block';
+          langWarnEl.textContent = '⚠ ' + langNotes.join(' ');
+        } else {
+          langWarnEl.style.display = 'none';
+          langWarnEl.textContent = '';
+        }
 
         batchState.rows = analyzed;
         renderBatchDryRunTable();
@@ -4124,8 +4217,9 @@
               });
             } else {
               selected.forEach(function (r) {
-                var ent = r.payload.entries[0];
-                fileMap['content/' + ent.lang + '/catalog/' + ent.slug + '/index.md'] = serializeMdClient(r.payload.constants, ent);
+                (r.payload.entries || []).forEach(function (ent) {
+                  fileMap['content/' + ent.lang + '/catalog/' + ent.slug + '/index.md'] = serializeMdClient(r.payload.constants, ent);
+                });
               });
             }
             await commitFilesToGithubTree(fileMap, 'feat(catalog): batch import (' + importMode + ', ' + Object.keys(fileMap).length + ' files)');
@@ -4386,14 +4480,19 @@
         });
       });
 
+      document.getElementById('batchAnchorLangSelect').addEventListener('change', function () {
+        renderBatchExtraLangChips();
+      });
+
       document.getElementById('openBatchModalBtn').addEventListener('click', function () {
         var bSel = document.getElementById('batchAnchorLangSelect');
         var tSel = document.getElementById('trExportLangSelect');
         if (!bSel.options.length) {
+          var defBatchLang = state.anchorLang || 'ru';
           SITE_LANGUAGES.forEach(function (l) {
             var o1 = document.createElement('option');
             o1.value = l.code; o1.textContent = 'Якорь: ' + l.label;
-            if (l.code === 'en') o1.selected = true;
+            if (l.code === defBatchLang) o1.selected = true;
             bSel.appendChild(o1);
 
             var o2 = document.createElement('option');
@@ -4401,6 +4500,7 @@
             if (l.code === 'uk') o2.selected = true;
             tSel.appendChild(o2);
           });
+          renderBatchExtraLangChips();
         }
         openModal('batchModal');
       });

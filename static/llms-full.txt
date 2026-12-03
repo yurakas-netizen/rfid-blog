@@ -1,9 +1,9 @@
 # RFID Ukraine — Semantic Site Manifest (Index & Entity Passports)
 
-> Generated: 2026-12-03T05:36:33.349Z | Origin: https://rfid.org.ua/ | Entities: 207
+> Generated: 2026-12-03T12:48:32.373Z | Origin: https://rfid.org.ua/ | Entities: 222
 > Machine formats: JSONL (`https://rfid.org.ua/site-manifest.jsonl`) | JSON+Audit (`https://rfid.org.ua/site-manifest.json`) | Sitemap XML (`https://rfid.org.ua/sitemap.xml`)
 
-## [UK] Українська (UA) (16 products, 15 articles)
+## [UK] Українська (UA) (17 products, 15 articles)
 
 ### Equipment & Software (UK)
 
@@ -49,6 +49,11 @@
   - Media: `/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Image01.webp` (WEBP, 1000x1000)
   - Docs: [DATASHEET: CAEN Slate3 (R1353I) — Datasheet](https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf) (522 KB, 2p)
   - Linked: [Класифікація RFID-зчитувачів: промислові класи, живлення PoE/PoE+ і протоколи](https://rfid.org.ua/p/klasifikatsiya-rfid-zchituvachiv-promislovi-klasi-zhivlennya-poe-poe-i-protokoli/) · [Вибір RFID-антен: поляризація, підсилення та діаграма спрямованості](https://rfid.org.ua/p/vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti/)
+- **[Chainway C72 — надміцний мобільний комп'ютер UHF RFID (Impinj E710, Android, IP65)](https://rfid.org.ua/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/)** — type: `reader` | SKU: `C72-UHF-E710-EU` | brand: Chainway | key: `chainway-c72-rugged-uhf-rfid-mobile-computer` | langs: uk,en,da,de,ru
+  Промисловий кишеньковий комп'ютер на базі Android з РЧ-ядром RAIN UHF RFID Impinj E710, кругово-поляризованою антеною 4 dBic (дальність зчитування до 30 м), піковою швидкістю зчитування 1300+ міток/с, акумулятором 8000…
+  - Specs: Частотний діапазон (ETSI / FCC): 865–868 / 902–928 MHz · Провідна вихідна РЧ-потужність: +1.0 … +33.0 (крок 1 дБ) dBm · Архітектура РЧ-ядра: Модуль CM710-1 на базі Impinj E710 (готовий до Gen2X) · Пікова швидкість зчитування міток: 1300+ міток/с · Інтегрована антена та дальність: Кругова поляризація 4 dBic · до 30 м (відкрите повітря) · Протоколи повітряного інтерфейсу: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)
+  - Media: `/uploads/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/Image01.webp` (WEBP, 665x618)
+  - Linked: [RFID в логістиці: Застосування, переваги та впровадження](https://rfid.org.ua/p/rfid-v-logistitsi-zastosuvannya-perevagi-ta-vprovadzhennya/) · [RFID в рітейлі: підвищення точності інвентаризації до 99% | Досвід Zara, ROI 25%](https://rfid.org.ua/p/rfid-v-riteyli-pidvishchennya-tochnosti-inventarizatsiyi-do-99-dosvid-zara-roi/) · [Вибір RFID-антен: поляризація, підсилення та діаграма спрямованості](https://rfid.org.ua/p/vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti/)
 - **[Impinj R700 Series — промислові 4-портові RAIN RFID-зчитувачі (PoE/PoE+, IP50)](https://rfid.org.ua/catalog/impinj-r700-series-uhf-reader/)** — type: `reader` | SKU: `IPJ-R700-341 / IPJ-R700-341-B / IPJ-R720-343` | brand: Impinj | key: `impinj-r700-series-uhf-reader` | langs: uk,en,da,de,ru
   Зчитувачі корпоративного рівня (R700v1, R700v2, R720) з підтримкою EPC Gen2v2 та Impinj Gen2X™, вбудованою обробкою на базі Linux, живленням PoE/PoE+ та швидкістю до 1100 міток/с.
   - Specs: Частотні діапазони: ETSI: 865–868, 915–921 · FCC: 902–928 · Японія: 916.7–920.9 MHz · Провідна вихідна потужність: 10 … 33 (крок 0.25 дБ, залежить від регіону) dBm · Чутливість приймача: -93 (типова CISC 90% PSR), ідеальна: -94 dBm · Протоколи повітряного інтерфейсу: EPCglobal UHF Gen2 v2 · ISO/IEC 18000-63 · Impinj Gen2X™ · Антени: 4 × моностатичні RP-TNC (50 Ом) · Пікова швидкість зчитування: до 1100 міток/с
@@ -152,7 +157,7 @@
   Технічний аналіз UHF RFID (ISO/IEC 18000-63) у шинній промисловості: ввулканізовані та протекторні мітки, стандарти довговічності ISO 20909–20912, тестування за ASTM D8331-21, серіалізація SGTIN-96, співіснування з…
   - Cover: `/p/uhf-rfid-dlya-markuvannya-shin-svitoviy-dosvid-standarti-ta-tekhnologiyi/Image01_2.webp` (1440x720)
 
-## [EN] English (EN) (16 products, 26 articles)
+## [EN] English (EN) (22 products, 26 articles)
 
 ### Equipment & Software (EN)
 
@@ -198,6 +203,11 @@
   - Media: `/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Image01.webp` (WEBP, 1000x1000)
   - Docs: [DATASHEET: CAEN Slate3 (R1353I) — Datasheet](https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf) (522 KB, 2p)
   - Linked: [Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards](https://rfid.org.ua/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/) · [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/)
+- **[Chainway C72 Rugged UHF RFID Mobile Computer (Impinj E710, Android, IP65)](https://rfid.org.ua/en/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/)** — type: `reader` | SKU: `C72-UHF-E710-EU` | brand: Chainway | key: `chainway-c72-rugged-uhf-rfid-mobile-computer` | langs: uk,en,da,de,ru
+  Industrial Android handheld computer powered by the Impinj E710 RAIN UHF RFID engine, featuring a 4 dBic circularly polarized antenna (up to 30 m read range), 1,300+ tags/s peak read rate, 8,000 mAh battery, optional…
+  - Specs: Frequency Band (ETSI / FCC): 865–868 / 902–928 MHz · Conducted RF Output Power: +1.0 … +33.0 (1 dB step) dBm · RF Engine Architecture: CM710-1 Module based on Impinj E710 (Gen2X ready) · Peak Tag Read Rate: 1,300+ tags/s · Integrated Antenna & Range: 4 dBic Circularly Polarized · up to 30 m (open air) · Air Interface Protocols: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)
+  - Media: `/uploads/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/Image01.webp` (WEBP, 665x618)
+  - Linked: [RFID in Logistics: Implementation Guide & ROI](https://rfid.org.ua/en/p/rfid-in-logistics-implementation-guide-roi/) · [RFID in Retail: Inventory Accuracy to 99% | Zara, Decathlon Case Studies, 25% ROI](https://rfid.org.ua/en/p/rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi/) · [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/)
 - **[Impinj R700 Series Industrial 4-Port RAIN RFID Readers (PoE/PoE+, IP50)](https://rfid.org.ua/en/catalog/impinj-r700-series-uhf-reader/)** — type: `reader` | SKU: `IPJ-R700-341 / IPJ-R700-341-B / IPJ-R720-343` | brand: Impinj | key: `impinj-r700-series-uhf-reader` | langs: uk,en,da,de,ru
   Enterprise-grade readers (R700v1, R700v2, R720) featuring EPC Gen2v2 and Impinj Gen2X™ support, Linux-based edge processing, PoE/PoE+ power, and up to 1100 tags/s read rate.
   - Specs: Frequency Bands: ETSI: 865–868, 915–921 · FCC: 902–928 · Japan: 916.7–920.9 MHz · Conducted TX Output Power: 10 … 33 (0.25 dB step, region dependent) dBm · Receiver Sensitivity: -93 (Typical CISC 90% PSR), Ideal: -94 dBm · Air Interface Protocols: EPCglobal UHF Gen2 v2 · ISO/IEC 18000-63 · Impinj Gen2X™ · Antenna Ports: 4 × Monostatic RP-TNC (50 Ω) · Peak Read Rate: up to 1,100 tags/s
@@ -222,6 +232,21 @@
   - Media: `/uploads/catalog/rfid-gate-xr400-uhf-reader/xr400-studio.jpg` (JPG, 1200x896)
   - Docs: [DATASHEET: XR400 UHF Reader — Technical Datasheet (ETSI / FCC)](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-UHF-Reader-Datasheet-v2.4.pdf) (2 KB, 1p) · [MANUAL: XR400 PoE+ & Opto-GPIO Wiring Integration Guide](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-Integration-Wiring-Guide-v1.2.pdf) (1 KB, 1p)
   - Linked: [Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards](https://rfid.org.ua/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/) · [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/)
+- **[Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/en/catalog/xerafy-x0330-gl021-m4qt/)** — type: `tag` | SKU: `X0330-GL021-M4QT` | brand: Xerafy | key: `xerafy-x0330-gl021-m4qt` | langs: en,ru
+  Компактная полимерная метка для инвентаризации серверного оборудования в ЦОД и складских активов на металле и пластике.
+  - Specs: Frequency Band: 860–960 MHz · IC / Chip: Impinj Monza 4QT · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 2.5 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
+- **[Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1114-eu101-h3/)** — type: `tag` | SKU: `X1114-EU101-H3` | brand: Xerafy | key: `xerafy-x1114-eu101-h3` | langs: en,ru
+  Индустриальная метка в алюминиевом корпусе с сертификацией ATEX для нефтегазовой отрасли и экстремальных условий.
+  - Specs: Frequency Band: 865–868 MHz · IC / Chip: Alien Higgs-3 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 5.0 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP69K
+- **[Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1115-eu101-h3/)** — type: `tag` | SKU: `X1115-EU101-H3` | brand: Xerafy | key: `xerafy-x1115-eu101-h3` | langs: en,ru
+  Сверхпрочная метка из нержавеющей стали 316L для встраивания в бурильные трубы и скважинное оборудование.
+  - Specs: Frequency Band: 865–868 MHz · IC / Chip: Alien Higgs-3 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 1.5 m · Mount Surface: Embed-in-Metal · IP Rating: IP69K
+- **[Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/en/catalog/xerafy-x2525-hf011-fm1108/)** — type: `tag` | SKU: `X2525-HF011-FM1108` | brand: Xerafy | key: `xerafy-x2525-hf011-fm1108` | langs: en,ru
+  Компактная печатная HF-этикетка для маркировки металлических и пластиковых активов с поддержкой считывания смартфоном.
+  - Specs: Frequency Band: 13.56 MHz · IC / Chip: Fudan FM1108 · Air Protocol: ISO 14443A · Peak Read Range: 0.05 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
+- **[Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/en/catalog/xerafy-x51a0-eu100-u9/)** — type: `tag` | SKU: `X51A0-EU100-U9` | brand: Xerafy | key: `xerafy-x51a0-eu100-u9` | langs: en,ru
+  Дальнобойная гибкая RFID-этикетка для термотрансферной печати и кодирования на металлических и изогнутых поверхностях.
+  - Specs: Frequency Band: 865–868 MHz · IC / Chip: NXP UCODE 9 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 8.0 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
 - **[Zebra FX7500 Fixed UHF RFID Reader (2/4-Port, IP53)](https://rfid.org.ua/en/catalog/zebra-fx7500-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `FX7500-42325A50-WR` | brand: Zebra Technologies | key: `zebra-fx7500-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
   Compact 2-port and 4-port RAIN UHF RFID fixed reader with -82 dBm monostatic sensitivity, PoE/PoE+ power, Plenum rating, and embedded Linux architecture.
   - Specs: Frequency Band (ETSI / FCC): 865–868 / 902–928 MHz · Conducted TX Power (PoE+ / DC): +10.0 … +31.5 dBm · Conducted TX Power (802.3af PoE): +10.0 … +30.0 dBm · Max Receive Sensitivity: -82 (monostatic) dBm · Peak Tag Read Rate: 1,200+ (FM0 mode) tags/s · Air Interface Protocols: ISO/IEC 18000-63 (EPC Class 1 Gen 2 V2)
@@ -334,7 +359,7 @@
   Technical analysis of high-temperature UHF RFID for UK CAA / EASA Part-145 aero-engine MRO: SOI CMOS with FRAM memory, sintered Al₂O₃ ceramic packaging, Q = 7–8, Miller M=4, SAE AS5678, ATA Spec 2000 Chapter 9-5, CS-25…
   - Cover: `/en/p/uhf-rfid-in-aviation-mro-99-9-read-reliability-on-turbine-blades-at-250-c/industry_4.0_identification-5_1.jpg` (1811x922)
 
-## [DA] Dansk (DA) (15 products, 6 articles)
+## [DA] Dansk (DA) (16 products, 6 articles)
 
 ### Equipment & Software (DA)
 
@@ -380,6 +405,11 @@
   - Media: `/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Image01.webp` (WEBP, 1000x1000)
   - Docs: [DATASHEET: CAEN Slate3 (R1353I) — Datasheet](https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf) (522 KB, 2p)
   - Linked: [Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards](https://rfid.org.ua/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/) · [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/)
+- **[Chainway C72 robust UHF RFID mobilcomputer (Impinj E710, Android, IP65)](https://rfid.org.ua/da/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/)** — type: `reader` | SKU: `C72-UHF-E710-EU` | brand: Chainway | key: `chainway-c72-rugged-uhf-rfid-mobile-computer` | langs: uk,en,da,de,ru
+  Industriel Android-håndholdt computer drevet af Impinj E710 RAIN UHF RFID-motor, med 4 dBic cirkulært polariseret antenne (op til 30 m læserækkevidde), 1.300+ tags/s maksimal læsehastighed, 8.000 mAh batteri, valgfri…
+  - Specs: Frekvensbånd (ETSI / FCC): 865–868 / 902–928 MHz · Ledet RF-udgangseffekt: +1.0 … +33.0 (1 dB-trin) dBm · RF-kernearkitektur: CM710-1-modul baseret på Impinj E710 (Gen2X-klar) · Maksimal læsehastighed for tags: 1.300+ tags/s · Integreret antenne og rækkevidde: Cirkulær polarisation 4 dBic · op til 30 m (åbent område) · Luftgrænsefladeprotokoller: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)
+  - Media: `/uploads/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/Image01.webp` (WEBP, 665x618)
+  - Linked: [RFID in Logistics: Implementation Guide & ROI](https://rfid.org.ua/en/p/rfid-in-logistics-implementation-guide-roi/) · [RFID in Retail: Inventory Accuracy to 99% | Zara, Decathlon Case Studies, 25% ROI](https://rfid.org.ua/en/p/rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi/) · [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/)
 - **[Impinj R700 Series industrielle 4-portede RAIN RFID-læsere (PoE/PoE+, IP50)](https://rfid.org.ua/da/catalog/impinj-r700-series-uhf-reader/)** — type: `reader` | SKU: `IPJ-R700-341 / IPJ-R700-341-B / IPJ-R720-343` | brand: Impinj | key: `impinj-r700-series-uhf-reader` | langs: uk,en,da,de,ru
   Læsere til virksomhedsbrug (R700v1, R700v2, R720) med support til EPC Gen2v2 og Impinj Gen2X™, Linux-baseret edge-behandling, PoE/PoE+-strøm og op til 1100 tags/s læsehastighed.
   - Specs: Frekvensbånd: ETSI: 865–868, 915–921 · FCC: 902–928 · Japan: 916.7–920.9 MHz · Ledet TX-udgangseffekt: 10 … 33 (0.25 dB trin, regionsafhængig) dBm · Modtagerfølsomhed: -93 (Typisk CISC 90% PSR), Ideal: -94 dBm · Luftgrænsefladeprotokoller: EPCglobal UHF Gen2 v2 · ISO/IEC 18000-63 · Impinj Gen2X™ · Antenneporte: 4 × Monostatiske RP-TNC (50 Ω) · Maksimal læsehastighed: op til 1.100 tags/s
@@ -433,7 +463,7 @@
 
 - **[Ambient IoT i dansk grøn logistik 2026–2027: BLE vs. 3GPP, TCO og CSRD](https://rfid.org.ua/da/p/ambient-iot-i-dansk-gron-logistik-2026-2027-ble-vs-3gpp-tco-og-csrd/)** — kind: `comparison` | 8 min | key: `ambient-iot-cold-chain-logistics-tco` | tags: Ambient IoT, BLE vs 3GPP, UHF RFID, CSRD Scope 3, Cold Chain TCO
   Teknisk TCO-analyse af batteribaserede BLE-loggere, semi-passive UHF RFID-sensorer og batteriløse Ambient IoT-stikkere til 10.000 årlige danske koldekædeforsendelser. Belyser EU-batteriforordning 2023/1542, WEEE…
-  - Cover: `/da/p/ambient-iot-i-dansk-gron-logistik-2026-2027-ble-vs-3gpp-tco-og-csrd/image01_2.webp` (1440x720)
+  - Cover: `/da/p/ambient-iot-i-dansk-gron-logistik-2026-2027-ble-vs-3gpp-tco-og-csrd/ambient-iot-i-dansk-gron-logistik-2026-2027-ble-vs-3gpp-tco-og-csrd-cover.webp` (1440x720)
 - **[Blind pallet – hvordan tætstablede varer blokerer RFID-signalet](https://rfid.org.ua/da/p/blind-pallet-hvordan-taetstablede-varer-blokerer-rfid-signalet/)** — kind: `article` | 8 min | key: `blind-pallet-uhf-rfid-tunnel-read-rate` | tags: Blind Pallet, ETSI EN 302 208, Session S2 S3, AutoTune UCODE 9, UHF RFID Tunnel
   Teknisk analyse af blinde paller i danske distributionscentre: dielektrisk tab, stående bølger og kapacitiv detuning i 865–868 MHz-båndet. Belyser ETSI EN 302 208 (2 W ERP), ISO/IEC 18000-63 Session S2/S3…
   - Cover: `/da/p/blind-pallet-hvordan-taetstablede-varer-blokerer-rfid-signalet/industry_4.0_identification-4_3.jpg` (1811x922)
@@ -450,7 +480,7 @@
   Teknisk analyse af IP69K-kapslede UHF RFID-transpondere til plastreturkasser i dansk fødevareindustri: radiofysik ved 865–868 MHz, AutoTune-chips, Q = 8 ved 200 kasser, 2 % NaOH ved 80–85 °C, GS1 GRAI/EPCIS 2.0 og…
   - Cover: `/da/p/rfid-til-returkasser-99-9-aflaesning-ved-vad-rengoring/image01_1.webp` (1440x720)
 
-## [DE] Deutsch (DE) (15 products, 14 articles)
+## [DE] Deutsch (DE) (16 products, 14 articles)
 
 ### Equipment & Software (DE)
 
@@ -496,6 +526,11 @@
   - Media: `/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Image01.webp` (WEBP, 1000x1000)
   - Docs: [DATASHEET: CAEN Slate3 (R1353I) — Datasheet](https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf) (522 KB, 2p)
   - Linked: [Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards](https://rfid.org.ua/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/) · [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/)
+- **[Chainway C72 robuster UHF-RFID-Mobilcomputer (Impinj E710, Android, IP65)](https://rfid.org.ua/de/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/)** — type: `reader` | SKU: `C72-UHF-E710-EU` | brand: Chainway | key: `chainway-c72-rugged-uhf-rfid-mobile-computer` | langs: uk,en,da,de,ru
+  Industrieller Android-Handheld-Computer mit Impinj E710 RAIN UHF-RFID-Kern, 4 dBic zirkular polarisierter Antenne (bis zu 30 m Lesereichweite), 1.300+ Tags/s Spitzenleserate, 8.000-mAh-Akku, optionalem…
+  - Specs: Frequenzband (ETSI / FCC): 865–868 / 902–928 MHz · Leitungsgebundene HF-Ausgangsleistung: +1.0 … +33.0 (1-dB-Schritt) dBm · HF-Kernarchitektur: CM710-1-Modul basierend auf Impinj E710 (Gen2X-fähig) · Spitzen-Leserate für Tags: 1.300+ Tags/s · Integrierte Antenne & Reichweite: Zirkulare Polarisation 4 dBic · bis zu 30 m (Freiraum) · Luftschnittstellen-Protokolle: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)
+  - Media: `/uploads/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/Image01.webp` (WEBP, 665x618)
+  - Linked: [RFID in Logistics: Implementation Guide & ROI](https://rfid.org.ua/en/p/rfid-in-logistics-implementation-guide-roi/) · [RFID in Retail: Inventory Accuracy to 99% | Zara, Decathlon Case Studies, 25% ROI](https://rfid.org.ua/en/p/rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi/) · [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/)
 - **[Impinj R700 Series industrielle 4-Port RAIN RFID-Lesegeräte (PoE/PoE+, IP50)](https://rfid.org.ua/de/catalog/impinj-r700-series-uhf-reader/)** — type: `reader` | SKU: `IPJ-R700-341 / IPJ-R700-341-B / IPJ-R720-343` | brand: Impinj | key: `impinj-r700-series-uhf-reader` | langs: uk,en,da,de,ru
   Lesegeräte für den Unternehmenseinsatz (R700v1, R700v2, R720) mit Unterstützung für EPC Gen2v2 und Impinj Gen2X™, Linux-basierter Edge-Verarbeitung, PoE/PoE+-Stromversorgung und bis zu 1100 Tags/s Leserate.
   - Specs: Frequenzbänder: ETSI: 865–868, 915–921 · FCC: 902–928 · Japan: 916.7–920.9 MHz · Leitungsgebundene TX-Ausgangsleistung: 10 … 33 (0.25 dB Schritt, regionsabhängig) dBm · Empfängerempfindlichkeit: -93 (Typisch CISC 90% PSR), Ideal: -94 dBm · Luftschnittstellen-Protokolle: EPCglobal UHF Gen2 v2 · ISO/IEC 18000-63 · Impinj Gen2X™ · Antennenports: 4 × Monostatische RP-TNC (50 Ω) · Spitzen-Leserate: bis zu 1.100 Tags/s
@@ -616,7 +651,7 @@
   Analyse technique de la RFID UHF passive (ISO/IEC 18000-63) pour la traçabilité des tuyauteries de coque en construction navale militaire : étiquettes 316L encapsulées, compatibilité RAM, DNV-CG-0339, Lloyd's Register…
   - Cover: `/fr/p/tracabilite-rfid-passive-durcie-des-tuyauteries-et-elements-de-coque-en/next-gen_industrial_rfid_applications-2_4.jpg` (1730x933)
 
-## [RU] Русский (RU) (15 products, 15 articles)
+## [RU] Русский (RU) (21 products, 15 articles)
 
 ### Equipment & Software (RU)
 
@@ -662,6 +697,11 @@
   - Media: `/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Image01.webp` (WEBP, 1000x1000)
   - Docs: [DATASHEET: CAEN Slate3 (R1353I) — Datasheet](https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf) (522 KB, 2p)
   - Linked: [Классификация RFID-считывателей: промышленные классы, питание PoE/PoE+ и протоколы](https://rfid.org.ua/ru/p/klassifikatsiya-rfid-schityvateley-promyshlennye-klassy-pitanie-poe-poe-i/) · [Выбор RFID-антенн: поляризация, усиление и диаграмма направленности](https://rfid.org.ua/ru/p/vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti/)
+- **[Chainway C72 — сверхпрочный мобильный компьютер UHF RFID (Impinj E710, Android, IP65)](https://rfid.org.ua/ru/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/)** — type: `reader` | SKU: `C72-UHF-E710-EU` | brand: Chainway | key: `chainway-c72-rugged-uhf-rfid-mobile-computer` | langs: uk,en,da,de,ru
+  Промышленный портативный компьютер на базе Android с РЧ-ядром RAIN UHF RFID Impinj E710, циркулярно-поляризованной антенной 4 dBic (дальность считывания до 30 м), пиковой скоростью считывания 1300+ меток/с…
+  - Specs: Частотный диапазон (ETSI / FCC): 865–868 / 902–928 MHz · Проводимая выходная РЧ-мощность: +1.0 … +33.0 (шаг 1 дБ) dBm · Архитектура РЧ-ядра: Модуль CM710-1 на базе Impinj E710 (готов к Gen2X) · Пиковая скорость считывания меток: 1300+ меток/с · Интегрированная антенна и дальность: Круговая поляризация 4 dBic · до 30 м (открытое пространство) · Протоколы воздушного интерфейса: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)
+  - Media: `/uploads/catalog/chainway-c72-rugged-uhf-rfid-mobile-computer/Image01.webp` (WEBP, 665x618)
+  - Linked: [RFID в логистике: Применение, преимущества и внедрение](https://rfid.org.ua/ru/p/rfid-v-logistike-primenenie-preimushchestva-i-vnedrenie/) · [RFID в ритейле: повышение точности инвентаризации до 99% | Опыт Zara, Decathlon, ROI 25%](https://rfid.org.ua/ru/p/rfid-v-riteyle-povyshenie-tochnosti-inventarizatsii-do-99-opyt-zara-decathlon/) · [Выбор RFID-антенн: поляризация, усиление и диаграмма направленности](https://rfid.org.ua/ru/p/vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti/)
 - **[Impinj R700 Series — промышленные 4-портовые RAIN RFID-считыватели (PoE/PoE+, IP50)](https://rfid.org.ua/ru/catalog/impinj-r700-series-uhf-reader/)** — type: `reader` | SKU: `IPJ-R700-341 / IPJ-R700-341-B / IPJ-R720-343` | brand: Impinj | key: `impinj-r700-series-uhf-reader` | langs: uk,en,da,de,ru
   Считыватели корпоративного уровня (R700v1, R700v2, R720) с поддержкой EPC Gen2v2 и Impinj Gen2X™, встроенной обработкой на базе Linux, питанием PoE/PoE+ и скоростью до 1100 меток/с.
   - Specs: Частотные диапазоны: ETSI: 865–868, 915–921 · FCC: 902–928 · Япония: 916.7–920.9 MHz · Проводимая выходная мощность: 10 … 33 (шаг 0.25 дБ, зависит от региона) dBm · Чувствительность приёмника: -93 (типичная CISC 90% PSR), идеальная: -94 dBm · Протоколы воздушного интерфейса: EPCglobal UHF Gen2 v2 · ISO/IEC 18000-63 · Impinj Gen2X™ · Антенны: 4 × моностатические RP-TNC (50 Ом) · Пиковая скорость считывания: до 1100 меток/с
@@ -680,6 +720,21 @@
   - Media: `/uploads/catalog/newland-urf520-solea-uhf-reader/Image01.webp` (WEBP, 966x1024)
   - Docs: [DATASHEET: Newland URF520 Solea — Datasheet](https://rfid.org.ua/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf) (1.9 MB)
   - Linked: [Выбор RFID-антенн: поляризация, усиление и диаграмма направленности](https://rfid.org.ua/ru/p/vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti/)
+- **[Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/ru/catalog/xerafy-x0330-gl021-m4qt/)** — type: `tag` | SKU: `X0330-GL021-M4QT` | brand: Xerafy | key: `xerafy-x0330-gl021-m4qt` | langs: en,ru
+  Компактная полимерная метка для инвентаризации серверного оборудования в ЦОД и складских активов на металле и пластике.
+  - Specs: Frequency Band: 860–960 MHz · IC / Chip: Impinj Monza 4QT · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 2.5 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
+- **[Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1114-eu101-h3/)** — type: `tag` | SKU: `X1114-EU101-H3` | brand: Xerafy | key: `xerafy-x1114-eu101-h3` | langs: en,ru
+  Индустриальная метка в алюминиевом корпусе с сертификацией ATEX для нефтегазовой отрасли и экстремальных условий.
+  - Specs: Frequency Band: 865–868 MHz · IC / Chip: Alien Higgs-3 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 5.0 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP69K
+- **[Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1115-eu101-h3/)** — type: `tag` | SKU: `X1115-EU101-H3` | brand: Xerafy | key: `xerafy-x1115-eu101-h3` | langs: en,ru
+  Сверхпрочная метка из нержавеющей стали 316L для встраивания в бурильные трубы и скважинное оборудование.
+  - Specs: Frequency Band: 865–868 MHz · IC / Chip: Alien Higgs-3 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 1.5 m · Mount Surface: Embed-in-Metal · IP Rating: IP69K
+- **[Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/ru/catalog/xerafy-x2525-hf011-fm1108/)** — type: `tag` | SKU: `X2525-HF011-FM1108` | brand: Xerafy | key: `xerafy-x2525-hf011-fm1108` | langs: en,ru
+  Компактная печатная HF-этикетка для маркировки металлических и пластиковых активов с поддержкой считывания смартфоном.
+  - Specs: Frequency Band: 13.56 MHz · IC / Chip: Fudan FM1108 · Air Protocol: ISO 14443A · Peak Read Range: 0.05 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
+- **[Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/ru/catalog/xerafy-x51a0-eu100-u9/)** — type: `tag` | SKU: `X51A0-EU100-U9` | brand: Xerafy | key: `xerafy-x51a0-eu100-u9` | langs: en,ru
+  Дальнобойная гибкая RFID-этикетка для термотрансферной печати и кодирования на металлических и изогнутых поверхностях.
+  - Specs: Frequency Band: 865–868 MHz · IC / Chip: NXP UCODE 9 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 8.0 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
 - **[Zebra FX7500 — стационарный UHF RFID-считыватель (2/4 порта, IP53)](https://rfid.org.ua/ru/catalog/zebra-fx7500-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `FX7500-42325A50-WR` | brand: Zebra Technologies | key: `zebra-fx7500-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
   Компактный 2- или 4-портовый стационарный RAIN UHF RFID-считыватель с чувствительностью приемника -82 дБм (моностатическая), питанием PoE/PoE+, рейтингом для воздухопроводов (Plenum) и архитектурой на базе встроенного…
   - Specs: Частотный диапазон (ETSI / FCC): 865–868 / 902–928 MHz · Проводимая мощность передатчика (PoE+ / DC): +10.0 … +31.5 dBm · Проводимая мощность передатчика (802.3af PoE): +10.0 … +30.0 dBm · Макс. чувствительность приемника: -82 (моностатическая) dBm · Пиковая скорость считывания меток: 1200+ (режим FM0) меток/с · Протоколы воздушного интерфейса: ISO/IEC 18000-63 (EPC Class 1 Gen 2 V2)
