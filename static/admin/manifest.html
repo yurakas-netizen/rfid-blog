@@ -163,6 +163,46 @@
       font-family: var(--mono); font-size: 12px; line-height: 1.5; overflow: auto;
     }
 
+    .visual-preview {
+      border: 1px solid var(--border); border-radius: 9px; background: var(--bg);
+      padding: 14px 16px; min-height: 360px; max-height: 680px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .vp-meta-bar {
+      padding: 9px 12px; border-radius: 8px; background: var(--accent-soft);
+      border: 1px solid #7dd3fc; color: var(--accent-hover);
+      font-size: 12px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    .vp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+    .vp-card {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 8px;
+      padding: 11px 13px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .vp-card-title { font-size: 13.5px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .vp-card-title:hover { color: var(--accent-hover); text-decoration: underline; }
+    .vp-card-summary { font-size: 12px; color: var(--text-muted); line-height: 1.45; margin: 0; }
+    .vp-md h1, .vp-md h2, .vp-md h3 { margin: 12px 0 6px; color: var(--text); }
+    .vp-md h1 { font-size: 17px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    .vp-md h2 { font-size: 14.5px; color: var(--accent-hover); }
+    .vp-md h3 { font-size: 13px; }
+    .vp-md blockquote {
+      margin: 6px 0; padding: 7px 11px; border-left: 3px solid var(--accent);
+      background: var(--surface); border-radius: 0 6px 6px 0; color: var(--text-muted); font-size: 12.5px;
+    }
+    .vp-md ul { margin: 4px 0 8px 18px; padding: 0; }
+    .vp-md li { margin: 4px 0; font-size: 12.5px; }
+    .vp-md a { color: var(--accent-hover); text-decoration: none; font-weight: 600; }
+    .vp-md a:hover { text-decoration: underline; }
+    .vp-md code { font-family: var(--mono); font-size: 11.5px; background: var(--surface-muted); padding: 1px 5px; border-radius: 4px; }
+    .mode-switch {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; background: var(--surface);
+    }
+    .mode-switch button {
+      height: 31px; padding: 0 10px; border: 0; background: transparent; color: var(--text-muted);
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .mode-switch button.is-active { background: var(--accent); color: #ffffff; }
+
     .toast {
       position: fixed; right: 18px; bottom: 18px; z-index: 200;
       padding: 9px 14px; border-radius: 8px; background: #0f172a; color: #f8fafc;
@@ -280,6 +320,11 @@
             <option value="">Все языки</option>
           </select>
           <button type="button" id="loadPreviewBtn" class="btn btn-accent-soft">Загрузить предпросмотр</button>
+          <div class="mode-switch" role="group" aria-label="Режим отображения">
+            <button type="button" id="viewVisualBtn" class="is-active">Визуальный вид</button>
+            <button type="button" id="viewRawBtn">Исходный код</button>
+          </div>
+          <a href="/integrators/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Публичная страница ↗</a>
         </div>
         <div class="filters-row">
           <span id="exportSizeMeta" class="mode-meta"></span>
@@ -287,7 +332,8 @@
           <button type="button" id="downloadExportBtn" class="btn btn-primary">Скачать файл</button>
         </div>
       </div>
-      <textarea id="exportPreviewArea" class="code-preview" readonly spellcheck="false"></textarea>
+      <div id="exportVisualArea" class="visual-preview"></div>
+      <textarea id="exportPreviewArea" class="code-preview" style="display:none;" readonly spellcheck="false"></textarea>
     </section>
   </main>
 
@@ -704,7 +750,243 @@
         });
       }
 
-      async function loadExportPreview() {
+      var exportViewMode = 'visual';
+
+      function escapeHtmlStr(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderMarkdownInline(line) {
+        var html = escapeHtmlStr(line);
+        html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g, function (_m, text, url) {
+          return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + text + '</a>';
+        });
+        html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+        return html;
+      }
+
+      function renderVisualPreview(fmt, txt) {
+        var wrap = document.getElementById('exportVisualArea');
+        wrap.innerHTML = '';
+
+        if (!txt) {
+          wrap.innerHTML = '<div class="vp-meta-bar">Нажмите «Загрузить предпросмотр», чтобы сформировать отображение.</div>';
+          return;
+        }
+
+        if (fmt === 'jsonl') {
+          var lines = txt.split(/\r?\n/).filter(Boolean);
+          var metaObj = null;
+          var items = [];
+          lines.forEach(function (ln) {
+            try {
+              var obj = JSON.parse(ln);
+              if (obj._meta) metaObj = obj;
+              else items.push(obj);
+            } catch (_e) { /* skip */ }
+          });
+
+          if (metaObj) {
+            var mbar = document.createElement('div');
+            mbar.className = 'vp-meta-bar';
+            mbar.textContent = 'JSONL граф: ' + items.length + ' записей · Фильтр: lang=' + (metaObj.filters && metaObj.filters.lang || 'all') +
+              ' · Обновлено: ' + new Date(metaObj.generatedAt).toLocaleString();
+            wrap.appendChild(mbar);
+          }
+
+          var grid = document.createElement('div');
+          grid.className = 'vp-grid';
+          items.slice(0, 80).forEach(function (it) {
+            var card = document.createElement('div');
+            card.className = 'vp-card';
+
+            var strip = document.createElement('div');
+            strip.className = 'meta-strip';
+            strip.appendChild(badge((it.lang || '').toUpperCase(), 'badge-info'));
+            strip.appendChild(badge(it.type || it.kind || 'entity', 'badge-muted'));
+            if (it.sku) strip.appendChild(badge('SKU: ' + it.sku, 'badge-muted'));
+            if (it.price) strip.appendChild(badge(it.price, 'badge-ok'));
+            if (it.hasFaqSchema) strip.appendChild(badge('FAQ ✓', 'badge-ok'));
+
+            var title = document.createElement('a');
+            title.className = 'vp-card-title';
+            title.href = it.url || '#';
+            title.target = '_blank';
+            title.rel = 'noopener noreferrer';
+            title.textContent = it.title || it.id;
+
+            var sum = document.createElement('p');
+            sum.className = 'vp-card-summary';
+            sum.textContent = it.summary || '';
+
+            card.appendChild(strip);
+            card.appendChild(title);
+            if (it.summary) card.appendChild(sum);
+
+            if (Array.isArray(it.specs) && it.specs.length) {
+              var sp = document.createElement('div');
+              sp.className = 'vp-card-summary';
+              sp.style.fontSize = '11.5px';
+              sp.textContent = 'ТТХ: ' + it.specs.slice(0, 3).join(' · ');
+              card.appendChild(sp);
+            }
+
+            if (Array.isArray(it.docs) && it.docs.length) {
+              var docsRow = document.createElement('div');
+              docsRow.className = 'meta-strip';
+              it.docs.forEach(function (d) {
+                var da = document.createElement('a');
+                da.href = d.file || '#';
+                da.target = '_blank';
+                da.rel = 'noopener noreferrer';
+                da.className = 'badge ' + (d.ok ? 'badge-ok' : 'badge-err');
+                da.style.textDecoration = 'none';
+                da.textContent = (d.docType || 'doc').toUpperCase() + ': ' + d.title + (d.size ? ' (' + d.size + ')' : '');
+                docsRow.appendChild(da);
+              });
+              card.appendChild(docsRow);
+            }
+
+            grid.appendChild(card);
+          });
+          wrap.appendChild(grid);
+          if (items.length > 80) {
+            var more = document.createElement('div');
+            more.className = 'mode-meta';
+            more.textContent = 'Показаны первые 80 из ' + items.length + ' записей (выберите язык в фильтре или переключитесь на «Исходный код»).';
+            wrap.appendChild(more);
+          }
+          return;
+        }
+
+        if (fmt === 'llms' || fmt === 'md') {
+          var mdBox = document.createElement('div');
+          mdBox.className = 'vp-md';
+          var out = [];
+          var inUl = false;
+          var mdLines = txt.split(/\r?\n/);
+          var limit = Math.min(mdLines.length, 450);
+          for (var i = 0; i < limit; i++) {
+            var ln = mdLines[i];
+            var trim = ln.trim();
+            if (!trim) {
+              if (inUl) { out.push('</ul>'); inUl = false; }
+              continue;
+            }
+            if (trim.startsWith('### ')) {
+              if (inUl) { out.push('</ul>'); inUl = false; }
+              out.push('<h3>' + renderMarkdownInline(trim.slice(4)) + '</h3>');
+            } else if (trim.startsWith('## ')) {
+              if (inUl) { out.push('</ul>'); inUl = false; }
+              out.push('<h2>' + renderMarkdownInline(trim.slice(3)) + '</h2>');
+            } else if (trim.startsWith('# ')) {
+              if (inUl) { out.push('</ul>'); inUl = false; }
+              out.push('<h1>' + renderMarkdownInline(trim.slice(2)) + '</h1>');
+            } else if (trim.startsWith('> ')) {
+              if (inUl) { out.push('</ul>'); inUl = false; }
+              out.push('<blockquote>' + renderMarkdownInline(trim.slice(2)) + '</blockquote>');
+            } else if (trim.startsWith('- ')) {
+              if (!inUl) { out.push('<ul>'); inUl = true; }
+              out.push('<li>' + renderMarkdownInline(trim.slice(2)) + '</li>');
+            } else {
+              if (inUl) { out.push('</ul>'); inUl = false; }
+              out.push('<p style="margin:4px 0; font-size:12.5px; color:var(--text-muted);">' + renderMarkdownInline(trim) + '</p>');
+            }
+          }
+          if (inUl) out.push('</ul>');
+          if (mdLines.length > limit) {
+            out.push('<p class="mode-meta">Показаны первые ' + limit + ' строк из ' + mdLines.length + ' (для полного текста выберите фильтр языка или «Исходный код»).</p>');
+          }
+          mdBox.innerHTML = out.join('');
+          wrap.appendChild(mdBox);
+          return;
+        }
+
+        if (fmt === 'json') {
+          try {
+            var parsed = JSON.parse(txt);
+            var bar = document.createElement('div');
+            bar.className = 'vp-meta-bar';
+            bar.textContent = 'JSON Schema v' + (parsed.version || '1.0') + ' · Сущностей: ' + (parsed.stats ? parsed.stats.totalEntities : 0) +
+              ' · Битых PDF: ' + (parsed.stats ? parsed.stats.brokenDocsCount : 0);
+            wrap.appendChild(bar);
+
+            var epCard = document.createElement('div');
+            epCard.className = 'vp-card';
+            epCard.innerHTML = '<strong>Эндпоинты и сводка статистики</strong>';
+            var pre = document.createElement('pre');
+            pre.className = 'code-preview';
+            pre.style.minHeight = '220px';
+            pre.textContent = JSON.stringify({ endpoints: parsed.endpoints, stats: parsed.stats }, null, 2);
+            epCard.appendChild(pre);
+            wrap.appendChild(epCard);
+          } catch (_e) {
+            wrap.textContent = txt.slice(0, 4000);
+          }
+          return;
+        }
+
+        if (fmt === 'sitemap') {
+          try {
+            var doc = new DOMParser().parseFromString(txt, 'application/xml');
+            var urls = Array.from(doc.querySelectorAll('url'));
+            var sbar = document.createElement('div');
+            sbar.className = 'vp-meta-bar';
+            sbar.textContent = 'XML Sitemap: ' + urls.length + ' URL-адресов с hreflang-связями и image-тегами';
+            wrap.appendChild(sbar);
+
+            var sgrid = document.createElement('div');
+            sgrid.className = 'vp-grid';
+            urls.slice(0, 80).forEach(function (u) {
+              var loc = (u.querySelector('loc') || {}).textContent || '';
+              var lastmod = (u.querySelector('lastmod') || {}).textContent || '';
+              var prio = (u.querySelector('priority') || {}).textContent || '';
+              var alts = u.getElementsByTagName('xhtml:link').length;
+              var imgs = u.getElementsByTagName('image:image').length;
+
+              var card = document.createElement('div');
+              card.className = 'vp-card';
+              var strip = document.createElement('div');
+              strip.className = 'meta-strip';
+              if (prio) strip.appendChild(badge('priority ' + prio, 'badge-info'));
+              if (lastmod) strip.appendChild(badge(lastmod, 'badge-muted'));
+              if (alts) strip.appendChild(badge('hreflang: ' + alts, 'badge-ok'));
+              if (imgs) strip.appendChild(badge('img ✓', 'badge-ok'));
+
+              var link = document.createElement('a');
+              link.className = 'vp-card-title';
+              link.style.wordBreak = 'break-all';
+              link.href = loc;
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              link.textContent = loc.replace('https://rfid.org.ua', '') || '/';
+
+              card.appendChild(strip);
+              card.appendChild(link);
+              sgrid.appendChild(card);
+            });
+            wrap.appendChild(sgrid);
+          } catch (_e) {
+            wrap.textContent = txt.slice(0, 4000);
+          }
+        }
+      }
+
+      function applyExportViewMode() {
+        var isVisual = exportViewMode === 'visual';
+        document.getElementById('viewVisualBtn').classList.toggle('is-active', isVisual);
+        document.getElementById('viewRawBtn').classList.toggle('is-active', !isVisual);
+        document.getElementById('exportVisualArea').style.display = isVisual ? 'flex' : 'none';
+        document.getElementById('exportPreviewArea').style.display = isVisual ? 'none' : 'block';
+      }
+
+      async function loadExportPreview(showToast) {
+        var btn = document.getElementById('loadPreviewBtn');
         var fmt = document.getElementById('exportFormatSelect').value;
         var lang = document.getElementById('exportLangSelect').value;
         var url = '/site-manifest.jsonl';
@@ -714,12 +996,27 @@
         else if (fmt === 'json') url = '/site-manifest.json';
         else if (fmt === 'sitemap') url = '/sitemap.xml';
 
-        var res = await fetch(url);
-        var txt = await res.text();
-        currentExportText = txt;
-        document.getElementById('exportPreviewArea').value = txt;
-        var approxTokens = Math.round(txt.length / 4);
-        document.getElementById('exportSizeMeta').textContent = txt.length + ' симв. (~' + approxTokens + ' токенов)';
+        btn.disabled = true;
+        var prevLabel = btn.textContent;
+        btn.textContent = 'Загрузка...';
+        try {
+          var res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          var txt = await res.text();
+          currentExportText = txt;
+          document.getElementById('exportPreviewArea').value = txt;
+          renderVisualPreview(fmt, txt);
+          applyExportViewMode();
+          var approxTokens = Math.round(txt.length / 4);
+          document.getElementById('exportSizeMeta').textContent =
+            txt.length + ' симв. (~' + approxTokens + ' токенов · ' + new Date().toLocaleTimeString() + ')';
+          if (showToast) toast('Предпросмотр обновлён (' + fmt.toUpperCase() + ')');
+        } catch (err) {
+          toast('Ошибка загрузки: ' + (err && err.message ? err.message : err));
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevLabel;
+        }
       }
 
       function switchTab(name) {
@@ -731,7 +1028,7 @@
         document.getElementById('tabLinker').style.display = name === 'linker' ? 'flex' : 'none';
         document.getElementById('tabExport').style.display = name === 'export' ? 'flex' : 'none';
         if (name === 'export' && !currentExportText) {
-          loadExportPreview();
+          loadExportPreview(false);
         }
       }
 
@@ -747,9 +1044,17 @@
       });
 
       document.getElementById('runLinkerBtn').addEventListener('click', runLinker);
-      document.getElementById('loadPreviewBtn').addEventListener('click', loadExportPreview);
-      document.getElementById('exportFormatSelect').addEventListener('change', loadExportPreview);
-      document.getElementById('exportLangSelect').addEventListener('change', loadExportPreview);
+      document.getElementById('loadPreviewBtn').addEventListener('click', function () { loadExportPreview(true); });
+      document.getElementById('exportFormatSelect').addEventListener('change', function () { loadExportPreview(false); });
+      document.getElementById('exportLangSelect').addEventListener('change', function () { loadExportPreview(false); });
+      document.getElementById('viewVisualBtn').addEventListener('click', function () {
+        exportViewMode = 'visual';
+        applyExportViewMode();
+      });
+      document.getElementById('viewRawBtn').addEventListener('click', function () {
+        exportViewMode = 'raw';
+        applyExportViewMode();
+      });
 
       document.getElementById('copyExportBtn').addEventListener('click', function () {
         if (!currentExportText) return;
@@ -785,7 +1090,7 @@
           if (data.ok) {
             toast('Статические манифесты обновлены (' + data.stats.totalEntities + ' сущностей)');
             await init();
-            if (currentExportText) await loadExportPreview();
+            if (currentExportText) await loadExportPreview(false);
           }
         } finally {
           this.disabled = false;
@@ -793,15 +1098,21 @@
       });
 
       async function init() {
-        var res = await fetch('/api/manifest/state');
-        var data = await res.json();
-        manifest = data.manifest;
-        document.getElementById('generatedAtMeta').textContent =
-          'Обновлено: ' + new Date(manifest.generatedAt).toLocaleString();
-        renderKpis();
-        populateFilters();
-        renderEntities();
-        renderAudit();
+        var metaEl = document.getElementById('generatedAtMeta');
+        try {
+          var res = await fetch('/api/manifest/state', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          var data = await res.json();
+          if (!data.ok || !data.manifest) throw new Error(data.error || 'Некорректный ответ API');
+          manifest = data.manifest;
+          metaEl.textContent = 'Обновлено: ' + new Date(manifest.generatedAt).toLocaleString();
+          renderKpis();
+          populateFilters();
+          renderEntities();
+          renderAudit();
+        } catch (err) {
+          metaEl.textContent = 'Ошибка загрузки индекса: ' + (err && err.message ? err.message : err);
+        }
       }
 
       init();
