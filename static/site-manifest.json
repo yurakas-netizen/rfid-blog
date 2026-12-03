@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-03T04:46:50.150Z",
+  "generatedAt": "2026-12-03T05:36:33.349Z",
   "origin": "https://rfid.org.ua",
   "endpoints": {
     "jsonl": "https://rfid.org.ua/site-manifest.jsonl",
@@ -12,15 +12,15 @@
     "sitemapXml": "https://rfid.org.ua/sitemap.xml"
   },
   "stats": {
-    "totalEntities": 202,
-    "products": 72,
+    "totalEntities": 207,
+    "products": 77,
     "articles": 130,
     "byLang": {
-      "uk": 30,
-      "en": 41,
-      "da": 20,
-      "de": 28,
-      "ru": 29,
+      "uk": 31,
+      "en": 42,
+      "da": 21,
+      "de": 29,
+      "ru": 30,
       "pl": 5,
       "pt": 1,
       "sv": 6,
@@ -34,19 +34,19 @@
       "no": 7
     },
     "byEntityType": {
-      "reader": 72,
+      "reader": 77,
       "guide": 7,
       "article": 94,
       "case": 25,
       "comparison": 4
     },
-    "withImages": 202,
-    "withDocs": 72,
-    "withFaqSchema": 136,
-    "orphansCount": 196,
+    "withImages": 207,
+    "withDocs": 77,
+    "withFaqSchema": 141,
+    "orphansCount": 198,
     "brokenDocsCount": 0,
     "missingImagesCount": 0,
-    "translationGapsCount": 100,
+    "translationGapsCount": 101,
     "potentialDuplicatesCount": 1
   },
   "audit": {
@@ -70,6 +70,14 @@
       "ro"
     ],
     "orphans": [
+      {
+        "id": "product:uk:brady-fr22-fixed-uhf-rfid-reader",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Brady FR22 — стаціонарний UHF RFID-зчитувач (4 порти, PoE/PoE+, Linux)",
+        "url": "/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+        "translationKey": "brady-fr22-fixed-uhf-rfid-reader"
+      },
       {
         "id": "product:uk:brady-hh83-hh85-uhf-handheld",
         "kind": "product",
@@ -189,6 +197,14 @@
         "title": "Zebra RFD90 — надміцна портативна насадка UHF RFID (Standard та Long-Range)",
         "url": "/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/",
         "translationKey": "zebra-rfd90-ultra-rugged-uhf-rfid-sled"
+      },
+      {
+        "id": "product:en:brady-fr22-fixed-uhf-rfid-reader",
+        "kind": "product",
+        "lang": "en",
+        "title": "Brady FR22 Fixed UHF RFID Reader (4-Port, PoE/PoE+, Linux)",
+        "url": "/en/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+        "translationKey": "brady-fr22-fixed-uhf-rfid-reader"
       },
       {
         "id": "product:en:brady-hh83-hh85-uhf-handheld",
@@ -311,6 +327,14 @@
         "translationKey": "zebra-rfd90-ultra-rugged-uhf-rfid-sled"
       },
       {
+        "id": "product:da:brady-fr22-fixed-uhf-rfid-reader",
+        "kind": "product",
+        "lang": "da",
+        "title": "Brady FR22 stationær UHF RFID-læser (4 porte, PoE/PoE+, Linux)",
+        "url": "/da/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+        "translationKey": "brady-fr22-fixed-uhf-rfid-reader"
+      },
+      {
         "id": "product:da:brady-hh83-hh85-uhf-handheld",
         "kind": "product",
         "lang": "da",
@@ -423,6 +447,14 @@
         "translationKey": "zebra-rfd90-ultra-rugged-uhf-rfid-sled"
       },
       {
+        "id": "product:de:brady-fr22-fixed-uhf-rfid-reader",
+        "kind": "product",
+        "lang": "de",
+        "title": "Brady FR22 stationäres UHF-RFID-Lesegerät (4-Port, PoE/PoE+, Linux)",
+        "url": "/de/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+        "translationKey": "brady-fr22-fixed-uhf-rfid-reader"
+      },
+      {
         "id": "product:de:brady-hh83-hh85-uhf-handheld",
         "kind": "product",
         "lang": "de",
@@ -533,6 +565,14 @@
         "title": "Zebra RFD90 extrem robustes handgehaltenes UHF RFID-Aufsatzmodul (Standard & Langstrecke)",
         "url": "/de/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/",
         "translationKey": "zebra-rfd90-ultra-rugged-uhf-rfid-sled"
+      },
+      {
+        "id": "product:ru:brady-fr22-fixed-uhf-rfid-reader",
+        "kind": "product",
+        "lang": "ru",
+        "title": "Brady FR22 — стационарный UHF RFID-считыватель (4 порта, PoE/PoE+, Linux)",
+        "url": "/ru/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+        "translationKey": "brady-fr22-fixed-uhf-rfid-reader"
       },
       {
         "id": "product:ru:brady-hh83-hh85-uhf-handheld",
@@ -1167,14 +1207,6 @@
         "translationKey": "rfid-agri-food-traceability-farm-to-fork"
       },
       {
-        "id": "article:uk:rfid-v-logistitsi-zastosuvannya-perevagi-ta-vprovadzhennya",
-        "kind": "article",
-        "lang": "uk",
-        "title": "RFID в логістиці: Застосування, переваги та впровадження",
-        "url": "/p/rfid-v-logistitsi-zastosuvannya-perevagi-ta-vprovadzhennya/",
-        "translationKey": "rfid-logistics-implementation-guide"
-      },
-      {
         "id": "article:uk:rfid-v-pralnyakh-znizhennya-vtrat-tekstilyu-na-40-termostiyki-mitki",
         "kind": "article",
         "lang": "uk",
@@ -1247,14 +1279,6 @@
         "translationKey": "rfid-healthcare-inventory-loss-reduction"
       },
       {
-        "id": "article:en:rfid-in-logistics-implementation-guide-roi",
-        "kind": "article",
-        "lang": "en",
-        "title": "RFID in Logistics: Implementation Guide & ROI",
-        "url": "/en/p/rfid-in-logistics-implementation-guide-roi/",
-        "translationKey": "rfid-logistics-implementation-guide"
-      },
-      {
         "id": "article:en:rfid-in-manufacturing-component-tracking-quality-control-and-defect-reduction",
         "kind": "article",
         "lang": "en",
@@ -1325,14 +1349,6 @@
         "title": "RFID в АПК и пищепроме: Прослеживаемость от поля до прилавка",
         "url": "/ru/p/rfid-v-apk-i-pishcheprome-proslezhivaemost-ot-polya-do-prilavka/",
         "translationKey": "rfid-agri-food-traceability-farm-to-fork"
-      },
-      {
-        "id": "article:ru:rfid-v-logistike-primenenie-preimushchestva-i-vnedrenie",
-        "kind": "article",
-        "lang": "ru",
-        "title": "RFID в логистике: Применение, преимущества и внедрение",
-        "url": "/ru/p/rfid-v-logistike-primenenie-preimushchestva-i-vnedrenie/",
-        "translationKey": "rfid-logistics-implementation-guide"
       },
       {
         "id": "article:ru:rfid-v-meditsine-snizhenie-poter-zapasov-na-30-standarty-gs1-who-roi",
@@ -2172,6 +2188,31 @@
       }
     ],
     "translationGaps": [
+      {
+        "kind": "product",
+        "translationKey": "brady-fr22-fixed-uhf-rfid-reader",
+        "presentLangs": [
+          "uk",
+          "en",
+          "da",
+          "de",
+          "ru"
+        ],
+        "missingLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Brady FR22 — стаціонарний UHF RFID-зчитувач (4 порти, PoE/PoE+, Linux)"
+      },
       {
         "kind": "product",
         "translationKey": "brady-hh83-hh85-uhf-handheld",
@@ -4697,6 +4738,133 @@
   },
   "entities": [
     {
+      "id": "product:uk:brady-fr22-fixed-uhf-rfid-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "uk",
+      "translationKey": "brady-fr22-fixed-uhf-rfid-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "brady-fr22-fixed-uhf-rfid-reader",
+      "url": "/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+      "canonicalUrl": "https://rfid.org.ua/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+      "relPath": "content/uk/catalog/brady-fr22-fixed-uhf-rfid-reader/index.md",
+      "date": "2026-12-03T06:49:00.000Z",
+      "title": "Brady FR22 — стаціонарний UHF RFID-зчитувач (4 порти, PoE/PoE+, Linux)",
+      "summary": "Модульний промисловий 4-портовий стаціонарний RAIN UHF RFID-зчитувач із провідною вихідною потужністю передавача +30/+33 дБм, чутливістю приймача до -84 дБм, швидкістю зчитування 1000 міток/с, живленням IEEE 802.3af/at…",
+      "tags": [
+        "UHF RFID",
+        "Brady",
+        "Nordic ID",
+        "PoE+",
+        "Linux Edge",
+        "Docker"
+      ],
+      "manufacturer": "Brady Corporation",
+      "sku": "B-FR22-EU-4P",
+      "availability": "order",
+      "specsSummary": [
+        "Частотний діапазон (ETSI / FCC): 865.6–867.6 / 902–928 MHz",
+        "Провідна вихідна потужність передавача: 0 … +30.0 (ETSI) / 0 … +33.0 (FCC) · крок 1 дБ dBm",
+        "Макс. чутливість приймача: -84 dBm",
+        "Пікова швидкість зчитування міток: до 1000 міток/с",
+        "Протоколи повітряного інтерфейсу: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)",
+        "Антенні порти та опція інтеграції: 4 × SMA Female (50 Ом) + опціональна інтегрована антена (4+1)"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 767,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1200x1200",
+        "sizeBytes": 23894,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Brady FR22 — стаціонарний UHF RFID-зчитувач (4 порти, PoE/PoE+, Linux)"
+      },
+      "documents": [
+        {
+          "title": "Nordic-ID-FR22-datasheet-1v5",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "706 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        },
+        {
+          "title": "BRADY_FR22_RFID_Fixed_Reader_User_Guide",
+          "docType": "manual",
+          "file": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "2.5 MB",
+          "pages": 47,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:uk:klasifikatsiya-rfid-zchituvachiv-promislovi-klasi-zhivlennya-poe-poe-i-protokoli",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "uk",
+          "url": "/p/klasifikatsiya-rfid-zchituvachiv-promislovi-klasi-zhivlennya-poe-poe-i-protokoli/",
+          "title": "Класифікація RFID-зчитувачів: промислові класи, живлення PoE/PoE+ і протоколи",
+          "via": "explicit"
+        },
+        {
+          "id": "article:uk:vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "uk",
+          "url": "/p/vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti/",
+          "title": "Вибір RFID-антен: поляризація, підсилення та діаграма спрямованості",
+          "via": "explicit"
+        },
+        {
+          "id": "article:uk:rfid-v-logistitsi-zastosuvannya-perevagi-ta-vprovadzhennya",
+          "kind": "article",
+          "entityType": "case",
+          "lang": "uk",
+          "url": "/p/rfid-v-logistitsi-zastosuvannya-perevagi-ta-vprovadzhennya/",
+          "title": "RFID в логістиці: Застосування, переваги та впровадження",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
       "id": "product:uk:brady-hh83-hh85-uhf-handheld",
       "kind": "product",
       "entityType": "reader",
@@ -6276,6 +6444,133 @@
           "lang": "uk",
           "url": "/p/vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti/",
           "title": "Вибір RFID-антен: поляризація, підсилення та діаграма спрямованості",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:en:brady-fr22-fixed-uhf-rfid-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "en",
+      "translationKey": "brady-fr22-fixed-uhf-rfid-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "brady-fr22-fixed-uhf-rfid-reader",
+      "url": "/en/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+      "canonicalUrl": "https://rfid.org.ua/en/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+      "relPath": "content/en/catalog/brady-fr22-fixed-uhf-rfid-reader/index.md",
+      "date": "2026-12-03T06:49:00.000Z",
+      "title": "Brady FR22 Fixed UHF RFID Reader (4-Port, PoE/PoE+, Linux)",
+      "summary": "Modular industrial 4-port RAIN UHF RFID fixed reader featuring +30/+33 dBm conducted TX power, up to -84 dBm receive sensitivity, 1,000 tags/s read rate, IEEE 802.3af/at PoE+, Linux Docker runtime, and optional…",
+      "tags": [
+        "UHF RFID",
+        "Brady",
+        "Nordic ID",
+        "PoE+",
+        "Linux Edge",
+        "Docker"
+      ],
+      "manufacturer": "Brady Corporation",
+      "sku": "B-FR22-EU-4P",
+      "availability": "order",
+      "specsSummary": [
+        "Frequency Band (ETSI / FCC): 865.6–867.6 / 902–928 MHz",
+        "Conducted TX Output Power: 0 … +30.0 (ETSI) / 0 … +33.0 (FCC) · 1 dB step dBm",
+        "Max Receive Sensitivity: -84 dBm",
+        "Peak Tag Read Rate: up to 1,000 tags/s",
+        "Air Interface Protocols: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)",
+        "Antenna Ports & Integrated Option: 4 × SMA Female (50 Ω) + Optional Integrated Antenna (4+1)"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 777,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1200x1200",
+        "sizeBytes": 23894,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Brady FR22 Fixed UHF RFID Reader (4-Port, PoE/PoE+, Linux)"
+      },
+      "documents": [
+        {
+          "title": "Nordic-ID-FR22-datasheet-1v5",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "706 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        },
+        {
+          "title": "BRADY_FR22_RFID_Fixed_Reader_User_Guide",
+          "docType": "manual",
+          "file": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "2.5 MB",
+          "pages": 47,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:en:classification-of-industrial-uhf-readers-poe-power-classes-protocols-and",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/",
+          "title": "Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-in-logistics-implementation-guide-roi",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-in-logistics-implementation-guide-roi/",
+          "title": "RFID in Logistics: Implementation Guide & ROI",
           "via": "explicit"
         }
       ],
@@ -7907,6 +8202,133 @@
       }
     },
     {
+      "id": "product:da:brady-fr22-fixed-uhf-rfid-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "da",
+      "translationKey": "brady-fr22-fixed-uhf-rfid-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "brady-fr22-fixed-uhf-rfid-reader",
+      "url": "/da/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+      "canonicalUrl": "https://rfid.org.ua/da/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+      "relPath": "content/da/catalog/brady-fr22-fixed-uhf-rfid-reader/index.md",
+      "date": "2026-12-03T06:49:00.000Z",
+      "title": "Brady FR22 stationær UHF RFID-læser (4 porte, PoE/PoE+, Linux)",
+      "summary": "Modulær industriel 4-portet stationær RAIN UHF RFID-læser med +30/+33 dBm ledet TX-effekt, op til -84 dBm modtagerfølsomhed, 1.000 tags/s læsehastighed, IEEE 802.3af/at PoE+, Linux Docker-runtime og valgfri integreret…",
+      "tags": [
+        "UHF RFID",
+        "Brady",
+        "Nordic ID",
+        "PoE+",
+        "Linux Edge",
+        "Docker"
+      ],
+      "manufacturer": "Brady Corporation",
+      "sku": "B-FR22-EU-4P",
+      "availability": "order",
+      "specsSummary": [
+        "Frekvensbånd (ETSI / FCC): 865.6–867.6 / 902–928 MHz",
+        "Ledet TX-udgangseffekt: 0 … +30.0 (ETSI) / 0 … +33.0 (FCC) · 1 dB-trin dBm",
+        "Maks. modtagerfølsomhed: -84 dBm",
+        "Maksimal læsehastighed for tags: op til 1.000 tags/s",
+        "Luftgrænsefladeprotokoller: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)",
+        "Antenneporte og integreret option: 4 × SMA Female (50 Ω) + valgfri integreret antenne (4+1)"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 760,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1200x1200",
+        "sizeBytes": 23894,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Brady FR22 stationær UHF RFID-læser (4 porte, PoE/PoE+, Linux)"
+      },
+      "documents": [
+        {
+          "title": "Nordic-ID-FR22-datasheet-1v5",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "706 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        },
+        {
+          "title": "BRADY_FR22_RFID_Fixed_Reader_User_Guide",
+          "docType": "manual",
+          "file": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "2.5 MB",
+          "pages": 47,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:en:classification-of-industrial-uhf-readers-poe-power-classes-protocols-and",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/",
+          "title": "Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-in-logistics-implementation-guide-roi",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-in-logistics-implementation-guide-roi/",
+          "title": "RFID in Logistics: Implementation Guide & ROI",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
       "id": "product:da:brady-hh83-hh85-uhf-handheld",
       "kind": "product",
       "entityType": "reader",
@@ -9394,6 +9816,133 @@
       }
     },
     {
+      "id": "product:de:brady-fr22-fixed-uhf-rfid-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "de",
+      "translationKey": "brady-fr22-fixed-uhf-rfid-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "brady-fr22-fixed-uhf-rfid-reader",
+      "url": "/de/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+      "canonicalUrl": "https://rfid.org.ua/de/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+      "relPath": "content/de/catalog/brady-fr22-fixed-uhf-rfid-reader/index.md",
+      "date": "2026-12-03T06:49:00.000Z",
+      "title": "Brady FR22 stationäres UHF-RFID-Lesegerät (4-Port, PoE/PoE+, Linux)",
+      "summary": "Modulares industrielles 4-Port stationäres RAIN-UHF-RFID-Lesegerät mit +30/+33 dBm leitungsgebundener TX-Ausgangsleistung, bis zu -84 dBm Empfängerempfindlichkeit, 1.000 Tags/s Leserate, IEEE 802.3af/at PoE+…",
+      "tags": [
+        "UHF RFID",
+        "Brady",
+        "Nordic ID",
+        "PoE+",
+        "Linux Edge",
+        "Docker"
+      ],
+      "manufacturer": "Brady Corporation",
+      "sku": "B-FR22-EU-4P",
+      "availability": "order",
+      "specsSummary": [
+        "Frequenzband (ETSI / FCC): 865.6–867.6 / 902–928 MHz",
+        "Leitungsgebundene TX-Ausgangsleistung: 0 … +30.0 (ETSI) / 0 … +33.0 (FCC) · 1-dB-Schritt dBm",
+        "Max. Empfängerempfindlichkeit: -84 dBm",
+        "Spitzen-Leserate für Tags: bis zu 1.000 Tags/s",
+        "Luftschnittstellen-Protokolle: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)",
+        "Antennenports & Integrations-Option: 4 × SMA Female (50 Ω) + optionale integrierte Antenne (4+1)"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 786,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1200x1200",
+        "sizeBytes": 23894,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Brady FR22 stationäres UHF-RFID-Lesegerät (4-Port, PoE/PoE+, Linux)"
+      },
+      "documents": [
+        {
+          "title": "Nordic-ID-FR22-datasheet-1v5",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "706 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        },
+        {
+          "title": "BRADY_FR22_RFID_Fixed_Reader_User_Guide",
+          "docType": "manual",
+          "file": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "2.5 MB",
+          "pages": 47,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:en:classification-of-industrial-uhf-readers-poe-power-classes-protocols-and",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/",
+          "title": "Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-in-logistics-implementation-guide-roi",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-in-logistics-implementation-guide-roi/",
+          "title": "RFID in Logistics: Implementation Guide & ROI",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
       "id": "product:de:brady-hh83-hh85-uhf-handheld",
       "kind": "product",
       "entityType": "reader",
@@ -10855,6 +11404,133 @@
           "lang": "en",
           "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
           "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:ru:brady-fr22-fixed-uhf-rfid-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "ru",
+      "translationKey": "brady-fr22-fixed-uhf-rfid-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "brady-fr22-fixed-uhf-rfid-reader",
+      "url": "/ru/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+      "canonicalUrl": "https://rfid.org.ua/ru/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+      "relPath": "content/ru/catalog/brady-fr22-fixed-uhf-rfid-reader/index.md",
+      "date": "2026-12-03T06:49:00.000Z",
+      "title": "Brady FR22 — стационарный UHF RFID-считыватель (4 порта, PoE/PoE+, Linux)",
+      "summary": "Модульный промышленный 4-портовый стационарный RAIN UHF RFID-считыватель с проводимой выходной мощностью передатчика +30/+33 дБм, чувствительностью приемника до -84 дБм, скоростью считывания 1000 меток/с, питанием IEEE…",
+      "tags": [
+        "UHF RFID",
+        "Brady",
+        "Nordic ID",
+        "PoE+",
+        "Linux Edge",
+        "Docker"
+      ],
+      "manufacturer": "Brady Corporation",
+      "sku": "B-FR22-EU-4P",
+      "availability": "order",
+      "specsSummary": [
+        "Частотный диапазон (ETSI / FCC): 865.6–867.6 / 902–928 MHz",
+        "Проводимая выходная мощность передатчика: 0 … +30.0 (ETSI) / 0 … +33.0 (FCC) · шаг 1 дБ dBm",
+        "Макс. чувствительность приемника: -84 dBm",
+        "Пиковая скорость считывания меток: до 1000 меток/с",
+        "Протоколы воздушного интерфейса: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM)",
+        "Антенные порты и опция интеграции: 4 × SMA Female (50 Ом) + опциональная интегрированная антенна (4+1)"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 768,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1200x1200",
+        "sizeBytes": 23894,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Brady FR22 — стационарный UHF RFID-считыватель (4 порта, PoE/PoE+, Linux)"
+      },
+      "documents": [
+        {
+          "title": "Nordic-ID-FR22-datasheet-1v5",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "706 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        },
+        {
+          "title": "BRADY_FR22_RFID_Fixed_Reader_User_Guide",
+          "docType": "manual",
+          "file": "/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "2.5 MB",
+          "pages": 47,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:ru:klassifikatsiya-rfid-schityvateley-promyshlennye-klassy-pitanie-poe-poe-i",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "ru",
+          "url": "/ru/p/klassifikatsiya-rfid-schityvateley-promyshlennye-klassy-pitanie-poe-poe-i/",
+          "title": "Классификация RFID-считывателей: промышленные классы, питание PoE/PoE+ и протоколы",
+          "via": "explicit"
+        },
+        {
+          "id": "article:ru:vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "ru",
+          "url": "/ru/p/vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti/",
+          "title": "Выбор RFID-антенн: поляризация, усиление и диаграмма направленности",
+          "via": "explicit"
+        },
+        {
+          "id": "article:ru:rfid-v-logistike-primenenie-preimushchestva-i-vnedrenie",
+          "kind": "article",
+          "entityType": "case",
+          "lang": "ru",
+          "url": "/ru/p/rfid-v-logistike-primenenie-preimushchestva-i-vnedrenie/",
+          "title": "RFID в логистике: Применение, преимущества и внедрение",
           "via": "explicit"
         }
       ],
@@ -12413,6 +13089,15 @@
       "outboundLinks": [],
       "inboundLinks": [
         {
+          "id": "product:uk:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "uk",
+          "url": "/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 — стаціонарний UHF RFID-зчитувач (4 порти, PoE/PoE+, Linux)",
+          "via": "explicit"
+        },
+        {
           "id": "product:uk:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
           "kind": "product",
           "entityType": "reader",
@@ -12512,7 +13197,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 11,
+      "inboundCount": 12,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,
@@ -12576,6 +13261,15 @@
       "documents": [],
       "outboundLinks": [],
       "inboundLinks": [
+        {
+          "id": "product:uk:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "uk",
+          "url": "/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 — стаціонарний UHF RFID-зчитувач (4 порти, PoE/PoE+, Linux)",
+          "via": "explicit"
+        },
         {
           "id": "product:uk:brady-hh83-hh85-uhf-handheld",
           "kind": "product",
@@ -12712,7 +13406,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 15,
+      "inboundCount": 16,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,
@@ -12780,6 +13474,15 @@
       "documents": [],
       "outboundLinks": [],
       "inboundLinks": [
+        {
+          "id": "product:en:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "en",
+          "url": "/en/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 Fixed UHF RFID Reader (4-Port, PoE/PoE+, Linux)",
+          "via": "explicit"
+        },
         {
           "id": "product:en:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
           "kind": "product",
@@ -12880,6 +13583,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:da:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "da",
+          "url": "/da/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 stationær UHF RFID-læser (4 porte, PoE/PoE+, Linux)",
+          "via": "explicit"
+        },
+        {
           "id": "product:da:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
           "kind": "product",
           "entityType": "reader",
@@ -12967,6 +13679,15 @@
           "lang": "da",
           "url": "/da/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/",
           "title": "Zebra RFD90 ultra-robust håndholdt UHF RFID-slede (Standard & Lang rækkevidde)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:de:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "de",
+          "url": "/de/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 stationäres UHF-RFID-Lesegerät (4-Port, PoE/PoE+, Linux)",
           "via": "explicit"
         },
         {
@@ -13060,7 +13781,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 31,
+      "inboundCount": 34,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,
@@ -13124,6 +13845,15 @@
       "documents": [],
       "outboundLinks": [],
       "inboundLinks": [
+        {
+          "id": "product:en:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "en",
+          "url": "/en/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 Fixed UHF RFID Reader (4-Port, PoE/PoE+, Linux)",
+          "via": "explicit"
+        },
         {
           "id": "product:en:brady-hh83-hh85-uhf-handheld",
           "kind": "product",
@@ -13260,6 +13990,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:da:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "da",
+          "url": "/da/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 stationær UHF RFID-læser (4 porte, PoE/PoE+, Linux)",
+          "via": "explicit"
+        },
+        {
           "id": "product:da:brady-hh83-hh85-uhf-handheld",
           "kind": "product",
           "entityType": "reader",
@@ -13383,6 +14122,15 @@
           "lang": "da",
           "url": "/da/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/",
           "title": "Zebra RFD90 ultra-robust håndholdt UHF RFID-slede (Standard & Lang rækkevidde)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:de:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "de",
+          "url": "/de/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 stationäres UHF-RFID-Lesegerät (4-Port, PoE/PoE+, Linux)",
           "via": "explicit"
         },
         {
@@ -13512,7 +14260,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 43,
+      "inboundCount": 46,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
@@ -13580,6 +14328,15 @@
       "documents": [],
       "outboundLinks": [],
       "inboundLinks": [
+        {
+          "id": "product:ru:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "ru",
+          "url": "/ru/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 — стационарный UHF RFID-считыватель (4 порта, PoE/PoE+, Linux)",
+          "via": "explicit"
+        },
         {
           "id": "product:ru:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
           "kind": "product",
@@ -13671,7 +14428,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 10,
+      "inboundCount": 11,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,
@@ -13739,6 +14496,15 @@
       "documents": [],
       "outboundLinks": [],
       "inboundLinks": [
+        {
+          "id": "product:ru:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "ru",
+          "url": "/ru/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 — стационарный UHF RFID-считыватель (4 порта, PoE/PoE+, Linux)",
+          "via": "explicit"
+        },
         {
           "id": "product:ru:brady-hh83-hh85-uhf-handheld",
           "kind": "product",
@@ -13866,7 +14632,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 14,
+      "inboundCount": 15,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,
@@ -18346,9 +19112,19 @@
       },
       "documents": [],
       "outboundLinks": [],
-      "inboundLinks": [],
-      "inboundCount": 0,
-      "isOrphan": true,
+      "inboundLinks": [
+        {
+          "id": "product:uk:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "uk",
+          "url": "/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 — стаціонарний UHF RFID-зчитувач (4 порти, PoE/PoE+, Linux)",
+          "via": "explicit"
+        }
+      ],
+      "inboundCount": 1,
+      "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
         "missingMedia": false,
@@ -18998,9 +19774,37 @@
       },
       "documents": [],
       "outboundLinks": [],
-      "inboundLinks": [],
-      "inboundCount": 0,
-      "isOrphan": true,
+      "inboundLinks": [
+        {
+          "id": "product:en:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "en",
+          "url": "/en/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 Fixed UHF RFID Reader (4-Port, PoE/PoE+, Linux)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:da:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "da",
+          "url": "/da/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 stationær UHF RFID-læser (4 porte, PoE/PoE+, Linux)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:de:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "de",
+          "url": "/de/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 stationäres UHF-RFID-Lesegerät (4-Port, PoE/PoE+, Linux)",
+          "via": "explicit"
+        }
+      ],
+      "inboundCount": 3,
+      "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
         "missingMedia": false,
@@ -19670,9 +20474,19 @@
       },
       "documents": [],
       "outboundLinks": [],
-      "inboundLinks": [],
-      "inboundCount": 0,
-      "isOrphan": true,
+      "inboundLinks": [
+        {
+          "id": "product:ru:brady-fr22-fixed-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "ru",
+          "url": "/ru/catalog/brady-fr22-fixed-uhf-rfid-reader/",
+          "title": "Brady FR22 — стационарный UHF RFID-считыватель (4 порта, PoE/PoE+, Linux)",
+          "via": "explicit"
+        }
+      ],
+      "inboundCount": 1,
+      "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
         "missingMedia": false,

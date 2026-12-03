@@ -526,8 +526,20 @@
           strip.appendChild(badge('in:' + e.inboundCount + ' out:' + e.outboundLinks.length, e.isOrphan ? 'badge-warn' : 'badge-ok'));
           strip.appendChild(badge(e.signals.hasFaqSchema ? 'FAQ ✓' : 'no FAQ', e.signals.hasFaqSchema ? 'badge-ok' : 'badge-muted'));
           if (e.media && e.media.hasImage) {
-            var imgLabel = ['IMG', e.media.format ? e.media.format.toUpperCase() : '', e.media.dimensions || '', e.media.galleryCount ? '+' + e.media.galleryCount : ''].filter(Boolean).join(' ');
-            strip.appendChild(badge(imgLabel, e.media.existsOnDisk ? 'badge-ok' : 'badge-err'));
+            var fmtUpper = e.media.format ? e.media.format.toUpperCase() : '';
+            var kb = e.media.sizeBytes ? Math.round(e.media.sizeBytes / 1024) + ' KB' : '';
+            var dims = e.media.dimensions || '';
+            var maxDimVal = 0;
+            if (dims.indexOf('x') !== -1) {
+              var dParts = dims.split('x');
+              maxDimVal = Math.max(parseInt(dParts[0], 10) || 0, parseInt(dParts[1], 10) || 0);
+            }
+            var isOptFmt = !fmtUpper || fmtUpper === 'WEBP' || fmtUpper === 'SVG';
+            var isImgHeavy = Boolean(e.media.sizeBytes && e.media.sizeBytes > 250 * 1024);
+            var isImgWarn = !isOptFmt || isImgHeavy || maxDimVal > 1600;
+            var imgLabel = ['IMG', fmtUpper, dims, kb, e.media.galleryCount ? '+' + e.media.galleryCount : ''].filter(Boolean).join(' · ');
+            var imgBadgeCls = !e.media.existsOnDisk ? 'badge-err' : (isImgWarn ? 'badge-warn' : 'badge-ok');
+            strip.appendChild(badge(imgLabel, imgBadgeCls));
           } else {
             strip.appendChild(badge('no image', 'badge-warn'));
           }
@@ -611,6 +623,56 @@
           var row = document.createElement('div'); row.className = 'audit-row';
           var t = document.createElement('strong'); t.textContent = '[' + r.lang.toUpperCase() + ' · ' + r.kind + '] ' + r.title;
           var sub = document.createElement('span'); sub.className = 'is-mono'; sub.textContent = r.image ? ('Файл не найден: ' + r.image) : ('Не указана обложка (' + r.url + ')');
+          row.appendChild(t); row.appendChild(sub);
+          return row;
+        });
+
+        var heavyByUrl = {};
+        (manifest.entities || []).forEach(function (ent) {
+          if (!ent.media || !ent.media.hasImage || !ent.media.existsOnDisk || !ent.media.imageUrl) return;
+          var fmt = (ent.media.format || '').toUpperCase();
+          var sz = ent.media.sizeBytes || 0;
+          var dims = ent.media.dimensions || '';
+          var maxDim = 0;
+          if (dims.indexOf('x') !== -1) {
+            var pts = dims.split('x');
+            maxDim = Math.max(parseInt(pts[0], 10) || 0, parseInt(pts[1], 10) || 0);
+          }
+          var isNotWebp = fmt && fmt !== 'WEBP' && fmt !== 'SVG';
+          var isTooBig = sz > 250 * 1024;
+          var isTooWide = maxDim > 1600;
+          if (!isNotWebp && !isTooBig && !isTooWide) return;
+          var key = ent.media.imageUrl;
+          if (!heavyByUrl[key]) {
+            heavyByUrl[key] = {
+              imageUrl: key,
+              format: fmt || 'IMG',
+              dimensions: dims,
+              sizeBytes: sz,
+              langs: {},
+              sampleTitle: ent.title,
+              reasons: []
+            };
+            if (isNotWebp) heavyByUrl[key].reasons.push(fmt);
+            if (isTooBig) heavyByUrl[key].reasons.push(Math.round(sz / 1024) + ' КБ');
+            if (isTooWide) heavyByUrl[key].reasons.push(dims);
+          }
+          heavyByUrl[key].langs[ent.lang.toUpperCase()] = true;
+        });
+        var heavyList = Object.keys(heavyByUrl).map(function (k) {
+          var item = heavyByUrl[k];
+          item.langList = Object.keys(item.langs).sort();
+          return item;
+        }).sort(function (x, y) {
+          return (y.sizeBytes || 0) - (x.sizeBytes || 0);
+        });
+
+        addBox('Не-WebP или тяжёлые обложки (>250 КБ / >1600px)', heavyList.length, 'badge-warn', heavyList, function (r) {
+          var row = document.createElement('div'); row.className = 'audit-row';
+          var t = document.createElement('strong');
+          t.textContent = '[' + r.langList.join(',') + '] ' + r.sampleTitle;
+          var sub = document.createElement('span'); sub.className = 'is-mono'; sub.style.color = 'var(--warn-text)';
+          sub.textContent = r.format + (r.dimensions ? ' · ' + r.dimensions : '') + (r.sizeBytes ? ' · ' + Math.round(r.sizeBytes / 1024) + ' КБ' : '') + ' → ' + r.imageUrl;
           row.appendChild(t); row.appendChild(sub);
           return row;
         });

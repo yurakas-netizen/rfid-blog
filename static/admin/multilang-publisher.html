@@ -522,6 +522,34 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .cover-audit-banner {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+    .cover-audit-banner.is-ok {
+      display: flex;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+    .cover-audit-banner.is-warn {
+      display: flex;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+    .cover-audit-pill {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11px;
+    }
 
     /* Right Editor Column */
     .editor-col {
@@ -1061,8 +1089,13 @@
                   <div id="coverFileInfo"></div>
                 </div>
               </div>
-              <div class="inline-row">
-                <input type="file" id="coverFileInput" accept="image/*" style="font-size: 12px; width: 100%;" />
+              <div id="coverAuditBanner" class="cover-audit-banner"></div>
+              <div class="inline-row" style="justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                <input type="file" id="coverFileInput" accept="image/*" style="font-size: 12px; max-width: 100%;" />
+                <label class="check-label" style="font-size:11.5px;" title="Автоматически переводить JPG/PNG и тяжёлые фото в WebP (≤1600px, q=0.85)">
+                  <input type="checkbox" id="autoWebpCoverCheck" checked />
+                  <span>Авто-WebP (≤1600px)</span>
+                </label>
               </div>
               <input type="text" id="constImageInput" class="input is-mono" placeholder="Или имя/URL: image01.webp или /images/..." />
             </div>
@@ -1937,6 +1970,205 @@
           'Выбрано: ' + state.followerLangs.length;
       }
 
+      function formatCoverKb(bytes) {
+        if (!bytes || !isFinite(bytes)) return '';
+        if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' МБ';
+        return Math.round(bytes / 1024) + ' КБ';
+      }
+
+      function detectCoverImgFormat(mime, nameOrUrl) {
+        var m = String(mime || '').toLowerCase();
+        if (m.indexOf('webp') !== -1) return 'WEBP';
+        if (m.indexOf('jpeg') !== -1 || m.indexOf('jpg') !== -1) return 'JPEG';
+        if (m.indexOf('png') !== -1) return 'PNG';
+        if (m.indexOf('svg') !== -1) return 'SVG';
+        if (m.indexOf('avif') !== -1) return 'AVIF';
+        var clean = String(nameOrUrl || '').split('?')[0].split('#')[0].toLowerCase();
+        var mt = clean.match(/\.([a-z0-9]{2,5})$/);
+        if (mt) return mt[1].toUpperCase() === 'JPG' ? 'JPEG' : mt[1].toUpperCase();
+        return 'IMAGE';
+      }
+
+      function convertPublisherCoverToWebp(source, filename, maxDim, targetBytes) {
+        var limitDim = typeof maxDim === 'number' ? maxDim : 1600;
+        var limitBytes = typeof targetBytes === 'number' ? targetBytes : 240 * 1024;
+        var blobPromise = (typeof Blob !== 'undefined' && source instanceof Blob)
+          ? Promise.resolve(source)
+          : fetch(String(source)).then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.blob();
+            });
+
+        return blobPromise.then(function (blob) {
+          var origSize = blob.size || 0;
+          var origFmt = detectCoverImgFormat(blob.type, filename || (typeof source === 'string' ? source : ''));
+          return new Promise(function (resolve, reject) {
+            var u = URL.createObjectURL(blob);
+            var im = new Image();
+            im.onload = function () { URL.revokeObjectURL(u); resolve(im); };
+            im.onerror = function () { URL.revokeObjectURL(u); reject(new Error('Не удалось декодировать изображение')); };
+            im.src = u;
+          }).then(function (im) {
+            var ow = im.naturalWidth || im.width || 0;
+            var oh = im.naturalHeight || im.height || 0;
+            var nw = ow, nh = oh;
+            if (limitDim > 0 && (ow > limitDim || oh > limitDim)) {
+              var k = Math.min(limitDim / ow, limitDim / oh);
+              nw = Math.max(1, Math.round(ow * k));
+              nh = Math.max(1, Math.round(oh * k));
+            }
+            function encodeAt(q) {
+              return new Promise(function (res, rej) {
+                var cv = document.createElement('canvas');
+                cv.width = nw; cv.height = nh;
+                var ctx = cv.getContext('2d');
+                if (!ctx) return rej(new Error('Canvas недоступен'));
+                ctx.clearRect(0, 0, nw, nh);
+                ctx.drawImage(im, 0, 0, nw, nh);
+                cv.toBlob(function (b) { b ? res(b) : rej(new Error('WebP кодирование не удалось')); }, 'image/webp', q);
+              });
+            }
+            return encodeAt(0.85).then(function (b1) {
+              if (b1.size > limitBytes) {
+                return encodeAt(0.75).then(function (b2) { return b2.size < b1.size ? b2 : b1; });
+              }
+              return b1;
+            }).then(function (outBlob) {
+              var base = String(filename || 'cover').split('?')[0].split('#')[0].split('/').pop().replace(/\.[^.]+$/, '') || 'cover';
+              var outName = base + '.webp';
+              return new Promise(function (resolve) {
+                var fr = new FileReader();
+                fr.onload = function () {
+                  resolve({
+                    blob: outBlob,
+                    file: new File([outBlob], outName, { type: 'image/webp' }),
+                    filename: outName,
+                    dataUrl: String(fr.result || ''),
+                    origSize: origSize,
+                    newSize: outBlob.size,
+                    origFmt: origFmt,
+                    origW: ow, origH: oh,
+                    w: nw, h: nh
+                  });
+                };
+                fr.readAsDataURL(outBlob);
+              });
+            });
+          });
+        });
+      }
+
+      var coverAuditSig = '';
+
+      function updateCoverAuditBanner(srcUrl, knownSize, nameOrUrl) {
+        var banner = document.getElementById('coverAuditBanner');
+        var thumbImg = document.getElementById('coverThumbImg');
+        if (!srcUrl) {
+          banner.className = 'cover-audit-banner';
+          banner.innerHTML = '';
+          coverAuditSig = '';
+          return;
+        }
+        var sig = srcUrl + '|' + (knownSize || 0) + '|' + (thumbImg.naturalWidth || 0) + 'x' + (thumbImg.naturalHeight || 0);
+        if (sig === coverAuditSig && banner.innerHTML) return;
+        coverAuditSig = sig;
+
+        function paint(sizeBytes, fmt) {
+          var w = thumbImg.naturalWidth || 0;
+          var h = thumbImg.naturalHeight || 0;
+          var isWebpOrSvg = fmt === 'WEBP' || fmt === 'SVG';
+          var isHeavy = sizeBytes > 250 * 1024;
+          var isOversized = w > 1600 || h > 1600;
+          var warn = !isWebpOrSvg || isHeavy || isOversized;
+
+          banner.className = 'cover-audit-banner ' + (warn ? 'is-warn' : 'is-ok');
+          banner.innerHTML = '';
+
+          var left = document.createElement('div');
+          var pill = document.createElement('span');
+          pill.className = 'cover-audit-pill';
+          var parts = [fmt];
+          if (w && h) parts.push(w + '×' + h);
+          if (sizeBytes > 0) parts.push(formatCoverKb(sizeBytes));
+          pill.textContent = (warn ? '⚠ ' : '✓ ') + parts.join(' · ');
+          left.appendChild(pill);
+
+          var msg = document.createElement('span');
+          if (!warn) {
+            msg.textContent = ' — Оптимально для обложки.';
+          } else {
+            var reasons = [];
+            if (!isWebpOrSvg) reasons.push('не WebP');
+            if (isHeavy) reasons.push('>250 КБ');
+            if (isOversized) reasons.push('>1600px');
+            msg.textContent = ' — Рекомендуется WebP (' + reasons.join(', ') + ').';
+          }
+          left.appendChild(msg);
+          banner.appendChild(left);
+
+          if (warn && fmt !== 'SVG') {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn btn-sm';
+            btn.textContent = '⚡ Конвертировать в WebP';
+            btn.addEventListener('click', function () {
+              btn.disabled = true;
+              btn.textContent = 'Сжатие...';
+              var asset = state.constants.coverAsset;
+              var srcForConv = (asset && asset.previewUrl) ? asset.previewUrl : srcUrl;
+              var nm = (asset && asset.filename) ? asset.filename : (nameOrUrl || 'cover');
+              convertPublisherCoverToWebp(srcForConv, nm, 1600, 240 * 1024).then(function (res) {
+                var safeName = res.filename.replace(/[^\w.\-]+/g, '_');
+                state.constants.image = safeName;
+                state.constants.coverAsset = {
+                  filename: safeName,
+                  base64: res.dataUrl.replace(/^data:[^;]+;base64,/, ''),
+                  previewUrl: res.dataUrl,
+                  size: res.newSize,
+                  sourceRelPath: ''
+                };
+                coverAuditSig = '';
+                renderConstantsPanel();
+                renderInheritedBar();
+                showToast('Сжато: ' + formatCoverKb(res.origSize) + ' ' + res.origFmt + ' → ' + formatCoverKb(res.newSize) + ' WEBP (' + res.w + '×' + res.h + ')');
+              }).catch(function (err) {
+                btn.disabled = false;
+                btn.textContent = '⚡ Конвертировать в WebP';
+                showToast('Ошибка конвертации: ' + (err && err.message ? err.message : String(err)));
+              });
+            });
+            banner.appendChild(btn);
+          }
+        }
+
+        if (srcUrl.indexOf('data:') === 0) {
+          var mime = srcUrl.slice(5, srcUrl.indexOf(',')).split(';')[0] || '';
+          var sz = knownSize || Math.floor(((srcUrl.length - srcUrl.indexOf(',') - 1) * 3) / 4);
+          var fmt = detectCoverImgFormat(mime, nameOrUrl);
+          if (thumbImg.complete && thumbImg.naturalWidth > 0) paint(sz, fmt);
+          else {
+            thumbImg.onload = function () { paint(sz, fmt); };
+            paint(sz, fmt);
+          }
+          return;
+        }
+
+        fetch(srcUrl).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          var ct = r.headers.get('content-type') || '';
+          return r.blob().then(function (b) {
+            var fmt = detectCoverImgFormat(b.type || ct, srcUrl);
+            if (thumbImg.complete && thumbImg.naturalWidth > 0) paint(b.size, fmt);
+            else {
+              thumbImg.onload = function () { paint(b.size, fmt); };
+              paint(b.size, fmt);
+            }
+          });
+        }).catch(function () {
+          paint(knownSize || 0, detectCoverImgFormat('', nameOrUrl || srcUrl));
+        });
+      }
+
       function renderConstantsPanel() {
         document.getElementById('constTkInput').value = state.constants.translationKey;
         document.getElementById('constDateInput').value = state.constants.dateLocal;
@@ -1947,20 +2179,32 @@
         var previewWrap = document.getElementById('coverPreviewWrap');
         var clearBtn = document.getElementById('clearCoverBtn');
         var asset = state.constants.coverAsset;
+        var thumbImg = document.getElementById('coverThumbImg');
         if (asset && asset.previewUrl) {
           previewWrap.style.display = 'flex';
           clearBtn.style.display = 'inline-flex';
-          document.getElementById('coverThumbImg').src = asset.previewUrl;
+          thumbImg.src = asset.previewUrl;
           document.getElementById('coverFileName').textContent = asset.filename;
           document.getElementById('coverFileInfo').textContent = asset.size
             ? Math.round(asset.size / 1024) + ' КБ · копируется во все языки'
             : 'Файл из связки статьи';
+          updateCoverAuditBanner(asset.previewUrl, asset.size, asset.filename);
         } else if (state.constants.image) {
-          previewWrap.style.display = 'none';
           clearBtn.style.display = 'inline-flex';
+          if (state.constants.image.indexOf('/') === 0 || /^https?:\/\//i.test(state.constants.image)) {
+            previewWrap.style.display = 'flex';
+            thumbImg.src = state.constants.image;
+            document.getElementById('coverFileName').textContent = state.constants.image;
+            document.getElementById('coverFileInfo').textContent = 'Ссылка на изображение';
+            updateCoverAuditBanner(state.constants.image, 0, state.constants.image);
+          } else {
+            previewWrap.style.display = 'none';
+            updateCoverAuditBanner('', 0, state.constants.image);
+          }
         } else {
           previewWrap.style.display = 'none';
           clearBtn.style.display = 'none';
+          updateCoverAuditBanner('', 0, '');
         }
 
         renderCategorySuggestions();
@@ -2507,6 +2751,22 @@
         renderInheritedBar();
       });
 
+      function attachCoverBlobAndInfo(filename, dataUrl, sizeBytes, toastMsg) {
+        var safeName = String(filename || 'cover.webp').replace(/[^\w.\-]+/g, '_');
+        state.constants.image = safeName;
+        state.constants.coverAsset = {
+          filename: safeName,
+          base64: dataUrl.replace(/^data:[^;]+;base64,/, ''),
+          previewUrl: dataUrl,
+          size: sizeBytes,
+          sourceRelPath: ''
+        };
+        coverAuditSig = '';
+        renderConstantsPanel();
+        renderInheritedBar();
+        showToast(toastMsg || ('Обложка «' + safeName + '» привязана ко всем языкам'));
+      }
+
       function handleCoverFile(file) {
         if (!file) return;
         if (!/\.(png|jpe?g|webp|gif|svg|avif)$/i.test(file.name)) {
@@ -2517,21 +2777,36 @@
           showToast('Файл обложки превышает лимит 10 МБ');
           return;
         }
+        var autoCb = document.getElementById('autoWebpCoverCheck');
+        var shouldConv = autoCb && autoCb.checked && !/\.svg$/i.test(file.name) && file.type !== 'image/svg+xml';
+        var isSmallWebp = (/\.webp$/i.test(file.name) || file.type === 'image/webp') && file.size <= 240 * 1024;
+        if (shouldConv && !isSmallWebp) {
+          showToast('Оптимизация ' + file.name + ' в WebP...');
+          convertPublisherCoverToWebp(file, file.name, 1600, 240 * 1024).then(function (res) {
+            var useOrig = (/\.webp$/i.test(file.name) && res.newSize >= file.size && res.origW <= 1600);
+            if (!useOrig) {
+              attachCoverBlobAndInfo(
+                res.filename,
+                res.dataUrl,
+                res.newSize,
+                'WebP: ' + formatCoverKb(res.origSize) + ' ' + res.origFmt + ' → ' + formatCoverKb(res.newSize) + ' (' + res.w + '×' + res.h + ')'
+              );
+              return;
+            }
+            var fr0 = new FileReader();
+            fr0.onload = function () { attachCoverBlobAndInfo(file.name, String(fr0.result || ''), file.size); };
+            fr0.readAsDataURL(file);
+          }).catch(function () {
+            var frErr = new FileReader();
+            frErr.onload = function () { attachCoverBlobAndInfo(file.name, String(frErr.result || ''), file.size); };
+            frErr.readAsDataURL(file);
+          });
+          return;
+        }
+
         var reader = new FileReader();
         reader.onload = function () {
-          var dataUrl = String(reader.result || '');
-          var safeName = file.name.replace(/[^\w.\-]+/g, '_');
-          state.constants.image = safeName;
-          state.constants.coverAsset = {
-            filename: safeName,
-            base64: dataUrl.replace(/^data:[^;]+;base64,/, ''),
-            previewUrl: dataUrl,
-            size: file.size,
-            sourceRelPath: ''
-          };
-          renderConstantsPanel();
-          renderInheritedBar();
-          showToast('Обложка «' + safeName + '» привязана ко всем языкам');
+          attachCoverBlobAndInfo(file.name, String(reader.result || ''), file.size);
         };
         reader.readAsDataURL(file);
       }

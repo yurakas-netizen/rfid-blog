@@ -142,10 +142,28 @@
     .dyn-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .img-thumb-box {
-      display: flex; align-items: center; gap: 10px; padding: 8px;
+      display: flex; flex-direction: column; gap: 8px; padding: 10px;
       border: 1px solid var(--border-soft); border-radius: 8px; background: #0f172a; color: #e2e8f0;
     }
-    .img-thumb-box img { width: 72px; height: 54px; object-fit: cover; border-radius: 5px; background: #020617; }
+    .img-thumb-top { display: flex; align-items: center; gap: 10px; }
+    .img-thumb-box img { width: 72px; height: 54px; object-fit: cover; border-radius: 5px; background: #020617; flex-shrink: 0; }
+    .img-meta-stack { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; }
+    .img-meta-path { font-size: 11px; font-family: var(--mono); color: #94a3b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .img-meta-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .img-stat-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 5px;
+      font-size: 11px; font-weight: 700; font-family: var(--mono); background: #1e293b; color: #cbd5e1;
+    }
+    .img-stat-pill.is-ok { background: #14532d; color: #bbf7d0; }
+    .img-stat-pill.is-warn { background: #78350f; color: #fde68a; }
+    .img-warn-note {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px; border-radius: 6px; font-size: 11.5px; line-height: 1.35;
+      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.45); color: #fde68a;
+    }
+    .img-ok-note {
+      font-size: 11px; color: #86efac;
+    }
 
     /* Right Editor Column */
     .lang-tabs-bar {
@@ -406,10 +424,16 @@
         <div class="panel-section">
           <div class="section-head">
             <h2 class="section-title">4. Студийное фото и промпт обложки</h2>
-            <label class="btn btn-sm btn-accent-soft" style="cursor:pointer;">
-              Загрузить фото
-              <input type="file" id="uploadImageInput" accept=".png,.jpg,.jpeg,.webp,.svg,.avif" style="display:none;" />
-            </label>
+            <div class="inline-row" style="gap:8px;">
+              <label class="inline-row" style="font-size:11.5px;color:var(--text-muted);cursor:pointer;font-weight:600;" title="Автоматически сжимать и конвертировать загружаемые фото в WebP (≤1400px, ≤240 КБ)">
+                <input type="checkbox" id="autoWebpToggle" checked />
+                <span>Авто → WebP</span>
+              </label>
+              <label class="btn btn-sm btn-accent-soft" style="cursor:pointer;">
+                Загрузить фото
+                <input type="file" id="uploadImageInput" accept=".png,.jpg,.jpeg,.webp,.svg,.avif" style="display:none;" />
+              </label>
+            </div>
           </div>
           <div class="field">
             <label class="field-label" for="imageUrlInput">Основное изображение (URL или путь)</label>
@@ -1418,23 +1442,210 @@
         document.getElementById('draftToggle').checked = Boolean(c.draft);
         document.getElementById('overwriteToggle').checked = state.overwrite;
 
-        var thumb = document.getElementById('imageThumbPreview');
-        if (c.image) {
-          thumb.style.display = 'flex';
-          thumb.innerHTML = '';
-          var im = document.createElement('img');
-          im.src = c.image;
-          var cap = document.createElement('span');
-          cap.style.fontSize = '11.5px';
-          cap.style.fontFamily = 'var(--mono)';
-          cap.textContent = c.image;
-          thumb.appendChild(im);
-          thumb.appendChild(cap);
-        } else {
-          thumb.style.display = 'none';
-        }
+        inspectCatalogThumb(c.image);
         renderDocs();
         renderLinkedArticles();
+      }
+
+      var catImgMetaCache = Object.create(null);
+
+      function formatCatalogKb(bytes) {
+        if (!bytes || !isFinite(bytes)) return '';
+        if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' МБ';
+        return Math.round(bytes / 1024) + ' КБ';
+      }
+
+      function detectCatalogImgFormat(mime, url) {
+        var m = String(mime || '').toLowerCase();
+        if (m.indexOf('webp') !== -1) return 'WEBP';
+        if (m.indexOf('jpeg') !== -1 || m.indexOf('jpg') !== -1) return 'JPEG';
+        if (m.indexOf('png') !== -1) return 'PNG';
+        if (m.indexOf('svg') !== -1) return 'SVG';
+        if (m.indexOf('avif') !== -1) return 'AVIF';
+        var clean = String(url || '').split('?')[0].split('#')[0].toLowerCase();
+        var mt = clean.match(/\.([a-z0-9]{2,5})$/);
+        if (mt) return mt[1].toUpperCase() === 'JPG' ? 'JPEG' : mt[1].toUpperCase();
+        return 'IMAGE';
+      }
+
+      function convertCatalogImageToWebp(source, filename, maxDim, targetBytes) {
+        var limitDim = typeof maxDim === 'number' ? maxDim : 1400;
+        var limitBytes = typeof targetBytes === 'number' ? targetBytes : 240 * 1024;
+        var blobPromise = (typeof Blob !== 'undefined' && source instanceof Blob)
+          ? Promise.resolve(source)
+          : fetch(String(source)).then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.blob();
+            });
+
+        return blobPromise.then(function (blob) {
+          var origSize = blob.size || 0;
+          var origFmt = detectCatalogImgFormat(blob.type, filename || (typeof source === 'string' ? source : ''));
+          return new Promise(function (resolve, reject) {
+            var u = URL.createObjectURL(blob);
+            var im = new Image();
+            im.onload = function () { URL.revokeObjectURL(u); resolve(im); };
+            im.onerror = function () { URL.revokeObjectURL(u); reject(new Error('Не удалось декодировать изображение')); };
+            im.src = u;
+          }).then(function (im) {
+            var ow = im.naturalWidth || im.width || 0;
+            var oh = im.naturalHeight || im.height || 0;
+            var nw = ow, nh = oh;
+            if (limitDim > 0 && (ow > limitDim || oh > limitDim)) {
+              var k = Math.min(limitDim / ow, limitDim / oh);
+              nw = Math.max(1, Math.round(ow * k));
+              nh = Math.max(1, Math.round(oh * k));
+            }
+            function encodeAt(q) {
+              return new Promise(function (res, rej) {
+                var cv = document.createElement('canvas');
+                cv.width = nw; cv.height = nh;
+                var ctx = cv.getContext('2d');
+                if (!ctx) return rej(new Error('Canvas недоступен'));
+                ctx.clearRect(0, 0, nw, nh);
+                ctx.drawImage(im, 0, 0, nw, nh);
+                cv.toBlob(function (b) { b ? res(b) : rej(new Error('WebP кодирование не удалось')); }, 'image/webp', q);
+              });
+            }
+            return encodeAt(0.86).then(function (b1) {
+              if (b1.size > limitBytes) {
+                return encodeAt(0.75).then(function (b2) { return b2.size < b1.size ? b2 : b1; });
+              }
+              return b1;
+            }).then(function (outBlob) {
+              var base = String(filename || 'image').split('?')[0].split('#')[0].split('/').pop().replace(/\.[^.]+$/, '') || 'image';
+              var outName = base + '.webp';
+              return {
+                blob: outBlob,
+                file: new File([outBlob], outName, { type: 'image/webp' }),
+                filename: outName,
+                origSize: origSize,
+                newSize: outBlob.size,
+                origFmt: origFmt,
+                origW: ow, origH: oh,
+                w: nw, h: nh
+              };
+            });
+          });
+        });
+      }
+
+      function inspectCatalogThumb(url) {
+        var thumb = document.getElementById('imageThumbPreview');
+        if (!url) {
+          thumb.style.display = 'none';
+          thumb.innerHTML = '';
+          return;
+        }
+        thumb.style.display = 'flex';
+        thumb.innerHTML = '';
+
+        var top = document.createElement('div');
+        top.className = 'img-thumb-top';
+
+        var im = document.createElement('img');
+        im.src = url;
+
+        var stack = document.createElement('div');
+        stack.className = 'img-meta-stack';
+
+        var pathEl = document.createElement('div');
+        pathEl.className = 'img-meta-path';
+        pathEl.textContent = url;
+
+        var badgesRow = document.createElement('div');
+        badgesRow.className = 'img-meta-badges';
+
+        var statPill = document.createElement('span');
+        statPill.className = 'img-stat-pill';
+        statPill.textContent = 'Проверка размера...';
+        badgesRow.appendChild(statPill);
+
+        stack.appendChild(pathEl);
+        stack.appendChild(badgesRow);
+        top.appendChild(im);
+        top.appendChild(stack);
+        thumb.appendChild(top);
+
+        var noteBox = document.createElement('div');
+        thumb.appendChild(noteBox);
+
+        var metaPromise = catImgMetaCache[url]
+          ? Promise.resolve(catImgMetaCache[url])
+          : fetch(url).then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              var ct = r.headers.get('content-type') || '';
+              return r.blob().then(function (b) {
+                var info = { sizeBytes: b.size, fmt: detectCatalogImgFormat(b.type || ct, url) };
+                catImgMetaCache[url] = info;
+                return info;
+              });
+            }).catch(function () {
+              return { sizeBytes: 0, fmt: detectCatalogImgFormat('', url) };
+            });
+
+        function renderStats(info) {
+          var w = im.naturalWidth || 0;
+          var h = im.naturalHeight || 0;
+          var fmt = info.fmt || 'IMAGE';
+          var sz = info.sizeBytes || 0;
+          var isWebpOrSvg = fmt === 'WEBP' || fmt === 'SVG';
+          var isHeavy = sz > 250 * 1024;
+          var isOversized = w > 1600 || h > 1600;
+          var warn = !isWebpOrSvg || isHeavy || isOversized;
+
+          var parts = [fmt];
+          if (w && h) parts.push(w + '×' + h);
+          if (sz > 0) parts.push(formatCatalogKb(sz));
+          statPill.className = 'img-stat-pill ' + (warn ? 'is-warn' : 'is-ok');
+          statPill.textContent = (warn ? '⚠ ' : '✓ ') + parts.join(' · ');
+
+          noteBox.innerHTML = '';
+          if (!warn) {
+            noteBox.className = 'img-ok-note';
+            noteBox.textContent = 'Оптимально: формат WebP/SVG и вес до 250 КБ.';
+          } else {
+            noteBox.className = 'img-warn-note';
+            var reasons = [];
+            if (!isWebpOrSvg) reasons.push('формат ' + fmt);
+            if (isHeavy) reasons.push(formatCatalogKb(sz) + ' (>250 КБ)');
+            if (isOversized) reasons.push(w + '×' + h + ' (>1600px)');
+            var msg = document.createElement('span');
+            msg.textContent = 'Рекомендуется WebP (' + reasons.join(', ') + ')';
+            noteBox.appendChild(msg);
+
+            if (fmt !== 'SVG') {
+              var convBtn = document.createElement('button');
+              convBtn.type = 'button';
+              convBtn.className = 'btn btn-sm btn-accent-soft';
+              convBtn.textContent = '⚡ Сжать в WebP';
+              convBtn.addEventListener('click', function () {
+                convBtn.disabled = true;
+                convBtn.textContent = 'Сжатие...';
+                var cleanName = String(url).split('/').pop() || 'Image01';
+                convertCatalogImageToWebp(url, cleanName, 1400, 240 * 1024).then(function (res) {
+                  delete catImgMetaCache[url];
+                  toast('Сжато: ' + formatCatalogKb(res.origSize) + ' ' + res.origFmt + ' → ' + formatCatalogKb(res.newSize) + ' WEBP');
+                  uploadRawCatalogImageFile(res.file);
+                }).catch(function (err) {
+                  convBtn.disabled = false;
+                  convBtn.textContent = 'Ошибка';
+                  toast('Не удалось конвертировать: ' + (err && err.message ? err.message : String(err)));
+                });
+              });
+              noteBox.appendChild(convBtn);
+            }
+          }
+        }
+
+        metaPromise.then(function (info) {
+          if (im.complete && im.naturalWidth > 0) {
+            renderStats(info);
+          } else {
+            im.addEventListener('load', function () { renderStats(info); }, { once: true });
+            renderStats(info);
+          }
+        });
       }
 
       function renderLangTabsAndEditor() {
@@ -2340,9 +2551,69 @@
         reader.readAsDataURL(file);
       }
 
+      function uploadRawCatalogImageFile(file) {
+        var folder = activeCatalogFolder();
+        var reader = new FileReader();
+        reader.onerror = function () {
+          toast('Не удалось прочитать файл ' + file.name);
+        };
+        reader.onload = async function () {
+          var base64 = String(reader.result || '');
+          if (state.mode === 'local') {
+            try {
+              var res = await fetch('/api/catalog/upload', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ folder: folder, filename: file.name, base64: base64 })
+              });
+              var rawText = await res.text();
+              var data;
+              try { data = JSON.parse(rawText); } catch (_) { data = { ok: false, error: 'HTTP ' + res.status + ': ' + rawText.slice(0, 120) }; }
+              if (!res.ok || !data.ok) {
+                toast(data.error || ('Ошибка загрузки (HTTP ' + res.status + ')'));
+                return;
+              }
+              state.constants.image = data.url;
+              delete catImgMetaCache[data.url];
+              renderConstantsFields();
+              toast('Фото загружено: ' + data.url);
+            } catch (err) {
+              toast('Ошибка загрузки файла: ' + (err && err.message ? err.message : String(err)));
+            }
+          } else {
+            var url = '/uploads/catalog/' + folder + '/' + file.name.replace(/[^a-zA-Z0-9._-]+/g, '-');
+            var b64Clean = base64.indexOf('base64,') !== -1 ? base64.split('base64,')[1] : base64;
+            state.stagedUploads['static' + url] = b64Clean;
+            state.constants.image = url;
+            delete catImgMetaCache[url];
+            renderConstantsFields();
+            toast('Фото подготовлено к коммиту GitHub: ' + url);
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
       document.getElementById('uploadImageInput').addEventListener('change', function () {
         var f = this.files && this.files[0]; this.value = '';
-        if (f) handleBinaryUpload(f, 'image');
+        if (!f) return;
+        var autoWebp = document.getElementById('autoWebpToggle');
+        var shouldConvert = autoWebp && autoWebp.checked && !/\.svg$/i.test(f.name) && f.type !== 'image/svg+xml';
+        var isAlreadySmallWebp = (/\.webp$/i.test(f.name) || f.type === 'image/webp') && f.size <= 240 * 1024;
+        if (shouldConvert && !isAlreadySmallWebp) {
+          toast('Конвертация ' + f.name + ' в WebP...');
+          convertCatalogImageToWebp(f, f.name, 1400, 240 * 1024).then(function (res) {
+            var useOrig = (/\.webp$/i.test(f.name) && res.newSize >= f.size && res.origW <= 1400);
+            var targetFile = useOrig ? f : res.file;
+            if (!useOrig) {
+              toast('Сжато: ' + formatCatalogKb(res.origSize) + ' ' + res.origFmt + ' → ' + formatCatalogKb(res.newSize) + ' WEBP (' + res.w + '×' + res.h + ')');
+            }
+            handleBinaryUpload(targetFile, 'image');
+          }).catch(function () {
+            handleBinaryUpload(f, 'image');
+          });
+          return;
+        }
+        handleBinaryUpload(f, 'image');
       });
       document.getElementById('uploadDocInput').addEventListener('change', function () {
         var f = this.files && this.files[0]; this.value = '';

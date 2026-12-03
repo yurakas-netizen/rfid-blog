@@ -620,6 +620,180 @@
       font-size: 11.5px;
       color: #64748b;
     }
+
+    /* Image Inspector & WebP Warning/Converter inside Decap image widgets */
+    .rfid-img-inspector {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      color: #1e293b;
+    }
+
+    .rfid-img-inspector.is-ok {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .rfid-img-inspector.is-warn {
+      border-color: #fcd34d;
+      background: #fffbeb;
+    }
+
+    .rfid-img-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rfid-img-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rfid-img-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .rfid-img-inspector.is-ok .rfid-img-badge {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .rfid-img-inspector.is-warn .rfid-img-badge {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .rfid-img-advice {
+      font-size: 12px;
+      line-height: 1.4;
+      color: #475569;
+    }
+
+    .rfid-img-inspector.is-warn .rfid-img-advice {
+      color: #92400e;
+      font-weight: 500;
+    }
+
+    .rfid-img-inspector.is-ok .rfid-img-advice {
+      color: #166534;
+      font-weight: 500;
+    }
+
+    .rfid-img-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rfid-img-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .rfid-img-btn:hover {
+      border-color: #0284c7;
+      color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .rfid-img-btn.is-primary {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .rfid-img-btn.is-primary:hover {
+      background: #0369a1;
+      border-color: #0369a1;
+      color: #ffffff;
+    }
+
+    .rfid-img-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .rfid-webp-drop {
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .rfid-webp-drop:hover,
+    .rfid-webp-drop.is-dragover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .rfid-webp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rfid-webp-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 12.5px;
+    }
+
+    .rfid-webp-thumb {
+      width: 56px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 5px;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -3221,12 +3395,25 @@
           ensureMultilangOverlay().open();
         });
 
+        var webpHeaderBtn = document.createElement('button');
+        webpHeaderBtn.type = 'button';
+        webpHeaderBtn.className = 'rfid-io-btn';
+        webpHeaderBtn.style.height = '32px';
+        webpHeaderBtn.title = 'Открыть встроенный конвертер изображений в WebP со сжатием и изменением размера';
+        webpHeaderBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>' +
+          '<span>WebP-конвертер</span>';
+        webpHeaderBtn.addEventListener('click', function () {
+          ensureWebpConverterModal().open();
+        });
+
         wrap.appendChild(btn);
         wrap.appendChild(homeBtn);
         wrap.appendChild(sidebarHeaderBtn);
         wrap.appendChild(multilangHeaderBtn);
         wrap.appendChild(catalogHeaderBtn);
         wrap.appendChild(manifestHeaderBtn);
+        wrap.appendChild(webpHeaderBtn);
 
         var nav = headerEl.querySelector('nav');
         if (nav && nav.parentElement) {
@@ -3855,6 +4042,623 @@
         for (var p = 0; p < previewIframes.length; p++) {
           attachPreviewPromptPanel(previewIframes[p].parentElement);
         }
+
+        // Attach Image Size/Format Inspector + WebP optimizer to Decap image widgets
+        scanDecapImageWidgets();
+      }
+
+      /* =========================================================
+         8. Image Inspector, Non-WebP / Heavy Warning & WebP Converter
+         ========================================================= */
+      var AUTO_WEBP_KEY = 'rfid_decap_auto_webp_v1';
+      var MAX_RECOMMENDED_BYTES = 250 * 1024;
+      var MAX_RECOMMENDED_DIM = 1600;
+      var imgMetaCache = Object.create(null);
+
+      function isAutoWebpEnabled() {
+        return readStorage(AUTO_WEBP_KEY, '1') !== '0';
+      }
+
+      function setAutoWebpEnabled(val) {
+        writeStorage(AUTO_WEBP_KEY, val ? '1' : '0');
+        var boxes = document.querySelectorAll('.rfid-auto-webp-cb');
+        for (var i = 0; i < boxes.length; i++) {
+          boxes[i].checked = Boolean(val);
+        }
+      }
+
+      function formatImgKb(bytes) {
+        if (!bytes || !isFinite(bytes)) return '';
+        if (bytes < 1024) return bytes + ' Б';
+        if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' МБ';
+        return Math.round(bytes / 1024) + ' КБ';
+      }
+
+      function detectFormatFromMimeOrUrl(mime, url) {
+        var m = String(mime || '').toLowerCase();
+        if (m.indexOf('webp') !== -1) return 'WEBP';
+        if (m.indexOf('jpeg') !== -1 || m.indexOf('jpg') !== -1) return 'JPEG';
+        if (m.indexOf('png') !== -1) return 'PNG';
+        if (m.indexOf('svg') !== -1) return 'SVG';
+        if (m.indexOf('avif') !== -1) return 'AVIF';
+        if (m.indexOf('gif') !== -1) return 'GIF';
+
+        var clean = String(url || '').split('?')[0].split('#')[0].toLowerCase();
+        var match = clean.match(/\.([a-z0-9]{2,5})$/);
+        if (match) {
+          var ext = match[1].toUpperCase();
+          return ext === 'JPG' ? 'JPEG' : ext;
+        }
+        return 'IMAGE';
+      }
+
+      function inspectImageSource(src, imgEl) {
+        var key = String(src || '');
+        if (!key) return Promise.resolve({ sizeBytes: 0, format: 'UNKNOWN', width: 0, height: 0 });
+        var w = imgEl && imgEl.naturalWidth ? imgEl.naturalWidth : 0;
+        var h = imgEl && imgEl.naturalHeight ? imgEl.naturalHeight : 0;
+
+        if (key.indexOf('data:') === 0) {
+          var comma = key.indexOf(',');
+          var header = comma !== -1 ? key.slice(5, comma) : '';
+          var mime = header.split(';')[0] || '';
+          var b64 = comma !== -1 ? key.slice(comma + 1) : '';
+          var pad = b64.endsWith('==') ? 2 : (b64.endsWith('=') ? 1 : 0);
+          var bytes = Math.max(0, Math.floor((b64.length * 3) / 4) - pad);
+          return Promise.resolve({
+            sizeBytes: bytes,
+            mime: mime,
+            format: detectFormatFromMimeOrUrl(mime, key),
+            width: w,
+            height: h
+          });
+        }
+
+        if (imgMetaCache[key]) {
+          var cached = imgMetaCache[key];
+          return Promise.resolve({
+            sizeBytes: cached.sizeBytes,
+            mime: cached.mime,
+            format: cached.format,
+            width: w || cached.width,
+            height: h || cached.height
+          });
+        }
+
+        return fetch(key).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          var ct = res.headers.get('content-type') || '';
+          return res.blob().then(function (blob) {
+            var meta = {
+              sizeBytes: blob.size || 0,
+              mime: blob.type || ct,
+              format: detectFormatFromMimeOrUrl(blob.type || ct, key),
+              width: w,
+              height: h
+            };
+            imgMetaCache[key] = meta;
+            return meta;
+          });
+        }).catch(function () {
+          return {
+            sizeBytes: 0,
+            mime: '',
+            format: detectFormatFromMimeOrUrl('', key),
+            width: w,
+            height: h
+          };
+        });
+      }
+
+      function loadImageFromBlobOrUrl(srcOrBlob) {
+        return new Promise(function (resolve, reject) {
+          var isBlob = typeof Blob !== 'undefined' && srcOrBlob instanceof Blob;
+          var objUrl = isBlob ? URL.createObjectURL(srcOrBlob) : String(srcOrBlob);
+          var img = new Image();
+          img.onload = function () {
+            if (isBlob) URL.revokeObjectURL(objUrl);
+            resolve(img);
+          };
+          img.onerror = function (err) {
+            if (isBlob) URL.revokeObjectURL(objUrl);
+            reject(err || new Error('Не удалось декодировать изображение'));
+          };
+          img.src = objUrl;
+        });
+      }
+
+      function canvasEncodeWebp(img, width, height, quality) {
+        return new Promise(function (resolve, reject) {
+          var canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) {
+            reject(new Error('Canvas 2D недоступен'));
+            return;
+          }
+          ctx.clearRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob(function (blob) {
+            if (!blob) {
+              reject(new Error('Браузер не смог закодировать WebP'));
+              return;
+            }
+            resolve(blob);
+          }, 'image/webp', quality);
+        });
+      }
+
+      function convertFileOrSrcToWebp(source, opts) {
+        var o = opts || {};
+        var maxDim = typeof o.maxDim === 'number' ? o.maxDim : 1600;
+        var initialQ = typeof o.quality === 'number' ? o.quality : 0.85;
+        var targetBytes = typeof o.targetBytes === 'number' ? o.targetBytes : MAX_RECOMMENDED_BYTES;
+        var origName = o.filename || 'image';
+
+        var origBytesPromise = (typeof Blob !== 'undefined' && source instanceof Blob)
+          ? Promise.resolve(source.size)
+          : fetch(String(source)).then(function (r) { return r.blob(); }).then(function (b) { return { blob: b, size: b.size }; });
+
+        return Promise.resolve(origBytesPromise).then(function (info) {
+          var blobInput = (source instanceof Blob) ? source : info.blob;
+          var origSize = (source instanceof Blob) ? source.size : info.size;
+          var origFormat = detectFormatFromMimeOrUrl(blobInput.type, origName);
+
+          return loadImageFromBlobOrUrl(blobInput).then(function (img) {
+            var ow = img.naturalWidth || img.width || 0;
+            var oh = img.naturalHeight || img.height || 0;
+            var nw = ow;
+            var nh = oh;
+            if (maxDim > 0 && (ow > maxDim || oh > maxDim)) {
+              var ratio = Math.min(maxDim / ow, maxDim / oh);
+              nw = Math.max(1, Math.round(ow * ratio));
+              nh = Math.max(1, Math.round(oh * ratio));
+            }
+
+            return canvasEncodeWebp(img, nw, nh, initialQ).then(function (blob1) {
+              if (blob1.size > targetBytes && initialQ > 0.74) {
+                return canvasEncodeWebp(img, nw, nh, 0.74).then(function (blob2) {
+                  return blob2.size < blob1.size ? blob2 : blob1;
+                });
+              }
+              return blob1;
+            }).then(function (outBlob) {
+              var baseName = String(origName).split('?')[0].split('#')[0].split('/').pop() || 'image';
+              baseName = baseName.replace(/\.[^.]+$/, '') || 'image';
+              var outFilename = baseName + '.webp';
+              var outFile = new File([outBlob], outFilename, { type: 'image/webp', lastModified: Date.now() });
+              return {
+                file: outFile,
+                blob: outBlob,
+                filename: outFilename,
+                origSize: origSize,
+                newSize: outBlob.size,
+                origFormat: origFormat,
+                origWidth: ow,
+                origHeight: oh,
+                width: nw,
+                height: nh
+              };
+            });
+          });
+        });
+      }
+
+      function suggestBaseFilenameFromContainer(container, imgSrc) {
+        if (imgSrc && imgSrc.indexOf('blob:') !== 0 && imgSrc.indexOf('data:') !== 0) {
+          var fromUrl = imgSrc.split('?')[0].split('#')[0].split('/').pop();
+          if (fromUrl) return fromUrl;
+        }
+        var current = readCurrentEntryData();
+        var slug = current && current.data ? (current.data.slug || toLatinSlug(current.data.title || '')) : '';
+        return (slug ? slug + '-cover' : 'cover-image') + '.webp';
+      }
+
+      function applyFileToDecapWidget(container, webpFile) {
+        var input = container ? container.querySelector('input[type="file"]') : null;
+        if (!input) return false;
+        try {
+          var dt = new DataTransfer();
+          dt.items.add(webpFile);
+          input.dataset.rfidWebpBypass = '1';
+          input.files = dt.files;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+
+      // Intercept file selections inside Decap image widgets when Auto-WebP is ON
+      document.addEventListener('change', function (e) {
+        var input = e.target;
+        if (!input || input.tagName !== 'INPUT' || input.type !== 'file') return;
+        if (input.closest && input.closest('.rfid-modal-backdrop')) return;
+        if (input.dataset.rfidWebpBypass === '1') {
+          delete input.dataset.rfidWebpBypass;
+          return;
+        }
+        if (!isAutoWebpEnabled()) return;
+
+        var files = input.files;
+        if (!files || !files.length) return;
+        var file = files[0];
+        if (!/^image\//i.test(file.type) && !/\.(png|jpe?g|webp|avif|gif)$/i.test(file.name)) return;
+        if (/\.svg$/i.test(file.name) || file.type === 'image/svg+xml') return;
+
+        var isAlreadyWebp = /\.webp$/i.test(file.name) || file.type === 'image/webp';
+        if (isAlreadyWebp && file.size <= MAX_RECOMMENDED_BYTES) {
+          return;
+        }
+
+        e.stopImmediatePropagation();
+        e.preventDefault();
+
+        convertFileOrSrcToWebp(file, {
+          maxDim: MAX_RECOMMENDED_DIM,
+          quality: 0.85,
+          targetBytes: MAX_RECOMMENDED_BYTES,
+          filename: file.name
+        }).then(function (res) {
+          var chosen = (isAlreadyWebp && res.newSize >= file.size && res.origWidth <= MAX_RECOMMENDED_DIM) ? file : res.file;
+          var dt = new DataTransfer();
+          dt.items.add(chosen);
+          input.dataset.rfidWebpBypass = '1';
+          input.files = dt.files;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }).catch(function () {
+          input.dataset.rfidWebpBypass = '1';
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      }, true);
+
+      function findDecapImageContainers() {
+        var result = [];
+        var seen = [];
+        var imgs = document.querySelectorAll('img');
+        for (var i = 0; i < imgs.length; i++) {
+          var img = imgs[i];
+          if (img.closest('.rfid-prompt-panel, .rfid-modal-backdrop, .rfid-img-inspector')) continue;
+          var widgetRoot = img.closest('[class*="ControlContainer"], [class*="Widget"], div[id^="image-field-"], [role="group"]');
+          if (!widgetRoot) {
+            widgetRoot = img.closest('div[class*="ControlPane"]');
+          }
+          if (!widgetRoot) continue;
+          // Ensure this container actually belongs to an image/file widget (has buttons or file input, not a sidebar logo)
+          var hasFileInput = Boolean(widgetRoot.querySelector('input[type="file"]'));
+          var hasImgBtns = Boolean(widgetRoot.querySelector('[class*="ImageWrapper"], [class*="FileLinks"], button'));
+          if (!hasFileInput && !hasImgBtns) continue;
+          if (widgetRoot.closest('header')) continue;
+          if (seen.indexOf(widgetRoot) === -1) {
+            seen.push(widgetRoot);
+            result.push({ container: widgetRoot, img: img });
+          }
+        }
+        return result;
+      }
+
+      function updateDecapImageInspector(container, img) {
+        var src = img.getAttribute('src') || img.src || '';
+        if (!src) return;
+
+        var bar = container.querySelector(':scope > .rfid-img-inspector') || container.querySelector('.rfid-img-inspector');
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.className = 'rfid-img-inspector';
+          container.appendChild(bar);
+        }
+
+        var nw = img.naturalWidth || 0;
+        var nh = img.naturalHeight || 0;
+        var sig = src + '|' + nw + 'x' + nh;
+        if (bar.dataset.lastSig === sig) return;
+        bar.dataset.lastSig = sig;
+
+        if (!img.complete) {
+          img.addEventListener('load', function onImgLoad() {
+            img.removeEventListener('load', onImgLoad);
+            bar.dataset.lastSig = '';
+            updateDecapImageInspector(container, img);
+          });
+        }
+
+        inspectImageSource(src, img).then(function (meta) {
+          var fmt = meta.format || 'IMAGE';
+          var w = meta.width || img.naturalWidth || 0;
+          var h = meta.height || img.naturalHeight || 0;
+          var sizeBytes = meta.sizeBytes || 0;
+          var isWebpOrSvg = fmt === 'WEBP' || fmt === 'SVG';
+          var isHeavy = sizeBytes > MAX_RECOMMENDED_BYTES;
+          var isOversized = w > MAX_RECOMMENDED_DIM || h > MAX_RECOMMENDED_DIM;
+          var needsOpt = (!isWebpOrSvg) || isHeavy || isOversized;
+
+          bar.className = 'rfid-img-inspector ' + (needsOpt ? 'is-warn' : 'is-ok');
+          bar.innerHTML = '';
+
+          var top = document.createElement('div');
+          top.className = 'rfid-img-top';
+
+          var metrics = document.createElement('div');
+          metrics.className = 'rfid-img-metrics';
+
+          var badge = document.createElement('span');
+          badge.className = 'rfid-img-badge';
+          var parts = [fmt];
+          if (w && h) parts.push(w + '×' + h);
+          if (sizeBytes > 0) parts.push(formatImgKb(sizeBytes));
+          badge.textContent = (needsOpt ? '⚠ ' : '✓ ') + parts.join(' · ');
+          metrics.appendChild(badge);
+
+          var advice = document.createElement('span');
+          advice.className = 'rfid-img-advice';
+          if (!needsOpt) {
+            advice.textContent = 'Оптимальный формат и вес для страницы.';
+          } else {
+            var reasons = [];
+            if (!isWebpOrSvg) reasons.push('формат ' + fmt + ' вместо WebP');
+            if (isHeavy) reasons.push('тяжёлый файл ' + formatImgKb(sizeBytes) + ' (> 250 КБ)');
+            if (isOversized) reasons.push('высокое разрешение ' + w + '×' + h + ' (> ' + MAX_RECOMMENDED_DIM + 'px)');
+            advice.textContent = 'Рекомендуется WebP: ' + reasons.join(', ') + '.';
+          }
+          metrics.appendChild(advice);
+
+          top.appendChild(metrics);
+          bar.appendChild(top);
+
+          var actions = document.createElement('div');
+          actions.className = 'rfid-img-actions';
+
+          if (fmt !== 'SVG') {
+            var convertBtn = document.createElement('button');
+            convertBtn.type = 'button';
+            convertBtn.className = 'rfid-img-btn ' + (needsOpt ? 'is-primary' : '');
+            convertBtn.textContent = needsOpt ? '⚡ Конвертировать в WebP' : 'Сжать в WebP (≤1600px)';
+            convertBtn.addEventListener('click', function () {
+              convertBtn.disabled = true;
+              convertBtn.textContent = 'Сжатие...';
+              var targetName = suggestBaseFilenameFromContainer(container, src);
+              convertFileOrSrcToWebp(src, {
+                maxDim: MAX_RECOMMENDED_DIM,
+                quality: 0.85,
+                targetBytes: MAX_RECOMMENDED_BYTES,
+                filename: targetName
+              }).then(function (res) {
+                var injected = applyFileToDecapWidget(container, res.file);
+                var statMsg = (res.origSize ? formatImgKb(res.origSize) + ' ' + res.origFormat : res.origFormat) +
+                  ' → ' + formatImgKb(res.newSize) + ' WEBP (' + res.width + '×' + res.height + ')';
+                if (injected) {
+                  convertBtn.textContent = '✓ Применено: ' + statMsg;
+                } else {
+                  triggerBlobDownload(res.blob, res.filename);
+                  convertBtn.textContent = '✓ Скачан ' + res.filename + ' (' + statMsg + ')';
+                }
+                convertBtn.disabled = false;
+              }).catch(function (err) {
+                convertBtn.disabled = false;
+                convertBtn.textContent = 'Ошибка: ' + (err && err.message ? err.message : 'CORS/Canvas');
+              });
+            });
+            actions.appendChild(convertBtn);
+          }
+
+          var autoLabel = document.createElement('label');
+          autoLabel.className = 'rfid-img-toggle';
+          autoLabel.title = 'Автоматически конвертировать JPG/PNG и тяжёлые фото в WebP при выборе файла в CMS';
+          var cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'rfid-auto-webp-cb';
+          cb.checked = isAutoWebpEnabled();
+          cb.addEventListener('change', function () {
+            setAutoWebpEnabled(cb.checked);
+          });
+          var cbTxt = document.createElement('span');
+          cbTxt.textContent = 'Авто-WebP при выборе файла';
+          autoLabel.appendChild(cb);
+          autoLabel.appendChild(cbTxt);
+          actions.appendChild(autoLabel);
+
+          bar.appendChild(actions);
+        });
+      }
+
+      var imageScanTimer = null;
+
+      function scanDecapImageWidgets() {
+        var pairs = findDecapImageContainers();
+        for (var i = 0; i < pairs.length; i++) {
+          updateDecapImageInspector(pairs[i].container, pairs[i].img);
+        }
+      }
+
+      setInterval(function () {
+        if (!imageScanTimer) {
+          scanDecapImageWidgets();
+        }
+      }, 900);
+
+      var webpModalEl = null;
+
+      function ensureWebpConverterModal() {
+        if (webpModalEl) return webpModalEl;
+
+        var backdrop = document.createElement('div');
+        backdrop.className = 'rfid-modal-backdrop';
+
+        var dialog = document.createElement('div');
+        dialog.className = 'rfid-modal';
+        dialog.setAttribute('role', 'dialog');
+        dialog.setAttribute('aria-modal', 'true');
+
+        var header = document.createElement('div');
+        header.className = 'rfid-modal-header';
+        var titleEl = document.createElement('h3');
+        titleEl.className = 'rfid-modal-title';
+        titleEl.textContent = 'Конвертер изображений в WebP (в браузере)';
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'rfid-modal-close';
+        closeBtn.innerHTML = '&times;';
+        header.appendChild(titleEl);
+        header.appendChild(closeBtn);
+
+        var body = document.createElement('div');
+        body.className = 'rfid-modal-body';
+
+        var settingsRow = document.createElement('div');
+        settingsRow.className = 'rfid-modal-row';
+        settingsRow.innerHTML =
+          '<label style="font-size:12.5px;font-weight:600;">Макс. сторона: ' +
+            '<select id="rfidWebpMaxDim" class="rfid-prompt-select">' +
+              '<option value="1600" selected>1600 px (баннеры / обложки)</option>' +
+              '<option value="1400">1400 px (студийные фото)</option>' +
+              '<option value="1200">1200 px (компактные карточки)</option>' +
+              '<option value="0">Без уменьшения (оригинал)</option>' +
+            '</select>' +
+          '</label>' +
+          '<label style="font-size:12.5px;font-weight:600;">Качество: ' +
+            '<select id="rfidWebpQuality" class="rfid-prompt-select">' +
+              '<option value="0.90">90% (макс. чёткость)</option>' +
+              '<option value="0.85" selected>85% (рекомендуется)</option>' +
+              '<option value="0.78">78% (сильное сжатие)</option>' +
+            '</select>' +
+          '</label>';
+
+        var dropZone = document.createElement('div');
+        dropZone.className = 'rfid-webp-drop';
+        dropZone.innerHTML =
+          '<div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Перетащите JPG / PNG / WebP сюда или нажмите для выбора</div>' +
+          '<div style="font-size:12px;color:#64748b;">Можно выбрать несколько файлов сразу. Прозрачность PNG сохраняется.</div>' +
+          '<input type="file" id="rfidWebpBatchInput" accept="image/*" multiple style="display:none;" />';
+
+        var listBox = document.createElement('div');
+        listBox.className = 'rfid-webp-list';
+
+        body.appendChild(settingsRow);
+        body.appendChild(dropZone);
+        body.appendChild(listBox);
+
+        var footer = document.createElement('div');
+        footer.className = 'rfid-modal-footer';
+        var note = document.createElement('span');
+        note.style.fontSize = '12px';
+        note.style.color = '#64748b';
+        note.textContent = 'Также в редакторе работает автоматическая конвертация при выборе файла в «ОБЛОЖКА».';
+        var closeFootBtn = document.createElement('button');
+        closeFootBtn.type = 'button';
+        closeFootBtn.className = 'rfid-btn-secondary';
+        closeFootBtn.textContent = 'Закрыть';
+        footer.appendChild(note);
+        footer.appendChild(closeFootBtn);
+
+        dialog.appendChild(header);
+        dialog.appendChild(body);
+        dialog.appendChild(footer);
+        backdrop.appendChild(dialog);
+        document.body.appendChild(backdrop);
+
+        var fileInput = dropZone.querySelector('#rfidWebpBatchInput');
+        var maxDimSelect = settingsRow.querySelector('#rfidWebpMaxDim');
+        var qualitySelect = settingsRow.querySelector('#rfidWebpQuality');
+
+        function processBatch(fileList) {
+          var maxDim = parseInt(maxDimSelect.value, 10) || 0;
+          var quality = parseFloat(qualitySelect.value) || 0.85;
+          Array.prototype.slice.call(fileList || []).forEach(function (f) {
+            if (!/^image\//i.test(f.type) && !/\.(png|jpe?g|webp|avif|gif)$/i.test(f.name)) return;
+            var item = document.createElement('div');
+            item.className = 'rfid-webp-item';
+            item.textContent = 'Конвертация ' + f.name + '...';
+            listBox.insertBefore(item, listBox.firstChild);
+
+            convertFileOrSrcToWebp(f, {
+              maxDim: maxDim,
+              quality: quality,
+              targetBytes: MAX_RECOMMENDED_BYTES,
+              filename: f.name
+            }).then(function (res) {
+              item.innerHTML = '';
+              var left = document.createElement('div');
+              left.style.display = 'flex';
+              left.style.alignItems = 'center';
+              left.style.gap = '10px';
+              left.style.minWidth = '0';
+
+              var th = document.createElement('img');
+              th.className = 'rfid-webp-thumb';
+              var pvUrl = URL.createObjectURL(res.blob);
+              th.src = pvUrl;
+
+              var txtWrap = document.createElement('div');
+              var nm = document.createElement('div');
+              nm.style.fontWeight = '700';
+              nm.textContent = res.filename;
+              var meta = document.createElement('div');
+              meta.style.fontSize = '11.5px';
+              meta.style.color = '#475569';
+              var diffPct = res.origSize > 0 ? Math.round((1 - res.newSize / res.origSize) * 100) : 0;
+              meta.textContent = res.origFormat + ' ' + formatImgKb(res.origSize) + ' (' + res.origWidth + '×' + res.origHeight + ') → WEBP ' +
+                formatImgKb(res.newSize) + ' (' + res.width + '×' + res.height + ')' + (diffPct > 0 ? ' · −' + diffPct + '%' : '');
+              txtWrap.appendChild(nm);
+              txtWrap.appendChild(meta);
+              left.appendChild(th);
+              left.appendChild(txtWrap);
+
+              var dlBtn = document.createElement('button');
+              dlBtn.type = 'button';
+              dlBtn.className = 'rfid-img-btn is-primary';
+              dlBtn.textContent = 'Скачать .webp';
+              dlBtn.addEventListener('click', function () {
+                triggerBlobDownload(res.blob, res.filename);
+              });
+
+              item.appendChild(left);
+              item.appendChild(dlBtn);
+            }).catch(function (err) {
+              item.textContent = f.name + ' — ошибка: ' + (err && err.message ? err.message : 'не удалось конвертировать');
+            });
+          });
+        }
+
+        dropZone.addEventListener('click', function () { fileInput.click(); });
+        fileInput.addEventListener('change', function () {
+          if (this.files && this.files.length) processBatch(this.files);
+          this.value = '';
+        });
+        dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.classList.add('is-dragover'); });
+        dropZone.addEventListener('dragleave', function () { dropZone.classList.remove('is-dragover'); });
+        dropZone.addEventListener('drop', function (e) {
+          e.preventDefault();
+          dropZone.classList.remove('is-dragover');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+            processBatch(e.dataTransfer.files);
+          }
+        });
+
+        function close() {
+          backdrop.classList.remove('is-open');
+        }
+        closeBtn.addEventListener('click', close);
+        closeFootBtn.addEventListener('click', close);
+        backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
+
+        webpModalEl = {
+          open: function () {
+            backdrop.classList.add('is-open');
+          }
+        };
+        return webpModalEl;
       }
 
       var observer = new MutationObserver(scanDom);

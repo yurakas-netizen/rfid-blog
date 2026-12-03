@@ -1,12 +1,18 @@
 # RFID Ukraine — Semantic Site Manifest (Index & Entity Passports)
 
-> Generated: 2026-12-03T04:46:50.150Z | Origin: https://rfid.org.ua/ | Entities: 202
+> Generated: 2026-12-03T05:36:33.349Z | Origin: https://rfid.org.ua/ | Entities: 207
 > Machine formats: JSONL (`https://rfid.org.ua/site-manifest.jsonl`) | JSON+Audit (`https://rfid.org.ua/site-manifest.json`) | Sitemap XML (`https://rfid.org.ua/sitemap.xml`)
 
-## [UK] Українська (UA) (15 products, 15 articles)
+## [UK] Українська (UA) (16 products, 15 articles)
 
 ### Equipment & Software (UK)
 
+- **[Brady FR22 — стаціонарний UHF RFID-зчитувач (4 порти, PoE/PoE+, Linux)](https://rfid.org.ua/catalog/brady-fr22-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `B-FR22-EU-4P` | brand: Brady Corporation | key: `brady-fr22-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
+  Модульний промисловий 4-портовий стаціонарний RAIN UHF RFID-зчитувач із провідною вихідною потужністю передавача +30/+33 дБм, чутливістю приймача до -84 дБм, швидкістю зчитування 1000 міток/с, живленням IEEE 802.3af/at…
+  - Specs: Частотний діапазон (ETSI / FCC): 865.6–867.6 / 902–928 MHz · Провідна вихідна потужність передавача: 0 … +30.0 (ETSI) / 0 … +33.0 (FCC) · крок 1 дБ dBm · Макс. чутливість приймача: -84 dBm · Пікова швидкість зчитування міток: до 1000 міток/с · Протоколи повітряного інтерфейсу: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM) · Антенні порти та опція інтеграції: 4 × SMA Female (50 Ом) + опціональна інтегрована антена (4+1)
+  - Media: `/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Image01.webp` (WEBP, 1200x1200)
+  - Docs: [DATASHEET: Nordic-ID-FR22-datasheet-1v5](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf) (706 KB, 2p) · [MANUAL: BRADY_FR22_RFID_Fixed_Reader_User_Guide](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf) (2.5 MB, 47p)
+  - Linked: [Класифікація RFID-зчитувачів: промислові класи, живлення PoE/PoE+ і протоколи](https://rfid.org.ua/p/klasifikatsiya-rfid-zchituvachiv-promislovi-klasi-zhivlennya-poe-poe-i-protokoli/) · [Вибір RFID-антен: поляризація, підсилення та діаграма спрямованості](https://rfid.org.ua/p/vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti/) · [RFID в логістиці: Застосування, переваги та впровадження](https://rfid.org.ua/p/rfid-v-logistitsi-zastosuvannya-perevagi-ta-vprovadzhennya/)
 - **[Brady HH83 / HH85 — промисловий UHF RFID-сканер (Android 10, IP65, NFC/HF)](https://rfid.org.ua/catalog/brady-hh83-hh85-uhf-handheld/)** — type: `reader` | SKU: `B-HH83-UHF-US / B-HH85-UHF-US` | brand: Brady Corporation | key: `brady-hh83-hh85-uhf-handheld` | langs: uk,en,da,de,ru
   Промисловий UHF RFID-термінал на модулі Nordic ID NUR2-1W: ISO/IEC 18000-63 Gen2v2, програмно керована поляризація антени, 2 Вт ERP / 3.3 Вт EIRP, 1D/2D-іміджер, NFC/HF, гаряча заміна Li-Ion 6700/10050 мА·год, IP65.
   - Specs: Частотний діапазон (FCC/IC): 902–928 MHz · Випромінювана потужність: 2 Вт ERP (33 dBm) / 3.3 Вт EIRP (35.2 dBm) · крок 1 дБ · Протоколи повітряного інтерфейсу: ISO/IEC 18000-63 · EPC Class 1 Gen2v2 · Чутливість приймача: -80 dBm · Пікова швидкість зчитування: до 1000 міток/с · Антена: Інтегрована, програмно керована поляризація
@@ -146,10 +152,16 @@
   Технічний аналіз UHF RFID (ISO/IEC 18000-63) у шинній промисловості: ввулканізовані та протекторні мітки, стандарти довговічності ISO 20909–20912, тестування за ASTM D8331-21, серіалізація SGTIN-96, співіснування з…
   - Cover: `/p/uhf-rfid-dlya-markuvannya-shin-svitoviy-dosvid-standarti-ta-tekhnologiyi/Image01_2.webp` (1440x720)
 
-## [EN] English (EN) (15 products, 26 articles)
+## [EN] English (EN) (16 products, 26 articles)
 
 ### Equipment & Software (EN)
 
+- **[Brady FR22 Fixed UHF RFID Reader (4-Port, PoE/PoE+, Linux)](https://rfid.org.ua/en/catalog/brady-fr22-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `B-FR22-EU-4P` | brand: Brady Corporation | key: `brady-fr22-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
+  Modular industrial 4-port RAIN UHF RFID fixed reader featuring +30/+33 dBm conducted TX power, up to -84 dBm receive sensitivity, 1,000 tags/s read rate, IEEE 802.3af/at PoE+, Linux Docker runtime, and optional…
+  - Specs: Frequency Band (ETSI / FCC): 865.6–867.6 / 902–928 MHz · Conducted TX Output Power: 0 … +30.0 (ETSI) / 0 … +33.0 (FCC) · 1 dB step dBm · Max Receive Sensitivity: -84 dBm · Peak Tag Read Rate: up to 1,000 tags/s · Air Interface Protocols: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM) · Antenna Ports & Integrated Option: 4 × SMA Female (50 Ω) + Optional Integrated Antenna (4+1)
+  - Media: `/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Image01.webp` (WEBP, 1200x1200)
+  - Docs: [DATASHEET: Nordic-ID-FR22-datasheet-1v5](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf) (706 KB, 2p) · [MANUAL: BRADY_FR22_RFID_Fixed_Reader_User_Guide](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf) (2.5 MB, 47p)
+  - Linked: [Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards](https://rfid.org.ua/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/) · [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/) · [RFID in Logistics: Implementation Guide & ROI](https://rfid.org.ua/en/p/rfid-in-logistics-implementation-guide-roi/)
 - **[Brady HH83 / HH85 Industrial UHF RFID Handheld Scanner (Android 10, IP65, NFC/HF)](https://rfid.org.ua/en/catalog/brady-hh83-hh85-uhf-handheld/)** — type: `reader` | SKU: `B-HH83-UHF-US / B-HH85-UHF-US` | brand: Brady Corporation | key: `brady-hh83-hh85-uhf-handheld` | langs: uk,en,da,de,ru
   Industrial UHF RFID handheld built on the Nordic ID NUR2-1W engine: ISO/IEC 18000-63 Gen2v2, software-switchable antenna polarization, 2 W ERP / 3.3 W EIRP, 1D/2D imager, NFC/HF, hot-swap Li-Ion 6700/10050 mAh, IP65.
   - Specs: Frequency Band (FCC/IC): 902–928 MHz · Radiated Power: 2 W ERP (33 dBm) / 3.3 W EIRP (35.2 dBm) · 1 dB steps · Air Interface Protocols: ISO/IEC 18000-63 · EPC Class 1 Gen2v2 · Receiver Sensitivity: -80 dBm · Peak Read Rate: up to 1,000 tags/s · Antenna: Integrated, software-controllable polarization
@@ -322,10 +334,16 @@
   Technical analysis of high-temperature UHF RFID for UK CAA / EASA Part-145 aero-engine MRO: SOI CMOS with FRAM memory, sintered Al₂O₃ ceramic packaging, Q = 7–8, Miller M=4, SAE AS5678, ATA Spec 2000 Chapter 9-5, CS-25…
   - Cover: `/en/p/uhf-rfid-in-aviation-mro-99-9-read-reliability-on-turbine-blades-at-250-c/industry_4.0_identification-5_1.jpg` (1811x922)
 
-## [DA] Dansk (DA) (14 products, 6 articles)
+## [DA] Dansk (DA) (15 products, 6 articles)
 
 ### Equipment & Software (DA)
 
+- **[Brady FR22 stationær UHF RFID-læser (4 porte, PoE/PoE+, Linux)](https://rfid.org.ua/da/catalog/brady-fr22-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `B-FR22-EU-4P` | brand: Brady Corporation | key: `brady-fr22-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
+  Modulær industriel 4-portet stationær RAIN UHF RFID-læser med +30/+33 dBm ledet TX-effekt, op til -84 dBm modtagerfølsomhed, 1.000 tags/s læsehastighed, IEEE 802.3af/at PoE+, Linux Docker-runtime og valgfri integreret…
+  - Specs: Frekvensbånd (ETSI / FCC): 865.6–867.6 / 902–928 MHz · Ledet TX-udgangseffekt: 0 … +30.0 (ETSI) / 0 … +33.0 (FCC) · 1 dB-trin dBm · Maks. modtagerfølsomhed: -84 dBm · Maksimal læsehastighed for tags: op til 1.000 tags/s · Luftgrænsefladeprotokoller: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM) · Antenneporte og integreret option: 4 × SMA Female (50 Ω) + valgfri integreret antenne (4+1)
+  - Media: `/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Image01.webp` (WEBP, 1200x1200)
+  - Docs: [DATASHEET: Nordic-ID-FR22-datasheet-1v5](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf) (706 KB, 2p) · [MANUAL: BRADY_FR22_RFID_Fixed_Reader_User_Guide](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf) (2.5 MB, 47p)
+  - Linked: [Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards](https://rfid.org.ua/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/) · [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/) · [RFID in Logistics: Implementation Guide & ROI](https://rfid.org.ua/en/p/rfid-in-logistics-implementation-guide-roi/)
 - **[Brady HH83 / HH85 industriel UHF RFID-håndscanner (Android 10, IP65, NFC/HF)](https://rfid.org.ua/da/catalog/brady-hh83-hh85-uhf-handheld/)** — type: `reader` | SKU: `B-HH83-UHF-US / B-HH85-UHF-US` | brand: Brady Corporation | key: `brady-hh83-hh85-uhf-handheld` | langs: uk,en,da,de,ru
   Industriel UHF RFID-håndterminal baseret på Nordic ID NUR2-1W-modulet: ISO/IEC 18000-63 Gen2v2, softwarestyret antennepolarisation, 2 W ERP / 3.3 W EIRP, 1D/2D-imager, NFC/HF, hot-swap Li-Ion 6700/10050 mAh, IP65.
   - Specs: Frekvensbånd (FCC/IC): 902–928 MHz · Udstrålet effekt: 2 W ERP (33 dBm) / 3.3 W EIRP (35.2 dBm) · trin på 1 dB · Air interface-protokoller: ISO/IEC 18000-63 · EPC Class 1 Gen2v2 · Modtagerfølsomhed: -80 dBm · Maksimal læsehastighed: op til 1000 tags/s · Antenne: Integreret, softwarestyret polarisation
@@ -432,10 +450,16 @@
   Teknisk analyse af IP69K-kapslede UHF RFID-transpondere til plastreturkasser i dansk fødevareindustri: radiofysik ved 865–868 MHz, AutoTune-chips, Q = 8 ved 200 kasser, 2 % NaOH ved 80–85 °C, GS1 GRAI/EPCIS 2.0 og…
   - Cover: `/da/p/rfid-til-returkasser-99-9-aflaesning-ved-vad-rengoring/image01_1.webp` (1440x720)
 
-## [DE] Deutsch (DE) (14 products, 14 articles)
+## [DE] Deutsch (DE) (15 products, 14 articles)
 
 ### Equipment & Software (DE)
 
+- **[Brady FR22 stationäres UHF-RFID-Lesegerät (4-Port, PoE/PoE+, Linux)](https://rfid.org.ua/de/catalog/brady-fr22-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `B-FR22-EU-4P` | brand: Brady Corporation | key: `brady-fr22-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
+  Modulares industrielles 4-Port stationäres RAIN-UHF-RFID-Lesegerät mit +30/+33 dBm leitungsgebundener TX-Ausgangsleistung, bis zu -84 dBm Empfängerempfindlichkeit, 1.000 Tags/s Leserate, IEEE 802.3af/at PoE+…
+  - Specs: Frequenzband (ETSI / FCC): 865.6–867.6 / 902–928 MHz · Leitungsgebundene TX-Ausgangsleistung: 0 … +30.0 (ETSI) / 0 … +33.0 (FCC) · 1-dB-Schritt dBm · Max. Empfängerempfindlichkeit: -84 dBm · Spitzen-Leserate für Tags: bis zu 1.000 Tags/s · Luftschnittstellen-Protokolle: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM) · Antennenports & Integrations-Option: 4 × SMA Female (50 Ω) + optionale integrierte Antenne (4+1)
+  - Media: `/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Image01.webp` (WEBP, 1200x1200)
+  - Docs: [DATASHEET: Nordic-ID-FR22-datasheet-1v5](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf) (706 KB, 2p) · [MANUAL: BRADY_FR22_RFID_Fixed_Reader_User_Guide](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf) (2.5 MB, 47p)
+  - Linked: [Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards](https://rfid.org.ua/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/) · [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/) · [RFID in Logistics: Implementation Guide & ROI](https://rfid.org.ua/en/p/rfid-in-logistics-implementation-guide-roi/)
 - **[Brady HH83 / HH85 — Industrie-UHF-RFID-Handscanner (Android 10, IP65, NFC/HF)](https://rfid.org.ua/de/catalog/brady-hh83-hh85-uhf-handheld/)** — type: `reader` | SKU: `B-HH83-UHF-US / B-HH85-UHF-US` | brand: Brady Corporation | key: `brady-hh83-hh85-uhf-handheld` | langs: uk,en,da,de,ru
   Industrieller UHF-RFID-Handheld auf Basis des Nordic-ID-NUR2-1W-Moduls: ISO/IEC 18000-63 Gen2v2, softwaregesteuerte Antennenpolarisation, 2 W ERP / 3.3 W EIRP, 1D/2D-Imager, NFC/HF, Hot-Swap-Li-Ion 6700/10050 mAh, IP65.
   - Specs: Frequenzband (FCC/IC): 902–928 MHz · Abgestrahlte Leistung: 2 W ERP (33 dBm) / 3.3 W EIRP (35.2 dBm) · 1-dB-Schritte · Luftschnittstellen-Protokolle: ISO/IEC 18000-63 · EPC Class 1 Gen2v2 · Empfängerempfindlichkeit: -80 dBm · Spitzen-Leserate: bis zu 1000 Tags/s · Antenne: Integriert, softwaregesteuerte Polarisation
@@ -592,10 +616,16 @@
   Analyse technique de la RFID UHF passive (ISO/IEC 18000-63) pour la traçabilité des tuyauteries de coque en construction navale militaire : étiquettes 316L encapsulées, compatibilité RAM, DNV-CG-0339, Lloyd's Register…
   - Cover: `/fr/p/tracabilite-rfid-passive-durcie-des-tuyauteries-et-elements-de-coque-en/next-gen_industrial_rfid_applications-2_4.jpg` (1730x933)
 
-## [RU] Русский (RU) (14 products, 15 articles)
+## [RU] Русский (RU) (15 products, 15 articles)
 
 ### Equipment & Software (RU)
 
+- **[Brady FR22 — стационарный UHF RFID-считыватель (4 порта, PoE/PoE+, Linux)](https://rfid.org.ua/ru/catalog/brady-fr22-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `B-FR22-EU-4P` | brand: Brady Corporation | key: `brady-fr22-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
+  Модульный промышленный 4-портовый стационарный RAIN UHF RFID-считыватель с проводимой выходной мощностью передатчика +30/+33 дБм, чувствительностью приемника до -84 дБм, скоростью считывания 1000 меток/с, питанием IEEE…
+  - Specs: Частотный диапазон (ETSI / FCC): 865.6–867.6 / 902–928 MHz · Проводимая выходная мощность передатчика: 0 … +30.0 (ETSI) / 0 … +33.0 (FCC) · шаг 1 дБ dBm · Макс. чувствительность приемника: -84 dBm · Пиковая скорость считывания меток: до 1000 меток/с · Протоколы воздушного интерфейса: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2 (DRM) · Антенные порты и опция интеграции: 4 × SMA Female (50 Ом) + опциональная интегрированная антенна (4+1)
+  - Media: `/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Image01.webp` (WEBP, 1200x1200)
+  - Docs: [DATASHEET: Nordic-ID-FR22-datasheet-1v5](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/Nordic-ID-FR22-datasheet-1v5.pdf) (706 KB, 2p) · [MANUAL: BRADY_FR22_RFID_Fixed_Reader_User_Guide](https://rfid.org.ua/uploads/catalog/brady-fr22-fixed-uhf-rfid-reader/BRADY_FR22_RFID_Fixed_Reader_User_Guide.pdf) (2.5 MB, 47p)
+  - Linked: [Классификация RFID-считывателей: промышленные классы, питание PoE/PoE+ и протоколы](https://rfid.org.ua/ru/p/klassifikatsiya-rfid-schityvateley-promyshlennye-klassy-pitanie-poe-poe-i/) · [Выбор RFID-антенн: поляризация, усиление и диаграмма направленности](https://rfid.org.ua/ru/p/vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti/) · [RFID в логистике: Применение, преимущества и внедрение](https://rfid.org.ua/ru/p/rfid-v-logistike-primenenie-preimushchestva-i-vnedrenie/)
 - **[Brady HH83 / HH85 — промышленный UHF RFID-сканер (Android 10, IP65, NFC/HF)](https://rfid.org.ua/ru/catalog/brady-hh83-hh85-uhf-handheld/)** — type: `reader` | SKU: `B-HH83-UHF-US / B-HH85-UHF-US` | brand: Brady Corporation | key: `brady-hh83-hh85-uhf-handheld` | langs: uk,en,da,de,ru
   Промышленный UHF RFID-терминал на модуле Nordic ID NUR2-1W: ISO/IEC 18000-63 Gen2v2, программно управляемая поляризация антенны, 2 Вт ERP / 3.3 Вт EIRP, 1D/2D-имиджер, NFC/HF, горячая замена Li-Ion 6700/10050 мА·ч, IP65.
   - Specs: Частотный диапазон (FCC/IC): 902–928 MHz · Излучаемая мощность: 2 Вт ERP (33 dBm) / 3.3 Вт EIRP (35.2 dBm) · шаг 1 дБ · Протоколы воздушного интерфейса: ISO/IEC 18000-63 · EPC Class 1 Gen2v2 · Чувствительность приёмника: -80 dBm · Пиковая скорость считывания: до 1000 меток/с · Антенна: Интегрированная, программно управляемая поляризация
