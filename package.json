@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "tsc",
+    "build": "tsx scripts/generate-manifest.ts && tsc",
     "generate:manifest": "tsx scripts/generate-manifest.ts",
     "build:hugo": "tsx scripts/generate-manifest.ts && hugo --gc --minify --baseURL https://rfid.org.ua/",
     "start": "node dist/server.js",

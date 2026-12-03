@@ -35,4 +35,11 @@
             <section class="powerby">{{ . }}</section>
         {{ end }}
     {{ end }}
+    <nav class="footer-tech-links" aria-label="Technical Discovery">
+        <a href="{{ "sitemap.xml" | absURL }}">Sitemap</a>
+        <span class="footer-tech-sep" aria-hidden="true">·</span>
+        <a href="{{ "llms.txt" | absURL }}">AI / LLM Manifest (llms.txt)</a>
+        <span class="footer-tech-sep" aria-hidden="true">·</span>
+        <a href="{{ "site-manifest.jsonl" | absURL }}">Knowledge Graph (JSONL)</a>
+    </nav>
 </footer>

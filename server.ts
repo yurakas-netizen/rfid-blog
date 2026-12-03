@@ -1043,6 +1043,165 @@ app.get(['/links', '/links/', '/:lang/links', '/:lang/links/'], async (req: Requ
   });
 });
 
+function getIntegratorsUiStrings(lang: LangCode) {
+  const map: Record<string, {
+    heading: string;
+    lead: string;
+    statEntities: string;
+    statProducts: string;
+    statArticles: string;
+    statLangs: string;
+    endpointsTitle: string;
+    endpointsLead: string;
+    epLlms: string;
+    epLlmsFull: string;
+    epJsonl: string;
+    epJson: string;
+    epWellKnown: string;
+    epSitemap: string;
+    snippetsTitle: string;
+    explorerTitle: string;
+    allLangs: string;
+    allKinds: string;
+    kindProduct: string;
+    kindArticle: string;
+    searchPlaceholder: string;
+    emptyText: string;
+  }> = {
+    uk: {
+      heading: 'Машиночитні специфікації та граф знань',
+      lead: 'Відкриті структуровані фіди обладнання UHF RFID, PDF-даташитів та інженерних оглядів для системних інтеграторів, ERP/PIM-імпорту та AI/RAG-агентів.',
+      statEntities: 'Індексованих сторінок',
+      statProducts: 'Моделей обладнання та ПЗ',
+      statArticles: 'Інженерних статей і кейсів',
+      statLangs: 'Активних мовних гілок',
+      endpointsTitle: 'Публічні машиночитні ендпоінти',
+      endpointsLead: 'Усі фіди оновлюються автоматично та доступні з відкритим CORS.',
+      epLlms: 'Компактний структурований путівник для LLM, Perplexity та AI-пошуку.',
+      epLlmsFull: 'Повні багатомовні паспорти обладнання, характеристик та статей у Markdown.',
+      epJsonl: 'Потоковий JSONL-індекс (один рядок — одна сутність) з фільтрами ?lang= та ?kind=.',
+      epJson: 'Повний JSON-граф знань із перехресними зв’язками та метаданими документації.',
+      epWellKnown: 'Стандартний well-known маршрут виявлення для автономних краулерів.',
+      epSitemap: 'Багатомовна XML-карта сайту з hreflang-кластерами та зображеннями.',
+      snippetsTitle: 'Приклади інтеграції (curl / Python)',
+      explorerTitle: 'Візуальний огляд каталогу та бази знань',
+      allLangs: 'Усі мови',
+      allKinds: 'Усі типи',
+      kindProduct: 'Обладнання та ПЗ',
+      kindArticle: 'Статті та гайди',
+      searchPlaceholder: 'Фільтр за моделлю, SKU, брендом або темою...',
+      emptyText: 'За вибраними параметрами записів не знайдено.',
+    },
+    ru: {
+      heading: 'Машиночитаемые спецификации и граф знаний',
+      lead: 'Открытые структурированные фиды оборудования UHF RFID, PDF-даташитов и инженерных обзоров для системных интеграторов, ERP/PIM-импорта и AI/RAG-агентов.',
+      statEntities: 'Индексированных страниц',
+      statProducts: 'Моделей оборудования и ПО',
+      statArticles: 'Инженерных статей и кейсов',
+      statLangs: 'Активных языковых веток',
+      endpointsTitle: 'Публичные машиночитаемые эндпоинты',
+      endpointsLead: 'Все фиды обновляются автоматически и доступны с открытым CORS.',
+      epLlms: 'Компактный структурированный путеводитель для LLM, Perplexity и AI-поиска.',
+      epLlmsFull: 'Полные мультиязычные паспорта оборудования, характеристик и статей в Markdown.',
+      epJsonl: 'Потоковый JSONL-индекс (одна строка — одна сущность) с фильтрами ?lang= и ?kind=.',
+      epJson: 'Полный JSON-граф знаний с перекрёстными связями и метаданными документации.',
+      epWellKnown: 'Стандартный well-known маршрут обнаружения для внешних краулеров.',
+      epSitemap: 'Мультиязычная XML-карта сайта с hreflang-кластерами и изображениями.',
+      snippetsTitle: 'Примеры интеграции (curl / Python)',
+      explorerTitle: 'Визуальный обзор каталога и базы знаний',
+      allLangs: 'Все языки',
+      allKinds: 'Все типы',
+      kindProduct: 'Оборудование и ПО',
+      kindArticle: 'Статьи и гайды',
+      searchPlaceholder: 'Фильтр по модели, SKU, бренду или теме...',
+      emptyText: 'По выбранным параметрам записей не найдено.',
+    },
+    en: {
+      heading: 'Machine-Readable Specs & Knowledge Graph',
+      lead: 'Open structured feeds of UHF RFID hardware passports, verified PDF datasheets, and engineering guides for system integrators, ERP/PIM sync, and AI/RAG pipelines.',
+      statEntities: 'Indexed Pages',
+      statProducts: 'Hardware & Software Items',
+      statArticles: 'Engineering Guides & Cases',
+      statLangs: 'Active Languages',
+      endpointsTitle: 'Public Machine-Readable Endpoints',
+      endpointsLead: 'All feeds stay synchronized with the catalog and are served with open CORS.',
+      epLlms: 'Concise structured directory for LLM search engines and RAG discovery.',
+      epLlmsFull: 'Complete multilingual equipment passports and engineering summaries in Markdown.',
+      epJsonl: 'Streaming line-per-entity JSONL feed supporting ?lang= and ?kind= filters.',
+      epJson: 'Complete JSON knowledge graph with typed properties and PDF metadata.',
+      epWellKnown: 'Standardized well-known discovery alias for automated crawlers.',
+      epSitemap: 'Multilingual XML Sitemap with hreflang clusters and product imagery.',
+      snippetsTitle: 'Integration Snippets (curl / Python)',
+      explorerTitle: 'Visual Knowledge & Datasheet Explorer',
+      allLangs: 'All languages',
+      allKinds: 'All entity types',
+      kindProduct: 'Equipment & Software',
+      kindArticle: 'Guides & Articles',
+      searchPlaceholder: 'Filter by model, SKU, brand, or topic...',
+      emptyText: 'No matching entries found for this filter.',
+    },
+  };
+  return map[lang] || map.en;
+}
+
+// Public Integrators & Machine-Readable Knowledge Graph Explorer
+app.get(
+  ['/integrators', '/integrators/', '/:lang/integrators', '/:lang/integrators/', '/ai-manifest', '/ai-manifest/', '/:lang/ai-manifest', '/:lang/ai-manifest/'],
+  async (req: Request, res: Response, next: NextFunction) => {
+    const reqLang = req.params.lang ? String(req.params.lang) : undefined;
+    if (reqLang && !isValidLang(reqLang)) {
+      next();
+      return;
+    }
+    const siteContent = loadSiteContent();
+    const lang: LangCode = reqLang && isValidLang(reqLang) ? reqLang : SITE_CONFIG.defaultLanguage;
+    const manifest = buildSiteManifest({ includeDrafts: false });
+    const ui = getIntegratorsUiStrings(lang);
+
+    const activeLangList = manifest.audit.coreLangs.map((code) => ({
+      code,
+      label: LANGUAGES[code].label,
+      count: manifest.stats.byLang[code] || 0,
+    }));
+
+    const publicEntities = manifest.entities.map((e) => ({
+      kind: e.kind,
+      entityType: e.entityType,
+      lang: e.lang,
+      url: e.url,
+      title: e.title,
+      summary: e.summary,
+      sku: e.sku || '',
+      manufacturer: e.manufacturer || '',
+      docs: (e.documents || [])
+        .filter((d) => d.existsOnDisk)
+        .map((d) => ({
+          docType: d.docType,
+          file: d.file,
+          size: d.size || '',
+        })),
+    }));
+
+    const defaultExplorerLang = manifest.stats.byLang[lang] ? lang : 'all';
+
+    await renderView(res, siteContent, 'integrators', lang, {
+      activeNav: '',
+      pageTitle: `${ui.heading} — ${LANGUAGES[lang].title}`,
+      pageDescription: ui.lead,
+      ui,
+      stats: {
+        totalEntities: manifest.stats.totalEntities,
+        products: manifest.stats.products,
+        articles: manifest.stats.articles,
+        activeLangs: manifest.audit.coreLangs.length,
+      },
+      activeLangList,
+      defaultExplorerLang,
+      publicEntitiesJson: JSON.stringify(publicEntities).replace(/</g, '\\u003c'),
+    });
+  }
+);
+
 // Categories filter
 app.get(['/categories/:slug', '/categories/:slug/', '/:lang/categories/:slug', '/:lang/categories/:slug/'], async (req: Request, res: Response, next: NextFunction) => {
   const reqLang = req.params.lang ? String(req.params.lang) : undefined;

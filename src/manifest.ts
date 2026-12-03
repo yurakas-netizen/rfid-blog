@@ -1447,6 +1447,7 @@ export function generateAndWriteStaticManifests(): {
   const json = JSON.stringify(manifest, null, 2) + '\n';
   const md = serializeManifestMarkdown(manifest);
   const llms = serializeLlmsTxt(manifest);
+  const sitemap = serializeSitemapXml(manifest);
 
   writeAtomicStaticFile('site-manifest.jsonl', jsonl);
   writeAtomicStaticFile('site-manifest.json', json);
@@ -1454,6 +1455,7 @@ export function generateAndWriteStaticManifests(): {
   writeAtomicStaticFile('llms.txt', llms);
   writeAtomicStaticFile('llms-full.txt', md);
   writeAtomicStaticFile('.well-known/llms.txt', llms);
+  writeAtomicStaticFile('sitemap.xml', sitemap);
 
   return {
     manifest,
@@ -1464,6 +1466,7 @@ export function generateAndWriteStaticManifests(): {
       'static/llms.txt',
       'static/llms-full.txt',
       'static/.well-known/llms.txt',
+      'static/sitemap.xml',
     ],
   };
 }

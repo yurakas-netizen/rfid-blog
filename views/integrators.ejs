@@ -1,0 +1,187 @@
+<%- include('partials/head') %>
+<%- include('partials/left-sidebar') %>
+
+<main class="main full-width">
+  <section class="section-card">
+    <div class="kg-eyebrow">Open Technical Index &amp; AI Knowledge Graph</div>
+    <h1 class="section-title"><%= ui.heading %></h1>
+    <p class="section-subtitle"><%= ui.lead %></p>
+
+    <div class="kg-stats-grid">
+      <div class="kg-stat-box">
+        <div class="kg-stat-val"><%= stats.totalEntities %></div>
+        <div class="kg-stat-label"><%= ui.statEntities %></div>
+      </div>
+      <div class="kg-stat-box">
+        <div class="kg-stat-val"><%= stats.products %></div>
+        <div class="kg-stat-label"><%= ui.statProducts %></div>
+      </div>
+      <div class="kg-stat-box">
+        <div class="kg-stat-val"><%= stats.articles %></div>
+        <div class="kg-stat-label"><%= ui.statArticles %></div>
+      </div>
+      <div class="kg-stat-box">
+        <div class="kg-stat-val"><%= stats.activeLangs %></div>
+        <div class="kg-stat-label"><%= ui.statLangs %></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <h2 class="section-title" style="font-size: 1.15rem; margin-bottom: 6px;"><%= ui.endpointsTitle %></h2>
+    <p class="section-subtitle"><%= ui.endpointsLead %></p>
+
+    <div class="kg-endpoints-grid">
+      <a class="kg-endpoint-card" href="/llms.txt" target="_blank" rel="noopener">
+        <div class="kg-endpoint-head">
+          <span class="kg-endpoint-path">/llms.txt</span>
+          <span class="kg-badge">Markdown · LLM</span>
+        </div>
+        <div class="kg-endpoint-desc"><%= ui.epLlms %></div>
+      </a>
+
+      <a class="kg-endpoint-card" href="/llms-full.txt" target="_blank" rel="noopener">
+        <div class="kg-endpoint-head">
+          <span class="kg-endpoint-path">/llms-full.txt</span>
+          <span class="kg-badge">Full Passports</span>
+        </div>
+        <div class="kg-endpoint-desc"><%= ui.epLlmsFull %></div>
+      </a>
+
+      <a class="kg-endpoint-card" href="/site-manifest.jsonl" target="_blank" rel="noopener">
+        <div class="kg-endpoint-head">
+          <span class="kg-endpoint-path">/site-manifest.jsonl</span>
+          <span class="kg-badge">application/jsonl</span>
+        </div>
+        <div class="kg-endpoint-desc"><%= ui.epJsonl %></div>
+      </a>
+
+      <a class="kg-endpoint-card" href="/site-manifest.json" target="_blank" rel="noopener">
+        <div class="kg-endpoint-head">
+          <span class="kg-endpoint-path">/site-manifest.json</span>
+          <span class="kg-badge">JSON Schema</span>
+        </div>
+        <div class="kg-endpoint-desc"><%= ui.epJson %></div>
+      </a>
+
+      <a class="kg-endpoint-card" href="/.well-known/llms.txt" target="_blank" rel="noopener">
+        <div class="kg-endpoint-head">
+          <span class="kg-endpoint-path">/.well-known/llms.txt</span>
+          <span class="kg-badge">RFC Discovery</span>
+        </div>
+        <div class="kg-endpoint-desc"><%= ui.epWellKnown %></div>
+      </a>
+
+      <a class="kg-endpoint-card" href="/sitemap.xml" target="_blank" rel="noopener">
+        <div class="kg-endpoint-head">
+          <span class="kg-endpoint-path">/sitemap.xml</span>
+          <span class="kg-badge">hreflang + image</span>
+        </div>
+        <div class="kg-endpoint-desc"><%= ui.epSitemap %></div>
+      </a>
+    </div>
+
+    <details class="kg-details">
+      <summary><%= ui.snippetsTitle %></summary>
+      <pre class="kg-code"># Fetch all English equipment passports as JSONL stream
+curl -s "<%= site.baseUrl.replace(/\/+$/, '') %>/site-manifest.jsonl?lang=en&kind=product"
+
+# Python RAG / ERP loader
+import json, urllib.request
+url = "<%= site.baseUrl.replace(/\/+$/, '') %>/site-manifest.jsonl?kind=product"
+records = [json.loads(line) for line in urllib.request.urlopen(url) if not line.startswith(b'{"_meta"')]</pre>
+    </details>
+  </section>
+
+  <section class="section-card">
+    <h2 class="section-title" style="font-size: 1.15rem; margin-bottom: 12px;"><%= ui.explorerTitle %></h2>
+
+    <div class="kg-toolbar">
+      <select id="kg-lang" class="kg-select" aria-label="<%= t.languageLabel %>">
+        <option value="all"><%= ui.allLangs %></option>
+        <% activeLangList.forEach(function(l) { %>
+          <option value="<%= l.code %>" <%= l.code === defaultExplorerLang ? 'selected' : '' %>><%= l.code.toUpperCase() %> — <%= l.label %> (<%= l.count %>)</option>
+        <% }); %>
+      </select>
+      <select id="kg-kind" class="kg-select" aria-label="Entity kind">
+        <option value="all"><%= ui.allKinds %></option>
+        <option value="product"><%= ui.kindProduct %></option>
+        <option value="article"><%= ui.kindArticle %></option>
+      </select>
+      <input id="kg-query" type="search" class="kg-input" placeholder="<%= ui.searchPlaceholder %>" />
+      <span id="kg-count" class="kg-badge"></span>
+    </div>
+
+    <div id="kg-grid" class="kg-explorer-grid"></div>
+  </section>
+
+  <script>
+    (function () {
+      var ENTITIES = <%- publicEntitiesJson %>;
+      var grid = document.getElementById('kg-grid');
+      var langSel = document.getElementById('kg-lang');
+      var kindSel = document.getElementById('kg-kind');
+      var queryInp = document.getElementById('kg-query');
+      var countEl = document.getElementById('kg-count');
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function render() {
+        var lf = langSel.value;
+        var kf = kindSel.value;
+        var q = (queryInp.value || '').trim().toLowerCase();
+
+        var filtered = ENTITIES.filter(function (e) {
+          if (lf !== 'all' && e.lang !== lf) return false;
+          if (kf !== 'all' && e.kind !== kf) return false;
+          if (q) {
+            var hay = (e.title + ' ' + e.summary + ' ' + (e.sku || '') + ' ' + (e.manufacturer || '') + ' ' + e.entityType).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = filtered.length + ' / ' + ENTITIES.length;
+
+        if (!filtered.length) {
+          grid.innerHTML = '<p class="section-subtitle"><%= ui.emptyText %></p>';
+          return;
+        }
+
+        grid.innerHTML = filtered.slice(0, 60).map(function (e) {
+          var meta = '<span class="kg-badge">' + esc(e.entityType.toUpperCase()) + '</span>' +
+            '<span class="kg-badge">' + esc(e.lang.toUpperCase()) + '</span>';
+          if (e.sku) meta += '<span class="kg-badge">SKU: ' + esc(e.sku) + '</span>';
+
+          var links = '';
+          if (e.docs && e.docs.length) {
+            links = '<div class="kg-entity-links">' +
+              e.docs.map(function (d) {
+                return '<a class="kg-doc-link" href="' + esc(d.file) + '" target="_blank" rel="noopener">PDF: ' + esc(d.docType) + (d.size ? ' (' + esc(d.size) + ')' : '') + '</a>';
+              }).join('') +
+              '</div>';
+          }
+
+          return '<article class="kg-entity-card">' +
+            '<div class="kg-entity-meta">' + meta + '</div>' +
+            '<a class="kg-entity-title" href="' + esc(e.url) + '">' + esc(e.title) + '</a>' +
+            (e.summary ? '<p class="kg-entity-summary">' + esc(e.summary) + '</p>' : '') +
+            links +
+            '</article>';
+        }).join('');
+      }
+
+      langSel.addEventListener('change', render);
+      kindSel.addEventListener('change', render);
+      queryInp.addEventListener('input', render);
+      render();
+    })();
+  </script>
+
+<%- include('partials/footer') %>

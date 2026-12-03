@@ -1,6 +1,6 @@
 # RFID Ukraine — Semantic Site Manifest (Index & Entity Passports)
 
-> Generated: 2026-12-03T04:31:37.876Z | Origin: https://rfid.org.ua/ | Entities: 202
+> Generated: 2026-12-03T04:46:50.150Z | Origin: https://rfid.org.ua/ | Entities: 202
 > Machine formats: JSONL (`https://rfid.org.ua/site-manifest.jsonl`) | JSON+Audit (`https://rfid.org.ua/site-manifest.json`) | Sitemap XML (`https://rfid.org.ua/sitemap.xml`)
 
 ## [UK] Українська (UA) (15 products, 15 articles)

@@ -39,4 +39,6 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+LLMs-Txt: https://rfid.org.ua/llms.txt
+LLMs-Full-Txt: https://rfid.org.ua/llms-full.txt
 Sitemap: https://rfid.org.ua/sitemap.xml

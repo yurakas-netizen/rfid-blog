@@ -11,6 +11,7 @@
       <link rel="alternate" hreflang="<%= alt.lang %>" href="<%= alt.href %>" />
     <% }) %>
   <% } %>
+  <link rel="alternate" type="application/jsonl" title="RFID Knowledge Graph (JSONL)" href="<%= site.baseUrl.replace(/\/+$/, '') %>/site-manifest.jsonl" />
   <link rel="alternate" type="application/x-ndjson" title="Semantic Site Manifest (JSONL)" href="<%= site.baseUrl.replace(/\/+$/, '') %>/site-manifest.jsonl" />
   <link rel="alternate" type="application/json" title="Semantic Site Manifest (JSON)" href="<%= site.baseUrl.replace(/\/+$/, '') %>/site-manifest.json" />
   <link rel="alternate" type="text/plain" title="LLM Discovery (llms.txt)" href="<%= site.baseUrl.replace(/\/+$/, '') %>/llms.txt" />
