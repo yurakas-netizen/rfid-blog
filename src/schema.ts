@@ -168,6 +168,45 @@ export function buildSchemaJsonLd(input: SchemaBuildInput): string {
     name: 'RFID Ukraine — UHF RFID, RTLS & IIoT Engineering Platform',
     publisher: { '@id': ORG_ID },
     inLanguage: input.lang,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${homeUrl}search/?keyword={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+    subjectOf: [
+      {
+        '@type': 'DigitalDocument',
+        name: 'LLM Site Discovery Feed (llms.txt)',
+        url: `${CANONICAL_ORIGIN}/llms.txt`,
+        encodingFormat: 'text/plain',
+      },
+      {
+        '@type': 'DigitalDocument',
+        name: 'LLM Full Knowledge Base (llms-full.txt)',
+        url: `${CANONICAL_ORIGIN}/llms-full.txt`,
+        encodingFormat: 'text/markdown',
+      },
+      {
+        '@type': 'DataCatalog',
+        name: 'RFID Ukraine Semantic Site Manifest',
+        url: `${CANONICAL_ORIGIN}/site-manifest.json`,
+        distribution: [
+          {
+            '@type': 'DataDownload',
+            encodingFormat: 'application/x-ndjson',
+            contentUrl: `${CANONICAL_ORIGIN}/site-manifest.jsonl`,
+          },
+          {
+            '@type': 'DataDownload',
+            encodingFormat: 'application/json',
+            contentUrl: `${CANONICAL_ORIGIN}/site-manifest.json`,
+          },
+        ],
+      },
+    ],
   };
 
   const graph: Array<Record<string, unknown>> = [organization, person, website];

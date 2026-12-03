@@ -1,7 +1,7 @@
 ---
 title: "Brady HH83 / HH85 — промисловий UHF RFID-сканер (Android 10, IP65, NFC/HF)"
 slug: "brady-hh83-hh85-uhf-handheld"
-description: "Промисливий UHF RFID-термінал на модулі Nordic ID NUR2-1W: ISO/IEC 18000-63 Gen2v2, програмно керована поляризація антени, 2 Вт ERP / 3.3 Вт EIRP, 1D/2D-іміджер, NFC/HF, гаряча заміна Li-Ion 6700/10050 мА·год, IP65."
+description: "Промисловий UHF RFID-термінал на модулі Nordic ID NUR2-1W: ISO/IEC 18000-63 Gen2v2, програмно керована поляризація антени, 2 Вт ERP / 3.3 Вт EIRP, 1D/2D-іміджер, NFC/HF, гаряча заміна Li-Ion 6700/10050 мА·год, IP65."
 translationKey: "brady-hh83-hh85-uhf-handheld"
 date: 2026-11-30T09:00:00Z
 weight: 10

@@ -12,7 +12,10 @@
     <% }) %>
   <% } %>
   <link rel="alternate" type="application/x-ndjson" title="Semantic Site Manifest (JSONL)" href="<%= site.baseUrl.replace(/\/+$/, '') %>/site-manifest.jsonl" />
+  <link rel="alternate" type="application/json" title="Semantic Site Manifest (JSON)" href="<%= site.baseUrl.replace(/\/+$/, '') %>/site-manifest.json" />
   <link rel="alternate" type="text/plain" title="LLM Discovery (llms.txt)" href="<%= site.baseUrl.replace(/\/+$/, '') %>/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Discovery (.well-known)" href="<%= site.baseUrl.replace(/\/+$/, '') %>/.well-known/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="LLM Full Knowledge Base (llms-full.txt)" href="<%= site.baseUrl.replace(/\/+$/, '') %>/llms-full.txt" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="<%= site.baseUrl.replace(/\/+$/, '') %>/sitemap.xml" />
   <meta property="og:title" content="<%= pageTitle %>" />
   <meta property="og:description" content="<%= pageDescription %>" />

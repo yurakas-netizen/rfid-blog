@@ -79,7 +79,7 @@ specs:
     value: "151 × 84 × 166.5 · 541 g (556 g Premium Plus)"
     unit: "mm"
 documents:
-  - title: "rfd40-spec-sheet-en-us"
+  - title: "Zebra RFD40 — Spec Sheet (EN)"
     docType: "datasheet"
     file: "/uploads/catalog/zebra-rfd40-uhf-rfid-sled/rfd40-spec-sheet-en-us.pdf"
     version: "v1.0"

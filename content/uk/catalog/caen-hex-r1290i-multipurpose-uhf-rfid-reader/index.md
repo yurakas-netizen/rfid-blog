@@ -70,7 +70,7 @@ specs:
     value: "220 × 170 × 25 · 475"
     unit: "г"
 documents:
-  - title: "Caen R1290I Data Sheet"
+  - title: "CAEN HEX (R1290I) — Datasheet"
     docType: "datasheet"
     file: "/uploads/catalog/caen-hex-r1290i-multipurpose-uhf-rfid-reader/Caen-R1290I-Data-Sheet.pdf"
     version: "v1.0"

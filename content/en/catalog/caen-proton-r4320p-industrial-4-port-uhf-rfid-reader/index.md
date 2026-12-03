@@ -78,11 +78,11 @@ specs:
     value: "256 × 146 × 48 · 1.50 kg"
     unit: "mm"
 documents:
-  - title: "Caen_R4320P_Proton_datasheet"
+  - title: "CAEN Proton (R4320P) — Datasheet"
     docType: "datasheet"
     file: "/uploads/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf"
     version: "v1.0"
-    lang: "DE"
+    lang: "EN"
 linkedArticles:
   - kind: "comparison"
     translationKey: "rfid-readers-poe-protocols-classification"

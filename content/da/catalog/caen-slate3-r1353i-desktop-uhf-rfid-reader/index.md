@@ -75,11 +75,11 @@ specs:
     value: "178 × 140 × 17 · 220"
     unit: "g"
 documents:
-  - title: "CAENRFID_R1353_Slate3_datasheet"
+  - title: "CAEN Slate3 (R1353I) — Datasheet"
     docType: "datasheet"
     file: "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf"
     version: "v1.0"
-    lang: "DE"
+    lang: "EN"
 linkedArticles:
   - kind: "comparison"
     translationKey: "rfid-readers-poe-protocols-classification"

@@ -139,6 +139,8 @@ export interface SiteManifest {
     json: string;
     markdown: string;
     llmsTxt: string;
+    llmsFullTxt: string;
+    wellKnownLlmsTxt: string;
     sitemapXml: string;
   };
   stats: {
@@ -564,7 +566,15 @@ export function buildSiteManifest(options?: {
         sizeBytes: imgMeta.sizeBytes,
         galleryCount: item.galleryUrls.length,
         inlineImagesCount: inlineInfo.count,
-        caption: inlineInfo.firstAlt || (item.imageUrl ? `${item.manufacturer ? `${item.manufacturer} ` : ''}${item.title}` : undefined),
+        caption:
+          inlineInfo.firstAlt ||
+          (item.imageUrl
+            ? item.manufacturer &&
+              !item.title.toLowerCase().includes(item.manufacturer.toLowerCase()) &&
+              !item.title.toLowerCase().startsWith(item.manufacturer.toLowerCase().split(/\s+/)[0] || '')
+              ? `${item.manufacturer} ${item.title}`
+              : item.title
+            : undefined),
       },
       documents: docs,
       outboundLinks: [],
@@ -910,6 +920,8 @@ export function buildSiteManifest(options?: {
       json: `${origin}/site-manifest.json`,
       markdown: `${origin}/site-manifest.md`,
       llmsTxt: `${origin}/llms.txt`,
+      llmsFullTxt: `${origin}/llms-full.txt`,
+      wellKnownLlmsTxt: `${origin}/.well-known/llms.txt`,
       sitemapXml: `${origin}/sitemap.xml`,
     },
     stats: {
@@ -1079,7 +1091,12 @@ export function serializeManifestMarkdown(
         }
         if (p.documents.length > 0) {
           const docStr = p.documents
-            .map((d) => `[${d.docType.toUpperCase()}: ${d.title}](${d.url})${d.size ? ` (${d.size}${d.pages ? `, ${d.pages}p` : ''})` : ''}`)
+            .map(
+              (d) =>
+                `[${d.docType.toUpperCase()}: ${d.title}](${d.url})${
+                  d.size ? ` (${d.size}${d.pages ? `, ${d.pages}p` : ''})` : ''
+                }${d.existsOnDisk ? '' : ' [MISSING]'}`
+            )
             .join(' · ');
           lines.push(`  - Docs: ${docStr}`);
         }
@@ -1121,6 +1138,9 @@ export function serializeLlmsTxt(manifest: SiteManifest): string {
     '',
     '## Machine-Readable Semantic Site Maps',
     '',
+    `- [LLM Discovery Feed (llms.txt)](${origin}/llms.txt)`,
+    `- [Well-Known LLM Discovery (.well-known/llms.txt)](${origin}/.well-known/llms.txt)`,
+    `- [LLM Full Knowledge Base (llms-full.txt)](${origin}/llms-full.txt)`,
     `- [Semantic Entity Index (JSONL, compact line-per-page)](${origin}/site-manifest.jsonl)`,
     `- [Full Semantic Index + Link Graph + Integrity Audit (JSON)](${origin}/site-manifest.json)`,
     `- [Complete Multilingual Entity Passports (Markdown)](${origin}/site-manifest.md)`,
@@ -1140,18 +1160,27 @@ export function serializeLlmsTxt(manifest: SiteManifest): string {
   );
   for (const p of primaryProducts) {
     lines.push(
-      `- [${p.title}](${p.canonicalUrl}) — \`${p.lang.toUpperCase()}\` | \`${p.entityType}\`${p.sku ? ` | SKU: \`${p.sku}\`` : ''}${p.price ? ` | ${p.price}` : ''} | Docs: ${p.documents.length}`
+      `- [${p.title}](${p.canonicalUrl}) — \`${p.lang.toUpperCase()}\` | \`${p.entityType}\`${p.sku ? ` | SKU: \`${p.sku}\`` : ''}${p.price ? ` | ${p.price}` : ''} | Langs: ${p.availableLangs.join(',')} | Docs: ${p.documents.length}`
     );
     if (p.summary) lines.push(`  ${p.summary}`);
     for (const d of p.documents) {
-      lines.push(`  - ${d.docType.toUpperCase()}: [${d.title}](${d.url})${d.size ? ` (${d.size})` : ''}`);
+      lines.push(
+        `  - ${d.docType.toUpperCase()}: [${d.title}](${d.url})${d.size ? ` (${d.size})` : ''}${d.existsOnDisk ? '' : ' [MISSING]'}`
+      );
     }
   }
 
   lines.push('', '## Engineering Articles & Comparisons (UK / EN / RU)', '');
-  const primaryArticles = manifest.entities
-    .filter((e) => e.kind === 'article' && (e.lang === 'uk' || e.lang === 'en' || e.lang === 'ru'))
-    .slice(0, 25);
+  const articleRank = (t: ManifestEntityType) =>
+    t === 'guide' ? 0 : t === 'comparison' ? 1 : t === 'case' ? 2 : t === 'review' ? 3 : 4;
+  const primaryArticles: ManifestEntity[] = [];
+  for (const targetLang of ['uk', 'en', 'ru'] as const) {
+    const picked = manifest.entities
+      .filter((e) => e.kind === 'article' && e.lang === targetLang)
+      .sort((a, b) => articleRank(a.entityType) - articleRank(b.entityType) || b.date.localeCompare(a.date))
+      .slice(0, 10);
+    primaryArticles.push(...picked);
+  }
   for (const a of primaryArticles) {
     lines.push(`- [${a.title}](${a.canonicalUrl}) (\`${a.lang.toUpperCase()}\` · \`${a.entityType}\`) — ${a.summary}`);
   }
@@ -1198,6 +1227,8 @@ export function serializeSitemapXml(manifest: SiteManifest): string {
       const altPrefix = LANGUAGES[altLang].urlPrefix;
       lines.push(`    <xhtml:link rel="alternate" hreflang="${escapeXml(altLang)}" href="${escapeXml(`${origin}${altPrefix}/`)}" />`);
     }
+    const homeDefaultPrefix = manifest.audit.coreLangs.includes('en') ? LANGUAGES.en.urlPrefix : LANGUAGES[manifest.audit.coreLangs[0] || 'uk'].urlPrefix;
+    lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${origin}${homeDefaultPrefix}/`)}" />`);
     lines.push('  </url>');
 
     lines.push('  <url>');
@@ -1208,6 +1239,7 @@ export function serializeSitemapXml(manifest: SiteManifest): string {
       const altPrefix = LANGUAGES[altLang].urlPrefix;
       lines.push(`    <xhtml:link rel="alternate" hreflang="${escapeXml(altLang)}" href="${escapeXml(`${origin}${altPrefix}/catalog/`)}" />`);
     }
+    lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${origin}${homeDefaultPrefix}/catalog/`)}" />`);
     lines.push('  </url>');
   }
 
@@ -1221,6 +1253,10 @@ export function serializeSitemapXml(manifest: SiteManifest): string {
     lines.push(`    <priority>${e.kind === 'product' ? '0.8' : '0.7'}</priority>`);
     for (const sib of siblings) {
       lines.push(`    <xhtml:link rel="alternate" hreflang="${escapeXml(sib.lang)}" href="${escapeXml(sib.canonicalUrl)}" />`);
+    }
+    if (siblings.length > 1) {
+      const xDef = siblings.find((s) => s.lang === 'en') || siblings.find((s) => s.lang === 'uk') || siblings[0];
+      lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(xDef.canonicalUrl)}" />`);
     }
     if (e.media.hasImage && e.media.imageUrl) {
       lines.push('    <image:image>');
@@ -1383,11 +1419,11 @@ export function suggestInternalLinks(
 }
 
 function writeAtomicStaticFile(filename: string, content: string): void {
-  fs.mkdirSync(STATIC_DIR, { recursive: true });
   const target = path.resolve(STATIC_DIR, filename);
   if (!target.startsWith(STATIC_DIR + path.sep)) {
     throw new Error(`Invalid static target: ${filename}`);
   }
+  fs.mkdirSync(path.dirname(target), { recursive: true });
   if (fs.existsSync(target)) {
     try {
       const current = fs.readFileSync(target, 'utf-8');
@@ -1416,6 +1452,8 @@ export function generateAndWriteStaticManifests(): {
   writeAtomicStaticFile('site-manifest.json', json);
   writeAtomicStaticFile('site-manifest.md', md);
   writeAtomicStaticFile('llms.txt', llms);
+  writeAtomicStaticFile('llms-full.txt', md);
+  writeAtomicStaticFile('.well-known/llms.txt', llms);
 
   return {
     manifest,
@@ -1424,6 +1462,8 @@ export function generateAndWriteStaticManifests(): {
       'static/site-manifest.json',
       'static/site-manifest.md',
       'static/llms.txt',
+      'static/llms-full.txt',
+      'static/.well-known/llms.txt',
     ],
   };
 }

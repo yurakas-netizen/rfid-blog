@@ -114,11 +114,11 @@ specs:
     value: "1.5"
     unit: "kg"
 documents:
-  - title: "urf520-solea"
+  - title: "Newland URF520 Solea — Datasheet"
     docType: "datasheet"
     file: "/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf"
     version: "v1.0"
-    lang: "UK"
+    lang: "EN"
 linkedArticles:
   - kind: "guide"
     translationKey: "rfid-antenna-polarization-gain-beamwidth"

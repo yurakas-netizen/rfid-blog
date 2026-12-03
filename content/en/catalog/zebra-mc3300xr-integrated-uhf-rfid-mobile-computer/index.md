@@ -82,16 +82,11 @@ specs:
     value: "164 × 75 × 211 · 680 g (MC3330xR) / 765 g (MC3390xR)"
     unit: "mm"
 documents:
-  - title: "mc3300xr-ig"
-    docType: "datasheet"
-    file: "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf"
-    version: "v1.0"
-    lang: "DE"
-  - title: "mc3330xr-spec-sheet-ru-ru"
+  - title: "Zebra MC3330xR — Spec Sheet (RU)"
     docType: "datasheet"
     file: "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3330xr-spec-sheet-ru-ru.pdf"
     version: "v1.0"
-    lang: "DE"
+    lang: "RU"
 linkedArticles:
   - kind: "comparison"
     translationKey: "rfid-readers-poe-protocols-classification"

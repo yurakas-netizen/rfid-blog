@@ -82,11 +82,11 @@ specs:
     value: "21.4 × 14.9 × 3.0 (без кронштейнов) · 0.96"
     unit: "см / кг"
 documents:
-  - title: "Impinj R700 Series RAIN RFID Readers Datasheet (1)"
+  - title: "Impinj R700 Series — Datasheet (v2.4)"
     docType: "datasheet"
     file: "/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf"
-    version: "v1.0"
-    lang: "UK"
+    version: "v2.4"
+    lang: "EN"
 linkedArticles:
   - kind: "guide"
     translationKey: "rfid-antenna-polarization-gain-beamwidth"

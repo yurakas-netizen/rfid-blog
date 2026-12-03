@@ -80,15 +80,15 @@ specs:
     value: "147 × 80 × 154 · 410 (mit Akku)"
     unit: "g"
 documents:
-  - title: "Caen_R1307I_fIDo_datasheet"
+  - title: "CAEN fIDo (R1307I) — Datasheet"
     docType: "datasheet"
     file: "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Caen_R1307I_fIDo_datasheet.pdf"
     version: "v1.0"
     lang: "EN"
-  - title: "e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim"
+  - title: "CAEN fIDo (R1307I) — Technical Information Manual (Rev. 1.3)"
     docType: "manual"
     file: "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim.pdf"
-    version: "v1.0"
+    version: "Rev. 1.3"
     lang: "EN"
 linkedArticles:
   - kind: "comparison"

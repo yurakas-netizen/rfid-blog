@@ -1,24 +1,26 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-03T04:01:09.941Z",
+  "generatedAt": "2026-12-03T04:31:37.876Z",
   "origin": "https://rfid.org.ua",
   "endpoints": {
     "jsonl": "https://rfid.org.ua/site-manifest.jsonl",
     "json": "https://rfid.org.ua/site-manifest.json",
     "markdown": "https://rfid.org.ua/site-manifest.md",
     "llmsTxt": "https://rfid.org.ua/llms.txt",
+    "llmsFullTxt": "https://rfid.org.ua/llms-full.txt",
+    "wellKnownLlmsTxt": "https://rfid.org.ua/.well-known/llms.txt",
     "sitemapXml": "https://rfid.org.ua/sitemap.xml"
   },
   "stats": {
-    "totalEntities": 192,
-    "products": 62,
+    "totalEntities": 202,
+    "products": 72,
     "articles": 130,
     "byLang": {
-      "uk": 28,
-      "en": 39,
-      "da": 18,
-      "de": 26,
-      "ru": 27,
+      "uk": 30,
+      "en": 41,
+      "da": 20,
+      "de": 28,
+      "ru": 29,
       "pl": 5,
       "pt": 1,
       "sv": 6,
@@ -32,23 +34,23 @@
       "no": 7
     },
     "byEntityType": {
-      "reader": 62,
+      "reader": 72,
       "guide": 7,
       "article": 94,
       "case": 25,
       "comparison": 4
     },
-    "withImages": 192,
-    "withDocs": 62,
-    "withFaqSchema": 126,
-    "orphansCount": 186,
-    "brokenDocsCount": 10,
+    "withImages": 202,
+    "withDocs": 72,
+    "withFaqSchema": 136,
+    "orphansCount": 196,
+    "brokenDocsCount": 0,
     "missingImagesCount": 0,
-    "translationGapsCount": 98,
+    "translationGapsCount": 100,
     "potentialDuplicatesCount": 1
   },
   "audit": {
-    "robotsDisallowAll": true,
+    "robotsDisallowAll": false,
     "coreLangs": [
       "uk",
       "en",
@@ -77,6 +79,14 @@
         "translationKey": "brady-hh83-hh85-uhf-handheld"
       },
       {
+        "id": "product:uk:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+        "kind": "product",
+        "lang": "uk",
+        "title": "CAEN fIDo — портативна насадка RAIN UHF RFID (модель R1307I, IP65)",
+        "url": "/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+        "translationKey": "caen-fido-r1307i-rain-uhf-rfid-sled-reader"
+      },
+      {
         "id": "product:uk:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
         "kind": "product",
         "lang": "uk",
@@ -99,6 +109,14 @@
         "title": "CAEN Quattro — стаціонарний UHF RFID-зчитувач (модель R4321P, 4 порти)",
         "url": "/catalog/caen-quattro-r4321p-fixed-uhf-rfid-reader/",
         "translationKey": "caen-quattro-r4321p-fixed-uhf-rfid-reader"
+      },
+      {
+        "id": "product:uk:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+        "kind": "product",
+        "lang": "uk",
+        "title": "CAEN Slate3 — настільний UHF RFID-зчитувач (модель R1353I, USB-C)",
+        "url": "/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+        "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader"
       },
       {
         "id": "product:uk:impinj-r700-series-uhf-reader",
@@ -181,6 +199,14 @@
         "translationKey": "brady-hh83-hh85-uhf-handheld"
       },
       {
+        "id": "product:en:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+        "kind": "product",
+        "lang": "en",
+        "title": "CAEN fIDo RAIN UHF RFID Sled Reader (Model R1307I, IP65)",
+        "url": "/en/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+        "translationKey": "caen-fido-r1307i-rain-uhf-rfid-sled-reader"
+      },
+      {
         "id": "product:en:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
         "kind": "product",
         "lang": "en",
@@ -203,6 +229,14 @@
         "title": "CAEN Quattro Fixed UHF RFID Reader (Model R4321P, 4-Port)",
         "url": "/en/catalog/caen-quattro-r4321p-fixed-uhf-rfid-reader/",
         "translationKey": "caen-quattro-r4321p-fixed-uhf-rfid-reader"
+      },
+      {
+        "id": "product:en:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+        "kind": "product",
+        "lang": "en",
+        "title": "CAEN Slate3 Desktop UHF RFID Reader (Model R1353I, USB-C)",
+        "url": "/en/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+        "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader"
       },
       {
         "id": "product:en:impinj-r700-series-uhf-reader",
@@ -285,6 +319,14 @@
         "translationKey": "brady-hh83-hh85-uhf-handheld"
       },
       {
+        "id": "product:da:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+        "kind": "product",
+        "lang": "da",
+        "title": "CAEN fIDo håndholdt RAIN UHF RFID-slede (model R1307I, IP65)",
+        "url": "/da/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+        "translationKey": "caen-fido-r1307i-rain-uhf-rfid-sled-reader"
+      },
+      {
         "id": "product:da:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
         "kind": "product",
         "lang": "da",
@@ -307,6 +349,14 @@
         "title": "CAEN Quattro stationær UHF RFID-læser (model R4321P, 4 porte)",
         "url": "/da/catalog/caen-quattro-r4321p-fixed-uhf-rfid-reader/",
         "translationKey": "caen-quattro-r4321p-fixed-uhf-rfid-reader"
+      },
+      {
+        "id": "product:da:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+        "kind": "product",
+        "lang": "da",
+        "title": "CAEN Slate3 skrivebords UHF RFID-læser (model R1353I, USB-C)",
+        "url": "/da/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+        "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader"
       },
       {
         "id": "product:da:impinj-r700-series-uhf-reader",
@@ -381,6 +431,14 @@
         "translationKey": "brady-hh83-hh85-uhf-handheld"
       },
       {
+        "id": "product:de:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+        "kind": "product",
+        "lang": "de",
+        "title": "CAEN fIDo handgehaltenes RAIN UHF RFID-Aufsatzmodul (Modell R1307I, IP65)",
+        "url": "/de/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+        "translationKey": "caen-fido-r1307i-rain-uhf-rfid-sled-reader"
+      },
+      {
         "id": "product:de:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
         "kind": "product",
         "lang": "de",
@@ -403,6 +461,14 @@
         "title": "CAEN Quattro stationäres UHF-RFID-Lesegerät (Modell R4321P, 4-Port)",
         "url": "/de/catalog/caen-quattro-r4321p-fixed-uhf-rfid-reader/",
         "translationKey": "caen-quattro-r4321p-fixed-uhf-rfid-reader"
+      },
+      {
+        "id": "product:de:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+        "kind": "product",
+        "lang": "de",
+        "title": "CAEN Slate3 Desktop-UHF-RFID-Lesegerät (Modell R1353I, USB-C)",
+        "url": "/de/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+        "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader"
       },
       {
         "id": "product:de:impinj-r700-series-uhf-reader",
@@ -477,6 +543,14 @@
         "translationKey": "brady-hh83-hh85-uhf-handheld"
       },
       {
+        "id": "product:ru:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+        "kind": "product",
+        "lang": "ru",
+        "title": "CAEN fIDo — портативная насадка RAIN UHF RFID (модель R1307I, IP65)",
+        "url": "/ru/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+        "translationKey": "caen-fido-r1307i-rain-uhf-rfid-sled-reader"
+      },
+      {
         "id": "product:ru:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
         "kind": "product",
         "lang": "ru",
@@ -499,6 +573,14 @@
         "title": "CAEN Quattro — стационарный UHF RFID-считыватель (модель R4321P, 4 порта)",
         "url": "/ru/catalog/caen-quattro-r4321p-fixed-uhf-rfid-reader/",
         "translationKey": "caen-quattro-r4321p-fixed-uhf-rfid-reader"
+      },
+      {
+        "id": "product:ru:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+        "kind": "product",
+        "lang": "ru",
+        "title": "CAEN Slate3 — настольный UHF RFID-считыватель (модель R1353I, USB-C)",
+        "url": "/ru/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+        "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader"
       },
       {
         "id": "product:ru:impinj-r700-series-uhf-reader",
@@ -1558,88 +1640,7 @@
       }
     ],
     "missingImages": [],
-    "brokenDocs": [
-      {
-        "id": "product:uk:zebra-fx7500-fixed-uhf-rfid-reader",
-        "lang": "uk",
-        "title": "Zebra FX7500 — стаціонарний UHF RFID-зчитувач (2/4 порти, IP53)",
-        "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-        "docTitle": "fxseries-ig-en",
-        "translationKey": "zebra-fx7500-fixed-uhf-rfid-reader"
-      },
-      {
-        "id": "product:uk:zebra-mc3300xr-integrated-uhf-rfid-mobile-computer",
-        "lang": "uk",
-        "title": "Zebra MC3300xR — інтегрований мобільний комп'ютер UHF RFID (MC3330xR / MC3390xR)",
-        "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-        "docTitle": "mc3300xr-ig",
-        "translationKey": "zebra-mc3300xr-integrated-uhf-rfid-mobile-computer"
-      },
-      {
-        "id": "product:en:zebra-fx7500-fixed-uhf-rfid-reader",
-        "lang": "en",
-        "title": "Zebra FX7500 Fixed UHF RFID Reader (2/4-Port, IP53)",
-        "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-        "docTitle": "fxseries-ig-en",
-        "translationKey": "zebra-fx7500-fixed-uhf-rfid-reader"
-      },
-      {
-        "id": "product:en:zebra-mc3300xr-integrated-uhf-rfid-mobile-computer",
-        "lang": "en",
-        "title": "Zebra MC3300xR Integrated UHF RFID Mobile Computer (MC3330xR / MC3390xR)",
-        "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-        "docTitle": "mc3300xr-ig",
-        "translationKey": "zebra-mc3300xr-integrated-uhf-rfid-mobile-computer"
-      },
-      {
-        "id": "product:da:zebra-fx7500-fixed-uhf-rfid-reader",
-        "lang": "da",
-        "title": "Zebra FX7500 stationær UHF RFID-læser (2/4 porte, IP53)",
-        "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-        "docTitle": "fxseries-ig-en",
-        "translationKey": "zebra-fx7500-fixed-uhf-rfid-reader"
-      },
-      {
-        "id": "product:da:zebra-mc3300xr-integrated-uhf-rfid-mobile-computer",
-        "lang": "da",
-        "title": "Zebra MC3300xR integreret UHF RFID mobilcomputer (MC3330xR / MC3390xR)",
-        "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-        "docTitle": "mc3300xr-ig",
-        "translationKey": "zebra-mc3300xr-integrated-uhf-rfid-mobile-computer"
-      },
-      {
-        "id": "product:de:zebra-fx7500-fixed-uhf-rfid-reader",
-        "lang": "de",
-        "title": "Zebra FX7500 stationäres UHF-RFID-Lesegerät (2/4-Port, IP53)",
-        "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-        "docTitle": "fxseries-ig-en",
-        "translationKey": "zebra-fx7500-fixed-uhf-rfid-reader"
-      },
-      {
-        "id": "product:de:zebra-mc3300xr-integrated-uhf-rfid-mobile-computer",
-        "lang": "de",
-        "title": "Zebra MC3300xR integrierter UHF-RFID-Mobilcomputer (MC3330xR / MC3390xR)",
-        "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-        "docTitle": "mc3300xr-ig",
-        "translationKey": "zebra-mc3300xr-integrated-uhf-rfid-mobile-computer"
-      },
-      {
-        "id": "product:ru:zebra-fx7500-fixed-uhf-rfid-reader",
-        "lang": "ru",
-        "title": "Zebra FX7500 — стационарный UHF RFID-считыватель (2/4 порта, IP53)",
-        "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-        "docTitle": "fxseries-ig-en",
-        "translationKey": "zebra-fx7500-fixed-uhf-rfid-reader"
-      },
-      {
-        "id": "product:ru:zebra-mc3300xr-integrated-uhf-rfid-mobile-computer",
-        "lang": "ru",
-        "title": "Zebra MC3300xR — интегрированный мобильный компьютер UHF RFID (MC3330xR / MC3390xR)",
-        "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-        "docTitle": "mc3300xr-ig",
-        "translationKey": "zebra-mc3300xr-integrated-uhf-rfid-mobile-computer"
-      }
-    ],
+    "brokenDocs": [],
     "missingFaq": [
       {
         "id": "product:uk:brady-hh83-hh85-uhf-handheld",
@@ -2198,6 +2199,31 @@
       },
       {
         "kind": "product",
+        "translationKey": "caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+        "presentLangs": [
+          "uk",
+          "en",
+          "da",
+          "de",
+          "ru"
+        ],
+        "missingLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "CAEN fIDo — портативна насадка RAIN UHF RFID (модель R1307I, IP65)"
+      },
+      {
+        "kind": "product",
         "translationKey": "caen-hex-r1290i-multipurpose-uhf-rfid-reader",
         "presentLangs": [
           "uk",
@@ -2270,6 +2296,31 @@
           "ro"
         ],
         "sampleTitle": "CAEN Quattro — стаціонарний UHF RFID-зчитувач (модель R4321P, 4 порти)"
+      },
+      {
+        "kind": "product",
+        "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader",
+        "presentLangs": [
+          "uk",
+          "en",
+          "da",
+          "de",
+          "ru"
+        ],
+        "missingLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "CAEN Slate3 — настільний UHF RFID-зчитувач (модель R1353I, USB-C)"
       },
       {
         "kind": "product",
@@ -4664,7 +4715,7 @@
       "relPath": "content/uk/catalog/brady-hh83-hh85-uhf-handheld/index.md",
       "date": "2026-11-30T09:00:00.000Z",
       "title": "Brady HH83 / HH85 — промисловий UHF RFID-сканер (Android 10, IP65, NFC/HF)",
-      "summary": "Промисливий UHF RFID-термінал на модулі Nordic ID NUR2-1W: ISO/IEC 18000-63 Gen2v2, програмно керована поляризація антени, 2 Вт ERP / 3.3 Вт EIRP, 1D/2D-іміджер, NFC/HF, гаряча заміна Li-Ion 6700/10050 мА·год, IP65.",
+      "summary": "Промисловий UHF RFID-термінал на модулі Nordic ID NUR2-1W: ISO/IEC 18000-63 Gen2v2, програмно керована поляризація антени, 2 Вт ERP / 3.3 Вт EIRP, 1D/2D-іміджер, NFC/HF, гаряча заміна Li-Ion 6700/10050 мА·год, IP65.",
       "tags": [
         "UHF RFID",
         "Handheld",
@@ -4697,7 +4748,7 @@
         "sizeBytes": 12474,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Brady Corporation Brady HH83 / HH85 — промисловий UHF RFID-сканер (Android 10, IP65, NFC/HF)"
+        "caption": "Brady HH83 / HH85 — промисловий UHF RFID-сканер (Android 10, IP65, NFC/HF)"
       },
       "documents": [
         {
@@ -4727,6 +4778,124 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:uk:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "uk",
+      "translationKey": "caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "url": "/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+      "canonicalUrl": "https://rfid.org.ua/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+      "relPath": "content/uk/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/index.md",
+      "date": "2026-12-03T01:16:00.000Z",
+      "title": "CAEN fIDo — портативна насадка RAIN UHF RFID (модель R1307I, IP65)",
+      "summary": "Надміцна кишенькова насадка RAIN UHF RFID з класом захисту IP65 на базі РЧ-ядра Impinj E710, з інтегрованою кругово-поляризованою антеною, акумулятором 5200 мА·год, кріпленням SP-Connect SPC+, бездротовою наскрізною…",
+      "tags": [
+        "UHF RFID",
+        "CAEN RFID",
+        "Кишенькова насадка",
+        "Impinj E710",
+        "IP65",
+        "SP-Connect"
+      ],
+      "manufacturer": "CAEN RFID",
+      "sku": "WR1307IXEUAA",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Частотний діапазон (ETSI / FCC): 865.600–867.600 (4 канали) / 902–928 (50 каналів) MHz",
+        "Випромінювана РЧ-вихідна потужність: 11 … 28 (ETSI ERP) / 13 … 30 (FCC EIRP) dBm",
+        "Макс. чутливість приймача: -85 dBm",
+        "РЧ-ядро та інтегрована антена: Трансивер Impinj E710 · Кругово-поляризована антена (3.0 dBic)",
+        "Номінальна дальність зчитування: до 5.0 (залежить від мітки та середовища) м",
+        "Протоколи повітряного інтерфейсу: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 692,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1000x1000",
+        "sizeBytes": 52396,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "CAEN fIDo — портативна насадка RAIN UHF RFID (модель R1307I, IP65)"
+      },
+      "documents": [
+        {
+          "title": "CAEN fIDo (R1307I) — Datasheet",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Caen_R1307I_fIDo_datasheet.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Caen_R1307I_fIDo_datasheet.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "536 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        },
+        {
+          "title": "CAEN fIDo (R1307I) — Technical Information Manual (Rev. 1.3)",
+          "docType": "manual",
+          "file": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim.pdf",
+          "lang": "EN",
+          "version": "Rev. 1.3",
+          "size": "1.7 MB",
+          "pages": 111,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:uk:klasifikatsiya-rfid-zchituvachiv-promislovi-klasi-zhivlennya-poe-poe-i-protokoli",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "uk",
+          "url": "/p/klasifikatsiya-rfid-zchituvachiv-promislovi-klasi-zhivlennya-poe-poe-i-protokoli/",
+          "title": "Класифікація RFID-зчитувачів: промислові класи, живлення PoE/PoE+ і протоколи",
+          "via": "explicit"
+        },
+        {
+          "id": "article:uk:vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "uk",
+          "url": "/p/vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti/",
+          "title": "Вибір RFID-антен: поляризація, підсилення та діаграма спрямованості",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
         "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
@@ -4793,11 +4962,11 @@
         "sizeBytes": 17124,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Hex — універсальний UHF RFID-зчитувач (модель R1290I, PoE / USB)"
+        "caption": "CAEN Hex — універсальний UHF RFID-зчитувач (модель R1290I, PoE / USB)"
       },
       "documents": [
         {
-          "title": "Caen R1290I Data Sheet",
+          "title": "CAEN HEX (R1290I) — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/caen-hex-r1290i-multipurpose-uhf-rfid-reader/Caen-R1290I-Data-Sheet.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/caen-hex-r1290i-multipurpose-uhf-rfid-reader/Caen-R1290I-Data-Sheet.pdf",
@@ -4900,15 +5069,15 @@
         "sizeBytes": 45678,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Proton — промисловий 4-портовий UHF RFID-зчитувач (модель R4320P, IP65)"
+        "caption": "CAEN Proton — промисловий 4-портовий UHF RFID-зчитувач (модель R4320P, IP65)"
       },
       "documents": [
         {
-          "title": "Caen_R4320P_Proton_datasheet",
+          "title": "CAEN Proton (R4320P) — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "1.4 MB",
           "existsOnDisk": true
@@ -5008,7 +5177,7 @@
         "sizeBytes": 26058,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Quattro — стаціонарний UHF RFID-зчитувач (модель R4321P, 4 порти)"
+        "caption": "CAEN Quattro — стаціонарний UHF RFID-зчитувач (модель R4321P, 4 порти)"
       },
       "documents": [
         {
@@ -5049,6 +5218,113 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:uk:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "uk",
+      "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "url": "/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+      "canonicalUrl": "https://rfid.org.ua/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+      "relPath": "content/uk/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/index.md",
+      "date": "2026-12-03T01:03:00.000Z",
+      "title": "CAEN Slate3 — настільний UHF RFID-зчитувач (модель R1353I, USB-C)",
+      "summary": "Тонкий настільний RAIN UHF RFID-зчитувач із живленням від USB-C, інтегрованою кругово-поляризованою антеною, РЧ-ядром Impinj E310 (Lepton3), нативною емуляцією клавіатури HID, фізичним/зовнішнім входом тригера та…",
+      "tags": [
+        "UHF RFID",
+        "CAEN RFID",
+        "Настільний зчитувач",
+        "Impinj E310",
+        "USB-C",
+        "HID"
+      ],
+      "manufacturer": "CAEN RFID",
+      "sku": "WR1353IEXAAA",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Частотний діапазон (ETSI / FCC): 865.600–867.600 (4 канали) / 902–928 (50 каналів) MHz",
+        "Випромінювана РЧ-вихідна потужність: -5 … +20 (ETSI ERP) / -3 … +22 (FCC EIRP) dBm",
+        "Архітектура РЧ-ядра: Модуль CAEN Lepton3 (РЧ-мікросхема Impinj E310 RAIN RFID)",
+        "Номінальна дальність зчитування: до 1.0 (залежить від мітки та потужності) м",
+        "Інтегрована антена: Внутрішня патч-антена з круговою поляризацією",
+        "Протоколи повітряного інтерфейсу: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 673,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1000x1000",
+        "sizeBytes": 90580,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "CAEN Slate3 — настільний UHF RFID-зчитувач (модель R1353I, USB-C)"
+      },
+      "documents": [
+        {
+          "title": "CAEN Slate3 (R1353I) — Datasheet",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "522 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:uk:klasifikatsiya-rfid-zchituvachiv-promislovi-klasi-zhivlennya-poe-poe-i-protokoli",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "uk",
+          "url": "/p/klasifikatsiya-rfid-zchituvachiv-promislovi-klasi-zhivlennya-poe-poe-i-protokoli/",
+          "title": "Класифікація RFID-зчитувачів: промислові класи, живлення PoE/PoE+ і протоколи",
+          "via": "explicit"
+        },
+        {
+          "id": "article:uk:vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "uk",
+          "url": "/p/vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti/",
+          "title": "Вибір RFID-антен: поляризація, підсилення та діаграма спрямованості",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
         "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
@@ -5115,16 +5391,16 @@
         "sizeBytes": 25568,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Impinj Impinj R700 Series — промислові 4-портові RAIN RFID-зчитувачі (PoE/PoE+, IP50)"
+        "caption": "Impinj R700 Series — промислові 4-портові RAIN RFID-зчитувачі (PoE/PoE+, IP50)"
       },
       "documents": [
         {
-          "title": "Impinj R700 Series RAIN RFID Readers Datasheet (1)",
+          "title": "Impinj R700 Series — Datasheet (v2.4)",
           "docType": "datasheet",
           "file": "/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf",
-          "lang": "UK",
-          "version": "v1.0",
+          "lang": "EN",
+          "version": "v2.4",
           "size": "790 KB",
           "pages": 19,
           "existsOnDisk": true
@@ -5214,16 +5490,16 @@
         "sizeBytes": 6022,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Impinj Impinj Speedway R420 / R220 — стаціонарні UHF RFID-зчитувачі (4/2 порти, PoE, IP52)"
+        "caption": "Impinj Speedway R420 / R220 — стаціонарні UHF RFID-зчитувачі (4/2 порти, PoE, IP52)"
       },
       "documents": [
         {
-          "title": "Speedway Overview Datasheet including Software Tools Accessories and Specifications 20260512",
+          "title": "Impinj Speedway R420 / R220 — Datasheet (v2.9)",
           "docType": "datasheet",
           "file": "/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Speedway-Overview-Datasheet-including-Software-Tools-Accessories-and-Specifications-20260512.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Speedway-Overview-Datasheet-including-Software-Tools-Accessories-and-Specifications-20260512.pdf",
-          "lang": "UK",
-          "version": "v1.0",
+          "lang": "EN",
+          "version": "v2.9",
           "size": "350 KB",
           "pages": 7,
           "existsOnDisk": true
@@ -5320,15 +5596,15 @@
         "sizeBytes": 27998,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Newland AIDC EMEA Newland URF520 Solea — промисловий UHF RFID-зчитувач (4 порти, PoE+, IP53)"
+        "caption": "Newland URF520 Solea — промисловий UHF RFID-зчитувач (4 порти, PoE+, IP53)"
       },
       "documents": [
         {
-          "title": "urf520-solea",
+          "title": "Newland URF520 Solea — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf",
-          "lang": "UK",
+          "lang": "EN",
           "version": "v1.0",
           "size": "1.9 MB",
           "existsOnDisk": true
@@ -5414,7 +5690,7 @@
         "sizeBytes": 709360,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "RFID Lab Engineering RFID-Gate XR400 PoE+ UHF Зчитувач (4-портовий, IP67)"
+        "caption": "RFID-Gate XR400 PoE+ UHF Зчитувач (4-портовий, IP67)"
       },
       "documents": [
         {
@@ -5534,11 +5810,11 @@
         "sizeBytes": 9220,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra FX7500 — стаціонарний UHF RFID-зчитувач (2/4 порти, IP53)"
+        "caption": "Zebra FX7500 — стаціонарний UHF RFID-зчитувач (2/4 порти, IP53)"
       },
       "documents": [
         {
-          "title": "fx7500-spec-sheet-en-us",
+          "title": "Zebra FX7500 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf",
@@ -5547,15 +5823,6 @@
           "size": "341 KB",
           "pages": 5,
           "existsOnDisk": true
-        },
-        {
-          "title": "fxseries-ig-en",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-          "lang": "EN",
-          "version": "v1.0",
-          "existsOnDisk": false
         }
       ],
       "outboundLinks": [
@@ -5584,9 +5851,7 @@
       "signals": {
         "hasFaqSchema": true,
         "missingMedia": false,
-        "brokenDocFiles": [
-          "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf"
-        ],
+        "brokenDocFiles": [],
         "missingCoreLangs": [
           "fr",
           "pl",
@@ -5652,25 +5917,25 @@
         "sizeBytes": 41252,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra FXR90 — надміцний стаціонарний UHF RFID-зчитувач (4/8 портів, IP65/IP67)"
+        "caption": "Zebra FXR90 — надміцний стаціонарний UHF RFID-зчитувач (4/8 портів, IP65/IP67)"
       },
       "documents": [
         {
-          "title": "FXR90-RFID-Quick-Reference-Guide-EN",
-          "docType": "datasheet",
+          "title": "Zebra FXR90 — Quick Reference Guide (EN)",
+          "docType": "manual",
           "file": "/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/FXR90-RFID-Quick-Reference-Guide-EN.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/FXR90-RFID-Quick-Reference-Guide-EN.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "641 KB",
           "existsOnDisk": true
         },
         {
-          "title": "fxr90-spec-sheet-en-us",
+          "title": "Zebra FXR90 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/fxr90-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/fxr90-spec-sheet-en-us.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "149 KB",
           "pages": 4,
@@ -5768,24 +6033,15 @@
         "sizeBytes": 20130,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra MC3300xR — інтегрований мобільний комп'ютер UHF RFID (MC3330xR / MC3390xR)"
+        "caption": "Zebra MC3300xR — інтегрований мобільний комп'ютер UHF RFID (MC3330xR / MC3390xR)"
       },
       "documents": [
         {
-          "title": "mc3300xr-ig",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-          "lang": "DE",
-          "version": "v1.0",
-          "existsOnDisk": false
-        },
-        {
-          "title": "mc3330xr-spec-sheet-ru-ru",
+          "title": "Zebra MC3330xR — Spec Sheet (RU)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3330xr-spec-sheet-ru-ru.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3330xr-spec-sheet-ru-ru.pdf",
-          "lang": "DE",
+          "lang": "RU",
           "version": "v1.0",
           "size": "176 KB",
           "existsOnDisk": true
@@ -5817,9 +6073,7 @@
       "signals": {
         "hasFaqSchema": true,
         "missingMedia": false,
-        "brokenDocFiles": [
-          "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf"
-        ],
+        "brokenDocFiles": [],
         "missingCoreLangs": [
           "fr",
           "pl",
@@ -5884,11 +6138,11 @@
         "sizeBytes": 21354,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra RFD40 — модуль-насадка UHF RFID (Standard / Premium / Premium Plus)"
+        "caption": "Zebra RFD40 — модуль-насадка UHF RFID (Standard / Premium / Premium Plus)"
       },
       "documents": [
         {
-          "title": "rfd40-spec-sheet-en-us",
+          "title": "Zebra RFD40 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-rfd40-uhf-rfid-sled/rfd40-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd40-uhf-rfid-sled/rfd40-spec-sheet-en-us.pdf",
@@ -5990,23 +6244,12 @@
         "sizeBytes": 12670,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra RFD90 — надміцна портативна насадка UHF RFID (Standard та Long-Range)"
+        "caption": "Zebra RFD90 — надміцна портативна насадка UHF RFID (Standard та Long-Range)"
       },
       "documents": [
         {
-          "title": "rfd40-spec-sheet-en-us (1)",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd40-spec-sheet-en-us-1-.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd40-spec-sheet-en-us-1-.pdf",
-          "lang": "EN",
-          "version": "v1.0",
-          "size": "186 KB",
-          "pages": 3,
-          "existsOnDisk": true
-        },
-        {
-          "title": "rfd90-prg-en",
-          "docType": "datasheet",
+          "title": "Zebra RFD90 — Product Reference Guide (EN)",
+          "docType": "manual",
           "file": "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf",
           "lang": "EN",
@@ -6110,7 +6353,7 @@
         "sizeBytes": 12474,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Brady Corporation Brady HH83 / HH85 Industrial UHF RFID Handheld Scanner (Android 10, IP65, NFC/HF)"
+        "caption": "Brady HH83 / HH85 Industrial UHF RFID Handheld Scanner (Android 10, IP65, NFC/HF)"
       },
       "documents": [
         {
@@ -6140,6 +6383,124 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:en:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "en",
+      "translationKey": "caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "url": "/en/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+      "canonicalUrl": "https://rfid.org.ua/en/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+      "relPath": "content/en/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/index.md",
+      "date": "2026-12-03T01:16:00.000Z",
+      "title": "CAEN fIDo RAIN UHF RFID Sled Reader (Model R1307I, IP65)",
+      "summary": "Rugged IP65 handheld RAIN UHF RFID sled built around the Impinj E710 RF core, featuring an integrated circularly polarized antenna, 5,200 mAh battery, SP-Connect SPC+ mount, wireless smartphone pass-through charging…",
+      "tags": [
+        "UHF RFID",
+        "CAEN RFID",
+        "Handheld Sled",
+        "Impinj E710",
+        "IP65",
+        "SP-Connect"
+      ],
+      "manufacturer": "CAEN RFID",
+      "sku": "WR1307IXEUAA",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Frequency Band (ETSI / FCC): 865.600–867.600 (4 ch) / 902–928 (50 ch) MHz",
+        "Radiated RF Output Power: 11 … 28 (ETSI ERP) / 13 … 30 (FCC EIRP) dBm",
+        "Max Receive Sensitivity: -85 dBm",
+        "RF Core & Integrated Antenna: Impinj E710 Transceiver · Circularly Polarized Antenna (3.0 dBic)",
+        "Nominal Read Range: up to 5.0 (tag and environment dependent) m",
+        "Air Interface Protocols: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 704,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1000x1000",
+        "sizeBytes": 52396,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "CAEN fIDo RAIN UHF RFID Sled Reader (Model R1307I, IP65)"
+      },
+      "documents": [
+        {
+          "title": "CAEN fIDo (R1307I) — Datasheet",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Caen_R1307I_fIDo_datasheet.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Caen_R1307I_fIDo_datasheet.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "536 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        },
+        {
+          "title": "CAEN fIDo (R1307I) — Technical Information Manual (Rev. 1.3)",
+          "docType": "manual",
+          "file": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim.pdf",
+          "lang": "EN",
+          "version": "Rev. 1.3",
+          "size": "1.7 MB",
+          "pages": 111,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:en:classification-of-industrial-uhf-readers-poe-power-classes-protocols-and",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/",
+          "title": "Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
         "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
@@ -6206,11 +6567,11 @@
         "sizeBytes": 17124,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Hex Multipurpose UHF RFID Reader (Model R1290I, PoE / USB)"
+        "caption": "CAEN Hex Multipurpose UHF RFID Reader (Model R1290I, PoE / USB)"
       },
       "documents": [
         {
-          "title": "Caen R1290I Data Sheet",
+          "title": "CAEN HEX (R1290I) — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/caen-hex-r1290i-multipurpose-uhf-rfid-reader/Caen-R1290I-Data-Sheet.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/caen-hex-r1290i-multipurpose-uhf-rfid-reader/Caen-R1290I-Data-Sheet.pdf",
@@ -6313,15 +6674,15 @@
         "sizeBytes": 45678,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Proton Industrial 4-Port UHF RFID Reader (Model R4320P, IP65)"
+        "caption": "CAEN Proton Industrial 4-Port UHF RFID Reader (Model R4320P, IP65)"
       },
       "documents": [
         {
-          "title": "Caen_R4320P_Proton_datasheet",
+          "title": "CAEN Proton (R4320P) — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "1.4 MB",
           "existsOnDisk": true
@@ -6421,7 +6782,7 @@
         "sizeBytes": 26058,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Quattro Fixed UHF RFID Reader (Model R4321P, 4-Port)"
+        "caption": "CAEN Quattro Fixed UHF RFID Reader (Model R4321P, 4-Port)"
       },
       "documents": [
         {
@@ -6462,6 +6823,113 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:en:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "en",
+      "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "url": "/en/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+      "canonicalUrl": "https://rfid.org.ua/en/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+      "relPath": "content/en/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/index.md",
+      "date": "2026-12-03T01:03:00.000Z",
+      "title": "CAEN Slate3 Desktop UHF RFID Reader (Model R1353I, USB-C)",
+      "summary": "Slim USB-C powered RAIN UHF RFID desktop reader featuring an integrated circularly polarized antenna, Impinj E310 RF core (Lepton3), native HID keyboard emulation, physical/external trigger input, and up to 1 m read…",
+      "tags": [
+        "UHF RFID",
+        "CAEN RFID",
+        "Desktop Reader",
+        "Impinj E310",
+        "USB-C",
+        "HID"
+      ],
+      "manufacturer": "CAEN RFID",
+      "sku": "WR1353IEXAAA",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Frequency Band (ETSI / FCC): 865.600–867.600 (4 ch) / 902–928 (50 ch) MHz",
+        "Radiated RF Output Power: -5 … +20 (ETSI ERP) / -3 … +22 (FCC EIRP) dBm",
+        "RF Core Architecture: CAEN Lepton3 Module (Impinj E310 RAIN RFID IC)",
+        "Nominal Read Range: up to 1.0 (tag and power dependent) m",
+        "Integrated Antenna: Circularly Polarized Internal Patch Antenna",
+        "Air Interface Protocols: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 699,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1000x1000",
+        "sizeBytes": 90580,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "CAEN Slate3 Desktop UHF RFID Reader (Model R1353I, USB-C)"
+      },
+      "documents": [
+        {
+          "title": "CAEN Slate3 (R1353I) — Datasheet",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "522 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:en:classification-of-industrial-uhf-readers-poe-power-classes-protocols-and",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/",
+          "title": "Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
         "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
@@ -6528,16 +6996,16 @@
         "sizeBytes": 25568,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Impinj Impinj R700 Series Industrial 4-Port RAIN RFID Readers (PoE/PoE+, IP50)"
+        "caption": "Impinj R700 Series Industrial 4-Port RAIN RFID Readers (PoE/PoE+, IP50)"
       },
       "documents": [
         {
-          "title": "Impinj R700 Series RAIN RFID Readers Datasheet (1)",
+          "title": "Impinj R700 Series — Datasheet (v2.4)",
           "docType": "datasheet",
           "file": "/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf",
-          "lang": "UK",
-          "version": "v1.0",
+          "lang": "EN",
+          "version": "v2.4",
           "size": "790 KB",
           "pages": 19,
           "existsOnDisk": true
@@ -6627,16 +7095,16 @@
         "sizeBytes": 6022,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Impinj Impinj Speedway R420 / R220 Fixed UHF RFID Readers (4/2-Port, PoE, IP52)"
+        "caption": "Impinj Speedway R420 / R220 Fixed UHF RFID Readers (4/2-Port, PoE, IP52)"
       },
       "documents": [
         {
-          "title": "Speedway Overview Datasheet including Software Tools Accessories and Specifications 20260512",
+          "title": "Impinj Speedway R420 / R220 — Datasheet (v2.9)",
           "docType": "datasheet",
           "file": "/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Speedway-Overview-Datasheet-including-Software-Tools-Accessories-and-Specifications-20260512.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Speedway-Overview-Datasheet-including-Software-Tools-Accessories-and-Specifications-20260512.pdf",
-          "lang": "UK",
-          "version": "v1.0",
+          "lang": "EN",
+          "version": "v2.9",
           "size": "350 KB",
           "pages": 7,
           "existsOnDisk": true
@@ -6733,15 +7201,15 @@
         "sizeBytes": 27998,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Newland AIDC EMEA Newland URF520 Solea Industrial UHF RFID Reader (4-Port, PoE+, IP53)"
+        "caption": "Newland URF520 Solea Industrial UHF RFID Reader (4-Port, PoE+, IP53)"
       },
       "documents": [
         {
-          "title": "urf520-solea",
+          "title": "Newland URF520 Solea — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf",
-          "lang": "UK",
+          "lang": "EN",
           "version": "v1.0",
           "size": "1.9 MB",
           "existsOnDisk": true
@@ -6827,7 +7295,7 @@
         "sizeBytes": 709360,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "RFID Lab Engineering RFID-Gate XR400 PoE+ UHF Reader (4-Port, IP67)"
+        "caption": "RFID-Gate XR400 PoE+ UHF Reader (4-Port, IP67)"
       },
       "documents": [
         {
@@ -6947,11 +7415,11 @@
         "sizeBytes": 9220,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra FX7500 Fixed UHF RFID Reader (2/4-Port, IP53)"
+        "caption": "Zebra FX7500 Fixed UHF RFID Reader (2/4-Port, IP53)"
       },
       "documents": [
         {
-          "title": "fx7500-spec-sheet-en-us",
+          "title": "Zebra FX7500 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf",
@@ -6960,15 +7428,6 @@
           "size": "341 KB",
           "pages": 5,
           "existsOnDisk": true
-        },
-        {
-          "title": "fxseries-ig-en",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-          "lang": "EN",
-          "version": "v1.0",
-          "existsOnDisk": false
         }
       ],
       "outboundLinks": [
@@ -6997,9 +7456,7 @@
       "signals": {
         "hasFaqSchema": true,
         "missingMedia": false,
-        "brokenDocFiles": [
-          "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf"
-        ],
+        "brokenDocFiles": [],
         "missingCoreLangs": [
           "fr",
           "pl",
@@ -7065,25 +7522,25 @@
         "sizeBytes": 41252,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra FXR90 Ultra-Rugged Fixed UHF RFID Reader (4/8-Port, IP65/IP67)"
+        "caption": "Zebra FXR90 Ultra-Rugged Fixed UHF RFID Reader (4/8-Port, IP65/IP67)"
       },
       "documents": [
         {
-          "title": "FXR90-RFID-Quick-Reference-Guide-EN",
-          "docType": "datasheet",
+          "title": "Zebra FXR90 — Quick Reference Guide (EN)",
+          "docType": "manual",
           "file": "/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/FXR90-RFID-Quick-Reference-Guide-EN.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/FXR90-RFID-Quick-Reference-Guide-EN.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "641 KB",
           "existsOnDisk": true
         },
         {
-          "title": "fxr90-spec-sheet-en-us",
+          "title": "Zebra FXR90 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/fxr90-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/fxr90-spec-sheet-en-us.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "149 KB",
           "pages": 4,
@@ -7181,24 +7638,15 @@
         "sizeBytes": 20130,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra MC3300xR Integrated UHF RFID Mobile Computer (MC3330xR / MC3390xR)"
+        "caption": "Zebra MC3300xR Integrated UHF RFID Mobile Computer (MC3330xR / MC3390xR)"
       },
       "documents": [
         {
-          "title": "mc3300xr-ig",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-          "lang": "DE",
-          "version": "v1.0",
-          "existsOnDisk": false
-        },
-        {
-          "title": "mc3330xr-spec-sheet-ru-ru",
+          "title": "Zebra MC3330xR — Spec Sheet (RU)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3330xr-spec-sheet-ru-ru.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3330xr-spec-sheet-ru-ru.pdf",
-          "lang": "DE",
+          "lang": "RU",
           "version": "v1.0",
           "size": "176 KB",
           "existsOnDisk": true
@@ -7230,9 +7678,7 @@
       "signals": {
         "hasFaqSchema": true,
         "missingMedia": false,
-        "brokenDocFiles": [
-          "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf"
-        ],
+        "brokenDocFiles": [],
         "missingCoreLangs": [
           "fr",
           "pl",
@@ -7297,11 +7743,11 @@
         "sizeBytes": 21354,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra RFD40 UHF RFID Sled (Standard / Premium / Premium Plus)"
+        "caption": "Zebra RFD40 UHF RFID Sled (Standard / Premium / Premium Plus)"
       },
       "documents": [
         {
-          "title": "rfd40-spec-sheet-en-us",
+          "title": "Zebra RFD40 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-rfd40-uhf-rfid-sled/rfd40-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd40-uhf-rfid-sled/rfd40-spec-sheet-en-us.pdf",
@@ -7403,23 +7849,12 @@
         "sizeBytes": 12670,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra RFD90 Ultra-Rugged UHF RFID Sled (Standard & Long-Range)"
+        "caption": "Zebra RFD90 Ultra-Rugged UHF RFID Sled (Standard & Long-Range)"
       },
       "documents": [
         {
-          "title": "rfd40-spec-sheet-en-us (1)",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd40-spec-sheet-en-us-1-.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd40-spec-sheet-en-us-1-.pdf",
-          "lang": "EN",
-          "version": "v1.0",
-          "size": "186 KB",
-          "pages": 3,
-          "existsOnDisk": true
-        },
-        {
-          "title": "rfd90-prg-en",
-          "docType": "datasheet",
+          "title": "Zebra RFD90 — Product Reference Guide (EN)",
+          "docType": "manual",
           "file": "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf",
           "lang": "EN",
@@ -7523,7 +7958,7 @@
         "sizeBytes": 12474,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Brady Corporation Brady HH83 / HH85 industriel UHF RFID-håndscanner (Android 10, IP65, NFC/HF)"
+        "caption": "Brady HH83 / HH85 industriel UHF RFID-håndscanner (Android 10, IP65, NFC/HF)"
       },
       "documents": [
         {
@@ -7553,6 +7988,124 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:da:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "da",
+      "translationKey": "caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "url": "/da/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+      "canonicalUrl": "https://rfid.org.ua/da/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+      "relPath": "content/da/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/index.md",
+      "date": "2026-12-03T01:16:00.000Z",
+      "title": "CAEN fIDo håndholdt RAIN UHF RFID-slede (model R1307I, IP65)",
+      "summary": "Robust IP65 håndholdt RAIN UHF RFID-slede bygget omkring Impinj E710 RF-kerne, med integreret cirkulært polariseret antenne, 5.200 mAh batteri, SP-Connect SPC+-beslag, trådløs smartphone pass-through opladning og…",
+      "tags": [
+        "UHF RFID",
+        "CAEN RFID",
+        "Håndholdt slede",
+        "Impinj E710",
+        "IP65",
+        "SP-Connect"
+      ],
+      "manufacturer": "CAEN RFID",
+      "sku": "WR1307IXEUAA",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Frekvensbånd (ETSI / FCC): 865.600–867.600 (4 kanaler) / 902–928 (50 kanaler) MHz",
+        "Udstrålet RF-udgangseffekt: 11 … 28 (ETSI ERP) / 13 … 30 (FCC EIRP) dBm",
+        "Maks. modtagerfølsomhed: -85 dBm",
+        "RF-kerne og integreret antenne: Impinj E710 transceiver · Cirkulært polariseret antenne (3.0 dBic)",
+        "Nominel læserækkevidde: op til 5.0 (afhænger af tag og miljø) m",
+        "Luftgrænsefladeprotokoller: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 666,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1000x1000",
+        "sizeBytes": 52396,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "CAEN fIDo håndholdt RAIN UHF RFID-slede (model R1307I, IP65)"
+      },
+      "documents": [
+        {
+          "title": "CAEN fIDo (R1307I) — Datasheet",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Caen_R1307I_fIDo_datasheet.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Caen_R1307I_fIDo_datasheet.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "536 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        },
+        {
+          "title": "CAEN fIDo (R1307I) — Technical Information Manual (Rev. 1.3)",
+          "docType": "manual",
+          "file": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim.pdf",
+          "lang": "EN",
+          "version": "Rev. 1.3",
+          "size": "1.7 MB",
+          "pages": 111,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:en:classification-of-industrial-uhf-readers-poe-power-classes-protocols-and",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/",
+          "title": "Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
         "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
@@ -7619,11 +8172,11 @@
         "sizeBytes": 17124,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Hex alsidig UHF RFID-læser (model R1290I, PoE / USB)"
+        "caption": "CAEN Hex alsidig UHF RFID-læser (model R1290I, PoE / USB)"
       },
       "documents": [
         {
-          "title": "Caen R1290I Data Sheet",
+          "title": "CAEN HEX (R1290I) — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/caen-hex-r1290i-multipurpose-uhf-rfid-reader/Caen-R1290I-Data-Sheet.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/caen-hex-r1290i-multipurpose-uhf-rfid-reader/Caen-R1290I-Data-Sheet.pdf",
@@ -7726,15 +8279,15 @@
         "sizeBytes": 45678,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Proton industriel 4-portet UHF RFID-læser (model R4320P, IP65)"
+        "caption": "CAEN Proton industriel 4-portet UHF RFID-læser (model R4320P, IP65)"
       },
       "documents": [
         {
-          "title": "Caen_R4320P_Proton_datasheet",
+          "title": "CAEN Proton (R4320P) — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "1.4 MB",
           "existsOnDisk": true
@@ -7834,7 +8387,7 @@
         "sizeBytes": 26058,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Quattro stationær UHF RFID-læser (model R4321P, 4 porte)"
+        "caption": "CAEN Quattro stationær UHF RFID-læser (model R4321P, 4 porte)"
       },
       "documents": [
         {
@@ -7875,6 +8428,113 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:da:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "da",
+      "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "url": "/da/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+      "canonicalUrl": "https://rfid.org.ua/da/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+      "relPath": "content/da/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/index.md",
+      "date": "2026-12-03T01:03:00.000Z",
+      "title": "CAEN Slate3 skrivebords UHF RFID-læser (model R1353I, USB-C)",
+      "summary": "Slank skrivebords RAIN UHF RFID-læser med USB-C-strøm, integreret cirkulært polariseret antenne, Impinj E310 RF-kerne (Lepton3), indbygget HID-tastaturemulering, fysisk/ekstern triggerindgang og op til 1 m…",
+      "tags": [
+        "UHF RFID",
+        "CAEN RFID",
+        "Skrivebordslæser",
+        "Impinj E310",
+        "USB-C",
+        "HID"
+      ],
+      "manufacturer": "CAEN RFID",
+      "sku": "WR1353IEXAAA",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Frekvensbånd (ETSI / FCC): 865.600–867.600 (4 kanaler) / 902–928 (50 kanaler) MHz",
+        "Udstrålet RF-udgangseffekt: -5 … +20 (ETSI ERP) / -3 … +22 (FCC EIRP) dBm",
+        "RF-kernearkitektur: CAEN Lepton3-modul (Impinj E310 RAIN RFID IC)",
+        "Nominel læserækkevidde: op til 1.0 (afhænger af tag og effekt) m",
+        "Integreret antenne: Intern patch-antenne med cirkulær polarisation",
+        "Luftgrænsefladeprotokoller: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 651,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1000x1000",
+        "sizeBytes": 90580,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "CAEN Slate3 skrivebords UHF RFID-læser (model R1353I, USB-C)"
+      },
+      "documents": [
+        {
+          "title": "CAEN Slate3 (R1353I) — Datasheet",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "522 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:en:classification-of-industrial-uhf-readers-poe-power-classes-protocols-and",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/",
+          "title": "Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
         "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
@@ -7941,16 +8601,16 @@
         "sizeBytes": 25568,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Impinj Impinj R700 Series industrielle 4-portede RAIN RFID-læsere (PoE/PoE+, IP50)"
+        "caption": "Impinj R700 Series industrielle 4-portede RAIN RFID-læsere (PoE/PoE+, IP50)"
       },
       "documents": [
         {
-          "title": "Impinj R700 Series RAIN RFID Readers Datasheet (1)",
+          "title": "Impinj R700 Series — Datasheet (v2.4)",
           "docType": "datasheet",
           "file": "/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf",
-          "lang": "UK",
-          "version": "v1.0",
+          "lang": "EN",
+          "version": "v2.4",
           "size": "790 KB",
           "pages": 19,
           "existsOnDisk": true
@@ -8040,16 +8700,16 @@
         "sizeBytes": 6022,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Impinj Impinj Speedway R420 / R220 stationære UHF RFID-læsere (4/2 porte, PoE, IP52)"
+        "caption": "Impinj Speedway R420 / R220 stationære UHF RFID-læsere (4/2 porte, PoE, IP52)"
       },
       "documents": [
         {
-          "title": "Speedway Overview Datasheet including Software Tools Accessories and Specifications 20260512",
+          "title": "Impinj Speedway R420 / R220 — Datasheet (v2.9)",
           "docType": "datasheet",
           "file": "/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Speedway-Overview-Datasheet-including-Software-Tools-Accessories-and-Specifications-20260512.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Speedway-Overview-Datasheet-including-Software-Tools-Accessories-and-Specifications-20260512.pdf",
-          "lang": "UK",
-          "version": "v1.0",
+          "lang": "EN",
+          "version": "v2.9",
           "size": "350 KB",
           "pages": 7,
           "existsOnDisk": true
@@ -8146,15 +8806,15 @@
         "sizeBytes": 27998,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Newland AIDC EMEA Newland URF520 Solea industriel UHF RFID-læser (4 porte, PoE+, IP53)"
+        "caption": "Newland URF520 Solea industriel UHF RFID-læser (4 porte, PoE+, IP53)"
       },
       "documents": [
         {
-          "title": "urf520-solea",
+          "title": "Newland URF520 Solea — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf",
-          "lang": "UK",
+          "lang": "EN",
           "version": "v1.0",
           "size": "1.9 MB",
           "existsOnDisk": true
@@ -8242,11 +8902,11 @@
         "sizeBytes": 9220,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra FX7500 stationær UHF RFID-læser (2/4 porte, IP53)"
+        "caption": "Zebra FX7500 stationær UHF RFID-læser (2/4 porte, IP53)"
       },
       "documents": [
         {
-          "title": "fx7500-spec-sheet-en-us",
+          "title": "Zebra FX7500 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf",
@@ -8255,15 +8915,6 @@
           "size": "341 KB",
           "pages": 5,
           "existsOnDisk": true
-        },
-        {
-          "title": "fxseries-ig-en",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-          "lang": "EN",
-          "version": "v1.0",
-          "existsOnDisk": false
         }
       ],
       "outboundLinks": [
@@ -8292,9 +8943,7 @@
       "signals": {
         "hasFaqSchema": true,
         "missingMedia": false,
-        "brokenDocFiles": [
-          "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf"
-        ],
+        "brokenDocFiles": [],
         "missingCoreLangs": [
           "fr",
           "pl",
@@ -8360,25 +9009,25 @@
         "sizeBytes": 41252,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra FXR90 ultra-robust fast UHF RFID-læser (4/8 porte, IP65/IP67)"
+        "caption": "Zebra FXR90 ultra-robust fast UHF RFID-læser (4/8 porte, IP65/IP67)"
       },
       "documents": [
         {
-          "title": "FXR90-RFID-Quick-Reference-Guide-EN",
-          "docType": "datasheet",
+          "title": "Zebra FXR90 — Quick Reference Guide (EN)",
+          "docType": "manual",
           "file": "/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/FXR90-RFID-Quick-Reference-Guide-EN.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/FXR90-RFID-Quick-Reference-Guide-EN.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "641 KB",
           "existsOnDisk": true
         },
         {
-          "title": "fxr90-spec-sheet-en-us",
+          "title": "Zebra FXR90 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/fxr90-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/fxr90-spec-sheet-en-us.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "149 KB",
           "pages": 4,
@@ -8476,24 +9125,15 @@
         "sizeBytes": 20130,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra MC3300xR integreret UHF RFID mobilcomputer (MC3330xR / MC3390xR)"
+        "caption": "Zebra MC3300xR integreret UHF RFID mobilcomputer (MC3330xR / MC3390xR)"
       },
       "documents": [
         {
-          "title": "mc3300xr-ig",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-          "lang": "DE",
-          "version": "v1.0",
-          "existsOnDisk": false
-        },
-        {
-          "title": "mc3330xr-spec-sheet-ru-ru",
+          "title": "Zebra MC3330xR — Spec Sheet (RU)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3330xr-spec-sheet-ru-ru.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3330xr-spec-sheet-ru-ru.pdf",
-          "lang": "DE",
+          "lang": "RU",
           "version": "v1.0",
           "size": "176 KB",
           "existsOnDisk": true
@@ -8525,9 +9165,7 @@
       "signals": {
         "hasFaqSchema": true,
         "missingMedia": false,
-        "brokenDocFiles": [
-          "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf"
-        ],
+        "brokenDocFiles": [],
         "missingCoreLangs": [
           "fr",
           "pl",
@@ -8592,11 +9230,11 @@
         "sizeBytes": 21354,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra RFD40 UHF RFID-slede (Standard / Premium / Premium Plus)"
+        "caption": "Zebra RFD40 UHF RFID-slede (Standard / Premium / Premium Plus)"
       },
       "documents": [
         {
-          "title": "rfd40-spec-sheet-en-us",
+          "title": "Zebra RFD40 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-rfd40-uhf-rfid-sled/rfd40-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd40-uhf-rfid-sled/rfd40-spec-sheet-en-us.pdf",
@@ -8698,23 +9336,12 @@
         "sizeBytes": 12670,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra RFD90 ultra-robust håndholdt UHF RFID-slede (Standard & Lang rækkevidde)"
+        "caption": "Zebra RFD90 ultra-robust håndholdt UHF RFID-slede (Standard & Lang rækkevidde)"
       },
       "documents": [
         {
-          "title": "rfd40-spec-sheet-en-us (1)",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd40-spec-sheet-en-us-1-.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd40-spec-sheet-en-us-1-.pdf",
-          "lang": "EN",
-          "version": "v1.0",
-          "size": "186 KB",
-          "pages": 3,
-          "existsOnDisk": true
-        },
-        {
-          "title": "rfd90-prg-en",
-          "docType": "datasheet",
+          "title": "Zebra RFD90 — Product Reference Guide (EN)",
+          "docType": "manual",
           "file": "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf",
           "lang": "EN",
@@ -8818,7 +9445,7 @@
         "sizeBytes": 12474,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Brady Corporation Brady HH83 / HH85 — Industrie-UHF-RFID-Handscanner (Android 10, IP65, NFC/HF)"
+        "caption": "Brady HH83 / HH85 — Industrie-UHF-RFID-Handscanner (Android 10, IP65, NFC/HF)"
       },
       "documents": [
         {
@@ -8848,6 +9475,124 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:de:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "de",
+      "translationKey": "caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "url": "/de/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+      "canonicalUrl": "https://rfid.org.ua/de/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+      "relPath": "content/de/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/index.md",
+      "date": "2026-12-03T01:16:00.000Z",
+      "title": "CAEN fIDo handgehaltenes RAIN UHF RFID-Aufsatzmodul (Modell R1307I, IP65)",
+      "summary": "Robustes IP65 handgehaltenes RAIN UHF RFID-Aufsatzmodul auf Basis des Impinj E710 HF-Kerns, mit integrierter zirkular polarisierter Antenne, 5.200-mAh-Akku, SP-Connect SPC+-Halterung, drahtloser…",
+      "tags": [
+        "UHF RFID",
+        "CAEN RFID",
+        "Handgehaltenes Aufsatzmodul",
+        "Impinj E710",
+        "IP65",
+        "SP-Connect"
+      ],
+      "manufacturer": "CAEN RFID",
+      "sku": "WR1307IXEUAA",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Frequenzband (ETSI / FCC): 865.600–867.600 (4 Kanäle) / 902–928 (50 Kanäle) MHz",
+        "Abgestrahlte HF-Ausgangsleistung: 11 … 28 (ETSI ERP) / 13 … 30 (FCC EIRP) dBm",
+        "Max. Empfängerempfindlichkeit: -85 dBm",
+        "HF-Kern & integrierte Antenne: Impinj E710 Transceiver · Zirkular polarisierte Antenne (3.0 dBic)",
+        "Nominale Lesereichweite: bis zu 5.0 (abhängig von Tag und Umgebung) m",
+        "Luftschnittstellen-Protokolle: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 691,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1000x1000",
+        "sizeBytes": 52396,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "CAEN fIDo handgehaltenes RAIN UHF RFID-Aufsatzmodul (Modell R1307I, IP65)"
+      },
+      "documents": [
+        {
+          "title": "CAEN fIDo (R1307I) — Datasheet",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Caen_R1307I_fIDo_datasheet.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Caen_R1307I_fIDo_datasheet.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "536 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        },
+        {
+          "title": "CAEN fIDo (R1307I) — Technical Information Manual (Rev. 1.3)",
+          "docType": "manual",
+          "file": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim.pdf",
+          "lang": "EN",
+          "version": "Rev. 1.3",
+          "size": "1.7 MB",
+          "pages": 111,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:en:classification-of-industrial-uhf-readers-poe-power-classes-protocols-and",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/",
+          "title": "Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
         "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
@@ -8914,11 +9659,11 @@
         "sizeBytes": 17124,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Hex vielseitiger UHF-RFID-Leser (Modell R1290I, PoE / USB)"
+        "caption": "CAEN Hex vielseitiger UHF-RFID-Leser (Modell R1290I, PoE / USB)"
       },
       "documents": [
         {
-          "title": "Caen R1290I Data Sheet",
+          "title": "CAEN HEX (R1290I) — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/caen-hex-r1290i-multipurpose-uhf-rfid-reader/Caen-R1290I-Data-Sheet.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/caen-hex-r1290i-multipurpose-uhf-rfid-reader/Caen-R1290I-Data-Sheet.pdf",
@@ -9021,15 +9766,15 @@
         "sizeBytes": 45678,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Proton industrieller 4-Port UHF-RFID-Leser (Modell R4320P, IP65)"
+        "caption": "CAEN Proton industrieller 4-Port UHF-RFID-Leser (Modell R4320P, IP65)"
       },
       "documents": [
         {
-          "title": "Caen_R4320P_Proton_datasheet",
+          "title": "CAEN Proton (R4320P) — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "1.4 MB",
           "existsOnDisk": true
@@ -9129,7 +9874,7 @@
         "sizeBytes": 26058,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Quattro stationäres UHF-RFID-Lesegerät (Modell R4321P, 4-Port)"
+        "caption": "CAEN Quattro stationäres UHF-RFID-Lesegerät (Modell R4321P, 4-Port)"
       },
       "documents": [
         {
@@ -9170,6 +9915,113 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:de:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "de",
+      "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "url": "/de/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+      "canonicalUrl": "https://rfid.org.ua/de/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+      "relPath": "content/de/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/index.md",
+      "date": "2026-12-03T01:03:00.000Z",
+      "title": "CAEN Slate3 Desktop-UHF-RFID-Lesegerät (Modell R1353I, USB-C)",
+      "summary": "Schlankes, über USB-C betriebenes Desktop-RAIN-UHF-RFID-Lesegerät mit integrierter zirkular polarisierter Antenne, Impinj E310 HF-Kern (Lepton3), nativer HID-Tastaturemulation, physischem/externem Trigger-Eingang und…",
+      "tags": [
+        "UHF RFID",
+        "CAEN RFID",
+        "Desktop-Leser",
+        "Impinj E310",
+        "USB-C",
+        "HID"
+      ],
+      "manufacturer": "CAEN RFID",
+      "sku": "WR1353IEXAAA",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Frequenzband (ETSI / FCC): 865.600–867.600 (4 Kanäle) / 902–928 (50 Kanäle) MHz",
+        "Abgestrahlte HF-Ausgangsleistung: -5 … +20 (ETSI ERP) / -3 … +22 (FCC EIRP) dBm",
+        "HF-Kernarchitektur: CAEN Lepton3-Modul (Impinj E310 RAIN-RFID-IC)",
+        "Nominale Lesereichweite: bis zu 1.0 (abhängig von Tag und Leistung) m",
+        "Integrierte Antenne: Interne Patch-Antenne mit zirkularer Polarisation",
+        "Luftschnittstellen-Protokolle: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 690,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1000x1000",
+        "sizeBytes": 90580,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "CAEN Slate3 Desktop-UHF-RFID-Lesegerät (Modell R1353I, USB-C)"
+      },
+      "documents": [
+        {
+          "title": "CAEN Slate3 (R1353I) — Datasheet",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "522 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:en:classification-of-industrial-uhf-readers-poe-power-classes-protocols-and",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/",
+          "title": "Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards",
+          "via": "explicit"
+        },
+        {
+          "id": "article:en:rfid-antenna-selection-polarization-gain-and-beamwidth",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "en",
+          "url": "/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/",
+          "title": "RFID Antenna Selection: Polarization, Gain, and Beamwidth",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
         "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
@@ -9236,16 +10088,16 @@
         "sizeBytes": 25568,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Impinj Impinj R700 Series industrielle 4-Port RAIN RFID-Lesegeräte (PoE/PoE+, IP50)"
+        "caption": "Impinj R700 Series industrielle 4-Port RAIN RFID-Lesegeräte (PoE/PoE+, IP50)"
       },
       "documents": [
         {
-          "title": "Impinj R700 Series RAIN RFID Readers Datasheet (1)",
+          "title": "Impinj R700 Series — Datasheet (v2.4)",
           "docType": "datasheet",
           "file": "/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf",
-          "lang": "UK",
-          "version": "v1.0",
+          "lang": "EN",
+          "version": "v2.4",
           "size": "790 KB",
           "pages": 19,
           "existsOnDisk": true
@@ -9335,16 +10187,16 @@
         "sizeBytes": 6022,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Impinj Impinj Speedway R420 / R220 stationäre UHF-RFID-Lesegeräte (4/2-Port, PoE, IP52)"
+        "caption": "Impinj Speedway R420 / R220 stationäre UHF-RFID-Lesegeräte (4/2-Port, PoE, IP52)"
       },
       "documents": [
         {
-          "title": "Speedway Overview Datasheet including Software Tools Accessories and Specifications 20260512",
+          "title": "Impinj Speedway R420 / R220 — Datasheet (v2.9)",
           "docType": "datasheet",
           "file": "/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Speedway-Overview-Datasheet-including-Software-Tools-Accessories-and-Specifications-20260512.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Speedway-Overview-Datasheet-including-Software-Tools-Accessories-and-Specifications-20260512.pdf",
-          "lang": "UK",
-          "version": "v1.0",
+          "lang": "EN",
+          "version": "v2.9",
           "size": "350 KB",
           "pages": 7,
           "existsOnDisk": true
@@ -9441,15 +10293,15 @@
         "sizeBytes": 27998,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Newland AIDC EMEA Newland URF520 Solea Industrie-UHF-RFID-Lesegerät (4-Port, PoE+, IP53)"
+        "caption": "Newland URF520 Solea Industrie-UHF-RFID-Lesegerät (4-Port, PoE+, IP53)"
       },
       "documents": [
         {
-          "title": "urf520-solea",
+          "title": "Newland URF520 Solea — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf",
-          "lang": "UK",
+          "lang": "EN",
           "version": "v1.0",
           "size": "1.9 MB",
           "existsOnDisk": true
@@ -9537,11 +10389,11 @@
         "sizeBytes": 9220,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra FX7500 stationäres UHF-RFID-Lesegerät (2/4-Port, IP53)"
+        "caption": "Zebra FX7500 stationäres UHF-RFID-Lesegerät (2/4-Port, IP53)"
       },
       "documents": [
         {
-          "title": "fx7500-spec-sheet-en-us",
+          "title": "Zebra FX7500 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf",
@@ -9550,15 +10402,6 @@
           "size": "341 KB",
           "pages": 5,
           "existsOnDisk": true
-        },
-        {
-          "title": "fxseries-ig-en",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-          "lang": "EN",
-          "version": "v1.0",
-          "existsOnDisk": false
         }
       ],
       "outboundLinks": [
@@ -9587,9 +10430,7 @@
       "signals": {
         "hasFaqSchema": true,
         "missingMedia": false,
-        "brokenDocFiles": [
-          "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf"
-        ],
+        "brokenDocFiles": [],
         "missingCoreLangs": [
           "fr",
           "pl",
@@ -9655,25 +10496,25 @@
         "sizeBytes": 41252,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra FXR90 extrem robustes stationäres UHF-RFID-Lesegerät (4/8-Port, IP65/IP67)"
+        "caption": "Zebra FXR90 extrem robustes stationäres UHF-RFID-Lesegerät (4/8-Port, IP65/IP67)"
       },
       "documents": [
         {
-          "title": "FXR90-RFID-Quick-Reference-Guide-EN",
-          "docType": "datasheet",
+          "title": "Zebra FXR90 — Quick Reference Guide (EN)",
+          "docType": "manual",
           "file": "/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/FXR90-RFID-Quick-Reference-Guide-EN.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/FXR90-RFID-Quick-Reference-Guide-EN.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "641 KB",
           "existsOnDisk": true
         },
         {
-          "title": "fxr90-spec-sheet-en-us",
+          "title": "Zebra FXR90 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/fxr90-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/fxr90-spec-sheet-en-us.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "149 KB",
           "pages": 4,
@@ -9771,24 +10612,15 @@
         "sizeBytes": 20130,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra MC3300xR integrierter UHF-RFID-Mobilcomputer (MC3330xR / MC3390xR)"
+        "caption": "Zebra MC3300xR integrierter UHF-RFID-Mobilcomputer (MC3330xR / MC3390xR)"
       },
       "documents": [
         {
-          "title": "mc3300xr-ig",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-          "lang": "DE",
-          "version": "v1.0",
-          "existsOnDisk": false
-        },
-        {
-          "title": "mc3330xr-spec-sheet-ru-ru",
+          "title": "Zebra MC3330xR — Spec Sheet (RU)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3330xr-spec-sheet-ru-ru.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3330xr-spec-sheet-ru-ru.pdf",
-          "lang": "DE",
+          "lang": "RU",
           "version": "v1.0",
           "size": "176 KB",
           "existsOnDisk": true
@@ -9820,9 +10652,7 @@
       "signals": {
         "hasFaqSchema": true,
         "missingMedia": false,
-        "brokenDocFiles": [
-          "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf"
-        ],
+        "brokenDocFiles": [],
         "missingCoreLangs": [
           "fr",
           "pl",
@@ -9887,11 +10717,11 @@
         "sizeBytes": 21354,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra RFD40 UHF RFID-Aufsatzmodul (Standard / Premium / Premium Plus)"
+        "caption": "Zebra RFD40 UHF RFID-Aufsatzmodul (Standard / Premium / Premium Plus)"
       },
       "documents": [
         {
-          "title": "rfd40-spec-sheet-en-us",
+          "title": "Zebra RFD40 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-rfd40-uhf-rfid-sled/rfd40-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd40-uhf-rfid-sled/rfd40-spec-sheet-en-us.pdf",
@@ -9993,23 +10823,12 @@
         "sizeBytes": 12670,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra RFD90 extrem robustes handgehaltenes UHF RFID-Aufsatzmodul (Standard & Langstrecke)"
+        "caption": "Zebra RFD90 extrem robustes handgehaltenes UHF RFID-Aufsatzmodul (Standard & Langstrecke)"
       },
       "documents": [
         {
-          "title": "rfd40-spec-sheet-en-us (1)",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd40-spec-sheet-en-us-1-.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd40-spec-sheet-en-us-1-.pdf",
-          "lang": "EN",
-          "version": "v1.0",
-          "size": "186 KB",
-          "pages": 3,
-          "existsOnDisk": true
-        },
-        {
-          "title": "rfd90-prg-en",
-          "docType": "datasheet",
+          "title": "Zebra RFD90 — Product Reference Guide (EN)",
+          "docType": "manual",
           "file": "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf",
           "lang": "EN",
@@ -10113,7 +10932,7 @@
         "sizeBytes": 12474,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Brady Corporation Brady HH83 / HH85 — промышленный UHF RFID-сканер (Android 10, IP65, NFC/HF)"
+        "caption": "Brady HH83 / HH85 — промышленный UHF RFID-сканер (Android 10, IP65, NFC/HF)"
       },
       "documents": [
         {
@@ -10143,6 +10962,124 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:ru:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "ru",
+      "translationKey": "caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+      "url": "/ru/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+      "canonicalUrl": "https://rfid.org.ua/ru/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+      "relPath": "content/ru/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/index.md",
+      "date": "2026-12-03T01:16:00.000Z",
+      "title": "CAEN fIDo — портативная насадка RAIN UHF RFID (модель R1307I, IP65)",
+      "summary": "Сверхпрочная портативная насадка RAIN UHF RFID со степенью защиты IP65 на базе РЧ-ядра Impinj E710, со встроенной циркулярно-поляризованной антенной, аккумулятором 5200 мА·ч, креплением SP-Connect SPC+, беспроводной…",
+      "tags": [
+        "UHF RFID",
+        "CAEN RFID",
+        "Портативная насадка",
+        "Impinj E710",
+        "IP65",
+        "SP-Connect"
+      ],
+      "manufacturer": "CAEN RFID",
+      "sku": "WR1307IXEUAA",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Частотный диапазон (ETSI / FCC): 865.600–867.600 (4 канала) / 902–928 (50 каналов) MHz",
+        "Излучаемая РЧ-выходная мощность: 11 … 28 (ETSI ERP) / 13 … 30 (FCC EIRP) dBm",
+        "Макс. чувствительность приемника: -85 dBm",
+        "РЧ-ядро и интегрированная антенна: Трансивер Impinj E710 · Циркулярно-поляризованная антенна (3.0 dBic)",
+        "Номинальная дальность считывания: до 5.0 (зависит от метки и среды) м",
+        "Протоколы воздушного интерфейса: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 694,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1000x1000",
+        "sizeBytes": 52396,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "CAEN fIDo — портативная насадка RAIN UHF RFID (модель R1307I, IP65)"
+      },
+      "documents": [
+        {
+          "title": "CAEN fIDo (R1307I) — Datasheet",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Caen_R1307I_fIDo_datasheet.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/Caen_R1307I_fIDo_datasheet.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "536 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        },
+        {
+          "title": "CAEN fIDo (R1307I) — Technical Information Manual (Rev. 1.3)",
+          "docType": "manual",
+          "file": "/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/e39f44eddf515bf24b1b4dc5fd3ef0d69a4ae59556b24082e5d1d4f7b831420e_optim.pdf",
+          "lang": "EN",
+          "version": "Rev. 1.3",
+          "size": "1.7 MB",
+          "pages": 111,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:ru:klassifikatsiya-rfid-schityvateley-promyshlennye-klassy-pitanie-poe-poe-i",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "ru",
+          "url": "/ru/p/klassifikatsiya-rfid-schityvateley-promyshlennye-klassy-pitanie-poe-poe-i/",
+          "title": "Классификация RFID-считывателей: промышленные классы, питание PoE/PoE+ и протоколы",
+          "via": "explicit"
+        },
+        {
+          "id": "article:ru:vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "ru",
+          "url": "/ru/p/vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti/",
+          "title": "Выбор RFID-антенн: поляризация, усиление и диаграмма направленности",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
         "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
@@ -10209,11 +11146,11 @@
         "sizeBytes": 17124,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Hex — универсальный UHF RFID-считыватель (модель R1290I, PoE / USB)"
+        "caption": "CAEN Hex — универсальный UHF RFID-считыватель (модель R1290I, PoE / USB)"
       },
       "documents": [
         {
-          "title": "Caen R1290I Data Sheet",
+          "title": "CAEN HEX (R1290I) — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/caen-hex-r1290i-multipurpose-uhf-rfid-reader/Caen-R1290I-Data-Sheet.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/caen-hex-r1290i-multipurpose-uhf-rfid-reader/Caen-R1290I-Data-Sheet.pdf",
@@ -10316,15 +11253,15 @@
         "sizeBytes": 45678,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Proton — промышленный 4-портовый UHF RFID-считыватель (модель R4320P, IP65)"
+        "caption": "CAEN Proton — промышленный 4-портовый UHF RFID-считыватель (модель R4320P, IP65)"
       },
       "documents": [
         {
-          "title": "Caen_R4320P_Proton_datasheet",
+          "title": "CAEN Proton (R4320P) — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/Caen_R4320P_Proton_datasheet.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "1.4 MB",
           "existsOnDisk": true
@@ -10424,7 +11361,7 @@
         "sizeBytes": 26058,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "CAEN RFID CAEN Quattro — стационарный UHF RFID-считыватель (модель R4321P, 4 порта)"
+        "caption": "CAEN Quattro — стационарный UHF RFID-считыватель (модель R4321P, 4 порта)"
       },
       "documents": [
         {
@@ -10465,6 +11402,113 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:ru:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "kind": "product",
+      "entityType": "reader",
+      "lang": "ru",
+      "translationKey": "caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "ru"
+      ],
+      "slug": "caen-slate3-r1353i-desktop-uhf-rfid-reader",
+      "url": "/ru/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+      "canonicalUrl": "https://rfid.org.ua/ru/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+      "relPath": "content/ru/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/index.md",
+      "date": "2026-12-03T01:03:00.000Z",
+      "title": "CAEN Slate3 — настольный UHF RFID-считыватель (модель R1353I, USB-C)",
+      "summary": "Тонкий настольный RAIN UHF RFID-считыватель с питанием от USB-C, встроенной циркулярно-поляризованной антенной, РЧ-ядром Impinj E310 (Lepton3), нативной эмуляцией клавиатуры HID, физическим/внешним входом триггера и…",
+      "tags": [
+        "UHF RFID",
+        "CAEN RFID",
+        "Настольный считыватель",
+        "Impinj E310",
+        "USB-C",
+        "HID"
+      ],
+      "manufacturer": "CAEN RFID",
+      "sku": "WR1353IEXAAA",
+      "availability": "in_stock",
+      "specsSummary": [
+        "Частотный диапазон (ETSI / FCC): 865.600–867.600 (4 канала) / 902–928 (50 каналов) MHz",
+        "Излучаемая РЧ-выходная мощность: -5 … +20 (ETSI ERP) / -3 … +22 (FCC EIRP) dBm",
+        "Архитектура РЧ-ядра: Модуль CAEN Lepton3 (РЧ-микросхема Impinj E310 RAIN RFID)",
+        "Номинальная дальность считывания: до 1.0 (зависит от метки и мощности) м",
+        "Интегрированная антенна: Внутренняя патч-антенна с круговой поляризацией",
+        "Протоколы воздушного интерфейса: ISO/IEC 18000-63 · EPC Class 1 Gen 2 V2"
+      ],
+      "highlightsCount": 5,
+      "wordCount": 672,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/Image01.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "1000x1000",
+        "sizeBytes": 90580,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "CAEN Slate3 — настольный UHF RFID-считыватель (модель R1353I, USB-C)"
+      },
+      "documents": [
+        {
+          "title": "CAEN Slate3 (R1353I) — Datasheet",
+          "docType": "datasheet",
+          "file": "/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf",
+          "url": "https://rfid.org.ua/uploads/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/CAENRFID_R1353_Slate3_datasheet.pdf",
+          "lang": "EN",
+          "version": "v1.0",
+          "size": "522 KB",
+          "pages": 2,
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [
+        {
+          "id": "article:ru:klassifikatsiya-rfid-schityvateley-promyshlennye-klassy-pitanie-poe-poe-i",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "ru",
+          "url": "/ru/p/klassifikatsiya-rfid-schityvateley-promyshlennye-klassy-pitanie-poe-poe-i/",
+          "title": "Классификация RFID-считывателей: промышленные классы, питание PoE/PoE+ и протоколы",
+          "via": "explicit"
+        },
+        {
+          "id": "article:ru:vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti",
+          "kind": "article",
+          "entityType": "guide",
+          "lang": "ru",
+          "url": "/ru/p/vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti/",
+          "title": "Выбор RFID-антенн: поляризация, усиление и диаграмма направленности",
+          "via": "explicit"
+        }
+      ],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": true,
         "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
@@ -10531,16 +11575,16 @@
         "sizeBytes": 25568,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Impinj Impinj R700 Series — промышленные 4-портовые RAIN RFID-считыватели (PoE/PoE+, IP50)"
+        "caption": "Impinj R700 Series — промышленные 4-портовые RAIN RFID-считыватели (PoE/PoE+, IP50)"
       },
       "documents": [
         {
-          "title": "Impinj R700 Series RAIN RFID Readers Datasheet (1)",
+          "title": "Impinj R700 Series — Datasheet (v2.4)",
           "docType": "datasheet",
           "file": "/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/impinj-r700-series-uhf-reader/Impinj-R700-Series-RAIN-RFID-Readers-Datasheet-1-.pdf",
-          "lang": "UK",
-          "version": "v1.0",
+          "lang": "EN",
+          "version": "v2.4",
           "size": "790 KB",
           "pages": 19,
           "existsOnDisk": true
@@ -10630,16 +11674,16 @@
         "sizeBytes": 6022,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Impinj Impinj Speedway R420 / R220 — стационарные UHF RFID-считыватели (4/2 порта, PoE, IP52)"
+        "caption": "Impinj Speedway R420 / R220 — стационарные UHF RFID-считыватели (4/2 порта, PoE, IP52)"
       },
       "documents": [
         {
-          "title": "Speedway Overview Datasheet including Software Tools Accessories and Specifications 20260512",
+          "title": "Impinj Speedway R420 / R220 — Datasheet (v2.9)",
           "docType": "datasheet",
           "file": "/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Speedway-Overview-Datasheet-including-Software-Tools-Accessories-and-Specifications-20260512.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Speedway-Overview-Datasheet-including-Software-Tools-Accessories-and-Specifications-20260512.pdf",
-          "lang": "UK",
-          "version": "v1.0",
+          "lang": "EN",
+          "version": "v2.9",
           "size": "350 KB",
           "pages": 7,
           "existsOnDisk": true
@@ -10736,15 +11780,15 @@
         "sizeBytes": 27998,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Newland AIDC EMEA Newland URF520 Solea — промышленный UHF RFID-считыватель (4 порта, PoE+, IP53)"
+        "caption": "Newland URF520 Solea — промышленный UHF RFID-считыватель (4 порта, PoE+, IP53)"
       },
       "documents": [
         {
-          "title": "urf520-solea",
+          "title": "Newland URF520 Solea — Datasheet",
           "docType": "datasheet",
           "file": "/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf",
-          "lang": "UK",
+          "lang": "EN",
           "version": "v1.0",
           "size": "1.9 MB",
           "existsOnDisk": true
@@ -10832,11 +11876,11 @@
         "sizeBytes": 9220,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra FX7500 — стационарный UHF RFID-считыватель (2/4 порта, IP53)"
+        "caption": "Zebra FX7500 — стационарный UHF RFID-считыватель (2/4 порта, IP53)"
       },
       "documents": [
         {
-          "title": "fx7500-spec-sheet-en-us",
+          "title": "Zebra FX7500 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf",
@@ -10845,15 +11889,6 @@
           "size": "341 KB",
           "pages": 5,
           "existsOnDisk": true
-        },
-        {
-          "title": "fxseries-ig-en",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf",
-          "lang": "EN",
-          "version": "v1.0",
-          "existsOnDisk": false
         }
       ],
       "outboundLinks": [
@@ -10882,9 +11917,7 @@
       "signals": {
         "hasFaqSchema": true,
         "missingMedia": false,
-        "brokenDocFiles": [
-          "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf"
-        ],
+        "brokenDocFiles": [],
         "missingCoreLangs": [
           "fr",
           "pl",
@@ -10950,25 +11983,25 @@
         "sizeBytes": 41252,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra FXR90 — сверхпрочный стационарный UHF RFID-считыватель (4/8 портов, IP65/IP67)"
+        "caption": "Zebra FXR90 — сверхпрочный стационарный UHF RFID-считыватель (4/8 портов, IP65/IP67)"
       },
       "documents": [
         {
-          "title": "FXR90-RFID-Quick-Reference-Guide-EN",
-          "docType": "datasheet",
+          "title": "Zebra FXR90 — Quick Reference Guide (EN)",
+          "docType": "manual",
           "file": "/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/FXR90-RFID-Quick-Reference-Guide-EN.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/FXR90-RFID-Quick-Reference-Guide-EN.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "641 KB",
           "existsOnDisk": true
         },
         {
-          "title": "fxr90-spec-sheet-en-us",
+          "title": "Zebra FXR90 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/fxr90-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-fxr90-ultra-rugged-fixed-uhf-rfid-reader/fxr90-spec-sheet-en-us.pdf",
-          "lang": "DE",
+          "lang": "EN",
           "version": "v1.0",
           "size": "149 KB",
           "pages": 4,
@@ -11066,24 +12099,15 @@
         "sizeBytes": 20130,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra MC3300xR — интегрированный мобильный компьютер UHF RFID (MC3330xR / MC3390xR)"
+        "caption": "Zebra MC3300xR — интегрированный мобильный компьютер UHF RFID (MC3330xR / MC3390xR)"
       },
       "documents": [
         {
-          "title": "mc3300xr-ig",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf",
-          "lang": "DE",
-          "version": "v1.0",
-          "existsOnDisk": false
-        },
-        {
-          "title": "mc3330xr-spec-sheet-ru-ru",
+          "title": "Zebra MC3330xR — Spec Sheet (RU)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3330xr-spec-sheet-ru-ru.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3330xr-spec-sheet-ru-ru.pdf",
-          "lang": "DE",
+          "lang": "RU",
           "version": "v1.0",
           "size": "176 KB",
           "existsOnDisk": true
@@ -11115,9 +12139,7 @@
       "signals": {
         "hasFaqSchema": true,
         "missingMedia": false,
-        "brokenDocFiles": [
-          "/uploads/catalog/zebra-mc3300xr-integrated-uhf-rfid-mobile-computer/mc3300xr-ig.pdf"
-        ],
+        "brokenDocFiles": [],
         "missingCoreLangs": [
           "fr",
           "pl",
@@ -11182,11 +12204,11 @@
         "sizeBytes": 21354,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra RFD40 — модуль-насадка UHF RFID (Standard / Premium / Premium Plus)"
+        "caption": "Zebra RFD40 — модуль-насадка UHF RFID (Standard / Premium / Premium Plus)"
       },
       "documents": [
         {
-          "title": "rfd40-spec-sheet-en-us",
+          "title": "Zebra RFD40 — Spec Sheet (EN)",
           "docType": "datasheet",
           "file": "/uploads/catalog/zebra-rfd40-uhf-rfid-sled/rfd40-spec-sheet-en-us.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd40-uhf-rfid-sled/rfd40-spec-sheet-en-us.pdf",
@@ -11288,23 +12310,12 @@
         "sizeBytes": 12670,
         "galleryCount": 0,
         "inlineImagesCount": 0,
-        "caption": "Zebra Technologies Zebra RFD90 — сверхпрочная портативная насадка UHF RFID (Standard и Long-Range)"
+        "caption": "Zebra RFD90 — сверхпрочная портативная насадка UHF RFID (Standard и Long-Range)"
       },
       "documents": [
         {
-          "title": "rfd40-spec-sheet-en-us (1)",
-          "docType": "datasheet",
-          "file": "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd40-spec-sheet-en-us-1-.pdf",
-          "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd40-spec-sheet-en-us-1-.pdf",
-          "lang": "EN",
-          "version": "v1.0",
-          "size": "186 KB",
-          "pages": 3,
-          "existsOnDisk": true
-        },
-        {
-          "title": "rfd90-prg-en",
-          "docType": "datasheet",
+          "title": "Zebra RFD90 — Product Reference Guide (EN)",
+          "docType": "manual",
           "file": "/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf",
           "url": "https://rfid.org.ua/uploads/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/rfd90-prg-en.pdf",
           "lang": "EN",
@@ -11402,6 +12413,15 @@
       "outboundLinks": [],
       "inboundLinks": [
         {
+          "id": "product:uk:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "uk",
+          "url": "/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+          "title": "CAEN fIDo — портативна насадка RAIN UHF RFID (модель R1307I, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:uk:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
           "kind": "product",
           "entityType": "reader",
@@ -11417,6 +12437,15 @@
           "lang": "uk",
           "url": "/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/",
           "title": "CAEN Proton — промисловий 4-портовий UHF RFID-зчитувач (модель R4320P, IP65)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:uk:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "uk",
+          "url": "/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+          "title": "CAEN Slate3 — настільний UHF RFID-зчитувач (модель R1353I, USB-C)",
           "via": "explicit"
         },
         {
@@ -11483,7 +12512,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 9,
+      "inboundCount": 11,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,
@@ -11557,6 +12586,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:uk:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "uk",
+          "url": "/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+          "title": "CAEN fIDo — портативна насадка RAIN UHF RFID (модель R1307I, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:uk:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
           "kind": "product",
           "entityType": "reader",
@@ -11581,6 +12619,15 @@
           "lang": "uk",
           "url": "/catalog/caen-quattro-r4321p-fixed-uhf-rfid-reader/",
           "title": "CAEN Quattro — стаціонарний UHF RFID-зчитувач (модель R4321P, 4 порти)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:uk:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "uk",
+          "url": "/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+          "title": "CAEN Slate3 — настільний UHF RFID-зчитувач (модель R1353I, USB-C)",
           "via": "explicit"
         },
         {
@@ -11665,7 +12712,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 13,
+      "inboundCount": 15,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,
@@ -11734,6 +12781,15 @@
       "outboundLinks": [],
       "inboundLinks": [
         {
+          "id": "product:en:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "en",
+          "url": "/en/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+          "title": "CAEN fIDo RAIN UHF RFID Sled Reader (Model R1307I, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:en:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
           "kind": "product",
           "entityType": "reader",
@@ -11749,6 +12805,15 @@
           "lang": "en",
           "url": "/en/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/",
           "title": "CAEN Proton Industrial 4-Port UHF RFID Reader (Model R4320P, IP65)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:en:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "en",
+          "url": "/en/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+          "title": "CAEN Slate3 Desktop UHF RFID Reader (Model R1353I, USB-C)",
           "via": "explicit"
         },
         {
@@ -11815,6 +12880,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:da:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "da",
+          "url": "/da/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+          "title": "CAEN fIDo håndholdt RAIN UHF RFID-slede (model R1307I, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:da:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
           "kind": "product",
           "entityType": "reader",
@@ -11830,6 +12904,15 @@
           "lang": "da",
           "url": "/da/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/",
           "title": "CAEN Proton industriel 4-portet UHF RFID-læser (model R4320P, IP65)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:da:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "da",
+          "url": "/da/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+          "title": "CAEN Slate3 skrivebords UHF RFID-læser (model R1353I, USB-C)",
           "via": "explicit"
         },
         {
@@ -11887,6 +12970,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:de:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "de",
+          "url": "/de/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+          "title": "CAEN fIDo handgehaltenes RAIN UHF RFID-Aufsatzmodul (Modell R1307I, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:de:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
           "kind": "product",
           "entityType": "reader",
@@ -11902,6 +12994,15 @@
           "lang": "de",
           "url": "/de/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/",
           "title": "CAEN Proton industrieller 4-Port UHF-RFID-Leser (Modell R4320P, IP65)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:de:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "de",
+          "url": "/de/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+          "title": "CAEN Slate3 Desktop-UHF-RFID-Lesegerät (Modell R1353I, USB-C)",
           "via": "explicit"
         },
         {
@@ -11959,7 +13060,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 25,
+      "inboundCount": 31,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,
@@ -12033,6 +13134,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:en:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "en",
+          "url": "/en/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+          "title": "CAEN fIDo RAIN UHF RFID Sled Reader (Model R1307I, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:en:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
           "kind": "product",
           "entityType": "reader",
@@ -12057,6 +13167,15 @@
           "lang": "en",
           "url": "/en/catalog/caen-quattro-r4321p-fixed-uhf-rfid-reader/",
           "title": "CAEN Quattro Fixed UHF RFID Reader (Model R4321P, 4-Port)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:en:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "en",
+          "url": "/en/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+          "title": "CAEN Slate3 Desktop UHF RFID Reader (Model R1353I, USB-C)",
           "via": "explicit"
         },
         {
@@ -12150,6 +13269,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:da:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "da",
+          "url": "/da/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+          "title": "CAEN fIDo håndholdt RAIN UHF RFID-slede (model R1307I, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:da:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
           "kind": "product",
           "entityType": "reader",
@@ -12174,6 +13302,15 @@
           "lang": "da",
           "url": "/da/catalog/caen-quattro-r4321p-fixed-uhf-rfid-reader/",
           "title": "CAEN Quattro stationær UHF RFID-læser (model R4321P, 4 porte)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:da:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "da",
+          "url": "/da/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+          "title": "CAEN Slate3 skrivebords UHF RFID-læser (model R1353I, USB-C)",
           "via": "explicit"
         },
         {
@@ -12258,6 +13395,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:de:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "de",
+          "url": "/de/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+          "title": "CAEN fIDo handgehaltenes RAIN UHF RFID-Aufsatzmodul (Modell R1307I, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:de:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
           "kind": "product",
           "entityType": "reader",
@@ -12282,6 +13428,15 @@
           "lang": "de",
           "url": "/de/catalog/caen-quattro-r4321p-fixed-uhf-rfid-reader/",
           "title": "CAEN Quattro stationäres UHF-RFID-Lesegerät (Modell R4321P, 4-Port)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:de:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "de",
+          "url": "/de/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+          "title": "CAEN Slate3 Desktop-UHF-RFID-Lesegerät (Modell R1353I, USB-C)",
           "via": "explicit"
         },
         {
@@ -12357,7 +13512,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 37,
+      "inboundCount": 43,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": false,
@@ -12426,6 +13581,15 @@
       "outboundLinks": [],
       "inboundLinks": [
         {
+          "id": "product:ru:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "ru",
+          "url": "/ru/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+          "title": "CAEN fIDo — портативная насадка RAIN UHF RFID (модель R1307I, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:ru:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
           "kind": "product",
           "entityType": "reader",
@@ -12441,6 +13605,15 @@
           "lang": "ru",
           "url": "/ru/catalog/caen-proton-r4320p-industrial-4-port-uhf-rfid-reader/",
           "title": "CAEN Proton — промышленный 4-портовый UHF RFID-считыватель (модель R4320P, IP65)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:ru:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "ru",
+          "url": "/ru/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+          "title": "CAEN Slate3 — настольный UHF RFID-считыватель (модель R1353I, USB-C)",
           "via": "explicit"
         },
         {
@@ -12498,7 +13671,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 8,
+      "inboundCount": 10,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,
@@ -12576,6 +13749,15 @@
           "via": "explicit"
         },
         {
+          "id": "product:ru:caen-fido-r1307i-rain-uhf-rfid-sled-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "ru",
+          "url": "/ru/catalog/caen-fido-r1307i-rain-uhf-rfid-sled-reader/",
+          "title": "CAEN fIDo — портативная насадка RAIN UHF RFID (модель R1307I, IP65)",
+          "via": "explicit"
+        },
+        {
           "id": "product:ru:caen-hex-r1290i-multipurpose-uhf-rfid-reader",
           "kind": "product",
           "entityType": "reader",
@@ -12600,6 +13782,15 @@
           "lang": "ru",
           "url": "/ru/catalog/caen-quattro-r4321p-fixed-uhf-rfid-reader/",
           "title": "CAEN Quattro — стационарный UHF RFID-считыватель (модель R4321P, 4 порта)",
+          "via": "explicit"
+        },
+        {
+          "id": "product:ru:caen-slate3-r1353i-desktop-uhf-rfid-reader",
+          "kind": "product",
+          "entityType": "reader",
+          "lang": "ru",
+          "url": "/ru/catalog/caen-slate3-r1353i-desktop-uhf-rfid-reader/",
+          "title": "CAEN Slate3 — настольный UHF RFID-считыватель (модель R1353I, USB-C)",
           "via": "explicit"
         },
         {
@@ -12675,7 +13866,7 @@
           "via": "explicit"
         }
       ],
-      "inboundCount": 12,
+      "inboundCount": 14,
       "isOrphan": false,
       "signals": {
         "hasFaqSchema": true,

@@ -273,11 +273,19 @@ async function renderView(
     for (const tp of allPostLangs) {
       hreflangAlternates.push({ lang: tp.lang, href: toAbsoluteSiteUrl(tp.permalink) });
     }
+    const defPost = allPostLangs.find((p) => p.lang === 'en') || allPostLangs.find((p) => p.lang === 'uk') || allPostLangs[0];
+    if (defPost) {
+      hreflangAlternates.push({ lang: 'x-default', href: toAbsoluteSiteUrl(defPost.permalink) });
+    }
   } else if (catalogResolved) {
     const allCatLangs = [catalogResolved.item, ...catalogResolved.translations];
     if (allCatLangs.length > 1) {
       for (const tc of allCatLangs) {
         hreflangAlternates.push({ lang: tc.lang, href: toAbsoluteSiteUrl(tc.permalink) });
+      }
+      const defCat = allCatLangs.find((c) => c.lang === 'en') || allCatLangs.find((c) => c.lang === 'uk') || allCatLangs[0];
+      if (defCat) {
+        hreflangAlternates.push({ lang: 'x-default', href: toAbsoluteSiteUrl(defCat.permalink) });
       }
     }
   }
@@ -288,6 +296,18 @@ async function renderView(
     jsonLd,
     hreflangAlternates,
   });
+  if (status === 200) {
+    const origin = SITE_CONFIG.baseUrl.replace(/\/+$/, '');
+    res.setHeader(
+      'Link',
+      [
+        `<${origin}/llms.txt>; rel="alternate"; type="text/plain"; title="LLM Discovery"`,
+        `<${origin}/llms-full.txt>; rel="alternate"; type="text/markdown"; title="LLM Full Knowledge Base"`,
+        `<${origin}/site-manifest.jsonl>; rel="alternate"; type="application/x-ndjson"; title="Semantic Site Manifest"`,
+        `<${origin}/sitemap.xml>; rel="sitemap"; type="application/xml"; title="Sitemap"`,
+      ].join(', ')
+    );
+  }
   res.status(status).type('html').send(html);
 }
 
@@ -300,8 +320,15 @@ app.get('/js/main.js', (_req: Request, res: Response) => {
   res.type('application/javascript').send(CLIENT_JS);
 });
 
+function applyCrawlerFeedHeaders(res: Response) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('X-Robots-Tag', 'all');
+  res.setHeader('Cache-Control', 'public, max-age=300');
+}
+
 // Live semantic site manifest, LLM discovery & multilingual SEO sitemap (before express.static)
 app.get('/site-manifest.jsonl', (req: Request, res: Response) => {
+  applyCrawlerFeedHeaders(res);
   const includeDrafts = req.query.includeDrafts === '1';
   const manifest = buildSiteManifest({ includeDrafts });
   const jsonl = serializeManifestJsonl(manifest, {
@@ -312,13 +339,15 @@ app.get('/site-manifest.jsonl', (req: Request, res: Response) => {
   res.type('application/x-ndjson; charset=utf-8').send(jsonl);
 });
 
-app.get('/site-manifest.json', (req: Request, res: Response) => {
+app.get(['/site-manifest.json', '/.well-known/site-manifest.json'], (req: Request, res: Response) => {
+  applyCrawlerFeedHeaders(res);
   const includeDrafts = req.query.includeDrafts === '1';
   const manifest = buildSiteManifest({ includeDrafts });
   res.json(manifest);
 });
 
 app.get(['/site-manifest.md', '/llms-full.txt'], (req: Request, res: Response) => {
+  applyCrawlerFeedHeaders(res);
   const manifest = buildSiteManifest({ includeDrafts: false });
   const md = serializeManifestMarkdown(
     manifest,
@@ -327,12 +356,14 @@ app.get(['/site-manifest.md', '/llms-full.txt'], (req: Request, res: Response) =
   res.type('text/markdown; charset=utf-8').send(md);
 });
 
-app.get('/llms.txt', (_req: Request, res: Response) => {
+app.get(['/llms.txt', '/.well-known/llms.txt'], (_req: Request, res: Response) => {
+  applyCrawlerFeedHeaders(res);
   const manifest = buildSiteManifest({ includeDrafts: false });
-  res.type('text/markdown; charset=utf-8').send(serializeLlmsTxt(manifest));
+  res.type('text/plain; charset=utf-8').send(serializeLlmsTxt(manifest));
 });
 
 app.get('/sitemap.xml', (_req: Request, res: Response) => {
+  applyCrawlerFeedHeaders(res);
   const manifest = buildSiteManifest({ includeDrafts: false });
   res.type('application/xml; charset=utf-8').send(serializeSitemapXml(manifest));
 });

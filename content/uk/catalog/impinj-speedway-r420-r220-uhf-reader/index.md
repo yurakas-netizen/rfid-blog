@@ -139,11 +139,11 @@ specs:
     label: "RoHS"
     value: "Відповідає"
 documents:
-  - title: "Speedway Overview Datasheet including Software Tools Accessories and Specifications 20260512"
+  - title: "Impinj Speedway R420 / R220 — Datasheet (v2.9)"
     docType: "datasheet"
     file: "/uploads/catalog/impinj-speedway-r420-r220-uhf-reader/Speedway-Overview-Datasheet-including-Software-Tools-Accessories-and-Specifications-20260512.pdf"
-    version: "v1.0"
-    lang: "UK"
+    version: "v2.9"
+    lang: "EN"
 linkedArticles:
   - kind: "comparison"
     translationKey: "rfid-readers-poe-protocols-classification"

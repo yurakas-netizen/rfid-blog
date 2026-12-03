@@ -85,14 +85,9 @@ specs:
     value: "195.6 × 149.9 × 43.2 · 0.86"
     unit: "kg"
 documents:
-  - title: "fx7500-spec-sheet-en-us"
+  - title: "Zebra FX7500 — Spec Sheet (EN)"
     docType: "datasheet"
     file: "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf"
-    version: "v1.0"
-    lang: "EN"
-  - title: "fxseries-ig-en"
-    docType: "datasheet"
-    file: "/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fxseries-ig-en.pdf"
     version: "v1.0"
     lang: "EN"
 linkedArticles:
