@@ -14,8 +14,8 @@
 
 ## Coverage Summary
 
-- Total Indexed Entities: 222 (92 products, 130 technical articles)
-- Languages (16 active): UK (32), EN (48), DA (22), DE (30), FR (7), RU (36), PL (5), ES (7), IT (7), NL (7), PT (1), SV (6), NO (7), FI (3), CS (3), RO (1)
+- Total Indexed Entities: 242 (112 products, 130 technical articles)
+- Languages (16 active): UK (37), EN (48), DA (27), DE (35), FR (12), RU (36), PL (5), ES (7), IT (7), NL (7), PT (1), SV (6), NO (7), FI (3), CS (3), RO (1)
 
 ## Catalog Equipment & Software (Primary Languages)
 
@@ -58,6 +58,20 @@
   Промисловий стаціонарний 4-портовий RAIN UHF RFID-зчитувач із вбудованим Linux-рушієм фільтрації EPCIS 2.0, живленням IEEE 802.3at PoE+ та промисловим класом захисту IP67.
   - DATASHEET: [XR400 UHF Reader — Technical Datasheet (ETSI / FCC)](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-UHF-Reader-Datasheet-v2.4.pdf) (2 KB)
   - MANUAL: [XR400 PoE+ & Opto-GPIO Wiring Integration Guide](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-Integration-Wiring-Guide-v1.2.pdf) (1 KB)
+- [Універсальна корпусна UHF RFID-мітка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/catalog/xerafy-x0330-gl021-m4qt/) — `UK` | `tag` | SKU: `X0330-GL021-M4QT` | Langs: uk,en,da,de,fr,ru | Docs: 1
+  Компактна полімерна мітка для інвентаризації серверного обладнання в ЦОД та складських активів на металі й пластику.
+  - DATASHEET: [Xerafy Data TRAK II Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf)
+- [Надміцна UHF RFID-мітка на метал Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/catalog/xerafy-x1114-eu101-h3/) — `UK` | `tag` | SKU: `X1114-EU101-H3` | Langs: uk,en,da,de,fr,ru | Docs: 1
+  Індустріальна мітка в алюмінієвому корпусі з сертифікацією ATEX для нафтогазової галузі та екстремальних умов експлуатації.
+  - DATASHEET: [Xerafy ROSWELL Autoclavable Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf)
+- [Вбудовувана свердловинна UHF RFID-мітка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/catalog/xerafy-x1115-eu101-h3/) — `UK` | `tag` | SKU: `X1115-EU101-H3` | Langs: uk,en,da,de,fr,ru | Docs: 0
+  Надміцна мітка з нержавіючої сталі 316L для вбудовування в бурильні труби та свердловинне обладнання.
+- [Гнучка HF/NFC RFID-мітка на метал Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/catalog/xerafy-x2525-hf011-fm1108/) — `UK` | `tag` | SKU: `X2525-HF011-FM1108` | Langs: uk,en,da,de,fr,ru | Docs: 1
+  Компактна друкована HF-етикетка для маркування металевих і пластикових активів із підтримкою зчитування смартфоном.
+  - DATASHEET: [Xerafy Metal Skin Titanium 25 HF Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf)
+- [Друкована UHF RFID-етикетка на метал Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/catalog/xerafy-x51a0-eu100-u9/) — `UK` | `tag` | SKU: `X51A0-EU100-U9` | Langs: uk,en,da,de,fr,ru | Docs: 1
+  Далекобійна гнучка RFID-етикетка для термотрансферного друку та кодування на металевих і вигнутих поверхнях.
+  - DATASHEET: [Xerafy Metal Skin Mercury 95 Max Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf)
 - [Zebra FX7500 — стаціонарний UHF RFID-зчитувач (2/4 порти, IP53)](https://rfid.org.ua/catalog/zebra-fx7500-fixed-uhf-rfid-reader/) — `UK` | `reader` | SKU: `FX7500-42325A50-WR` | Langs: uk,en,da,de,ru | Docs: 1
   Компактний 2- або 4-портовий стаціонарний RAIN UHF RFID-зчитувач із чутливістю приймача -82 дБм (моностатична), живленням PoE/PoE+, рейтингом для повітропроводів (Plenum) та архітектурою на базі вбудованого Linux.
   - DATASHEET: [Zebra FX7500 — Spec Sheet (EN)](https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf) (341 KB)
@@ -113,16 +127,20 @@
   Industrial 4-port RAIN UHF RFID fixed reader featuring an embedded Linux GS1 EPCIS 2.0 edge engine, IEEE 802.3at PoE+ power, and rugged IP67 die-cast enclosure.
   - DATASHEET: [XR400 UHF Reader — Technical Datasheet (ETSI / FCC)](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-UHF-Reader-Datasheet-v2.4.pdf) (2 KB)
   - MANUAL: [XR400 PoE+ & Opto-GPIO Wiring Integration Guide](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-Integration-Wiring-Guide-v1.2.pdf) (1 KB)
-- [Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/en/catalog/xerafy-x0330-gl021-m4qt/) — `EN` | `tag` | SKU: `X0330-GL021-M4QT` | Langs: en,ru | Docs: 0
-  Компактная полимерная метка для инвентаризации серверного оборудования в ЦОД и складских активов на металле и пластике.
-- [Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1114-eu101-h3/) — `EN` | `tag` | SKU: `X1114-EU101-H3` | Langs: en,ru | Docs: 0
-  Индустриальная метка в алюминиевом корпусе с сертификацией ATEX для нефтегазовой отрасли и экстремальных условий.
-- [Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1115-eu101-h3/) — `EN` | `tag` | SKU: `X1115-EU101-H3` | Langs: en,ru | Docs: 0
-  Сверхпрочная метка из нержавеющей стали 316L для встраивания в бурильные трубы и скважинное оборудование.
-- [Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/en/catalog/xerafy-x2525-hf011-fm1108/) — `EN` | `tag` | SKU: `X2525-HF011-FM1108` | Langs: en,ru | Docs: 0
-  Компактная печатная HF-этикетка для маркировки металлических и пластиковых активов с поддержкой считывания смартфоном.
-- [Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/en/catalog/xerafy-x51a0-eu100-u9/) — `EN` | `tag` | SKU: `X51A0-EU100-U9` | Langs: en,ru | Docs: 0
-  Дальнобойная гибкая RFID-этикетка для термотрансферной печати и кодирования на металлических и изогнутых поверхностях.
+- [Xerafy Data TRAK II Universal Encased UHF RFID Tag (Impinj M4QT)](https://rfid.org.ua/en/catalog/xerafy-x0330-gl021-m4qt/) — `EN` | `tag` | SKU: `X0330-GL021-M4QT` | Langs: uk,en,da,de,fr,ru | Docs: 1
+  Compact polymer on-metal RFID tag designed for data center server racks, IT hardware, and warehouse asset tracking on metal and plastic surfaces.
+  - DATASHEET: [Xerafy Data TRAK II Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf)
+- [Xerafy ROSWELL Heavy-Duty ATEX UHF RFID On-Metal Tag (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1114-eu101-h3/) — `EN` | `tag` | SKU: `X1114-EU101-H3` | Langs: uk,en,da,de,fr,ru | Docs: 1
+  Rugged aluminum-housed UHF RFID tag with ATEX certification built for oil & gas, refineries, and extreme industrial environments.
+  - DATASHEET: [Xerafy ROSWELL Autoclavable Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf)
+- [Xerafy XPLORER Downhole Embed-in-Metal UHF RFID Tag (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1115-eu101-h3/) — `EN` | `tag` | SKU: `X1115-EU101-H3` | Langs: uk,en,da,de,fr,ru | Docs: 0
+  Ultra-rugged 316L stainless-steel UHF transponder engineered to be flush-embedded directly into drill pipes and downhole tooling.
+- [Metal Skin Titanium 25 HF Flexible On-Metal HF/NFC RFID Label (FM1108)](https://rfid.org.ua/en/catalog/xerafy-x2525-hf011-fm1108/) — `EN` | `tag` | SKU: `X2525-HF011-FM1108` | Langs: uk,en,da,de,fr,ru | Docs: 1
+  Compact printable 13.56 MHz on-metal RFID label for tagging metallic and plastic assets with standard NFC smartphone readability.
+  - DATASHEET: [Xerafy Metal Skin Titanium 25 HF Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf)
+- [Metal Skin Mercury Printable Long-Range On-Metal UHF RFID Label (NXP UCODE 9)](https://rfid.org.ua/en/catalog/xerafy-x51a0-eu100-u9/) — `EN` | `tag` | SKU: `X51A0-EU100-U9` | Langs: uk,en,da,de,fr,ru | Docs: 1
+  Long-range flexible RFID label engineered for thermal-transfer printing and encoding on flat or curved metallic assets.
+  - DATASHEET: [Xerafy Metal Skin Mercury 95 Max Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf)
 - [Zebra FX7500 Fixed UHF RFID Reader (2/4-Port, IP53)](https://rfid.org.ua/en/catalog/zebra-fx7500-fixed-uhf-rfid-reader/) — `EN` | `reader` | SKU: `FX7500-42325A50-WR` | Langs: uk,en,da,de,ru | Docs: 1
   Compact 2-port and 4-port RAIN UHF RFID fixed reader with -82 dBm monostatic sensitivity, PoE/PoE+ power, Plenum rating, and embedded Linux architecture.
   - DATASHEET: [Zebra FX7500 — Spec Sheet (EN)](https://rfid.org.ua/uploads/catalog/zebra-fx7500-fixed-uhf-rfid-reader/fx7500-spec-sheet-en-us.pdf) (341 KB)
@@ -174,15 +192,15 @@
 - [Newland URF520 Solea — промышленный UHF RFID-считыватель (4 порта, PoE+, IP53)](https://rfid.org.ua/ru/catalog/newland-urf520-solea-uhf-reader/) — `RU` | `reader` | SKU: `URF520-SOLEA-4CH` | Langs: uk,en,da,de,ru | Docs: 1
   Промышленный 4-портовый UHF RFID-считыватель на базе чипа Impinj E710 с поддержкой PoE/PoE+, оптоизолированными GPIO, кэшем на 1000 меток и автоматическим обнаружением неисправностей антенн.
   - DATASHEET: [Newland URF520 Solea — Datasheet](https://rfid.org.ua/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf) (1.9 MB)
-- [Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/ru/catalog/xerafy-x0330-gl021-m4qt/) — `RU` | `tag` | SKU: `X0330-GL021-M4QT` | Langs: en,ru | Docs: 0
+- [Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/ru/catalog/xerafy-x0330-gl021-m4qt/) — `RU` | `tag` | SKU: `X0330-GL021-M4QT` | Langs: uk,en,da,de,fr,ru | Docs: 0
   Компактная полимерная метка для инвентаризации серверного оборудования в ЦОД и складских активов на металле и пластике.
-- [Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1114-eu101-h3/) — `RU` | `tag` | SKU: `X1114-EU101-H3` | Langs: en,ru | Docs: 0
+- [Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1114-eu101-h3/) — `RU` | `tag` | SKU: `X1114-EU101-H3` | Langs: uk,en,da,de,fr,ru | Docs: 0
   Индустриальная метка в алюминиевом корпусе с сертификацией ATEX для нефтегазовой отрасли и экстремальных условий.
-- [Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1115-eu101-h3/) — `RU` | `tag` | SKU: `X1115-EU101-H3` | Langs: en,ru | Docs: 0
+- [Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1115-eu101-h3/) — `RU` | `tag` | SKU: `X1115-EU101-H3` | Langs: uk,en,da,de,fr,ru | Docs: 0
   Сверхпрочная метка из нержавеющей стали 316L для встраивания в бурильные трубы и скважинное оборудование.
-- [Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/ru/catalog/xerafy-x2525-hf011-fm1108/) — `RU` | `tag` | SKU: `X2525-HF011-FM1108` | Langs: en,ru | Docs: 0
+- [Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/ru/catalog/xerafy-x2525-hf011-fm1108/) — `RU` | `tag` | SKU: `X2525-HF011-FM1108` | Langs: uk,en,da,de,fr,ru | Docs: 0
   Компактная печатная HF-этикетка для маркировки металлических и пластиковых активов с поддержкой считывания смартфоном.
-- [Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/ru/catalog/xerafy-x51a0-eu100-u9/) — `RU` | `tag` | SKU: `X51A0-EU100-U9` | Langs: en,ru | Docs: 0
+- [Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/ru/catalog/xerafy-x51a0-eu100-u9/) — `RU` | `tag` | SKU: `X51A0-EU100-U9` | Langs: uk,en,da,de,fr,ru | Docs: 0
   Дальнобойная гибкая RFID-этикетка для термотрансферной печати и кодирования на металлических и изогнутых поверхностях.
 - [Zebra FX7500 — стационарный UHF RFID-считыватель (2/4 порта, IP53)](https://rfid.org.ua/ru/catalog/zebra-fx7500-fixed-uhf-rfid-reader/) — `RU` | `reader` | SKU: `FX7500-42325A50-WR` | Langs: uk,en,da,de,ru | Docs: 1
   Компактный 2- или 4-портовый стационарный RAIN UHF RFID-считыватель с чувствительностью приемника -82 дБм (моностатическая), питанием PoE/PoE+, рейтингом для воздухопроводов (Plenum) и архитектурой на базе встроенного…

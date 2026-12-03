@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-03T12:48:32.373Z",
+  "generatedAt": "2026-12-03T14:34:27.633Z",
   "origin": "https://rfid.org.ua",
   "endpoints": {
     "jsonl": "https://rfid.org.ua/site-manifest.jsonl",
@@ -12,14 +12,15 @@
     "sitemapXml": "https://rfid.org.ua/sitemap.xml"
   },
   "stats": {
-    "totalEntities": 222,
-    "products": 92,
+    "totalEntities": 242,
+    "products": 112,
     "articles": 130,
     "byLang": {
-      "uk": 32,
+      "uk": 37,
       "en": 48,
-      "da": 22,
-      "de": 30,
+      "da": 27,
+      "de": 35,
+      "fr": 12,
       "ru": 36,
       "pl": 5,
       "pt": 1,
@@ -27,7 +28,6 @@
       "fi": 3,
       "cs": 3,
       "ro": 1,
-      "fr": 7,
       "es": 7,
       "it": 7,
       "nl": 7,
@@ -35,18 +35,18 @@
     },
     "byEntityType": {
       "reader": 82,
-      "tag": 10,
+      "tag": 30,
       "guide": 7,
       "article": 94,
       "case": 25,
       "comparison": 4
     },
-    "withImages": 212,
-    "withDocs": 77,
+    "withImages": 242,
+    "withDocs": 97,
     "withFaqSchema": 146,
-    "orphansCount": 210,
+    "orphansCount": 230,
     "brokenDocsCount": 0,
-    "missingImagesCount": 10,
+    "missingImagesCount": 0,
     "translationGapsCount": 107,
     "potentialDuplicatesCount": 1
   },
@@ -166,6 +166,46 @@
         "title": "RFID-Gate XR400 PoE+ UHF Зчитувач (4-портовий, IP67)",
         "url": "/catalog/rfid-gate-xr400-uhf-reader/",
         "translationKey": "rfid-gate-xr400-uhf-reader"
+      },
+      {
+        "id": "product:uk:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Універсальна корпусна UHF RFID-мітка Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:uk:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Надміцна UHF RFID-мітка на метал Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:uk:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Вбудовувана свердловинна UHF RFID-мітка Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:uk:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Гнучка HF/NFC RFID-мітка на метал Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:uk:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Друкована UHF RFID-етикетка на метал Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
       },
       {
         "id": "product:uk:zebra-fx7500-fixed-uhf-rfid-reader",
@@ -307,7 +347,7 @@
         "id": "product:en:xerafy-x0330-gl021-m4qt",
         "kind": "product",
         "lang": "en",
-        "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
+        "title": "Xerafy Data TRAK II Universal Encased UHF RFID Tag (Impinj M4QT)",
         "url": "/en/catalog/xerafy-x0330-gl021-m4qt/",
         "translationKey": "xerafy-x0330-gl021-m4qt"
       },
@@ -315,7 +355,7 @@
         "id": "product:en:xerafy-x1114-eu101-h3",
         "kind": "product",
         "lang": "en",
-        "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
+        "title": "Xerafy ROSWELL Heavy-Duty ATEX UHF RFID On-Metal Tag (Alien Higgs-3)",
         "url": "/en/catalog/xerafy-x1114-eu101-h3/",
         "translationKey": "xerafy-x1114-eu101-h3"
       },
@@ -323,7 +363,7 @@
         "id": "product:en:xerafy-x1115-eu101-h3",
         "kind": "product",
         "lang": "en",
-        "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "title": "Xerafy XPLORER Downhole Embed-in-Metal UHF RFID Tag (Alien Higgs-3)",
         "url": "/en/catalog/xerafy-x1115-eu101-h3/",
         "translationKey": "xerafy-x1115-eu101-h3"
       },
@@ -331,7 +371,7 @@
         "id": "product:en:xerafy-x2525-hf011-fm1108",
         "kind": "product",
         "lang": "en",
-        "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
+        "title": "Metal Skin Titanium 25 HF Flexible On-Metal HF/NFC RFID Label (FM1108)",
         "url": "/en/catalog/xerafy-x2525-hf011-fm1108/",
         "translationKey": "xerafy-x2525-hf011-fm1108"
       },
@@ -339,7 +379,7 @@
         "id": "product:en:xerafy-x51a0-eu100-u9",
         "kind": "product",
         "lang": "en",
-        "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
+        "title": "Metal Skin Mercury Printable Long-Range On-Metal UHF RFID Label (NXP UCODE 9)",
         "url": "/en/catalog/xerafy-x51a0-eu100-u9/",
         "translationKey": "xerafy-x51a0-eu100-u9"
       },
@@ -472,6 +512,46 @@
         "translationKey": "newland-urf520-solea-uhf-reader"
       },
       {
+        "id": "product:da:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "da",
+        "title": "Xerafy Data TRAK II Universal UHF RFID-tag i kabinet (Impinj M4QT)",
+        "url": "/da/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:da:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "da",
+        "title": "Ekstremt robust UHF RFID-metaltag Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/da/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:da:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "da",
+        "title": "Indbygnings-UHF RFID-tag til boreudstyr Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/da/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:da:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "da",
+        "title": "Fleksibel HF/NFC RFID-etiket til metal Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/da/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:da:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "da",
+        "title": "Printbar UHF RFID-metaletiket med lang rækkevidde Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/da/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
+      },
+      {
         "id": "product:da:zebra-fx7500-fixed-uhf-rfid-reader",
         "kind": "product",
         "lang": "da",
@@ -600,6 +680,46 @@
         "translationKey": "newland-urf520-solea-uhf-reader"
       },
       {
+        "id": "product:de:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "de",
+        "title": "Universeller UHF-RFID-Gehäusetag Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/de/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:de:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "de",
+        "title": "Extrem robuster UHF-RFID-Metalltag Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/de/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:de:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "de",
+        "title": "Einbau-UHF-RFID-Bohrlochtag Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/de/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:de:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "de",
+        "title": "Flexibles HF/NFC-RFID-Metalletikett Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/de/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:de:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "de",
+        "title": "Bedruckbares UHF-RFID-Metalletikett Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/de/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
+      },
+      {
         "id": "product:de:zebra-fx7500-fixed-uhf-rfid-reader",
         "kind": "product",
         "lang": "de",
@@ -638,6 +758,46 @@
         "title": "Zebra RFD90 extrem robustes handgehaltenes UHF RFID-Aufsatzmodul (Standard & Langstrecke)",
         "url": "/de/catalog/zebra-rfd90-ultra-rugged-uhf-rfid-sled/",
         "translationKey": "zebra-rfd90-ultra-rugged-uhf-rfid-sled"
+      },
+      {
+        "id": "product:fr:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "fr",
+        "title": "Tag RFID UHF universel en boîtier Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/fr/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:fr:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "fr",
+        "title": "Tag RFID UHF industriel sur métal Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/fr/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:fr:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "fr",
+        "title": "Tag RFID UHF encastrable de fond de puits Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/fr/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:fr:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "fr",
+        "title": "Étiquette RFID HF/NFC souple sur métal Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/fr/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:fr:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "fr",
+        "title": "Étiquette RFID UHF imprimable sur métal Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/fr/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
       },
       {
         "id": "product:ru:brady-fr22-fixed-uhf-rfid-reader",
@@ -1752,78 +1912,7 @@
         "translationKey": "defense-rfid-vibration-shock-mil-std-810h"
       }
     ],
-    "missingImages": [
-      {
-        "id": "product:en:xerafy-x0330-gl021-m4qt",
-        "kind": "product",
-        "lang": "en",
-        "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
-        "url": "/en/catalog/xerafy-x0330-gl021-m4qt/"
-      },
-      {
-        "id": "product:en:xerafy-x1114-eu101-h3",
-        "kind": "product",
-        "lang": "en",
-        "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
-        "url": "/en/catalog/xerafy-x1114-eu101-h3/"
-      },
-      {
-        "id": "product:en:xerafy-x1115-eu101-h3",
-        "kind": "product",
-        "lang": "en",
-        "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
-        "url": "/en/catalog/xerafy-x1115-eu101-h3/"
-      },
-      {
-        "id": "product:en:xerafy-x2525-hf011-fm1108",
-        "kind": "product",
-        "lang": "en",
-        "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
-        "url": "/en/catalog/xerafy-x2525-hf011-fm1108/"
-      },
-      {
-        "id": "product:en:xerafy-x51a0-eu100-u9",
-        "kind": "product",
-        "lang": "en",
-        "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
-        "url": "/en/catalog/xerafy-x51a0-eu100-u9/"
-      },
-      {
-        "id": "product:ru:xerafy-x0330-gl021-m4qt",
-        "kind": "product",
-        "lang": "ru",
-        "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
-        "url": "/ru/catalog/xerafy-x0330-gl021-m4qt/"
-      },
-      {
-        "id": "product:ru:xerafy-x1114-eu101-h3",
-        "kind": "product",
-        "lang": "ru",
-        "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
-        "url": "/ru/catalog/xerafy-x1114-eu101-h3/"
-      },
-      {
-        "id": "product:ru:xerafy-x1115-eu101-h3",
-        "kind": "product",
-        "lang": "ru",
-        "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
-        "url": "/ru/catalog/xerafy-x1115-eu101-h3/"
-      },
-      {
-        "id": "product:ru:xerafy-x2525-hf011-fm1108",
-        "kind": "product",
-        "lang": "ru",
-        "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
-        "url": "/ru/catalog/xerafy-x2525-hf011-fm1108/"
-      },
-      {
-        "id": "product:ru:xerafy-x51a0-eu100-u9",
-        "kind": "product",
-        "lang": "ru",
-        "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
-        "url": "/ru/catalog/xerafy-x51a0-eu100-u9/"
-      }
-    ],
+    "missingImages": [],
     "brokenDocs": [],
     "missingFaq": [
       {
@@ -1865,6 +1954,46 @@
         "title": "Newland URF520 Solea — промисловий UHF RFID-зчитувач (4 порти, PoE+, IP53)",
         "url": "/catalog/newland-urf520-solea-uhf-reader/",
         "translationKey": "newland-urf520-solea-uhf-reader"
+      },
+      {
+        "id": "product:uk:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Універсальна корпусна UHF RFID-мітка Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:uk:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Надміцна UHF RFID-мітка на метал Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:uk:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Вбудовувана свердловинна UHF RFID-мітка Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:uk:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Гнучка HF/NFC RFID-мітка на метал Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:uk:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "uk",
+        "title": "Друкована UHF RFID-етикетка на метал Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
       },
       {
         "id": "product:en:brady-hh83-hh85-uhf-handheld",
@@ -1910,7 +2039,7 @@
         "id": "product:en:xerafy-x0330-gl021-m4qt",
         "kind": "product",
         "lang": "en",
-        "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
+        "title": "Xerafy Data TRAK II Universal Encased UHF RFID Tag (Impinj M4QT)",
         "url": "/en/catalog/xerafy-x0330-gl021-m4qt/",
         "translationKey": "xerafy-x0330-gl021-m4qt"
       },
@@ -1918,7 +2047,7 @@
         "id": "product:en:xerafy-x1114-eu101-h3",
         "kind": "product",
         "lang": "en",
-        "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
+        "title": "Xerafy ROSWELL Heavy-Duty ATEX UHF RFID On-Metal Tag (Alien Higgs-3)",
         "url": "/en/catalog/xerafy-x1114-eu101-h3/",
         "translationKey": "xerafy-x1114-eu101-h3"
       },
@@ -1926,7 +2055,7 @@
         "id": "product:en:xerafy-x1115-eu101-h3",
         "kind": "product",
         "lang": "en",
-        "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "title": "Xerafy XPLORER Downhole Embed-in-Metal UHF RFID Tag (Alien Higgs-3)",
         "url": "/en/catalog/xerafy-x1115-eu101-h3/",
         "translationKey": "xerafy-x1115-eu101-h3"
       },
@@ -1934,7 +2063,7 @@
         "id": "product:en:xerafy-x2525-hf011-fm1108",
         "kind": "product",
         "lang": "en",
-        "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
+        "title": "Metal Skin Titanium 25 HF Flexible On-Metal HF/NFC RFID Label (FM1108)",
         "url": "/en/catalog/xerafy-x2525-hf011-fm1108/",
         "translationKey": "xerafy-x2525-hf011-fm1108"
       },
@@ -1942,7 +2071,7 @@
         "id": "product:en:xerafy-x51a0-eu100-u9",
         "kind": "product",
         "lang": "en",
-        "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
+        "title": "Metal Skin Mercury Printable Long-Range On-Metal UHF RFID Label (NXP UCODE 9)",
         "url": "/en/catalog/xerafy-x51a0-eu100-u9/",
         "translationKey": "xerafy-x51a0-eu100-u9"
       },
@@ -1987,6 +2116,46 @@
         "translationKey": "newland-urf520-solea-uhf-reader"
       },
       {
+        "id": "product:da:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "da",
+        "title": "Xerafy Data TRAK II Universal UHF RFID-tag i kabinet (Impinj M4QT)",
+        "url": "/da/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:da:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "da",
+        "title": "Ekstremt robust UHF RFID-metaltag Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/da/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:da:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "da",
+        "title": "Indbygnings-UHF RFID-tag til boreudstyr Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/da/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:da:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "da",
+        "title": "Fleksibel HF/NFC RFID-etiket til metal Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/da/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:da:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "da",
+        "title": "Printbar UHF RFID-metaletiket med lang rækkevidde Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/da/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
+      },
+      {
         "id": "product:de:brady-hh83-hh85-uhf-handheld",
         "kind": "product",
         "lang": "de",
@@ -2025,6 +2194,86 @@
         "title": "Newland URF520 Solea Industrie-UHF-RFID-Lesegerät (4-Port, PoE+, IP53)",
         "url": "/de/catalog/newland-urf520-solea-uhf-reader/",
         "translationKey": "newland-urf520-solea-uhf-reader"
+      },
+      {
+        "id": "product:de:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "de",
+        "title": "Universeller UHF-RFID-Gehäusetag Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/de/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:de:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "de",
+        "title": "Extrem robuster UHF-RFID-Metalltag Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/de/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:de:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "de",
+        "title": "Einbau-UHF-RFID-Bohrlochtag Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/de/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:de:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "de",
+        "title": "Flexibles HF/NFC-RFID-Metalletikett Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/de/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:de:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "de",
+        "title": "Bedruckbares UHF-RFID-Metalletikett Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/de/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
+      },
+      {
+        "id": "product:fr:xerafy-x0330-gl021-m4qt",
+        "kind": "product",
+        "lang": "fr",
+        "title": "Tag RFID UHF universel en boîtier Xerafy Data TRAK II (Impinj M4QT)",
+        "url": "/fr/catalog/xerafy-x0330-gl021-m4qt/",
+        "translationKey": "xerafy-x0330-gl021-m4qt"
+      },
+      {
+        "id": "product:fr:xerafy-x1114-eu101-h3",
+        "kind": "product",
+        "lang": "fr",
+        "title": "Tag RFID UHF industriel sur métal Xerafy ROSWELL (Alien Higgs-3)",
+        "url": "/fr/catalog/xerafy-x1114-eu101-h3/",
+        "translationKey": "xerafy-x1114-eu101-h3"
+      },
+      {
+        "id": "product:fr:xerafy-x1115-eu101-h3",
+        "kind": "product",
+        "lang": "fr",
+        "title": "Tag RFID UHF encastrable de fond de puits Xerafy XPLORER Downhole (Alien Higgs-3)",
+        "url": "/fr/catalog/xerafy-x1115-eu101-h3/",
+        "translationKey": "xerafy-x1115-eu101-h3"
+      },
+      {
+        "id": "product:fr:xerafy-x2525-hf011-fm1108",
+        "kind": "product",
+        "lang": "fr",
+        "title": "Étiquette RFID HF/NFC souple sur métal Metal Skin Titanium 25 HF (FM1108)",
+        "url": "/fr/catalog/xerafy-x2525-hf011-fm1108/",
+        "translationKey": "xerafy-x2525-hf011-fm1108"
+      },
+      {
+        "id": "product:fr:xerafy-x51a0-eu100-u9",
+        "kind": "product",
+        "lang": "fr",
+        "title": "Étiquette RFID UHF imprimable sur métal Metal Skin Mercury (NXP UCODE 9)",
+        "url": "/fr/catalog/xerafy-x51a0-eu100-u9/",
+        "translationKey": "xerafy-x51a0-eu100-u9"
       },
       {
         "id": "product:ru:brady-hh83-hh85-uhf-handheld",
@@ -2738,6 +2987,131 @@
       },
       {
         "kind": "product",
+        "translationKey": "xerafy-x0330-gl021-m4qt",
+        "presentLangs": [
+          "uk",
+          "en",
+          "da",
+          "de",
+          "fr",
+          "ru"
+        ],
+        "missingLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Універсальна корпусна UHF RFID-мітка Xerafy Data TRAK II (Impinj M4QT)"
+      },
+      {
+        "kind": "product",
+        "translationKey": "xerafy-x1114-eu101-h3",
+        "presentLangs": [
+          "uk",
+          "en",
+          "da",
+          "de",
+          "fr",
+          "ru"
+        ],
+        "missingLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Надміцна UHF RFID-мітка на метал Xerafy ROSWELL (Alien Higgs-3)"
+      },
+      {
+        "kind": "product",
+        "translationKey": "xerafy-x1115-eu101-h3",
+        "presentLangs": [
+          "uk",
+          "en",
+          "da",
+          "de",
+          "fr",
+          "ru"
+        ],
+        "missingLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Вбудовувана свердловинна UHF RFID-мітка Xerafy XPLORER Downhole (Alien Higgs-3)"
+      },
+      {
+        "kind": "product",
+        "translationKey": "xerafy-x2525-hf011-fm1108",
+        "presentLangs": [
+          "uk",
+          "en",
+          "da",
+          "de",
+          "fr",
+          "ru"
+        ],
+        "missingLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Гнучка HF/NFC RFID-мітка на метал Metal Skin Titanium 25 HF (FM1108)"
+      },
+      {
+        "kind": "product",
+        "translationKey": "xerafy-x51a0-eu100-u9",
+        "presentLangs": [
+          "uk",
+          "en",
+          "da",
+          "de",
+          "fr",
+          "ru"
+        ],
+        "missingLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ],
+        "sampleTitle": "Друкована UHF RFID-етикетка на метал Metal Skin Mercury (NXP UCODE 9)"
+      },
+      {
+        "kind": "product",
         "translationKey": "zebra-fx7500-fixed-uhf-rfid-reader",
         "presentLangs": [
           "uk",
@@ -2860,131 +3234,6 @@
           "ro"
         ],
         "sampleTitle": "Zebra RFD90 — надміцна портативна насадка UHF RFID (Standard та Long-Range)"
-      },
-      {
-        "kind": "product",
-        "translationKey": "xerafy-x0330-gl021-m4qt",
-        "presentLangs": [
-          "en",
-          "ru"
-        ],
-        "missingLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
-          "pl",
-          "es",
-          "it",
-          "nl",
-          "pt",
-          "sv",
-          "no",
-          "fi",
-          "cs",
-          "ro"
-        ],
-        "sampleTitle": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)"
-      },
-      {
-        "kind": "product",
-        "translationKey": "xerafy-x1114-eu101-h3",
-        "presentLangs": [
-          "en",
-          "ru"
-        ],
-        "missingLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
-          "pl",
-          "es",
-          "it",
-          "nl",
-          "pt",
-          "sv",
-          "no",
-          "fi",
-          "cs",
-          "ro"
-        ],
-        "sampleTitle": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)"
-      },
-      {
-        "kind": "product",
-        "translationKey": "xerafy-x1115-eu101-h3",
-        "presentLangs": [
-          "en",
-          "ru"
-        ],
-        "missingLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
-          "pl",
-          "es",
-          "it",
-          "nl",
-          "pt",
-          "sv",
-          "no",
-          "fi",
-          "cs",
-          "ro"
-        ],
-        "sampleTitle": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)"
-      },
-      {
-        "kind": "product",
-        "translationKey": "xerafy-x2525-hf011-fm1108",
-        "presentLangs": [
-          "en",
-          "ru"
-        ],
-        "missingLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
-          "pl",
-          "es",
-          "it",
-          "nl",
-          "pt",
-          "sv",
-          "no",
-          "fi",
-          "cs",
-          "ro"
-        ],
-        "sampleTitle": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)"
-      },
-      {
-        "kind": "product",
-        "translationKey": "xerafy-x51a0-eu100-u9",
-        "presentLangs": [
-          "en",
-          "ru"
-        ],
-        "missingLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
-          "pl",
-          "es",
-          "it",
-          "nl",
-          "pt",
-          "sv",
-          "no",
-          "fi",
-          "cs",
-          "ro"
-        ],
-        "sampleTitle": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)"
       },
       {
         "kind": "article",
@@ -6432,6 +6681,422 @@
       }
     },
     {
+      "id": "product:uk:xerafy-x0330-gl021-m4qt",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "uk",
+      "translationKey": "xerafy-x0330-gl021-m4qt",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x0330-gl021-m4qt",
+      "url": "/catalog/xerafy-x0330-gl021-m4qt/",
+      "canonicalUrl": "https://rfid.org.ua/catalog/xerafy-x0330-gl021-m4qt/",
+      "relPath": "content/uk/catalog/xerafy-x0330-gl021-m4qt/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Універсальна корпусна UHF RFID-мітка Xerafy Data TRAK II (Impinj M4QT)",
+      "summary": "Компактна полімерна мітка для інвентаризації серверного обладнання в ЦОД та складських активів на металі й пластику.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Data-Center",
+        "IP68",
+        "IT-Assets",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X0330-GL021-M4QT",
+      "availability": "order",
+      "specsSummary": [
+        "Частотний діапазон: 860–960 МГц",
+        "Мікросхема / чип: Impinj Monza 4QT",
+        "Радіопротокол: EPC Gen2v2 / ISO 18000-6C",
+        "Макс. дальність зчитування: 2.5 м",
+        "Поверхня монтажу: На метал (ферит/кераміка)",
+        "Ступінь захисту: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 64,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "800x800",
+        "sizeBytes": 32650,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Універсальна корпусна UHF RFID-мітка Xerafy Data TRAK II (Impinj M4QT)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Data TRAK II Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:uk:xerafy-x1114-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "uk",
+      "translationKey": "xerafy-x1114-eu101-h3",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x1114-eu101-h3",
+      "url": "/catalog/xerafy-x1114-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/catalog/xerafy-x1114-eu101-h3/",
+      "relPath": "content/uk/catalog/xerafy-x1114-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Надміцна UHF RFID-мітка на метал Xerafy ROSWELL (Alien Higgs-3)",
+      "summary": "Індустріальна мітка в алюмінієвому корпусі з сертифікацією ATEX для нафтогазової галузі та екстремальних умов експлуатації.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "ATEX",
+        "IP69K",
+        "Extreme-Temp",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1114-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Частотний діапазон: 865–868 МГц",
+        "Мікросхема / чип: Alien Higgs-3",
+        "Радіопротокол: EPC Gen2v2 / ISO 18000-6C",
+        "Макс. дальність зчитування: 5.0 м",
+        "Поверхня монтажу: На метал (ферит/кераміка)",
+        "Ступінь захисту: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 63,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 17554,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Надміцна UHF RFID-мітка на метал Xerafy ROSWELL (Alien Higgs-3)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy ROSWELL Autoclavable Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:uk:xerafy-x1115-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "uk",
+      "translationKey": "xerafy-x1115-eu101-h3",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x1115-eu101-h3",
+      "url": "/catalog/xerafy-x1115-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/catalog/xerafy-x1115-eu101-h3/",
+      "relPath": "content/uk/catalog/xerafy-x1115-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Вбудовувана свердловинна UHF RFID-мітка Xerafy XPLORER Downhole (Alien Higgs-3)",
+      "summary": "Надміцна мітка з нержавіючої сталі 316L для вбудовування в бурильні труби та свердловинне обладнання.",
+      "tags": [
+        "UHF",
+        "Embed-in-Metal",
+        "Oil-Gas",
+        "IP69K",
+        "Stainless-Steel",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1115-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Частотний діапазон: 865–868 МГц",
+        "Мікросхема / чип: Alien Higgs-3",
+        "Радіопротокол: EPC Gen2v2 / ISO 18000-6C",
+        "Макс. дальність зчитування: 1.5 м",
+        "Поверхня монтажу: Вбудовувана в метал",
+        "Ступінь захисту: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 60,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 15656,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Вбудовувана свердловинна UHF RFID-мітка Xerafy XPLORER Downhole (Alien Higgs-3)"
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:uk:xerafy-x2525-hf011-fm1108",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "uk",
+      "translationKey": "xerafy-x2525-hf011-fm1108",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x2525-hf011-fm1108",
+      "url": "/catalog/xerafy-x2525-hf011-fm1108/",
+      "canonicalUrl": "https://rfid.org.ua/catalog/xerafy-x2525-hf011-fm1108/",
+      "relPath": "content/uk/catalog/xerafy-x2525-hf011-fm1108/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Гнучка HF/NFC RFID-мітка на метал Metal Skin Titanium 25 HF (FM1108)",
+      "summary": "Компактна друкована HF-етикетка для маркування металевих і пластикових активів із підтримкою зчитування смартфоном.",
+      "tags": [
+        "HF",
+        "NFC",
+        "On-Metal",
+        "Label",
+        "Xerafy",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X2525-HF011-FM1108",
+      "availability": "order",
+      "specsSummary": [
+        "Частотний діапазон: 13.56 МГц",
+        "Мікросхема / чип: Fudan FM1108",
+        "Радіопротокол: ISO 14443A",
+        "Макс. дальність зчитування: 0.05 м",
+        "Поверхня монтажу: На метал (ферит/кераміка)",
+        "Ступінь захисту: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 57,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 25160,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Гнучка HF/NFC RFID-мітка на метал Metal Skin Titanium 25 HF (FM1108)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Metal Skin Titanium 25 HF Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:uk:xerafy-x51a0-eu100-u9",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "uk",
+      "translationKey": "xerafy-x51a0-eu100-u9",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x51a0-eu100-u9",
+      "url": "/catalog/xerafy-x51a0-eu100-u9/",
+      "canonicalUrl": "https://rfid.org.ua/catalog/xerafy-x51a0-eu100-u9/",
+      "relPath": "content/uk/catalog/xerafy-x51a0-eu100-u9/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Друкована UHF RFID-етикетка на метал Metal Skin Mercury (NXP UCODE 9)",
+      "summary": "Далекобійна гнучка RFID-етикетка для термотрансферного друку та кодування на металевих і вигнутих поверхнях.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Label",
+        "UCODE9",
+        "Long-Range",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X51A0-EU100-U9",
+      "availability": "order",
+      "specsSummary": [
+        "Частотний діапазон: 865–868 МГц",
+        "Мікросхема / чип: NXP UCODE 9",
+        "Радіопротокол: EPC Gen2v2 / ISO 18000-6C",
+        "Макс. дальність зчитування: 8.0 м",
+        "Поверхня монтажу: На метал (ферит/кераміка)",
+        "Ступінь захисту: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 62,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 21660,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Друкована UHF RFID-етикетка на метал Metal Skin Mercury (NXP UCODE 9)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Metal Skin Mercury 95 Max Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
       "id": "product:uk:zebra-fx7500-fixed-uhf-rfid-reader",
       "kind": "product",
       "entityType": "reader",
@@ -8274,7 +8939,11 @@
       "lang": "en",
       "translationKey": "xerafy-x0330-gl021-m4qt",
       "availableLangs": [
+        "uk",
         "en",
+        "da",
+        "de",
+        "fr",
         "ru"
       ],
       "slug": "xerafy-x0330-gl021-m4qt",
@@ -8282,8 +8951,8 @@
       "canonicalUrl": "https://rfid.org.ua/en/catalog/xerafy-x0330-gl021-m4qt/",
       "relPath": "content/en/catalog/xerafy-x0330-gl021-m4qt/index.md",
       "date": "2026-12-03T12:31:51.000Z",
-      "title": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)",
-      "summary": "Компактная полимерная метка для инвентаризации серверного оборудования в ЦОД и складских активов на металле и пластике.",
+      "title": "Xerafy Data TRAK II Universal Encased UHF RFID Tag (Impinj M4QT)",
+      "summary": "Compact polymer on-metal RFID tag designed for data center server racks, IT hardware, and warehouse asset tracking on metal and plastic surfaces.",
       "tags": [
         "UHF",
         "On-Metal",
@@ -8304,27 +8973,37 @@
         "IP Rating: IP68"
       ],
       "highlightsCount": 3,
-      "wordCount": 65,
+      "wordCount": 71,
       "media": {
-        "hasImage": false,
-        "existsOnDisk": false,
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "800x800",
+        "sizeBytes": 32650,
         "galleryCount": 0,
-        "inlineImagesCount": 0
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Data TRAK II Universal Encased UHF RFID Tag (Impinj M4QT)"
       },
-      "documents": [],
+      "documents": [
+        {
+          "title": "Xerafy Data TRAK II Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
       "outboundLinks": [],
       "inboundLinks": [],
       "inboundCount": 0,
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
-        "missingMedia": true,
+        "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
           "pl",
           "es",
           "it",
@@ -8345,7 +9024,11 @@
       "lang": "en",
       "translationKey": "xerafy-x1114-eu101-h3",
       "availableLangs": [
+        "uk",
         "en",
+        "da",
+        "de",
+        "fr",
         "ru"
       ],
       "slug": "xerafy-x1114-eu101-h3",
@@ -8353,8 +9036,8 @@
       "canonicalUrl": "https://rfid.org.ua/en/catalog/xerafy-x1114-eu101-h3/",
       "relPath": "content/en/catalog/xerafy-x1114-eu101-h3/index.md",
       "date": "2026-12-03T12:31:51.000Z",
-      "title": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)",
-      "summary": "Индустриальная метка в алюминиевом корпусе с сертификацией ATEX для нефтегазовой отрасли и экстремальных условий.",
+      "title": "Xerafy ROSWELL Heavy-Duty ATEX UHF RFID On-Metal Tag (Alien Higgs-3)",
+      "summary": "Rugged aluminum-housed UHF RFID tag with ATEX certification built for oil & gas, refineries, and extreme industrial environments.",
       "tags": [
         "UHF",
         "On-Metal",
@@ -8375,27 +9058,37 @@
         "IP Rating: IP69K"
       ],
       "highlightsCount": 3,
-      "wordCount": 63,
+      "wordCount": 67,
       "media": {
-        "hasImage": false,
-        "existsOnDisk": false,
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 17554,
         "galleryCount": 0,
-        "inlineImagesCount": 0
+        "inlineImagesCount": 0,
+        "caption": "Xerafy ROSWELL Heavy-Duty ATEX UHF RFID On-Metal Tag (Alien Higgs-3)"
       },
-      "documents": [],
+      "documents": [
+        {
+          "title": "Xerafy ROSWELL Autoclavable Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
       "outboundLinks": [],
       "inboundLinks": [],
       "inboundCount": 0,
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
-        "missingMedia": true,
+        "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
           "pl",
           "es",
           "it",
@@ -8416,7 +9109,11 @@
       "lang": "en",
       "translationKey": "xerafy-x1115-eu101-h3",
       "availableLangs": [
+        "uk",
         "en",
+        "da",
+        "de",
+        "fr",
         "ru"
       ],
       "slug": "xerafy-x1115-eu101-h3",
@@ -8424,8 +9121,8 @@
       "canonicalUrl": "https://rfid.org.ua/en/catalog/xerafy-x1115-eu101-h3/",
       "relPath": "content/en/catalog/xerafy-x1115-eu101-h3/index.md",
       "date": "2026-12-03T12:31:51.000Z",
-      "title": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)",
-      "summary": "Сверхпрочная метка из нержавеющей стали 316L для встраивания в бурильные трубы и скважинное оборудование.",
+      "title": "Xerafy XPLORER Downhole Embed-in-Metal UHF RFID Tag (Alien Higgs-3)",
+      "summary": "Ultra-rugged 316L stainless-steel UHF transponder engineered to be flush-embedded directly into drill pipes and downhole tooling.",
       "tags": [
         "UHF",
         "Embed-in-Metal",
@@ -8446,12 +9143,17 @@
         "IP Rating: IP69K"
       ],
       "highlightsCount": 3,
-      "wordCount": 61,
+      "wordCount": 65,
       "media": {
-        "hasImage": false,
-        "existsOnDisk": false,
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 15656,
         "galleryCount": 0,
-        "inlineImagesCount": 0
+        "inlineImagesCount": 0,
+        "caption": "Xerafy XPLORER Downhole Embed-in-Metal UHF RFID Tag (Alien Higgs-3)"
       },
       "documents": [],
       "outboundLinks": [],
@@ -8460,13 +9162,9 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
-        "missingMedia": true,
+        "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
           "pl",
           "es",
           "it",
@@ -8487,7 +9185,11 @@
       "lang": "en",
       "translationKey": "xerafy-x2525-hf011-fm1108",
       "availableLangs": [
+        "uk",
         "en",
+        "da",
+        "de",
+        "fr",
         "ru"
       ],
       "slug": "xerafy-x2525-hf011-fm1108",
@@ -8495,8 +9197,8 @@
       "canonicalUrl": "https://rfid.org.ua/en/catalog/xerafy-x2525-hf011-fm1108/",
       "relPath": "content/en/catalog/xerafy-x2525-hf011-fm1108/index.md",
       "date": "2026-12-03T12:31:51.000Z",
-      "title": "Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)",
-      "summary": "Компактная печатная HF-этикетка для маркировки металлических и пластиковых активов с поддержкой считывания смартфоном.",
+      "title": "Metal Skin Titanium 25 HF Flexible On-Metal HF/NFC RFID Label (FM1108)",
+      "summary": "Compact printable 13.56 MHz on-metal RFID label for tagging metallic and plastic assets with standard NFC smartphone readability.",
       "tags": [
         "HF",
         "NFC",
@@ -8517,27 +9219,37 @@
         "IP Rating: IP68"
       ],
       "highlightsCount": 3,
-      "wordCount": 58,
+      "wordCount": 62,
       "media": {
-        "hasImage": false,
-        "existsOnDisk": false,
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 25160,
         "galleryCount": 0,
-        "inlineImagesCount": 0
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Metal Skin Titanium 25 HF Flexible On-Metal HF/NFC RFID Label (FM1108)"
       },
-      "documents": [],
+      "documents": [
+        {
+          "title": "Xerafy Metal Skin Titanium 25 HF Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
       "outboundLinks": [],
       "inboundLinks": [],
       "inboundCount": 0,
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
-        "missingMedia": true,
+        "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
           "pl",
           "es",
           "it",
@@ -8558,7 +9270,11 @@
       "lang": "en",
       "translationKey": "xerafy-x51a0-eu100-u9",
       "availableLangs": [
+        "uk",
         "en",
+        "da",
+        "de",
+        "fr",
         "ru"
       ],
       "slug": "xerafy-x51a0-eu100-u9",
@@ -8566,8 +9282,8 @@
       "canonicalUrl": "https://rfid.org.ua/en/catalog/xerafy-x51a0-eu100-u9/",
       "relPath": "content/en/catalog/xerafy-x51a0-eu100-u9/index.md",
       "date": "2026-12-03T12:31:51.000Z",
-      "title": "Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)",
-      "summary": "Дальнобойная гибкая RFID-этикетка для термотрансферной печати и кодирования на металлических и изогнутых поверхностях.",
+      "title": "Metal Skin Mercury Printable Long-Range On-Metal UHF RFID Label (NXP UCODE 9)",
+      "summary": "Long-range flexible RFID label engineered for thermal-transfer printing and encoding on flat or curved metallic assets.",
       "tags": [
         "UHF",
         "On-Metal",
@@ -8588,27 +9304,37 @@
         "IP Rating: IP68"
       ],
       "highlightsCount": 3,
-      "wordCount": 63,
+      "wordCount": 66,
       "media": {
-        "hasImage": false,
-        "existsOnDisk": false,
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 21660,
         "galleryCount": 0,
-        "inlineImagesCount": 0
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Metal Skin Mercury Printable Long-Range On-Metal UHF RFID Label (NXP UCODE 9)"
       },
-      "documents": [],
+      "documents": [
+        {
+          "title": "Xerafy Metal Skin Mercury 95 Max Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
       "outboundLinks": [],
       "inboundLinks": [],
       "inboundCount": 0,
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
-        "missingMedia": true,
+        "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
           "pl",
           "es",
           "it",
@@ -10341,6 +11067,422 @@
       }
     },
     {
+      "id": "product:da:xerafy-x0330-gl021-m4qt",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "da",
+      "translationKey": "xerafy-x0330-gl021-m4qt",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x0330-gl021-m4qt",
+      "url": "/da/catalog/xerafy-x0330-gl021-m4qt/",
+      "canonicalUrl": "https://rfid.org.ua/da/catalog/xerafy-x0330-gl021-m4qt/",
+      "relPath": "content/da/catalog/xerafy-x0330-gl021-m4qt/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Xerafy Data TRAK II Universal UHF RFID-tag i kabinet (Impinj M4QT)",
+      "summary": "Kompakt polymer-tag til registrering af serverudstyr i datacentre samt lageraktiver på både metal- og plastoverflader.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Data-Center",
+        "IP68",
+        "IT-Assets",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X0330-GL021-M4QT",
+      "availability": "order",
+      "specsSummary": [
+        "Frekvensbånd: 860–960 MHz",
+        "IC / Chip: Impinj Monza 4QT",
+        "Radioprotokol: EPC Gen2v2 / ISO 18000-6C",
+        "Maks. læseafstand: 2.5 m",
+        "Monteringsoverflade: På metal (ferrit/keramik)",
+        "IP-klassificering: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 58,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "800x800",
+        "sizeBytes": 32650,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Data TRAK II Universal UHF RFID-tag i kabinet (Impinj M4QT)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Data TRAK II Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:da:xerafy-x1114-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "da",
+      "translationKey": "xerafy-x1114-eu101-h3",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x1114-eu101-h3",
+      "url": "/da/catalog/xerafy-x1114-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/da/catalog/xerafy-x1114-eu101-h3/",
+      "relPath": "content/da/catalog/xerafy-x1114-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Ekstremt robust UHF RFID-metaltag Xerafy ROSWELL (Alien Higgs-3)",
+      "summary": "Industriel tag i aluminiumskabinet med ATEX-certificering til olie- og gassektoren samt barske miljøer.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "ATEX",
+        "IP69K",
+        "Extreme-Temp",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1114-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Frekvensbånd: 865–868 MHz",
+        "IC / Chip: Alien Higgs-3",
+        "Radioprotokol: EPC Gen2v2 / ISO 18000-6C",
+        "Maks. læseafstand: 5.0 m",
+        "Monteringsoverflade: På metal (ferrit/keramik)",
+        "IP-klassificering: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 56,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 17554,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Ekstremt robust UHF RFID-metaltag Xerafy ROSWELL (Alien Higgs-3)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy ROSWELL Autoclavable Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:da:xerafy-x1115-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "da",
+      "translationKey": "xerafy-x1115-eu101-h3",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x1115-eu101-h3",
+      "url": "/da/catalog/xerafy-x1115-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/da/catalog/xerafy-x1115-eu101-h3/",
+      "relPath": "content/da/catalog/xerafy-x1115-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Indbygnings-UHF RFID-tag til boreudstyr Xerafy XPLORER Downhole (Alien Higgs-3)",
+      "summary": "Ekstremt slidstærk tag i 316L rustfrit stål beregnet til planforsænket montering i borerør og brøndværktøj.",
+      "tags": [
+        "UHF",
+        "Embed-in-Metal",
+        "Oil-Gas",
+        "IP69K",
+        "Stainless-Steel",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1115-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Frekvensbånd: 865–868 MHz",
+        "IC / Chip: Alien Higgs-3",
+        "Radioprotokol: EPC Gen2v2 / ISO 18000-6C",
+        "Maks. læseafstand: 1.5 m",
+        "Monteringsoverflade: Indbygning i metal",
+        "IP-klassificering: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 55,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 15656,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Indbygnings-UHF RFID-tag til boreudstyr Xerafy XPLORER Downhole (Alien Higgs-3)"
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:da:xerafy-x2525-hf011-fm1108",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "da",
+      "translationKey": "xerafy-x2525-hf011-fm1108",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x2525-hf011-fm1108",
+      "url": "/da/catalog/xerafy-x2525-hf011-fm1108/",
+      "canonicalUrl": "https://rfid.org.ua/da/catalog/xerafy-x2525-hf011-fm1108/",
+      "relPath": "content/da/catalog/xerafy-x2525-hf011-fm1108/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Fleksibel HF/NFC RFID-etiket til metal Metal Skin Titanium 25 HF (FM1108)",
+      "summary": "Kompakt printbar HF-etiket til mærkning af metal- og plastaktiver med direkte aflæsning via NFC-smartphone.",
+      "tags": [
+        "HF",
+        "NFC",
+        "On-Metal",
+        "Label",
+        "Xerafy",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X2525-HF011-FM1108",
+      "availability": "order",
+      "specsSummary": [
+        "Frekvensbånd: 13.56 MHz",
+        "IC / Chip: Fudan FM1108",
+        "Radioprotokol: ISO 14443A",
+        "Maks. læseafstand: 0.05 m",
+        "Monteringsoverflade: På metal (ferrit/keramik)",
+        "IP-klassificering: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 53,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 25160,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Fleksibel HF/NFC RFID-etiket til metal Metal Skin Titanium 25 HF (FM1108)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Metal Skin Titanium 25 HF Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:da:xerafy-x51a0-eu100-u9",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "da",
+      "translationKey": "xerafy-x51a0-eu100-u9",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x51a0-eu100-u9",
+      "url": "/da/catalog/xerafy-x51a0-eu100-u9/",
+      "canonicalUrl": "https://rfid.org.ua/da/catalog/xerafy-x51a0-eu100-u9/",
+      "relPath": "content/da/catalog/xerafy-x51a0-eu100-u9/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Printbar UHF RFID-metaletiket med lang rækkevidde Metal Skin Mercury (NXP UCODE 9)",
+      "summary": "Fleksibel RFID-etiket med lang læseafstand til termotransfer-print og kodning på flade og buede metaloverflader.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Label",
+        "UCODE9",
+        "Long-Range",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X51A0-EU100-U9",
+      "availability": "order",
+      "specsSummary": [
+        "Frekvensbånd: 865–868 MHz",
+        "IC / Chip: NXP UCODE 9",
+        "Radioprotokol: EPC Gen2v2 / ISO 18000-6C",
+        "Maks. læseafstand: 8.0 m",
+        "Monteringsoverflade: På metal (ferrit/keramik)",
+        "IP-klassificering: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 58,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 21660,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Printbar UHF RFID-metaletiket med lang rækkevidde Metal Skin Mercury (NXP UCODE 9)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Metal Skin Mercury 95 Max Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
       "id": "product:da:zebra-fx7500-fixed-uhf-rfid-reader",
       "kind": "product",
       "entityType": "reader",
@@ -12059,6 +13201,422 @@
       }
     },
     {
+      "id": "product:de:xerafy-x0330-gl021-m4qt",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "de",
+      "translationKey": "xerafy-x0330-gl021-m4qt",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x0330-gl021-m4qt",
+      "url": "/de/catalog/xerafy-x0330-gl021-m4qt/",
+      "canonicalUrl": "https://rfid.org.ua/de/catalog/xerafy-x0330-gl021-m4qt/",
+      "relPath": "content/de/catalog/xerafy-x0330-gl021-m4qt/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Universeller UHF-RFID-Gehäusetag Xerafy Data TRAK II (Impinj M4QT)",
+      "summary": "Kompakter Polymer-Tag zur Inventarisierung von Serverhardware im Rechenzentrum sowie Lagerbeständen auf Metall und Kunststoff.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Data-Center",
+        "IP68",
+        "IT-Assets",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X0330-GL021-M4QT",
+      "availability": "order",
+      "specsSummary": [
+        "Frequenzbereich: 860–960 MHz",
+        "IC / Chip: Impinj Monza 4QT",
+        "Luftschnittstelle: EPC Gen2v2 / ISO 18000-6C",
+        "Max. Lesereichweite: 2.5 m",
+        "Montagefläche: Auf Metall (Ferrit/Keramik)",
+        "Schutzart: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 56,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "800x800",
+        "sizeBytes": 32650,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Universeller UHF-RFID-Gehäusetag Xerafy Data TRAK II (Impinj M4QT)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Data TRAK II Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:de:xerafy-x1114-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "de",
+      "translationKey": "xerafy-x1114-eu101-h3",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x1114-eu101-h3",
+      "url": "/de/catalog/xerafy-x1114-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/de/catalog/xerafy-x1114-eu101-h3/",
+      "relPath": "content/de/catalog/xerafy-x1114-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Extrem robuster UHF-RFID-Metalltag Xerafy ROSWELL (Alien Higgs-3)",
+      "summary": "Industrieller Tag im Aluminiumgehäuse mit ATEX-Zertifizierung für die Öl- und Gasindustrie sowie extreme Einsatzbedingungen.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "ATEX",
+        "IP69K",
+        "Extreme-Temp",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1114-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Frequenzbereich: 865–868 MHz",
+        "IC / Chip: Alien Higgs-3",
+        "Luftschnittstelle: EPC Gen2v2 / ISO 18000-6C",
+        "Max. Lesereichweite: 5.0 m",
+        "Montagefläche: Auf Metall (Ferrit/Keramik)",
+        "Schutzart: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 56,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 17554,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Extrem robuster UHF-RFID-Metalltag Xerafy ROSWELL (Alien Higgs-3)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy ROSWELL Autoclavable Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:de:xerafy-x1115-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "de",
+      "translationKey": "xerafy-x1115-eu101-h3",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x1115-eu101-h3",
+      "url": "/de/catalog/xerafy-x1115-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/de/catalog/xerafy-x1115-eu101-h3/",
+      "relPath": "content/de/catalog/xerafy-x1115-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Einbau-UHF-RFID-Bohrlochtag Xerafy XPLORER Downhole (Alien Higgs-3)",
+      "summary": "Hochbelastbarer Transponder aus Edelstahl 316L zum bündigen Einbau in Bohrgestänge und Untertageausrüstung.",
+      "tags": [
+        "UHF",
+        "Embed-in-Metal",
+        "Oil-Gas",
+        "IP69K",
+        "Stainless-Steel",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1115-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Frequenzbereich: 865–868 MHz",
+        "IC / Chip: Alien Higgs-3",
+        "Luftschnittstelle: EPC Gen2v2 / ISO 18000-6C",
+        "Max. Lesereichweite: 1.5 m",
+        "Montagefläche: Einbau in Metall",
+        "Schutzart: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 51,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 15656,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Einbau-UHF-RFID-Bohrlochtag Xerafy XPLORER Downhole (Alien Higgs-3)"
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:de:xerafy-x2525-hf011-fm1108",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "de",
+      "translationKey": "xerafy-x2525-hf011-fm1108",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x2525-hf011-fm1108",
+      "url": "/de/catalog/xerafy-x2525-hf011-fm1108/",
+      "canonicalUrl": "https://rfid.org.ua/de/catalog/xerafy-x2525-hf011-fm1108/",
+      "relPath": "content/de/catalog/xerafy-x2525-hf011-fm1108/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Flexibles HF/NFC-RFID-Metalletikett Metal Skin Titanium 25 HF (FM1108)",
+      "summary": "Kompaktes bedruckbares HF-Etikett zur Kennzeichnung von Metall- und Kunststoffobjekten mit Smartphone-NFC-Auslesung.",
+      "tags": [
+        "HF",
+        "NFC",
+        "On-Metal",
+        "Label",
+        "Xerafy",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X2525-HF011-FM1108",
+      "availability": "order",
+      "specsSummary": [
+        "Frequenzbereich: 13.56 MHz",
+        "IC / Chip: Fudan FM1108",
+        "Luftschnittstelle: ISO 14443A",
+        "Max. Lesereichweite: 0.05 m",
+        "Montagefläche: Auf Metall (Ferrit/Keramik)",
+        "Schutzart: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 50,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 25160,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Flexibles HF/NFC-RFID-Metalletikett Metal Skin Titanium 25 HF (FM1108)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Metal Skin Titanium 25 HF Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:de:xerafy-x51a0-eu100-u9",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "de",
+      "translationKey": "xerafy-x51a0-eu100-u9",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x51a0-eu100-u9",
+      "url": "/de/catalog/xerafy-x51a0-eu100-u9/",
+      "canonicalUrl": "https://rfid.org.ua/de/catalog/xerafy-x51a0-eu100-u9/",
+      "relPath": "content/de/catalog/xerafy-x51a0-eu100-u9/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Bedruckbares UHF-RFID-Metalletikett Metal Skin Mercury (NXP UCODE 9)",
+      "summary": "Flexibles Langstrecken-RFID-Etikett für Thermotransferdruck und Kodierung auf ebenen sowie gekrümmten Metallflächen.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Label",
+        "UCODE9",
+        "Long-Range",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X51A0-EU100-U9",
+      "availability": "order",
+      "specsSummary": [
+        "Frequenzbereich: 865–868 MHz",
+        "IC / Chip: NXP UCODE 9",
+        "Luftschnittstelle: EPC Gen2v2 / ISO 18000-6C",
+        "Max. Lesereichweite: 8.0 m",
+        "Montagefläche: Auf Metall (Ferrit/Keramik)",
+        "Schutzart: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 54,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 21660,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Bedruckbares UHF-RFID-Metalletikett Metal Skin Mercury (NXP UCODE 9)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Metal Skin Mercury 95 Max Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
       "id": "product:de:zebra-fx7500-fixed-uhf-rfid-reader",
       "kind": "product",
       "entityType": "reader",
@@ -12585,6 +14143,422 @@
         "brokenDocFiles": [],
         "missingCoreLangs": [
           "fr",
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:fr:xerafy-x0330-gl021-m4qt",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "fr",
+      "translationKey": "xerafy-x0330-gl021-m4qt",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x0330-gl021-m4qt",
+      "url": "/fr/catalog/xerafy-x0330-gl021-m4qt/",
+      "canonicalUrl": "https://rfid.org.ua/fr/catalog/xerafy-x0330-gl021-m4qt/",
+      "relPath": "content/fr/catalog/xerafy-x0330-gl021-m4qt/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Tag RFID UHF universel en boîtier Xerafy Data TRAK II (Impinj M4QT)",
+      "summary": "Tag polymère compact conçu pour l’inventaire des baies serveurs en datacenter et le suivi d’actifs sur métal et plastique.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Data-Center",
+        "IP68",
+        "IT-Assets",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X0330-GL021-M4QT",
+      "availability": "order",
+      "specsSummary": [
+        "Bande de fréquences: 860–960 MHz",
+        "Puce / CI: Impinj Monza 4QT",
+        "Protocole radio: EPC Gen2v2 / ISO 18000-6C",
+        "Portée de lecture max.: 2.5 m",
+        "Surface de montage: Sur métal (ferrite/céramique)",
+        "Indice de protection: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 72,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "800x800",
+        "sizeBytes": 32650,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Tag RFID UHF universel en boîtier Xerafy Data TRAK II (Impinj M4QT)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Data TRAK II Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:fr:xerafy-x1114-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "fr",
+      "translationKey": "xerafy-x1114-eu101-h3",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x1114-eu101-h3",
+      "url": "/fr/catalog/xerafy-x1114-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/fr/catalog/xerafy-x1114-eu101-h3/",
+      "relPath": "content/fr/catalog/xerafy-x1114-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Tag RFID UHF industriel sur métal Xerafy ROSWELL (Alien Higgs-3)",
+      "summary": "Tag robuste en boîtier aluminium certifié ATEX, conçu pour le secteur pétrolier et gazier et les environnements extrêmes.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "ATEX",
+        "IP69K",
+        "Extreme-Temp",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1114-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Bande de fréquences: 865–868 MHz",
+        "Puce / CI: Alien Higgs-3",
+        "Protocole radio: EPC Gen2v2 / ISO 18000-6C",
+        "Portée de lecture max.: 5.0 m",
+        "Surface de montage: Sur métal (ferrite/céramique)",
+        "Indice de protection: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 71,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 17554,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Tag RFID UHF industriel sur métal Xerafy ROSWELL (Alien Higgs-3)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy ROSWELL Autoclavable Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:fr:xerafy-x1115-eu101-h3",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "fr",
+      "translationKey": "xerafy-x1115-eu101-h3",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x1115-eu101-h3",
+      "url": "/fr/catalog/xerafy-x1115-eu101-h3/",
+      "canonicalUrl": "https://rfid.org.ua/fr/catalog/xerafy-x1115-eu101-h3/",
+      "relPath": "content/fr/catalog/xerafy-x1115-eu101-h3/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Tag RFID UHF encastrable de fond de puits Xerafy XPLORER Downhole (Alien Higgs-3)",
+      "summary": "Transpondeur ultra-résistant en acier inoxydable 316L conçu pour être encastré dans les tiges de forage et équipements pétroliers.",
+      "tags": [
+        "UHF",
+        "Embed-in-Metal",
+        "Oil-Gas",
+        "IP69K",
+        "Stainless-Steel",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X1115-EU101-H3",
+      "availability": "order",
+      "specsSummary": [
+        "Bande de fréquences: 865–868 MHz",
+        "Puce / CI: Alien Higgs-3",
+        "Protocole radio: EPC Gen2v2 / ISO 18000-6C",
+        "Portée de lecture max.: 1.5 m",
+        "Surface de montage: Encastrable dans le métal",
+        "Indice de protection: IP69K"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 71,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 15656,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Tag RFID UHF encastrable de fond de puits Xerafy XPLORER Downhole (Alien Higgs-3)"
+      },
+      "documents": [],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:fr:xerafy-x2525-hf011-fm1108",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "fr",
+      "translationKey": "xerafy-x2525-hf011-fm1108",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x2525-hf011-fm1108",
+      "url": "/fr/catalog/xerafy-x2525-hf011-fm1108/",
+      "canonicalUrl": "https://rfid.org.ua/fr/catalog/xerafy-x2525-hf011-fm1108/",
+      "relPath": "content/fr/catalog/xerafy-x2525-hf011-fm1108/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Étiquette RFID HF/NFC souple sur métal Metal Skin Titanium 25 HF (FM1108)",
+      "summary": "Étiquette HF compacte et imprimable pour l’identification d’actifs métalliques ou plastiques avec lecture directe par smartphone NFC.",
+      "tags": [
+        "HF",
+        "NFC",
+        "On-Metal",
+        "Label",
+        "Xerafy",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X2525-HF011-FM1108",
+      "availability": "order",
+      "specsSummary": [
+        "Bande de fréquences: 13.56 MHz",
+        "Puce / CI: Fudan FM1108",
+        "Protocole radio: ISO 14443A",
+        "Portée de lecture max.: 0.05 m",
+        "Surface de montage: Sur métal (ferrite/céramique)",
+        "Indice de protection: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 65,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 25160,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Étiquette RFID HF/NFC souple sur métal Metal Skin Titanium 25 HF (FM1108)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Metal Skin Titanium 25 HF Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
+          "pl",
+          "es",
+          "it",
+          "nl",
+          "pt",
+          "sv",
+          "no",
+          "fi",
+          "cs",
+          "ro"
+        ]
+      }
+    },
+    {
+      "id": "product:fr:xerafy-x51a0-eu100-u9",
+      "kind": "product",
+      "entityType": "tag",
+      "lang": "fr",
+      "translationKey": "xerafy-x51a0-eu100-u9",
+      "availableLangs": [
+        "uk",
+        "en",
+        "da",
+        "de",
+        "fr",
+        "ru"
+      ],
+      "slug": "xerafy-x51a0-eu100-u9",
+      "url": "/fr/catalog/xerafy-x51a0-eu100-u9/",
+      "canonicalUrl": "https://rfid.org.ua/fr/catalog/xerafy-x51a0-eu100-u9/",
+      "relPath": "content/fr/catalog/xerafy-x51a0-eu100-u9/index.md",
+      "date": "2026-12-03T12:31:51.000Z",
+      "title": "Étiquette RFID UHF imprimable sur métal Metal Skin Mercury (NXP UCODE 9)",
+      "summary": "Étiquette RFID souple longue portée conçue pour l’impression transfert thermique et l’encodage sur surfaces métalliques plates ou courbes.",
+      "tags": [
+        "UHF",
+        "On-Metal",
+        "Label",
+        "UCODE9",
+        "Long-Range",
+        "RFID Tag"
+      ],
+      "manufacturer": "Xerafy",
+      "sku": "X51A0-EU100-U9",
+      "availability": "order",
+      "specsSummary": [
+        "Bande de fréquences: 865–868 MHz",
+        "Puce / CI: NXP UCODE 9",
+        "Protocole radio: EPC Gen2v2 / ISO 18000-6C",
+        "Portée de lecture max.: 8.0 m",
+        "Surface de montage: Sur métal (ferrite/céramique)",
+        "Indice de protection: IP68"
+      ],
+      "highlightsCount": 3,
+      "wordCount": 71,
+      "media": {
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 21660,
+        "galleryCount": 0,
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Étiquette RFID UHF imprimable sur métal Metal Skin Mercury (NXP UCODE 9)"
+      },
+      "documents": [
+        {
+          "title": "Xerafy Metal Skin Mercury 95 Max Datasheet (EN)",
+          "docType": "datasheet",
+          "file": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf",
+          "url": "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf",
+          "lang": "EN",
+          "existsOnDisk": true
+        }
+      ],
+      "outboundLinks": [],
+      "inboundLinks": [],
+      "inboundCount": 0,
+      "isOrphan": true,
+      "signals": {
+        "hasFaqSchema": false,
+        "missingMedia": false,
+        "brokenDocFiles": [],
+        "missingCoreLangs": [
           "pl",
           "es",
           "it",
@@ -13783,7 +15757,11 @@
       "lang": "ru",
       "translationKey": "xerafy-x0330-gl021-m4qt",
       "availableLangs": [
+        "uk",
         "en",
+        "da",
+        "de",
+        "fr",
         "ru"
       ],
       "slug": "xerafy-x0330-gl021-m4qt",
@@ -13815,10 +15793,15 @@
       "highlightsCount": 3,
       "wordCount": 65,
       "media": {
-        "hasImage": false,
-        "existsOnDisk": false,
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "800x800",
+        "sizeBytes": 32650,
         "galleryCount": 0,
-        "inlineImagesCount": 0
+        "inlineImagesCount": 0,
+        "caption": "Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)"
       },
       "documents": [],
       "outboundLinks": [],
@@ -13827,13 +15810,9 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
-        "missingMedia": true,
+        "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
           "pl",
           "es",
           "it",
@@ -13854,7 +15833,11 @@
       "lang": "ru",
       "translationKey": "xerafy-x1114-eu101-h3",
       "availableLangs": [
+        "uk",
         "en",
+        "da",
+        "de",
+        "fr",
         "ru"
       ],
       "slug": "xerafy-x1114-eu101-h3",
@@ -13886,10 +15869,15 @@
       "highlightsCount": 3,
       "wordCount": 63,
       "media": {
-        "hasImage": false,
-        "existsOnDisk": false,
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 17554,
         "galleryCount": 0,
-        "inlineImagesCount": 0
+        "inlineImagesCount": 0,
+        "caption": "Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)"
       },
       "documents": [],
       "outboundLinks": [],
@@ -13898,13 +15886,9 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
-        "missingMedia": true,
+        "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
           "pl",
           "es",
           "it",
@@ -13925,7 +15909,11 @@
       "lang": "ru",
       "translationKey": "xerafy-x1115-eu101-h3",
       "availableLangs": [
+        "uk",
         "en",
+        "da",
+        "de",
+        "fr",
         "ru"
       ],
       "slug": "xerafy-x1115-eu101-h3",
@@ -13957,10 +15945,15 @@
       "highlightsCount": 3,
       "wordCount": 61,
       "media": {
-        "hasImage": false,
-        "existsOnDisk": false,
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 15656,
         "galleryCount": 0,
-        "inlineImagesCount": 0
+        "inlineImagesCount": 0,
+        "caption": "Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)"
       },
       "documents": [],
       "outboundLinks": [],
@@ -13969,13 +15962,9 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
-        "missingMedia": true,
+        "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
           "pl",
           "es",
           "it",
@@ -13996,7 +15985,11 @@
       "lang": "ru",
       "translationKey": "xerafy-x2525-hf011-fm1108",
       "availableLangs": [
+        "uk",
         "en",
+        "da",
+        "de",
+        "fr",
         "ru"
       ],
       "slug": "xerafy-x2525-hf011-fm1108",
@@ -14028,10 +16021,15 @@
       "highlightsCount": 3,
       "wordCount": 58,
       "media": {
-        "hasImage": false,
-        "existsOnDisk": false,
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 25160,
         "galleryCount": 0,
-        "inlineImagesCount": 0
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)"
       },
       "documents": [],
       "outboundLinks": [],
@@ -14040,13 +16038,9 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
-        "missingMedia": true,
+        "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
           "pl",
           "es",
           "it",
@@ -14067,7 +16061,11 @@
       "lang": "ru",
       "translationKey": "xerafy-x51a0-eu100-u9",
       "availableLangs": [
+        "uk",
         "en",
+        "da",
+        "de",
+        "fr",
         "ru"
       ],
       "slug": "xerafy-x51a0-eu100-u9",
@@ -14099,10 +16097,15 @@
       "highlightsCount": 3,
       "wordCount": 63,
       "media": {
-        "hasImage": false,
-        "existsOnDisk": false,
+        "hasImage": true,
+        "imageUrl": "/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp",
+        "existsOnDisk": true,
+        "format": "webp",
+        "dimensions": "600x600",
+        "sizeBytes": 21660,
         "galleryCount": 0,
-        "inlineImagesCount": 0
+        "inlineImagesCount": 0,
+        "caption": "Xerafy Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)"
       },
       "documents": [],
       "outboundLinks": [],
@@ -14111,13 +16114,9 @@
       "isOrphan": true,
       "signals": {
         "hasFaqSchema": false,
-        "missingMedia": true,
+        "missingMedia": false,
         "brokenDocFiles": [],
         "missingCoreLangs": [
-          "uk",
-          "da",
-          "de",
-          "fr",
           "pl",
           "es",
           "it",

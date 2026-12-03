@@ -1,9 +1,9 @@
 # RFID Ukraine — Semantic Site Manifest (Index & Entity Passports)
 
-> Generated: 2026-12-03T12:48:32.373Z | Origin: https://rfid.org.ua/ | Entities: 222
+> Generated: 2026-12-03T14:34:27.633Z | Origin: https://rfid.org.ua/ | Entities: 242
 > Machine formats: JSONL (`https://rfid.org.ua/site-manifest.jsonl`) | JSON+Audit (`https://rfid.org.ua/site-manifest.json`) | Sitemap XML (`https://rfid.org.ua/sitemap.xml`)
 
-## [UK] Українська (UA) (17 products, 15 articles)
+## [UK] Українська (UA) (22 products, 15 articles)
 
 ### Equipment & Software (UK)
 
@@ -78,6 +78,30 @@
   - Media: `/uploads/catalog/rfid-gate-xr400-uhf-reader/xr400-studio.jpg` (JPG, 1200x896)
   - Docs: [DATASHEET: XR400 UHF Reader — Technical Datasheet (ETSI / FCC)](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-UHF-Reader-Datasheet-v2.4.pdf) (2 KB, 1p) · [MANUAL: XR400 PoE+ & Opto-GPIO Wiring Integration Guide](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-Integration-Wiring-Guide-v1.2.pdf) (1 KB, 1p)
   - Linked: [Класифікація RFID-зчитувачів: промислові класи, живлення PoE/PoE+ і протоколи](https://rfid.org.ua/p/klasifikatsiya-rfid-zchituvachiv-promislovi-klasi-zhivlennya-poe-poe-i-protokoli/) · [Вибір RFID-антен: поляризація, підсилення та діаграма спрямованості](https://rfid.org.ua/p/vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti/)
+- **[Універсальна корпусна UHF RFID-мітка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/catalog/xerafy-x0330-gl021-m4qt/)** — type: `tag` | SKU: `X0330-GL021-M4QT` | brand: Xerafy | key: `xerafy-x0330-gl021-m4qt` | langs: uk,en,da,de,fr,ru
+  Компактна полімерна мітка для інвентаризації серверного обладнання в ЦОД та складських активів на металі й пластику.
+  - Specs: Частотний діапазон: 860–960 МГц · Мікросхема / чип: Impinj Monza 4QT · Радіопротокол: EPC Gen2v2 / ISO 18000-6C · Макс. дальність зчитування: 2.5 м · Поверхня монтажу: На метал (ферит/кераміка) · Ступінь захисту: IP68
+  - Media: `/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp` (WEBP, 800x800)
+  - Docs: [DATASHEET: Xerafy Data TRAK II Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf)
+- **[Надміцна UHF RFID-мітка на метал Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/catalog/xerafy-x1114-eu101-h3/)** — type: `tag` | SKU: `X1114-EU101-H3` | brand: Xerafy | key: `xerafy-x1114-eu101-h3` | langs: uk,en,da,de,fr,ru
+  Індустріальна мітка в алюмінієвому корпусі з сертифікацією ATEX для нафтогазової галузі та екстремальних умов експлуатації.
+  - Specs: Частотний діапазон: 865–868 МГц · Мікросхема / чип: Alien Higgs-3 · Радіопротокол: EPC Gen2v2 / ISO 18000-6C · Макс. дальність зчитування: 5.0 м · Поверхня монтажу: На метал (ферит/кераміка) · Ступінь захисту: IP69K
+  - Media: `/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy ROSWELL Autoclavable Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf)
+- **[Вбудовувана свердловинна UHF RFID-мітка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/catalog/xerafy-x1115-eu101-h3/)** — type: `tag` | SKU: `X1115-EU101-H3` | brand: Xerafy | key: `xerafy-x1115-eu101-h3` | langs: uk,en,da,de,fr,ru
+  Надміцна мітка з нержавіючої сталі 316L для вбудовування в бурильні труби та свердловинне обладнання.
+  - Specs: Частотний діапазон: 865–868 МГц · Мікросхема / чип: Alien Higgs-3 · Радіопротокол: EPC Gen2v2 / ISO 18000-6C · Макс. дальність зчитування: 1.5 м · Поверхня монтажу: Вбудовувана в метал · Ступінь захисту: IP69K
+  - Media: `/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp` (WEBP, 600x600)
+- **[Гнучка HF/NFC RFID-мітка на метал Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/catalog/xerafy-x2525-hf011-fm1108/)** — type: `tag` | SKU: `X2525-HF011-FM1108` | brand: Xerafy | key: `xerafy-x2525-hf011-fm1108` | langs: uk,en,da,de,fr,ru
+  Компактна друкована HF-етикетка для маркування металевих і пластикових активів із підтримкою зчитування смартфоном.
+  - Specs: Частотний діапазон: 13.56 МГц · Мікросхема / чип: Fudan FM1108 · Радіопротокол: ISO 14443A · Макс. дальність зчитування: 0.05 м · Поверхня монтажу: На метал (ферит/кераміка) · Ступінь захисту: IP68
+  - Media: `/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy Metal Skin Titanium 25 HF Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf)
+- **[Друкована UHF RFID-етикетка на метал Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/catalog/xerafy-x51a0-eu100-u9/)** — type: `tag` | SKU: `X51A0-EU100-U9` | brand: Xerafy | key: `xerafy-x51a0-eu100-u9` | langs: uk,en,da,de,fr,ru
+  Далекобійна гнучка RFID-етикетка для термотрансферного друку та кодування на металевих і вигнутих поверхнях.
+  - Specs: Частотний діапазон: 865–868 МГц · Мікросхема / чип: NXP UCODE 9 · Радіопротокол: EPC Gen2v2 / ISO 18000-6C · Макс. дальність зчитування: 8.0 м · Поверхня монтажу: На метал (ферит/кераміка) · Ступінь захисту: IP68
+  - Media: `/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy Metal Skin Mercury 95 Max Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf)
 - **[Zebra FX7500 — стаціонарний UHF RFID-зчитувач (2/4 порти, IP53)](https://rfid.org.ua/catalog/zebra-fx7500-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `FX7500-42325A50-WR` | brand: Zebra Technologies | key: `zebra-fx7500-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
   Компактний 2- або 4-портовий стаціонарний RAIN UHF RFID-зчитувач із чутливістю приймача -82 дБм (моностатична), живленням PoE/PoE+, рейтингом для повітропроводів (Plenum) та архітектурою на базі вбудованого Linux.
   - Specs: Частотний діапазон (ETSI / FCC): 865–868 / 902–928 MHz · Провідна потужність передавача (PoE+ / DC): +10.0 … +31.5 dBm · Провідна потужність передавача (802.3af PoE): +10.0 … +30.0 dBm · Макс. чутливість приймача: -82 (моностатична) dBm · Пікова швидкість зчитування міток: 1200+ (режим FM0) міток/с · Протоколи повітряного інтерфейсу: ISO/IEC 18000-63 (EPC Class 1 Gen 2 V2)
@@ -232,21 +256,30 @@
   - Media: `/uploads/catalog/rfid-gate-xr400-uhf-reader/xr400-studio.jpg` (JPG, 1200x896)
   - Docs: [DATASHEET: XR400 UHF Reader — Technical Datasheet (ETSI / FCC)](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-UHF-Reader-Datasheet-v2.4.pdf) (2 KB, 1p) · [MANUAL: XR400 PoE+ & Opto-GPIO Wiring Integration Guide](https://rfid.org.ua/uploads/catalog/rfid-gate-xr400-uhf-reader/XR400-Integration-Wiring-Guide-v1.2.pdf) (1 KB, 1p)
   - Linked: [Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards](https://rfid.org.ua/en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/) · [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/)
-- **[Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/en/catalog/xerafy-x0330-gl021-m4qt/)** — type: `tag` | SKU: `X0330-GL021-M4QT` | brand: Xerafy | key: `xerafy-x0330-gl021-m4qt` | langs: en,ru
-  Компактная полимерная метка для инвентаризации серверного оборудования в ЦОД и складских активов на металле и пластике.
+- **[Xerafy Data TRAK II Universal Encased UHF RFID Tag (Impinj M4QT)](https://rfid.org.ua/en/catalog/xerafy-x0330-gl021-m4qt/)** — type: `tag` | SKU: `X0330-GL021-M4QT` | brand: Xerafy | key: `xerafy-x0330-gl021-m4qt` | langs: uk,en,da,de,fr,ru
+  Compact polymer on-metal RFID tag designed for data center server racks, IT hardware, and warehouse asset tracking on metal and plastic surfaces.
   - Specs: Frequency Band: 860–960 MHz · IC / Chip: Impinj Monza 4QT · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 2.5 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
-- **[Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1114-eu101-h3/)** — type: `tag` | SKU: `X1114-EU101-H3` | brand: Xerafy | key: `xerafy-x1114-eu101-h3` | langs: en,ru
-  Индустриальная метка в алюминиевом корпусе с сертификацией ATEX для нефтегазовой отрасли и экстремальных условий.
+  - Media: `/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp` (WEBP, 800x800)
+  - Docs: [DATASHEET: Xerafy Data TRAK II Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf)
+- **[Xerafy ROSWELL Heavy-Duty ATEX UHF RFID On-Metal Tag (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1114-eu101-h3/)** — type: `tag` | SKU: `X1114-EU101-H3` | brand: Xerafy | key: `xerafy-x1114-eu101-h3` | langs: uk,en,da,de,fr,ru
+  Rugged aluminum-housed UHF RFID tag with ATEX certification built for oil & gas, refineries, and extreme industrial environments.
   - Specs: Frequency Band: 865–868 MHz · IC / Chip: Alien Higgs-3 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 5.0 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP69K
-- **[Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1115-eu101-h3/)** — type: `tag` | SKU: `X1115-EU101-H3` | brand: Xerafy | key: `xerafy-x1115-eu101-h3` | langs: en,ru
-  Сверхпрочная метка из нержавеющей стали 316L для встраивания в бурильные трубы и скважинное оборудование.
+  - Media: `/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy ROSWELL Autoclavable Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf)
+- **[Xerafy XPLORER Downhole Embed-in-Metal UHF RFID Tag (Alien Higgs-3)](https://rfid.org.ua/en/catalog/xerafy-x1115-eu101-h3/)** — type: `tag` | SKU: `X1115-EU101-H3` | brand: Xerafy | key: `xerafy-x1115-eu101-h3` | langs: uk,en,da,de,fr,ru
+  Ultra-rugged 316L stainless-steel UHF transponder engineered to be flush-embedded directly into drill pipes and downhole tooling.
   - Specs: Frequency Band: 865–868 MHz · IC / Chip: Alien Higgs-3 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 1.5 m · Mount Surface: Embed-in-Metal · IP Rating: IP69K
-- **[Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/en/catalog/xerafy-x2525-hf011-fm1108/)** — type: `tag` | SKU: `X2525-HF011-FM1108` | brand: Xerafy | key: `xerafy-x2525-hf011-fm1108` | langs: en,ru
-  Компактная печатная HF-этикетка для маркировки металлических и пластиковых активов с поддержкой считывания смартфоном.
+  - Media: `/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp` (WEBP, 600x600)
+- **[Metal Skin Titanium 25 HF Flexible On-Metal HF/NFC RFID Label (FM1108)](https://rfid.org.ua/en/catalog/xerafy-x2525-hf011-fm1108/)** — type: `tag` | SKU: `X2525-HF011-FM1108` | brand: Xerafy | key: `xerafy-x2525-hf011-fm1108` | langs: uk,en,da,de,fr,ru
+  Compact printable 13.56 MHz on-metal RFID label for tagging metallic and plastic assets with standard NFC smartphone readability.
   - Specs: Frequency Band: 13.56 MHz · IC / Chip: Fudan FM1108 · Air Protocol: ISO 14443A · Peak Read Range: 0.05 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
-- **[Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/en/catalog/xerafy-x51a0-eu100-u9/)** — type: `tag` | SKU: `X51A0-EU100-U9` | brand: Xerafy | key: `xerafy-x51a0-eu100-u9` | langs: en,ru
-  Дальнобойная гибкая RFID-этикетка для термотрансферной печати и кодирования на металлических и изогнутых поверхностях.
+  - Media: `/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy Metal Skin Titanium 25 HF Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf)
+- **[Metal Skin Mercury Printable Long-Range On-Metal UHF RFID Label (NXP UCODE 9)](https://rfid.org.ua/en/catalog/xerafy-x51a0-eu100-u9/)** — type: `tag` | SKU: `X51A0-EU100-U9` | brand: Xerafy | key: `xerafy-x51a0-eu100-u9` | langs: uk,en,da,de,fr,ru
+  Long-range flexible RFID label engineered for thermal-transfer printing and encoding on flat or curved metallic assets.
   - Specs: Frequency Band: 865–868 MHz · IC / Chip: NXP UCODE 9 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 8.0 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
+  - Media: `/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy Metal Skin Mercury 95 Max Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf)
 - **[Zebra FX7500 Fixed UHF RFID Reader (2/4-Port, IP53)](https://rfid.org.ua/en/catalog/zebra-fx7500-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `FX7500-42325A50-WR` | brand: Zebra Technologies | key: `zebra-fx7500-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
   Compact 2-port and 4-port RAIN UHF RFID fixed reader with -82 dBm monostatic sensitivity, PoE/PoE+ power, Plenum rating, and embedded Linux architecture.
   - Specs: Frequency Band (ETSI / FCC): 865–868 / 902–928 MHz · Conducted TX Power (PoE+ / DC): +10.0 … +31.5 dBm · Conducted TX Power (802.3af PoE): +10.0 … +30.0 dBm · Max Receive Sensitivity: -82 (monostatic) dBm · Peak Tag Read Rate: 1,200+ (FM0 mode) tags/s · Air Interface Protocols: ISO/IEC 18000-63 (EPC Class 1 Gen 2 V2)
@@ -359,7 +392,7 @@
   Technical analysis of high-temperature UHF RFID for UK CAA / EASA Part-145 aero-engine MRO: SOI CMOS with FRAM memory, sintered Al₂O₃ ceramic packaging, Q = 7–8, Miller M=4, SAE AS5678, ATA Spec 2000 Chapter 9-5, CS-25…
   - Cover: `/en/p/uhf-rfid-in-aviation-mro-99-9-read-reliability-on-turbine-blades-at-250-c/industry_4.0_identification-5_1.jpg` (1811x922)
 
-## [DA] Dansk (DA) (16 products, 6 articles)
+## [DA] Dansk (DA) (21 products, 6 articles)
 
 ### Equipment & Software (DA)
 
@@ -428,6 +461,30 @@
   - Media: `/uploads/catalog/newland-urf520-solea-uhf-reader/Image01.webp` (WEBP, 966x1024)
   - Docs: [DATASHEET: Newland URF520 Solea — Datasheet](https://rfid.org.ua/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf) (1.9 MB)
   - Linked: [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/)
+- **[Xerafy Data TRAK II Universal UHF RFID-tag i kabinet (Impinj M4QT)](https://rfid.org.ua/da/catalog/xerafy-x0330-gl021-m4qt/)** — type: `tag` | SKU: `X0330-GL021-M4QT` | brand: Xerafy | key: `xerafy-x0330-gl021-m4qt` | langs: uk,en,da,de,fr,ru
+  Kompakt polymer-tag til registrering af serverudstyr i datacentre samt lageraktiver på både metal- og plastoverflader.
+  - Specs: Frekvensbånd: 860–960 MHz · IC / Chip: Impinj Monza 4QT · Radioprotokol: EPC Gen2v2 / ISO 18000-6C · Maks. læseafstand: 2.5 m · Monteringsoverflade: På metal (ferrit/keramik) · IP-klassificering: IP68
+  - Media: `/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp` (WEBP, 800x800)
+  - Docs: [DATASHEET: Xerafy Data TRAK II Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf)
+- **[Ekstremt robust UHF RFID-metaltag Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/da/catalog/xerafy-x1114-eu101-h3/)** — type: `tag` | SKU: `X1114-EU101-H3` | brand: Xerafy | key: `xerafy-x1114-eu101-h3` | langs: uk,en,da,de,fr,ru
+  Industriel tag i aluminiumskabinet med ATEX-certificering til olie- og gassektoren samt barske miljøer.
+  - Specs: Frekvensbånd: 865–868 MHz · IC / Chip: Alien Higgs-3 · Radioprotokol: EPC Gen2v2 / ISO 18000-6C · Maks. læseafstand: 5.0 m · Monteringsoverflade: På metal (ferrit/keramik) · IP-klassificering: IP69K
+  - Media: `/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy ROSWELL Autoclavable Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf)
+- **[Indbygnings-UHF RFID-tag til boreudstyr Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/da/catalog/xerafy-x1115-eu101-h3/)** — type: `tag` | SKU: `X1115-EU101-H3` | brand: Xerafy | key: `xerafy-x1115-eu101-h3` | langs: uk,en,da,de,fr,ru
+  Ekstremt slidstærk tag i 316L rustfrit stål beregnet til planforsænket montering i borerør og brøndværktøj.
+  - Specs: Frekvensbånd: 865–868 MHz · IC / Chip: Alien Higgs-3 · Radioprotokol: EPC Gen2v2 / ISO 18000-6C · Maks. læseafstand: 1.5 m · Monteringsoverflade: Indbygning i metal · IP-klassificering: IP69K
+  - Media: `/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp` (WEBP, 600x600)
+- **[Fleksibel HF/NFC RFID-etiket til metal Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/da/catalog/xerafy-x2525-hf011-fm1108/)** — type: `tag` | SKU: `X2525-HF011-FM1108` | brand: Xerafy | key: `xerafy-x2525-hf011-fm1108` | langs: uk,en,da,de,fr,ru
+  Kompakt printbar HF-etiket til mærkning af metal- og plastaktiver med direkte aflæsning via NFC-smartphone.
+  - Specs: Frekvensbånd: 13.56 MHz · IC / Chip: Fudan FM1108 · Radioprotokol: ISO 14443A · Maks. læseafstand: 0.05 m · Monteringsoverflade: På metal (ferrit/keramik) · IP-klassificering: IP68
+  - Media: `/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy Metal Skin Titanium 25 HF Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf)
+- **[Printbar UHF RFID-metaletiket med lang rækkevidde Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/da/catalog/xerafy-x51a0-eu100-u9/)** — type: `tag` | SKU: `X51A0-EU100-U9` | brand: Xerafy | key: `xerafy-x51a0-eu100-u9` | langs: uk,en,da,de,fr,ru
+  Fleksibel RFID-etiket med lang læseafstand til termotransfer-print og kodning på flade og buede metaloverflader.
+  - Specs: Frekvensbånd: 865–868 MHz · IC / Chip: NXP UCODE 9 · Radioprotokol: EPC Gen2v2 / ISO 18000-6C · Maks. læseafstand: 8.0 m · Monteringsoverflade: På metal (ferrit/keramik) · IP-klassificering: IP68
+  - Media: `/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy Metal Skin Mercury 95 Max Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf)
 - **[Zebra FX7500 stationær UHF RFID-læser (2/4 porte, IP53)](https://rfid.org.ua/da/catalog/zebra-fx7500-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `FX7500-42325A50-WR` | brand: Zebra Technologies | key: `zebra-fx7500-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
   Kompakt 2- eller 4-portet stationær RAIN UHF RFID-læser med -82 dBm modtagerfølsomhed (monostatisk), PoE/PoE+-strøm, Plenum-godkendelse og indlejret Linux-arkitektur.
   - Specs: Frekvensbånd (ETSI / FCC): 865–868 / 902–928 MHz · Ledet TX-effekt (PoE+ / DC): +10.0 … +31.5 dBm · Ledet TX-effekt (802.3af PoE): +10.0 … +30.0 dBm · Maks. modtagerfølsomhed: -82 (monostatisk) dBm · Maksimal læsehastighed for tags: 1.200+ (FM0-tilstand) tags/s · Luftgrænsefladeprotokoller: ISO/IEC 18000-63 (EPC Class 1 Gen 2 V2)
@@ -480,7 +537,7 @@
   Teknisk analyse af IP69K-kapslede UHF RFID-transpondere til plastreturkasser i dansk fødevareindustri: radiofysik ved 865–868 MHz, AutoTune-chips, Q = 8 ved 200 kasser, 2 % NaOH ved 80–85 °C, GS1 GRAI/EPCIS 2.0 og…
   - Cover: `/da/p/rfid-til-returkasser-99-9-aflaesning-ved-vad-rengoring/image01_1.webp` (1440x720)
 
-## [DE] Deutsch (DE) (16 products, 14 articles)
+## [DE] Deutsch (DE) (21 products, 14 articles)
 
 ### Equipment & Software (DE)
 
@@ -549,6 +606,30 @@
   - Media: `/uploads/catalog/newland-urf520-solea-uhf-reader/Image01.webp` (WEBP, 966x1024)
   - Docs: [DATASHEET: Newland URF520 Solea — Datasheet](https://rfid.org.ua/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf) (1.9 MB)
   - Linked: [RFID Antenna Selection: Polarization, Gain, and Beamwidth](https://rfid.org.ua/en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/)
+- **[Universeller UHF-RFID-Gehäusetag Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/de/catalog/xerafy-x0330-gl021-m4qt/)** — type: `tag` | SKU: `X0330-GL021-M4QT` | brand: Xerafy | key: `xerafy-x0330-gl021-m4qt` | langs: uk,en,da,de,fr,ru
+  Kompakter Polymer-Tag zur Inventarisierung von Serverhardware im Rechenzentrum sowie Lagerbeständen auf Metall und Kunststoff.
+  - Specs: Frequenzbereich: 860–960 MHz · IC / Chip: Impinj Monza 4QT · Luftschnittstelle: EPC Gen2v2 / ISO 18000-6C · Max. Lesereichweite: 2.5 m · Montagefläche: Auf Metall (Ferrit/Keramik) · Schutzart: IP68
+  - Media: `/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp` (WEBP, 800x800)
+  - Docs: [DATASHEET: Xerafy Data TRAK II Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf)
+- **[Extrem robuster UHF-RFID-Metalltag Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/de/catalog/xerafy-x1114-eu101-h3/)** — type: `tag` | SKU: `X1114-EU101-H3` | brand: Xerafy | key: `xerafy-x1114-eu101-h3` | langs: uk,en,da,de,fr,ru
+  Industrieller Tag im Aluminiumgehäuse mit ATEX-Zertifizierung für die Öl- und Gasindustrie sowie extreme Einsatzbedingungen.
+  - Specs: Frequenzbereich: 865–868 MHz · IC / Chip: Alien Higgs-3 · Luftschnittstelle: EPC Gen2v2 / ISO 18000-6C · Max. Lesereichweite: 5.0 m · Montagefläche: Auf Metall (Ferrit/Keramik) · Schutzart: IP69K
+  - Media: `/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy ROSWELL Autoclavable Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf)
+- **[Einbau-UHF-RFID-Bohrlochtag Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/de/catalog/xerafy-x1115-eu101-h3/)** — type: `tag` | SKU: `X1115-EU101-H3` | brand: Xerafy | key: `xerafy-x1115-eu101-h3` | langs: uk,en,da,de,fr,ru
+  Hochbelastbarer Transponder aus Edelstahl 316L zum bündigen Einbau in Bohrgestänge und Untertageausrüstung.
+  - Specs: Frequenzbereich: 865–868 MHz · IC / Chip: Alien Higgs-3 · Luftschnittstelle: EPC Gen2v2 / ISO 18000-6C · Max. Lesereichweite: 1.5 m · Montagefläche: Einbau in Metall · Schutzart: IP69K
+  - Media: `/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp` (WEBP, 600x600)
+- **[Flexibles HF/NFC-RFID-Metalletikett Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/de/catalog/xerafy-x2525-hf011-fm1108/)** — type: `tag` | SKU: `X2525-HF011-FM1108` | brand: Xerafy | key: `xerafy-x2525-hf011-fm1108` | langs: uk,en,da,de,fr,ru
+  Kompaktes bedruckbares HF-Etikett zur Kennzeichnung von Metall- und Kunststoffobjekten mit Smartphone-NFC-Auslesung.
+  - Specs: Frequenzbereich: 13.56 MHz · IC / Chip: Fudan FM1108 · Luftschnittstelle: ISO 14443A · Max. Lesereichweite: 0.05 m · Montagefläche: Auf Metall (Ferrit/Keramik) · Schutzart: IP68
+  - Media: `/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy Metal Skin Titanium 25 HF Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf)
+- **[Bedruckbares UHF-RFID-Metalletikett Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/de/catalog/xerafy-x51a0-eu100-u9/)** — type: `tag` | SKU: `X51A0-EU100-U9` | brand: Xerafy | key: `xerafy-x51a0-eu100-u9` | langs: uk,en,da,de,fr,ru
+  Flexibles Langstrecken-RFID-Etikett für Thermotransferdruck und Kodierung auf ebenen sowie gekrümmten Metallflächen.
+  - Specs: Frequenzbereich: 865–868 MHz · IC / Chip: NXP UCODE 9 · Luftschnittstelle: EPC Gen2v2 / ISO 18000-6C · Max. Lesereichweite: 8.0 m · Montagefläche: Auf Metall (Ferrit/Keramik) · Schutzart: IP68
+  - Media: `/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy Metal Skin Mercury 95 Max Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf)
 - **[Zebra FX7500 stationäres UHF-RFID-Lesegerät (2/4-Port, IP53)](https://rfid.org.ua/de/catalog/zebra-fx7500-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `FX7500-42325A50-WR` | brand: Zebra Technologies | key: `zebra-fx7500-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
   Kompaktes 2- oder 4-Port stationäres RAIN UHF-RFID-Lesegerät mit -82 dBm monostatischer Empfängerempfindlichkeit, PoE/PoE+-Stromversorgung, Plenum-Zulassung und eingebetteter Linux-Architektur.
   - Specs: Frequenzband (ETSI / FCC): 865–868 / 902–928 MHz · Leitungsgebundene TX-Leistung (PoE+ / DC): +10.0 … +31.5 dBm · Leitungsgebundene TX-Leistung (802.3af PoE): +10.0 … +30.0 dBm · Max. Empfängerempfindlichkeit: -82 (monostatisch) dBm · Spitzen-Leserate für Tags: 1.200+ (FM0-Modus) Tags/s · Luftschnittstellen-Protokolle: ISO/IEC 18000-63 (EPC Class 1 Gen 2 V2)
@@ -625,7 +706,34 @@
   Technische Analyse der Vibrations- und Schockfestigkeit von RFID-Transpondern an Kettenfahrzeugen, gepanzerten Radfahrzeugen und Waffensystemen: MIL-STD-810H (10–15 g RMS, 40–50 g Schock), AECTP-400, ETSI EN 302 208, Q…
   - Cover: `/de/p/vibrationsfestigkeit-von-uhf-hf-rfid-transpondern-in-der-verteidigungslogistik/industry_4.0_identification-3_3.jpg` (1811x922)
 
-## [FR] Français (FR) (0 products, 7 articles)
+## [FR] Français (FR) (5 products, 7 articles)
+
+### Equipment & Software (FR)
+
+- **[Tag RFID UHF universel en boîtier Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/fr/catalog/xerafy-x0330-gl021-m4qt/)** — type: `tag` | SKU: `X0330-GL021-M4QT` | brand: Xerafy | key: `xerafy-x0330-gl021-m4qt` | langs: uk,en,da,de,fr,ru
+  Tag polymère compact conçu pour l’inventaire des baies serveurs en datacenter et le suivi d’actifs sur métal et plastique.
+  - Specs: Bande de fréquences: 860–960 MHz · Puce / CI: Impinj Monza 4QT · Protocole radio: EPC Gen2v2 / ISO 18000-6C · Portée de lecture max.: 2.5 m · Surface de montage: Sur métal (ferrite/céramique) · Indice de protection: IP68
+  - Media: `/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp` (WEBP, 800x800)
+  - Docs: [DATASHEET: Xerafy Data TRAK II Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf)
+- **[Tag RFID UHF industriel sur métal Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/fr/catalog/xerafy-x1114-eu101-h3/)** — type: `tag` | SKU: `X1114-EU101-H3` | brand: Xerafy | key: `xerafy-x1114-eu101-h3` | langs: uk,en,da,de,fr,ru
+  Tag robuste en boîtier aluminium certifié ATEX, conçu pour le secteur pétrolier et gazier et les environnements extrêmes.
+  - Specs: Bande de fréquences: 865–868 MHz · Puce / CI: Alien Higgs-3 · Protocole radio: EPC Gen2v2 / ISO 18000-6C · Portée de lecture max.: 5.0 m · Surface de montage: Sur métal (ferrite/céramique) · Indice de protection: IP69K
+  - Media: `/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy ROSWELL Autoclavable Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/03/Xerafy-ROSWELL-Autoclavable-Datasheet_260309.pdf)
+- **[Tag RFID UHF encastrable de fond de puits Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/fr/catalog/xerafy-x1115-eu101-h3/)** — type: `tag` | SKU: `X1115-EU101-H3` | brand: Xerafy | key: `xerafy-x1115-eu101-h3` | langs: uk,en,da,de,fr,ru
+  Transpondeur ultra-résistant en acier inoxydable 316L conçu pour être encastré dans les tiges de forage et équipements pétroliers.
+  - Specs: Bande de fréquences: 865–868 MHz · Puce / CI: Alien Higgs-3 · Protocole radio: EPC Gen2v2 / ISO 18000-6C · Portée de lecture max.: 1.5 m · Surface de montage: Encastrable dans le métal · Indice de protection: IP69K
+  - Media: `/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp` (WEBP, 600x600)
+- **[Étiquette RFID HF/NFC souple sur métal Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/fr/catalog/xerafy-x2525-hf011-fm1108/)** — type: `tag` | SKU: `X2525-HF011-FM1108` | brand: Xerafy | key: `xerafy-x2525-hf011-fm1108` | langs: uk,en,da,de,fr,ru
+  Étiquette HF compacte et imprimable pour l’identification d’actifs métalliques ou plastiques avec lecture directe par smartphone NFC.
+  - Specs: Bande de fréquences: 13.56 MHz · Puce / CI: Fudan FM1108 · Protocole radio: ISO 14443A · Portée de lecture max.: 0.05 m · Surface de montage: Sur métal (ferrite/céramique) · Indice de protection: IP68
+  - Media: `/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy Metal Skin Titanium 25 HF Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf)
+- **[Étiquette RFID UHF imprimable sur métal Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/fr/catalog/xerafy-x51a0-eu100-u9/)** — type: `tag` | SKU: `X51A0-EU100-U9` | brand: Xerafy | key: `xerafy-x51a0-eu100-u9` | langs: uk,en,da,de,fr,ru
+  Étiquette RFID souple longue portée conçue pour l’impression transfert thermique et l’encodage sur surfaces métalliques plates ou courbes.
+  - Specs: Bande de fréquences: 865–868 MHz · Puce / CI: NXP UCODE 9 · Protocole radio: EPC Gen2v2 / ISO 18000-6C · Portée de lecture max.: 8.0 m · Surface de montage: Sur métal (ferrite/céramique) · Indice de protection: IP68
+  - Media: `/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp` (WEBP, 600x600)
+  - Docs: [DATASHEET: Xerafy Metal Skin Mercury 95 Max Datasheet (EN)](https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Mercury-95-Max-Datasheet_260510.pdf)
 
 ### Engineering Guides, Reviews & Comparisons (FR)
 
@@ -720,21 +828,26 @@
   - Media: `/uploads/catalog/newland-urf520-solea-uhf-reader/Image01.webp` (WEBP, 966x1024)
   - Docs: [DATASHEET: Newland URF520 Solea — Datasheet](https://rfid.org.ua/uploads/catalog/newland-urf520-solea-uhf-reader/urf520-solea.pdf) (1.9 MB)
   - Linked: [Выбор RFID-антенн: поляризация, усиление и диаграмма направленности](https://rfid.org.ua/ru/p/vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti/)
-- **[Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/ru/catalog/xerafy-x0330-gl021-m4qt/)** — type: `tag` | SKU: `X0330-GL021-M4QT` | brand: Xerafy | key: `xerafy-x0330-gl021-m4qt` | langs: en,ru
+- **[Универсальная корпусная UHF RFID-метка Xerafy Data TRAK II (Impinj M4QT)](https://rfid.org.ua/ru/catalog/xerafy-x0330-gl021-m4qt/)** — type: `tag` | SKU: `X0330-GL021-M4QT` | brand: Xerafy | key: `xerafy-x0330-gl021-m4qt` | langs: uk,en,da,de,fr,ru
   Компактная полимерная метка для инвентаризации серверного оборудования в ЦОД и складских активов на металле и пластике.
   - Specs: Frequency Band: 860–960 MHz · IC / Chip: Impinj Monza 4QT · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 2.5 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
-- **[Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1114-eu101-h3/)** — type: `tag` | SKU: `X1114-EU101-H3` | brand: Xerafy | key: `xerafy-x1114-eu101-h3` | langs: en,ru
+  - Media: `/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp` (WEBP, 800x800)
+- **[Сверхпрочная UHF RFID-метка на металл Xerafy ROSWELL (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1114-eu101-h3/)** — type: `tag` | SKU: `X1114-EU101-H3` | brand: Xerafy | key: `xerafy-x1114-eu101-h3` | langs: uk,en,da,de,fr,ru
   Индустриальная метка в алюминиевом корпусе с сертификацией ATEX для нефтегазовой отрасли и экстремальных условий.
   - Specs: Frequency Band: 865–868 MHz · IC / Chip: Alien Higgs-3 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 5.0 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP69K
-- **[Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1115-eu101-h3/)** — type: `tag` | SKU: `X1115-EU101-H3` | brand: Xerafy | key: `xerafy-x1115-eu101-h3` | langs: en,ru
+  - Media: `/uploads/catalog/xerafy-x1114-eu101-h3/ROSWELL-Autoclavable-2606.webp` (WEBP, 600x600)
+- **[Встраиваемая скважинная UHF RFID-метка Xerafy XPLORER Downhole (Alien Higgs-3)](https://rfid.org.ua/ru/catalog/xerafy-x1115-eu101-h3/)** — type: `tag` | SKU: `X1115-EU101-H3` | brand: Xerafy | key: `xerafy-x1115-eu101-h3` | langs: uk,en,da,de,fr,ru
   Сверхпрочная метка из нержавеющей стали 316L для встраивания в бурильные трубы и скважинное оборудование.
   - Specs: Frequency Band: 865–868 MHz · IC / Chip: Alien Higgs-3 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 1.5 m · Mount Surface: Embed-in-Metal · IP Rating: IP69K
-- **[Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/ru/catalog/xerafy-x2525-hf011-fm1108/)** — type: `tag` | SKU: `X2525-HF011-FM1108` | brand: Xerafy | key: `xerafy-x2525-hf011-fm1108` | langs: en,ru
+  - Media: `/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp` (WEBP, 600x600)
+- **[Гибкая HF/NFC RFID-метка на металл Metal Skin Titanium 25 HF (FM1108)](https://rfid.org.ua/ru/catalog/xerafy-x2525-hf011-fm1108/)** — type: `tag` | SKU: `X2525-HF011-FM1108` | brand: Xerafy | key: `xerafy-x2525-hf011-fm1108` | langs: uk,en,da,de,fr,ru
   Компактная печатная HF-этикетка для маркировки металлических и пластиковых активов с поддержкой считывания смартфоном.
   - Specs: Frequency Band: 13.56 MHz · IC / Chip: Fudan FM1108 · Air Protocol: ISO 14443A · Peak Read Range: 0.05 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
-- **[Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/ru/catalog/xerafy-x51a0-eu100-u9/)** — type: `tag` | SKU: `X51A0-EU100-U9` | brand: Xerafy | key: `xerafy-x51a0-eu100-u9` | langs: en,ru
+  - Media: `/uploads/catalog/xerafy-x2525-hf011-fm1108/Metal-Skin-Titanium-25-HF_0904.webp` (WEBP, 600x600)
+- **[Печатная UHF RFID-этикетка на металл Metal Skin Mercury (NXP UCODE 9)](https://rfid.org.ua/ru/catalog/xerafy-x51a0-eu100-u9/)** — type: `tag` | SKU: `X51A0-EU100-U9` | brand: Xerafy | key: `xerafy-x51a0-eu100-u9` | langs: uk,en,da,de,fr,ru
   Дальнобойная гибкая RFID-этикетка для термотрансферной печати и кодирования на металлических и изогнутых поверхностях.
   - Specs: Frequency Band: 865–868 MHz · IC / Chip: NXP UCODE 9 · Air Protocol: EPC Gen2v2 / ISO 18000-6C · Peak Read Range: 8.0 m · Mount Surface: On-Metal (Ferrite/Ceramic) · IP Rating: IP68
+  - Media: `/uploads/catalog/xerafy-x51a0-eu100-u9/Metal-Skin-Mercury-95-Max_0916.webp` (WEBP, 600x600)
 - **[Zebra FX7500 — стационарный UHF RFID-считыватель (2/4 порта, IP53)](https://rfid.org.ua/ru/catalog/zebra-fx7500-fixed-uhf-rfid-reader/)** — type: `reader` | SKU: `FX7500-42325A50-WR` | brand: Zebra Technologies | key: `zebra-fx7500-fixed-uhf-rfid-reader` | langs: uk,en,da,de,ru
   Компактный 2- или 4-портовый стационарный RAIN UHF RFID-считыватель с чувствительностью приемника -82 дБм (моностатическая), питанием PoE/PoE+, рейтингом для воздухопроводов (Plenum) и архитектурой на базе встроенного…
   - Specs: Частотный диапазон (ETSI / FCC): 865–868 / 902–928 MHz · Проводимая мощность передатчика (PoE+ / DC): +10.0 … +31.5 dBm · Проводимая мощность передатчика (802.3af PoE): +10.0 … +30.0 dBm · Макс. чувствительность приемника: -82 (моностатическая) dBm · Пиковая скорость считывания меток: 1200+ (режим FM0) меток/с · Протоколы воздушного интерфейса: ISO/IEC 18000-63 (EPC Class 1 Gen 2 V2)
