@@ -9,6 +9,7 @@ catalogType: "tag"
 sku: "X0330-GL021-M4QT"
 manufacturer: "Xerafy"
 availability: "order"
+image: "/uploads/catalog/xerafy-x0330-gl021-m4qt/Data-TRAK-II.webp"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ шт."
@@ -54,6 +55,11 @@ specs:
     label: "Operating Temp"
     value: "'-40 to +85"
     unit: "°C"
+documents:
+  - title: ""
+    docType: "datasheet"
+    file: "https://xerafy.com/wp-content/uploads/2026/03/Xerafy-Data-TRAK-II-M4E-Datasheet_260306.pdf"
+    lang: "EN"
 ---
 ## Engineering Overview
 
