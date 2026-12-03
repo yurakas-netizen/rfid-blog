@@ -9,6 +9,7 @@ catalogType: "tag"
 sku: "X1115-EU101-H3"
 manufacturer: "Xerafy"
 availability: "order"
+image: "/uploads/catalog/xerafy-x1115-eu101-h3/XPLORER-Surface-2606.webp"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ шт."
