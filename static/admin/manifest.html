@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RFID Ukraine — Семантическая карта сайта и аудит (Manifest)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --ok-border: #86efac;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --err-border: #fca5a5;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: var(--sans); font-size: 13.5px; line-height: 1.48;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar-left, .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .brand-title { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .mode-meta { font-family: var(--mono); font-size: 11.5px; color: var(--text-soft); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 33px; padding: 0 12px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none; white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-muted); border-color: #94a3b8; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-accent-soft { background: var(--accent-soft); border-color: #7dd3fc; color: var(--accent-hover); }
+    .btn-sm { height: 27px; padding: 0 9px; font-size: 11.5px; }
+
+    .container { max-width: 1540px; margin: 0 auto; padding: 16px 20px 44px; display: flex; flex-direction: column; gap: 14px; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 11px 14px;
+    }
+    .kpi-label { font-size: 11.5px; font-weight: 600; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 22px; font-weight: 800; font-family: var(--mono); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .tabs-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px;
+    }
+    .tab-btn {
+      height: 34px; padding: 0 14px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+      font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .tab-btn.is-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+
+    .filters-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .input, .select, .textarea {
+      border: 1px solid var(--border); border-radius: 7px;
+      background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 13px; outline: none;
+    }
+    .input, .select { height: 33px; padding: 0 10px; }
+    .textarea { width: 100%; padding: 9px 11px; resize: vertical; line-height: 1.5; }
+    .is-mono { font-family: var(--mono); font-size: 12px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700;
+      border: 1px solid transparent; white-space: nowrap; font-family: var(--mono);
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .badge-err { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
+    .badge-info { background: var(--accent-soft); color: var(--accent-hover); border-color: #7dd3fc; }
+    .badge-muted { background: var(--surface-muted); color: var(--text-muted); border-color: var(--border); }
+
+    .entity-list { display: flex; flex-direction: column; gap: 10px; }
+    .entity-card {
+      border: 1px solid var(--border-soft); border-radius: 9px; padding: 12px 14px;
+      background: var(--surface); display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 720px) { .entity-card { grid-template-columns: 1fr; } }
+
+    .thumb-box {
+      width: 76px; height: 60px; border-radius: 7px; border: 1px solid var(--border-soft);
+      background: #0f172a; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      color: #94a3b8; font-size: 10.5px; font-family: var(--mono); text-align: center;
+    }
+    .thumb-box img { width: 100%; height: 100%; object-fit: contain; padding: 3px; background: #ffffff; }
+
+    .entity-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .entity-title { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .entity-url { font-family: var(--mono); font-size: 11.5px; color: var(--accent-hover); text-decoration: none; }
+    .entity-url:hover { text-decoration: underline; }
+    .entity-summary { margin: 5px 0 7px; color: var(--text-muted); font-size: 12.5px; line-height: 1.45; }
+
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .sub-block {
+      margin-top: 7px; padding: 7px 10px; border-radius: 7px;
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      font-size: 12px; display: flex; flex-direction: column; gap: 4px;
+    }
+
+    .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; }
+    .audit-box {
+      border: 1px solid var(--border-soft); border-radius: 9px; padding: 12px 14px; background: var(--surface);
+      display: flex; flex-direction: column; gap: 8px; max-height: 410px;
+    }
+    .audit-box-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .audit-box-title { margin: 0; font-size: 13.5px; font-weight: 700; }
+    .audit-scroll { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
+    .audit-row {
+      padding: 7px 9px; border: 1px solid var(--border-soft); border-radius: 7px;
+      background: var(--surface-muted); font-size: 12px; display: flex; flex-direction: column; gap: 3px;
+    }
+
+    .notice-warn {
+      padding: 10px 14px; border-radius: 9px; background: var(--warn-bg);
+      border: 1px solid var(--warn-border); color: var(--warn-text);
+      font-size: 12.5px; font-weight: 600;
+    }
+
+    .code-preview {
+      width: 100%; min-height: 360px; padding: 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #0f172a; color: #e2e8f0;
+      font-family: var(--mono); font-size: 12px; line-height: 1.5; overflow: auto;
+    }
+
+    .toast {
+      position: fixed; right: 18px; bottom: 18px; z-index: 200;
+      padding: 9px 14px; border-radius: 8px; background: #0f172a; color: #f8fafc;
+      font-size: 12.5px; font-weight: 600; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+      display: none;
+    }
+    .toast.is-visible { display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="/admin/" class="btn btn-sm">&larr; В CMS</a>
+      <a href="/admin/catalog.html" class="btn btn-sm">Каталог</a>
+      <h1 class="brand-title">Семантическая карта сайта и аудит индекса</h1>
+      <span id="generatedAtMeta" class="mode-meta">Загрузка...</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="rebuildBtn" class="btn btn-primary">Обновить статический индекс</button>
+      <a href="/site-manifest.jsonl" target="_blank" rel="noopener noreferrer" class="btn btn-accent-soft">JSONL ↗</a>
+      <a href="/llms.txt" target="_blank" rel="noopener noreferrer" class="btn">llms.txt ↗</a>
+      <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" class="btn">sitemap.xml ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="robotsWarningBanner" class="notice-warn" style="display:none;"></div>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <div class="tabs-bar">
+      <button type="button" class="tab-btn is-active" data-tab="entities">1. Паспорта сущностей</button>
+      <button type="button" class="tab-btn" data-tab="audit">2. Аудит целостности</button>
+      <button type="button" class="tab-btn" data-tab="linker">3. Подбор перелинковки</button>
+      <button type="button" class="tab-btn" data-tab="export">4. Манифесты для LLM и SEO</button>
+    </div>
+
+    <!-- TAB 1: ENTITIES -->
+    <section id="tabEntities" class="panel">
+      <div class="filters-row">
+        <input type="search" id="searchInput" class="input" style="flex:1; min-width:220px;" placeholder="Поиск по названию, описанию, SKU, тегам, документам..." />
+        <select id="langFilter" class="select" style="width:150px;"></select>
+        <select id="kindFilter" class="select" style="width:150px;">
+          <option value="">Все разделы</option>
+          <option value="product">Каталог (product)</option>
+          <option value="article">Статьи (article)</option>
+        </select>
+        <select id="typeFilter" class="select" style="width:170px;">
+          <option value="">Все типы</option>
+          <option value="reader">reader</option>
+          <option value="antenna">antenna</option>
+          <option value="tag">tag</option>
+          <option value="software">software</option>
+          <option value="accessory">accessory</option>
+          <option value="guide">guide</option>
+          <option value="comparison">comparison</option>
+          <option value="review">review</option>
+          <option value="case">case</option>
+          <option value="article">article</option>
+        </select>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer;">
+          <input type="checkbox" id="orphanOnlyCheck" />
+          <span>Только сироты (0 вход.)</span>
+        </label>
+        <span id="filteredCountText" class="mode-meta"></span>
+      </div>
+      <div id="entityList" class="entity-list"></div>
+    </section>
+
+    <!-- TAB 2: AUDIT -->
+    <section id="tabAudit" class="panel" style="display:none;">
+      <div class="audit-grid" id="auditGrid"></div>
+    </section>
+
+    <!-- TAB 3: SMART LINKER -->
+    <section id="tabLinker" class="panel" style="display:none;">
+      <div style="display:grid; grid-template-columns: minmax(0, 1fr) 180px 160px auto; gap:10px; align-items:end;">
+        <div>
+          <label style="display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:4px;">Исходная карточка или статья из индекса</label>
+          <select id="linkerSourceSelect" class="select" style="width:100%;"></select>
+        </div>
+        <div>
+          <label style="display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:4px;">Целевой язык</label>
+          <select id="linkerLangSelect" class="select" style="width:100%;"></select>
+        </div>
+        <div>
+          <label style="display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:4px;">Что подбирать</label>
+          <select id="linkerTargetKindSelect" class="select" style="width:100%;">
+            <option value="article">Статьи / обзоры</option>
+            <option value="product">Товары каталога</option>
+            <option value="all">Всё (статьи + товары)</option>
+          </select>
+        </div>
+        <button type="button" id="runLinkerBtn" class="btn btn-primary">Подобрать связи</button>
+      </div>
+      <div>
+        <label style="display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:4px;">Или введите произвольную тему / SKU / ключевые слова (опционально)</label>
+        <input type="text" id="linkerCustomQuery" class="input" style="width:100%;" placeholder="Например: CAEN Quattro PoE 802.3af 4-port fixed UHF reader Debian Linux..." />
+      </div>
+      <div id="linkerResults" class="entity-list"></div>
+    </section>
+
+    <!-- TAB 4: EXPORT / LLM PREVIEW -->
+    <section id="tabExport" class="panel" style="display:none;">
+      <div class="filters-row" style="justify-content:space-between;">
+        <div class="filters-row">
+          <select id="exportFormatSelect" class="select" style="width:240px;">
+            <option value="jsonl">site-manifest.jsonl (Компактный JSONL)</option>
+            <option value="llms">llms.txt (LLM Entrypoint)</option>
+            <option value="md">site-manifest.md (Markdown паспорта)</option>
+            <option value="json">site-manifest.json (Полный индекс + Аудит)</option>
+            <option value="sitemap">sitemap.xml (Hreflang XML)</option>
+          </select>
+          <select id="exportLangSelect" class="select" style="width:170px;">
+            <option value="">Все языки</option>
+          </select>
+          <button type="button" id="loadPreviewBtn" class="btn btn-accent-soft">Загрузить предпросмотр</button>
+        </div>
+        <div class="filters-row">
+          <span id="exportSizeMeta" class="mode-meta"></span>
+          <button type="button" id="copyExportBtn" class="btn">Копировать</button>
+          <button type="button" id="downloadExportBtn" class="btn btn-primary">Скачать файл</button>
+        </div>
+      </div>
+      <textarea id="exportPreviewArea" class="code-preview" readonly spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var manifest = null;
+      var currentExportText = '';
+
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { el.classList.remove('is-visible'); }, 2800);
+      }
+
+      function badge(text, cls) {
+        var s = document.createElement('span');
+        s.className = 'badge ' + (cls || 'badge-muted');
+        s.textContent = text;
+        return s;
+      }
+
+      function renderKpis() {
+        var grid = document.getElementById('kpiGrid');
+        grid.innerHTML = '';
+        var st = manifest.stats;
+        var cards = [
+          { label: 'Всего паспортов', val: st.totalEntities, sub: st.products + ' товаров · ' + st.articles + ' статей' },
+          { label: 'Медиа и превью', val: st.withImages + '/' + st.totalEntities, sub: 'Битых/без фото: ' + st.missingImagesCount },
+          { label: 'С документацией', val: st.withDocs, sub: 'Битых PDF/CAD: ' + st.brokenDocsCount },
+          { label: 'FAQ Schema', val: st.withFaqSchema + '/' + st.totalEntities, sub: 'Готово к расширенным сниппетам' },
+          { label: 'Сироты (0 вход.)', val: st.orphansCount, sub: 'Страниц без входящих ссылок' },
+          { label: 'Пробелы переводов', val: st.translationGapsCount, sub: 'Связки не во всех активных языках' }
+        ];
+        cards.forEach(function (c) {
+          var box = document.createElement('div');
+          box.className = 'kpi-card';
+          var l = document.createElement('div'); l.className = 'kpi-label'; l.textContent = c.label;
+          var v = document.createElement('div'); v.className = 'kpi-val'; v.textContent = String(c.val);
+          var s = document.createElement('div'); s.className = 'kpi-sub'; s.textContent = c.sub;
+          box.appendChild(l); box.appendChild(v); box.appendChild(s);
+          grid.appendChild(box);
+        });
+
+        var warn = document.getElementById('robotsWarningBanner');
+        if (manifest.audit && manifest.audit.robotsDisallowAll) {
+          warn.style.display = 'block';
+          warn.textContent = 'Внимание SEO: в static/robots.txt сейчас установлено "Disallow: /" (закрыто от индексации поисковиками). Для прод-запуска на rfid.org.ua не забудьте открыть доступ и указать Sitemap: https://rfid.org.ua/sitemap.xml';
+        } else {
+          warn.style.display = 'none';
+        }
+      }
+
+      function populateFilters() {
+        var langSel = document.getElementById('langFilter');
+        var linkerLang = document.getElementById('linkerLangSelect');
+        var expLang = document.getElementById('exportLangSelect');
+        var langs = Object.keys(manifest.stats.byLang || {}).sort();
+
+        langSel.innerHTML = '<option value="">Все языки</option>';
+        linkerLang.innerHTML = '';
+        expLang.innerHTML = '<option value="">Все языки</option>';
+        langs.forEach(function (lc) {
+          var count = manifest.stats.byLang[lc] || 0;
+          var o1 = document.createElement('option');
+          o1.value = lc; o1.textContent = lc.toUpperCase() + ' (' + count + ')';
+          langSel.appendChild(o1);
+
+          var o2 = document.createElement('option');
+          o2.value = lc; o2.textContent = lc.toUpperCase();
+          if (lc === 'uk') o2.selected = true;
+          linkerLang.appendChild(o2);
+
+          var o3 = document.createElement('option');
+          o3.value = lc; o3.textContent = lc.toUpperCase();
+          expLang.appendChild(o3);
+        });
+
+        var srcSel = document.getElementById('linkerSourceSelect');
+        srcSel.innerHTML = '<option value="">-- Выберите товар или статью --</option>';
+        manifest.entities.forEach(function (e) {
+          var o = document.createElement('option');
+          o.value = e.id;
+          o.textContent = '[' + e.lang.toUpperCase() + ' · ' + e.entityType + '] ' + e.title;
+          srcSel.appendChild(o);
+        });
+      }
+
+      function renderEntities() {
+        var list = document.getElementById('entityList');
+        list.innerHTML = '';
+        var q = document.getElementById('searchInput').value.trim().toLowerCase();
+        var lang = document.getElementById('langFilter').value;
+        var kind = document.getElementById('kindFilter').value;
+        var type = document.getElementById('typeFilter').value;
+        var orphanOnly = document.getElementById('orphanOnlyCheck').checked;
+
+        var filtered = manifest.entities.filter(function (e) {
+          if (lang && e.lang !== lang) return false;
+          if (kind && e.kind !== kind) return false;
+          if (type && e.entityType !== type) return false;
+          if (orphanOnly && !e.isOrphan) return false;
+          if (q) {
+            var hay = [
+              e.title, e.summary, e.slug, e.translationKey, e.sku || '', e.manufacturer || '',
+              (e.tags || []).join(' '),
+              (e.specsSummary || []).join(' '),
+              (e.documents || []).map(function (d) { return d.title + ' ' + d.file; }).join(' ')
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('filteredCountText').textContent = 'Показано: ' + filtered.length + ' из ' + manifest.entities.length;
+
+        filtered.forEach(function (e) {
+          var card = document.createElement('article');
+          card.className = 'entity-card';
+
+          var thumb = document.createElement('div');
+          thumb.className = 'thumb-box';
+          if (e.media && e.media.hasImage && e.media.imageUrl) {
+            var img = document.createElement('img');
+            img.src = e.media.imageUrl;
+            img.alt = e.title;
+            img.loading = 'lazy';
+            thumb.appendChild(img);
+          } else {
+            thumb.textContent = 'NO IMG';
+          }
+
+          var body = document.createElement('div');
+          var head = document.createElement('div');
+          head.className = 'entity-head';
+
+          var titleWrap = document.createElement('div');
+          var h3 = document.createElement('h3');
+          h3.className = 'entity-title';
+          h3.textContent = e.title;
+          var urlLink = document.createElement('a');
+          urlLink.className = 'entity-url';
+          urlLink.href = e.url;
+          urlLink.target = '_blank';
+          urlLink.rel = 'noopener noreferrer';
+          urlLink.textContent = e.url;
+          titleWrap.appendChild(h3);
+          titleWrap.appendChild(urlLink);
+
+          var actions = document.createElement('div');
+          actions.style.display = 'flex';
+          actions.style.gap = '6px';
+          if (e.kind === 'product') {
+            var editA = document.createElement('a');
+            editA.className = 'btn btn-sm';
+            editA.href = '/admin/catalog.html?edit=' + encodeURIComponent(e.translationKey);
+            editA.textContent = 'В каталог ↗';
+            actions.appendChild(editA);
+          }
+          var pickBtn = document.createElement('button');
+          pickBtn.type = 'button';
+          pickBtn.className = 'btn btn-sm btn-accent-soft';
+          pickBtn.textContent = 'Перелинковка';
+          pickBtn.addEventListener('click', function () {
+            document.getElementById('linkerSourceSelect').value = e.id;
+            document.getElementById('linkerLangSelect').value = e.lang;
+            switchTab('linker');
+            runLinker();
+          });
+          actions.appendChild(pickBtn);
+
+          head.appendChild(titleWrap);
+          head.appendChild(actions);
+
+          var sum = document.createElement('p');
+          sum.className = 'entity-summary';
+          sum.textContent = e.summary || '—';
+
+          var strip = document.createElement('div');
+          strip.className = 'meta-strip';
+          strip.appendChild(badge(e.lang.toUpperCase(), 'badge-info'));
+          strip.appendChild(badge(e.entityType, 'badge-muted'));
+          if (e.sku) strip.appendChild(badge('SKU: ' + e.sku, 'badge-muted'));
+          if (e.manufacturer) strip.appendChild(badge(e.manufacturer, 'badge-muted'));
+          if (e.price) strip.appendChild(badge(e.price, 'badge-ok'));
+          strip.appendChild(badge('langs: ' + e.availableLangs.join(','), 'badge-muted'));
+          strip.appendChild(badge('in:' + e.inboundCount + ' out:' + e.outboundLinks.length, e.isOrphan ? 'badge-warn' : 'badge-ok'));
+          strip.appendChild(badge(e.signals.hasFaqSchema ? 'FAQ ✓' : 'no FAQ', e.signals.hasFaqSchema ? 'badge-ok' : 'badge-muted'));
+          if (e.media && e.media.hasImage) {
+            var imgLabel = ['IMG', e.media.format ? e.media.format.toUpperCase() : '', e.media.dimensions || '', e.media.galleryCount ? '+' + e.media.galleryCount : ''].filter(Boolean).join(' ');
+            strip.appendChild(badge(imgLabel, e.media.existsOnDisk ? 'badge-ok' : 'badge-err'));
+          } else {
+            strip.appendChild(badge('no image', 'badge-warn'));
+          }
+
+          body.appendChild(head);
+          body.appendChild(sum);
+          body.appendChild(strip);
+
+          if ((e.specsSummary && e.specsSummary.length) || (e.documents && e.documents.length)) {
+            var sub = document.createElement('div');
+            sub.className = 'sub-block';
+            if (e.specsSummary && e.specsSummary.length) {
+              var sp = document.createElement('div');
+              sp.textContent = 'ТТХ: ' + e.specsSummary.join(' · ');
+              sub.appendChild(sp);
+            }
+            if (e.documents && e.documents.length) {
+              var docsWrap = document.createElement('div');
+              docsWrap.style.display = 'flex';
+              docsWrap.style.flexWrap = 'wrap';
+              docsWrap.style.gap = '6px';
+              e.documents.forEach(function (d) {
+                var a = document.createElement('a');
+                a.href = d.file;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'badge ' + (d.existsOnDisk ? 'badge-ok' : 'badge-err');
+                a.style.textDecoration = 'none';
+                a.textContent = d.docType.toUpperCase() + ': ' + d.title + (d.size ? ' (' + d.size + (d.pages ? ', ' + d.pages + 'p' : '') + ')' : '') + (d.existsOnDisk ? '' : ' [MISSING]');
+                docsWrap.appendChild(a);
+              });
+              sub.appendChild(docsWrap);
+            }
+            body.appendChild(sub);
+          }
+
+          card.appendChild(thumb);
+          card.appendChild(body);
+          list.appendChild(card);
+        });
+      }
+
+      function renderAudit() {
+        var grid = document.getElementById('auditGrid');
+        grid.innerHTML = '';
+        var a = manifest.audit;
+
+        function addBox(title, count, cls, rows, renderRowFn) {
+          var box = document.createElement('div');
+          box.className = 'audit-box';
+          var head = document.createElement('div');
+          head.className = 'audit-box-head';
+          var h = document.createElement('h3'); h.className = 'audit-box-title'; h.textContent = title;
+          head.appendChild(h);
+          head.appendChild(badge(String(count), count === 0 ? 'badge-ok' : cls));
+          box.appendChild(head);
+
+          var scroll = document.createElement('div');
+          scroll.className = 'audit-scroll';
+          if (rows.length === 0) {
+            var okMsg = document.createElement('div');
+            okMsg.className = 'audit-row';
+            okMsg.textContent = 'Проблем не обнаружено.';
+            scroll.appendChild(okMsg);
+          } else {
+            rows.forEach(function (r) { scroll.appendChild(renderRowFn(r)); });
+          }
+          box.appendChild(scroll);
+          grid.appendChild(box);
+        }
+
+        addBox('Битые файлы документации (PDF/CAD)', a.brokenDocs.length, 'badge-err', a.brokenDocs, function (r) {
+          var row = document.createElement('div'); row.className = 'audit-row';
+          var t = document.createElement('strong'); t.textContent = '[' + r.lang.toUpperCase() + '] ' + r.title;
+          var sub = document.createElement('span'); sub.className = 'is-mono'; sub.style.color = 'var(--err-text)'; sub.textContent = r.docTitle + ' → ' + r.file;
+          row.appendChild(t); row.appendChild(sub);
+          return row;
+        });
+
+        addBox('Отсутствующие или битые обложки', a.missingImages.length, 'badge-warn', a.missingImages, function (r) {
+          var row = document.createElement('div'); row.className = 'audit-row';
+          var t = document.createElement('strong'); t.textContent = '[' + r.lang.toUpperCase() + ' · ' + r.kind + '] ' + r.title;
+          var sub = document.createElement('span'); sub.className = 'is-mono'; sub.textContent = r.image ? ('Файл не найден: ' + r.image) : ('Не указана обложка (' + r.url + ')');
+          row.appendChild(t); row.appendChild(sub);
+          return row;
+        });
+
+        addBox('Страницы-сироты (0 входящих ссылок)', a.orphans.length, 'badge-warn', a.orphans, function (r) {
+          var row = document.createElement('div'); row.className = 'audit-row';
+          var t = document.createElement('strong'); t.textContent = '[' + r.lang.toUpperCase() + ' · ' + r.kind + '] ' + r.title;
+          var sub = document.createElement('a'); sub.href = r.url; sub.target = '_blank'; sub.className = 'entity-url'; sub.textContent = r.url;
+          row.appendChild(t); row.appendChild(sub);
+          return row;
+        });
+
+        addBox('Пробелы переводов (translationKey)', a.translationGaps.length, 'badge-warn', a.translationGaps, function (r) {
+          var row = document.createElement('div'); row.className = 'audit-row';
+          var t = document.createElement('strong'); t.textContent = '[' + r.kind + '] ' + r.sampleTitle;
+          var sub = document.createElement('span'); sub.className = 'is-mono';
+          sub.textContent = 'Есть: ' + r.presentLangs.join(',') + ' | Нет: ' + r.missingLangs.join(',');
+          row.appendChild(t); row.appendChild(sub);
+          return row;
+        });
+
+        addBox('Дубли SKU / похожие заголовки', a.potentialDuplicates.length, 'badge-err', a.potentialDuplicates, function (r) {
+          var row = document.createElement('div'); row.className = 'audit-row';
+          var t = document.createElement('strong');
+          t.textContent = '[' + r.lang.toUpperCase() + '] ' + (r.reason === 'duplicate_sku' ? 'Дубль SKU' : 'Похожие заголовки (' + Math.round(r.score * 100) + '%)');
+          row.appendChild(t);
+          r.items.forEach(function (it) {
+            var line = document.createElement('span'); line.className = 'is-mono';
+            line.textContent = '• ' + it.title + (it.sku ? ' [' + it.sku + ']' : '') + ' (' + it.translationKey + ')';
+            row.appendChild(line);
+          });
+          return row;
+        });
+
+        addBox('Без FAQ Schema (H2 FAQ + H3)', a.missingFaq.length, 'badge-muted', a.missingFaq, function (r) {
+          var row = document.createElement('div'); row.className = 'audit-row';
+          var t = document.createElement('strong'); t.textContent = '[' + r.lang.toUpperCase() + ' · ' + r.kind + '] ' + r.title;
+          var sub = document.createElement('span'); sub.className = 'is-mono'; sub.textContent = r.url;
+          row.appendChild(t); row.appendChild(sub);
+          return row;
+        });
+      }
+
+      async function runLinker() {
+        var sourceId = document.getElementById('linkerSourceSelect').value;
+        var lang = document.getElementById('linkerLangSelect').value || 'uk';
+        var targetKind = document.getElementById('linkerTargetKindSelect').value;
+        var customQuery = document.getElementById('linkerCustomQuery').value.trim();
+
+        var ent = manifest.entities.find(function (e) { return e.id === sourceId; });
+        var payload = {
+          lang: lang,
+          targetKind: targetKind,
+          limit: 12,
+          translationKey: ent ? ent.translationKey : '',
+          title: customQuery || (ent ? ent.title : ''),
+          description: ent ? ent.summary : '',
+          tags: ent ? ent.tags : [],
+          catalogType: ent ? ent.entityType : '',
+          manufacturer: ent ? (ent.manufacturer || '') : '',
+          specsText: ent && ent.specsSummary ? ent.specsSummary.join(' ') : ''
+        };
+        if (!payload.title && !payload.description) {
+          toast('Выберите страницу или введите ключевые слова');
+          return;
+        }
+
+        var res = await fetch('/api/manifest/suggest-links', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        var data = await res.json();
+        var wrap = document.getElementById('linkerResults');
+        wrap.innerHTML = '';
+        if (!data.ok || !data.suggestions || data.suggestions.length === 0) {
+          wrap.textContent = 'Подходящих перекрёстных ссылок не найдено.';
+          return;
+        }
+
+        data.suggestions.forEach(function (s) {
+          var row = document.createElement('div');
+          row.className = 'audit-row';
+          row.style.background = '#ffffff';
+          row.style.padding = '10px 12px';
+
+          var top = document.createElement('div');
+          top.className = 'entity-head';
+          var title = document.createElement('strong');
+          title.textContent = s.title;
+
+          var btns = document.createElement('div');
+          btns.style.display = 'flex'; btns.style.gap = '6px';
+
+          var cpMd = document.createElement('button');
+          cpMd.type = 'button'; cpMd.className = 'btn btn-sm';
+          cpMd.textContent = 'Копировать [MD]';
+          cpMd.addEventListener('click', function () {
+            navigator.clipboard.writeText('[' + s.title + '](' + s.url + ')').then(function () {
+              toast('Markdown-ссылка скопирована');
+            });
+          });
+
+          var cpYaml = document.createElement('button');
+          cpYaml.type = 'button'; cpYaml.className = 'btn btn-sm btn-accent-soft';
+          cpYaml.textContent = 'Копировать YAML key';
+          cpYaml.addEventListener('click', function () {
+            var yml = '  - kind: "' + s.suggestedRefKind + '"\n    translationKey: "' + s.translationKey + '"';
+            navigator.clipboard.writeText(yml).then(function () {
+              toast('YAML linkedArticles скопирован');
+            });
+          });
+
+          btns.appendChild(cpMd);
+          btns.appendChild(cpYaml);
+          top.appendChild(title);
+          top.appendChild(btns);
+
+          var sum = document.createElement('div');
+          sum.style.color = 'var(--text-muted)';
+          sum.textContent = s.summary;
+
+          var meta = document.createElement('div');
+          meta.className = 'meta-strip';
+          meta.style.marginTop = '4px';
+          meta.appendChild(badge('score ' + s.score, 'badge-ok'));
+          meta.appendChild(badge(s.lang.toUpperCase() + ' · ' + s.entityType, 'badge-info'));
+          meta.appendChild(badge('key: ' + s.translationKey, 'badge-muted'));
+          if (s.matchedTerms && s.matchedTerms.length) {
+            meta.appendChild(badge('совпало: ' + s.matchedTerms.join(', '), 'badge-muted'));
+          }
+
+          row.appendChild(top);
+          row.appendChild(sum);
+          row.appendChild(meta);
+          wrap.appendChild(row);
+        });
+      }
+
+      async function loadExportPreview() {
+        var fmt = document.getElementById('exportFormatSelect').value;
+        var lang = document.getElementById('exportLangSelect').value;
+        var url = '/site-manifest.jsonl';
+        if (fmt === 'jsonl') url = '/site-manifest.jsonl' + (lang ? '?lang=' + encodeURIComponent(lang) : '');
+        else if (fmt === 'llms') url = '/llms.txt';
+        else if (fmt === 'md') url = '/site-manifest.md' + (lang ? '?lang=' + encodeURIComponent(lang) : '');
+        else if (fmt === 'json') url = '/site-manifest.json';
+        else if (fmt === 'sitemap') url = '/sitemap.xml';
+
+        var res = await fetch(url);
+        var txt = await res.text();
+        currentExportText = txt;
+        document.getElementById('exportPreviewArea').value = txt;
+        var approxTokens = Math.round(txt.length / 4);
+        document.getElementById('exportSizeMeta').textContent = txt.length + ' симв. (~' + approxTokens + ' токенов)';
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll('.tab-btn').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-tab') === name);
+        });
+        document.getElementById('tabEntities').style.display = name === 'entities' ? 'flex' : 'none';
+        document.getElementById('tabAudit').style.display = name === 'audit' ? 'flex' : 'none';
+        document.getElementById('tabLinker').style.display = name === 'linker' ? 'flex' : 'none';
+        document.getElementById('tabExport').style.display = name === 'export' ? 'flex' : 'none';
+        if (name === 'export' && !currentExportText) {
+          loadExportPreview();
+        }
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      ['searchInput', 'langFilter', 'kindFilter', 'typeFilter', 'orphanOnlyCheck'].forEach(function (id) {
+        var ev = id === 'searchInput' ? 'input' : 'change';
+        document.getElementById(id).addEventListener(ev, renderEntities);
+      });
+
+      document.getElementById('runLinkerBtn').addEventListener('click', runLinker);
+      document.getElementById('loadPreviewBtn').addEventListener('click', loadExportPreview);
+      document.getElementById('exportFormatSelect').addEventListener('change', loadExportPreview);
+      document.getElementById('exportLangSelect').addEventListener('change', loadExportPreview);
+
+      document.getElementById('copyExportBtn').addEventListener('click', function () {
+        if (!currentExportText) return;
+        navigator.clipboard.writeText(currentExportText).then(function () {
+          toast('Содержимое манифеста скопировано');
+        });
+      });
+
+      document.getElementById('downloadExportBtn').addEventListener('click', function () {
+        if (!currentExportText) return;
+        var fmt = document.getElementById('exportFormatSelect').value;
+        var names = {
+          jsonl: 'site-manifest.jsonl',
+          llms: 'llms.txt',
+          md: 'site-manifest.md',
+          json: 'site-manifest.json',
+          sitemap: 'sitemap.xml'
+        };
+        var blob = new Blob([currentExportText], { type: 'text/plain;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = names[fmt] || 'site-manifest.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+
+      document.getElementById('rebuildBtn').addEventListener('click', async function () {
+        this.disabled = true;
+        try {
+          var res = await fetch('/api/manifest/rebuild', { method: 'POST' });
+          var data = await res.json();
+          if (data.ok) {
+            toast('Статические манифесты обновлены (' + data.stats.totalEntities + ' сущностей)');
+            await init();
+            if (currentExportText) await loadExportPreview();
+          }
+        } finally {
+          this.disabled = false;
+        }
+      });
+
+      async function init() {
+        var res = await fetch('/api/manifest/state');
+        var data = await res.json();
+        manifest = data.manifest;
+        document.getElementById('generatedAtMeta').textContent =
+          'Обновлено: ' + new Date(manifest.generatedAt).toLocaleString();
+        renderKpis();
+        populateFilters();
+        renderEntities();
+        renderAudit();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

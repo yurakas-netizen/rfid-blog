@@ -78,6 +78,16 @@ import {
   type CatalogItem,
   type ResolvedCatalogRenderData,
 } from './src/catalog.js';
+import {
+  buildSiteManifest,
+  serializeManifestJsonl,
+  serializeManifestMarkdown,
+  serializeLlmsTxt,
+  serializeSitemapXml,
+  suggestInternalLinks,
+  generateAndWriteStaticManifests,
+  safeRefreshStaticManifests,
+} from './src/manifest.js';
 
 const ROOT_DIR = process.cwd();
 const PORT = 3000;
@@ -255,11 +265,28 @@ async function renderView(
     catalogResolved,
     catalogList,
   });
+  const hreflangAlternates: Array<{ lang: string; href: string }> = [];
+  const currentPost = (ctx as { post?: PostItem }).post;
+  const translatedPosts = (ctx as { translatedPosts?: PostItem[] }).translatedPosts;
+  if (currentPost && Array.isArray(translatedPosts) && translatedPosts.length > 0) {
+    const allPostLangs = [currentPost, ...translatedPosts];
+    for (const tp of allPostLangs) {
+      hreflangAlternates.push({ lang: tp.lang, href: toAbsoluteSiteUrl(tp.permalink) });
+    }
+  } else if (catalogResolved) {
+    const allCatLangs = [catalogResolved.item, ...catalogResolved.translations];
+    if (allCatLangs.length > 1) {
+      for (const tc of allCatLangs) {
+        hreflangAlternates.push({ lang: tc.lang, href: toAbsoluteSiteUrl(tc.permalink) });
+      }
+    }
+  }
   const html = await ejs.renderFile(path.join(viewsDir, `${viewName}.ejs`), {
     ...ctx,
     canonicalUrl,
     ogImageUrl,
     jsonLd,
+    hreflangAlternates,
   });
   res.status(status).type('html').send(html);
 }
@@ -273,6 +300,95 @@ app.get('/js/main.js', (_req: Request, res: Response) => {
   res.type('application/javascript').send(CLIENT_JS);
 });
 
+// Live semantic site manifest, LLM discovery & multilingual SEO sitemap (before express.static)
+app.get('/site-manifest.jsonl', (req: Request, res: Response) => {
+  const includeDrafts = req.query.includeDrafts === '1';
+  const manifest = buildSiteManifest({ includeDrafts });
+  const jsonl = serializeManifestJsonl(manifest, {
+    lang: typeof req.query.lang === 'string' ? req.query.lang : undefined,
+    kind: typeof req.query.kind === 'string' ? req.query.kind : undefined,
+    entityType: typeof req.query.entityType === 'string' ? req.query.entityType : undefined,
+  });
+  res.type('application/x-ndjson; charset=utf-8').send(jsonl);
+});
+
+app.get('/site-manifest.json', (req: Request, res: Response) => {
+  const includeDrafts = req.query.includeDrafts === '1';
+  const manifest = buildSiteManifest({ includeDrafts });
+  res.json(manifest);
+});
+
+app.get(['/site-manifest.md', '/llms-full.txt'], (req: Request, res: Response) => {
+  const manifest = buildSiteManifest({ includeDrafts: false });
+  const md = serializeManifestMarkdown(
+    manifest,
+    typeof req.query.lang === 'string' ? req.query.lang : undefined
+  );
+  res.type('text/markdown; charset=utf-8').send(md);
+});
+
+app.get('/llms.txt', (_req: Request, res: Response) => {
+  const manifest = buildSiteManifest({ includeDrafts: false });
+  res.type('text/markdown; charset=utf-8').send(serializeLlmsTxt(manifest));
+});
+
+app.get('/sitemap.xml', (_req: Request, res: Response) => {
+  const manifest = buildSiteManifest({ includeDrafts: false });
+  res.type('application/xml; charset=utf-8').send(serializeSitemapXml(manifest));
+});
+
+// Semantic Manifest & Link Suggestion API
+app.use('/api/manifest', express.json({ limit: '2mb' }));
+
+app.get('/api/manifest/state', (req: Request, res: Response) => {
+  const includeDrafts = req.query.includeDrafts !== '0';
+  const manifest = buildSiteManifest({ includeDrafts });
+  res.json({ ok: true, manifest });
+});
+
+app.post('/api/manifest/suggest-links', (req: Request, res: Response) => {
+  if (!verifySameOrigin(req)) {
+    res.status(403).json({ ok: false, error: 'Запрос отклонён (несовпадение Origin)' });
+    return;
+  }
+  const manifest = buildSiteManifest({ includeDrafts: false });
+  const b = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+  const suggestions = suggestInternalLinks(manifest, {
+    lang: typeof b.lang === 'string' ? b.lang : 'uk',
+    translationKey: typeof b.translationKey === 'string' ? b.translationKey : '',
+    title: typeof b.title === 'string' ? b.title : '',
+    description: typeof b.description === 'string' ? b.description : '',
+    tags: Array.isArray(b.tags) ? b.tags.map((t) => String(t ?? '')).filter(Boolean) : [],
+    catalogType: typeof b.catalogType === 'string' ? b.catalogType : '',
+    manufacturer: typeof b.manufacturer === 'string' ? b.manufacturer : '',
+    specsText: typeof b.specsText === 'string' ? b.specsText : '',
+    targetKind:
+      b.targetKind === 'article' || b.targetKind === 'product' || b.targetKind === 'all'
+        ? b.targetKind
+        : 'article',
+    limit: typeof b.limit === 'number' ? b.limit : 8,
+  });
+  res.json({ ok: true, suggestions });
+});
+
+app.post('/api/manifest/rebuild', (req: Request, res: Response) => {
+  if (!verifySameOrigin(req)) {
+    res.status(403).json({ ok: false, error: 'Запрос отклонён (несовпадение Origin)' });
+    return;
+  }
+  const { manifest, files } = generateAndWriteStaticManifests();
+  res.json({
+    ok: true,
+    generatedAt: manifest.generatedAt,
+    stats: manifest.stats,
+    files,
+  });
+});
+
+app.get(['/manifest', '/manifest/'], (_req: Request, res: Response) => {
+  res.redirect('/admin/manifest.html');
+});
+
 app.use('/vendor/katex', express.static(path.join(ROOT_DIR, 'node_modules', 'katex', 'dist')));
 app.use('/vendor/hljs', express.static(path.join(ROOT_DIR, 'node_modules', 'highlight.js', 'styles')));
 app.use('/assets/img', express.static(path.join(ROOT_DIR, 'assets', 'img')));
@@ -283,51 +399,6 @@ app.use(express.static(path.join(ROOT_DIR, 'static')));
 app.get('/health', (_req: Request, res: Response) => {
   const siteContent = loadSiteContent();
   res.json({ status: 'ok', posts: siteContent.allPosts.length });
-});
-
-// AI-crawler / LLM discovery manifest (llms.txt)
-app.get('/llms.txt', (_req: Request, res: Response) => {
-  const siteContent = loadSiteContent();
-  const { allItems } = loadAllCatalogItems();
-  const settings = loadCatalogSettings().settings;
-  const origin = SITE_CONFIG.baseUrl.replace(/\/+$/, '');
-  const lines: string[] = [
-    '# RFID Ukraine (rfid.org.ua)',
-    '',
-    '> Independent engineering platform and technical catalog for UHF RFID, RTLS, NFC, RAIN RFID readers, directional antennas, industrial transponders, and GS1 EPCIS 2.0 middleware.',
-    '',
-    `- Canonical Origin: ${origin}/`,
-    `- Languages (${ORDERED_LANGUAGES.length}): ${ORDERED_LANGUAGES.map((l) => `${l.code} (${l.urlPrefix || '/'})`).join(', ')}`,
-    '',
-    '## Engineering Equipment & Software Catalog',
-    '',
-  ];
-  for (const item of allItems) {
-    const showPrice = computeEffectiveShowPrice(item, settings);
-    const priceNote = showPrice && item.price !== null
-      ? ` | Price: ${formatCatalogPrice(item.price, item.currency || settings.defaultCurrency, item.priceUnit)}`
-      : '';
-    lines.push(
-      `- [${item.title}](${origin}${item.permalink}) — Lang: \`${item.lang.toUpperCase()}\` | Type: \`${item.catalogType}\`${item.sku ? ` | SKU: \`${item.sku}\`` : ''}${priceNote} | Specs: ${item.specs.length} | Docs: ${item.documents.length}`
-    );
-    if (item.description) {
-      lines.push(`  ${item.description}`);
-    }
-    for (const doc of item.documents) {
-      if (doc.file) {
-        lines.push(`  - Datasheet/Doc (${doc.docType}): [${doc.title}](${toAbsoluteSiteUrl(doc.file)})`);
-      }
-    }
-  }
-  lines.push('', '## Latest Technical Articles (UK / EN / RU)', '');
-  const featured = siteContent.allPosts
-    .filter((p) => p.lang === 'uk' || p.lang === 'en' || p.lang === 'ru')
-    .slice(0, 15);
-  for (const post of featured) {
-    lines.push(`- [${post.title}](${origin}${post.permalink}) (\`${post.lang.toUpperCase()}\`) — ${post.description || post.summary}`);
-  }
-  lines.push('');
-  res.type('text/markdown; charset=utf-8').send(lines.join('\n'));
 });
 
 // Taxonomy & Translation Registry API (local filesystem mode)
@@ -413,6 +484,7 @@ app.post('/api/registry/apply', (req: Request, res: Response) => {
   try {
     const changes = sanitizeRegistryChanges(req.body?.changes);
     const result = applyRegistryChanges(changes);
+    if (result.ok) safeRefreshStaticManifests();
     res.status(result.status).json(result);
   } catch (err) {
     res.status(400).json({ ok: false, error: err instanceof Error ? err.message : String(err) });
@@ -615,6 +687,7 @@ app.post('/api/multilang/publish', (req: Request, res: Response) => {
     return;
   }
   const result = publishMultilangBundle(req.body);
+  if (result.ok) safeRefreshStaticManifests();
   res.status(result.status).json(result);
 });
 
@@ -645,6 +718,7 @@ app.post('/api/catalog/save', (req: Request, res: Response) => {
     return;
   }
   const result = saveMultilangCatalogBundle(req.body);
+  if (result.ok) safeRefreshStaticManifests();
   res.status(result.status).json(result);
 });
 
@@ -654,6 +728,7 @@ app.post('/api/catalog/batch-save', (req: Request, res: Response) => {
     return;
   }
   const result = batchSaveCatalog(req.body);
+  if (result.ok) safeRefreshStaticManifests();
   res.status(result.status).json(result);
 });
 
@@ -664,6 +739,7 @@ app.delete('/api/catalog/item', (req: Request, res: Response) => {
   }
   const relPath = String(req.query.relPath || req.body?.relPath || '').trim();
   const result = deleteCatalogItem(relPath);
+  if (result.ok) safeRefreshStaticManifests();
   res.status(result.status).json(result);
 });
 
@@ -674,6 +750,7 @@ app.post('/api/catalog/settings', (req: Request, res: Response) => {
   }
   const expectedHash = typeof req.body?.expectedHash === 'string' ? req.body.expectedHash : '';
   const result = saveCatalogSettings(req.body?.settings ?? req.body, expectedHash);
+  if (result.ok) safeRefreshStaticManifests();
   res.status(result.status).json(result);
 });
 
@@ -1195,5 +1272,6 @@ app.use(async (_req: Request, res: Response) => {
 });
 
 app.listen(PORT, HOST, () => {
+  safeRefreshStaticManifests();
   console.log(`Server listening on http://${HOST}:${PORT}`);
 });

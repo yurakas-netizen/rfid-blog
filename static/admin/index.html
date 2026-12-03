@@ -3060,6 +3060,84 @@
         return catalogOverlayEl;
       }
 
+      var manifestOverlayEl = null;
+
+      function ensureManifestOverlay() {
+        if (manifestOverlayEl) return manifestOverlayEl;
+
+        var backdrop = document.createElement('div');
+        backdrop.className = 'rfid-modal-backdrop';
+
+        var dialog = document.createElement('div');
+        dialog.className = 'rfid-modal is-registry';
+        dialog.setAttribute('role', 'dialog');
+        dialog.setAttribute('aria-modal', 'true');
+
+        var header = document.createElement('div');
+        header.className = 'rfid-modal-header';
+
+        var leftHead = document.createElement('div');
+        leftHead.style.display = 'flex';
+        leftHead.style.alignItems = 'center';
+        leftHead.style.gap = '12px';
+        var titleEl = document.createElement('h3');
+        titleEl.className = 'rfid-modal-title';
+        titleEl.textContent = 'Семантическая карта сайта и аудит (Manifest)';
+        var extLink = document.createElement('a');
+        extLink.href = '/admin/manifest.html';
+        extLink.target = '_blank';
+        extLink.rel = 'noopener noreferrer';
+        extLink.className = 'rfid-btn-secondary';
+        extLink.style.display = 'inline-flex';
+        extLink.style.alignItems = 'center';
+        extLink.style.height = '28px';
+        extLink.style.fontSize = '12px';
+        extLink.style.textDecoration = 'none';
+        extLink.textContent = 'Открыть в отдельной вкладке ↗';
+        leftHead.appendChild(titleEl);
+        leftHead.appendChild(extLink);
+
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'rfid-modal-close';
+        closeBtn.innerHTML = '&times;';
+        closeBtn.title = 'Закрыть карту сайта';
+
+        header.appendChild(leftHead);
+        header.appendChild(closeBtn);
+
+        var iframe = document.createElement('iframe');
+        iframe.className = 'rfid-registry-frame';
+        iframe.title = 'Семантическая карта сайта и аудит (Manifest)';
+
+        dialog.appendChild(header);
+        dialog.appendChild(iframe);
+        backdrop.appendChild(dialog);
+        document.body.appendChild(backdrop);
+
+        function close() {
+          backdrop.classList.remove('is-open');
+        }
+
+        closeBtn.addEventListener('click', close);
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) close();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+            close();
+          }
+        });
+
+        manifestOverlayEl = {
+          open: function () {
+            iframe.src = '/admin/manifest.html?t=' + Date.now();
+            backdrop.classList.add('is-open');
+          }
+        };
+        return manifestOverlayEl;
+      }
+
       function attachHeaderRegistryButton(headerEl) {
         if (!headerEl || headerEl.dataset.rfidRegistryBtn === '1') return;
         headerEl.dataset.rfidRegistryBtn = '1';
@@ -3081,6 +3159,18 @@
           '<span>Каталог</span>';
         catalogHeaderBtn.addEventListener('click', function () {
           ensureCatalogOverlay().open();
+        });
+
+        var manifestHeaderBtn = document.createElement('button');
+        manifestHeaderBtn.type = 'button';
+        manifestHeaderBtn.className = 'rfid-io-btn';
+        manifestHeaderBtn.style.height = '32px';
+        manifestHeaderBtn.title = 'Открыть семантическую карту сайта, аудит целостности и подбор перелинковки';
+        manifestHeaderBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg>' +
+          '<span>Карта сайта</span>';
+        manifestHeaderBtn.addEventListener('click', function () {
+          ensureManifestOverlay().open();
         });
 
         var btn = document.createElement('button');
@@ -3136,6 +3226,7 @@
         wrap.appendChild(sidebarHeaderBtn);
         wrap.appendChild(multilangHeaderBtn);
         wrap.appendChild(catalogHeaderBtn);
+        wrap.appendChild(manifestHeaderBtn);
 
         var nav = headerEl.querySelector('nav');
         if (nav && nav.parentElement) {

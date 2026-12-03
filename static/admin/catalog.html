@@ -269,6 +269,7 @@
       </div>
       <div class="topbar-actions">
         <button type="button" id="openRegistryBtn" class="btn">Реестр позиций</button>
+        <a href="/admin/manifest.html" target="_blank" rel="noopener noreferrer" class="btn" title="Открыть семантическую карту сайта, аудит целостности и подбор перелинковки">Карта / Аудит ↗</a>
         <button type="button" id="openBatchModalBtn" class="btn btn-accent-soft" title="Массовая загрузка прайсов CSV/JSON с валидацией + пакетный экспорт/импорт переводов">Пакетный импорт / прайсы</button>
         <button type="button" id="exportBundleBtn" class="btn" title="Скачать всю текущую связку языков в JSON">Экспорт связки</button>
         <button type="button" id="openSettingsBtn" class="btn">Настройки цен и команды</button>
@@ -447,9 +448,13 @@
         <div class="panel-section">
           <div class="section-head">
             <h2 class="section-title">6. Связанные статьи, обзоры, сравнения</h2>
-            <button type="button" id="addArticleLinkBtn" class="btn btn-sm">+ Привязать статью</button>
+            <div class="inline-row">
+              <button type="button" id="suggestArticleLinksBtn" class="btn btn-sm btn-accent-soft" title="Подобрать релевантные статьи из семантического индекса">Подобрать из индекса</button>
+              <button type="button" id="addArticleLinkBtn" class="btn btn-sm">+ Привязать статью</button>
+            </div>
           </div>
           <p class="section-note">Выбирайте материал по ключу связки — на сайте он автоматически откроется на языке читателя.</p>
+          <div id="suggestedArticlesBox" class="dyn-list" style="display:none; margin-bottom:8px;"></div>
           <div id="articlesList" class="dyn-list"></div>
         </div>
       </aside>
@@ -1625,6 +1630,110 @@
       document.getElementById('addArticleLinkBtn').addEventListener('click', function () {
         state.constants.linkedArticles.push({ kind: 'review', translationKey: '', customTitle: '' });
         renderLinkedArticles();
+      });
+
+      document.getElementById('suggestArticleLinksBtn').addEventListener('click', async function () {
+        var box = document.getElementById('suggestedArticlesBox');
+        if (state.mode !== 'local') {
+          toast('Подбор из живого индекса доступен в локальном режиме сервера');
+          return;
+        }
+        var btn = this;
+        btn.disabled = true;
+        try {
+          var e = ensureEntry(state.activeTabLang);
+          var specsText = (e.specs && e.specs.length ? e.specs : (state.constants.specs || []))
+            .map(function (r) { return [r.group, r.label, r.value, r.unit].filter(Boolean).join(' '); })
+            .join(' ');
+          var res = await fetch('/api/manifest/suggest-links', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              lang: state.activeTabLang,
+              translationKey: state.constants.translationKey,
+              title: e.title,
+              description: e.description,
+              tags: e.tags,
+              catalogType: state.constants.catalogType,
+              manufacturer: state.constants.manufacturer,
+              specsText: specsText,
+              targetKind: 'article',
+              limit: 5
+            })
+          });
+          var data = await res.json();
+          box.innerHTML = '';
+          if (!data.ok || !Array.isArray(data.suggestions) || data.suggestions.length === 0) {
+            box.style.display = 'flex';
+            var empty = document.createElement('div');
+            empty.className = 'dyn-row';
+            empty.textContent = 'Совпадений в индексе пока не найдено — заполните название, теги или характеристики.';
+            box.appendChild(empty);
+            return;
+          }
+          box.style.display = 'flex';
+          var header = document.createElement('div');
+          header.style.display = 'flex';
+          header.style.justifyContent = 'space-between';
+          header.style.alignItems = 'center';
+          var hTitle = document.createElement('strong');
+          hTitle.style.fontSize = '12px';
+          hTitle.textContent = 'Рекомендовано из семантической карты:';
+          var closeBox = document.createElement('button');
+          closeBox.type = 'button';
+          closeBox.className = 'btn btn-sm';
+          closeBox.textContent = 'Скрыть';
+          closeBox.addEventListener('click', function () { box.style.display = 'none'; });
+          header.appendChild(hTitle);
+          header.appendChild(closeBox);
+          box.appendChild(header);
+
+          data.suggestions.forEach(function (sug) {
+            var already = state.constants.linkedArticles.some(function (a) { return a.translationKey === sug.translationKey; });
+            var row = document.createElement('div');
+            row.className = 'dyn-row';
+            row.style.background = '#f0f9ff';
+            row.style.borderColor = '#bae6fd';
+            var rHead = document.createElement('div');
+            rHead.className = 'dyn-row-head';
+            var rTitle = document.createElement('span');
+            rTitle.style.fontWeight = '600';
+            rTitle.style.fontSize = '12px';
+            rTitle.textContent = '[' + sug.suggestedRefKind.toUpperCase() + ' · score ' + sug.score + '] ' + sug.title;
+            var addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'btn btn-sm ' + (already ? '' : 'btn-primary');
+            addBtn.disabled = already;
+            addBtn.textContent = already ? 'Привязано ✓' : '+ Привязать';
+            addBtn.addEventListener('click', function () {
+              if (!state.constants.linkedArticles.some(function (a) { return a.translationKey === sug.translationKey; })) {
+                state.constants.linkedArticles.push({
+                  kind: sug.suggestedRefKind || 'guide',
+                  translationKey: sug.translationKey,
+                  customTitle: ''
+                });
+                renderLinkedArticles();
+                addBtn.disabled = true;
+                addBtn.className = 'btn btn-sm';
+                addBtn.textContent = 'Привязано ✓';
+                toast('Статья привязана: ' + sug.translationKey);
+              }
+            });
+            rHead.appendChild(rTitle);
+            rHead.appendChild(addBtn);
+            var rMeta = document.createElement('div');
+            rMeta.style.fontSize = '11.5px';
+            rMeta.style.color = 'var(--text-muted)';
+            rMeta.textContent = (sug.matchedTerms && sug.matchedTerms.length ? 'Совпадения: ' + sug.matchedTerms.join(', ') + ' · ' : '') + sug.summary;
+            row.appendChild(rHead);
+            row.appendChild(rMeta);
+            box.appendChild(row);
+          });
+        } catch (err) {
+          toast('Ошибка подбора: ' + (err && err.message ? err.message : String(err)));
+        } finally {
+          btn.disabled = false;
+        }
       });
 
       // Cover image prompt generator

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "tsx server.ts",
     "build": "tsc",
-    "build:hugo": "hugo --gc --minify --baseURL https://rfid.org.ua/",
+    "generate:manifest": "tsx scripts/generate-manifest.ts",
+    "build:hugo": "tsx scripts/generate-manifest.ts && hugo --gc --minify --baseURL https://rfid.org.ua/",
     "start": "node dist/server.js",
     "lint": "tsc --noEmit"
   },

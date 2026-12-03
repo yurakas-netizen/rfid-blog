@@ -6,6 +6,14 @@
   <title><%= pageTitle %></title>
   <meta name="description" content="<%= pageDescription %>" />
   <link rel="canonical" href="<%= canonicalUrl %>" />
+  <% if (Array.isArray(typeof hreflangAlternates !== 'undefined' ? hreflangAlternates : null) && hreflangAlternates.length > 0) { %>
+    <% hreflangAlternates.forEach(function (alt) { %>
+      <link rel="alternate" hreflang="<%= alt.lang %>" href="<%= alt.href %>" />
+    <% }) %>
+  <% } %>
+  <link rel="alternate" type="application/x-ndjson" title="Semantic Site Manifest (JSONL)" href="<%= site.baseUrl.replace(/\/+$/, '') %>/site-manifest.jsonl" />
+  <link rel="alternate" type="text/plain" title="LLM Discovery (llms.txt)" href="<%= site.baseUrl.replace(/\/+$/, '') %>/llms.txt" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="<%= site.baseUrl.replace(/\/+$/, '') %>/sitemap.xml" />
   <meta property="og:title" content="<%= pageTitle %>" />
   <meta property="og:description" content="<%= pageDescription %>" />
   <meta property="og:url" content="<%= canonicalUrl %>" />
