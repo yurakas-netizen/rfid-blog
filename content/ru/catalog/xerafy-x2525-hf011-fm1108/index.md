@@ -9,6 +9,7 @@ catalogType: "tag"
 sku: "X2525-HF011-FM1108"
 manufacturer: "Xerafy"
 availability: "order"
+image: "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ шт."
@@ -54,6 +55,11 @@ specs:
     label: "Operating Temp"
     value: "'-40 to +85"
     unit: "°C"
+documents:
+  - title: ""
+    docType: "datasheet"
+    file: "https://xerafy.com/wp-content/uploads/2026/09/Xerafy-Metal-Skin-Titanium-25-HF-NTAG213-Datasheet_260510.pdf"
+    lang: "EN"
 ---
 ## Engineering Overview
 
