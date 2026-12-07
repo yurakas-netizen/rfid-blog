@@ -1,0 +1,307 @@
+# ============================================================================
+# RFID Ukraine (rfid.org.ua) — Legacy PHP/CMS -> Hugo Migration Redirects
+# Order: Exact 1-to-1 articles & products -> Catalog & RFID-U -> Cleanup (410) -> Section fallbacks
+# Preserved unmigrated sections (/about/, /projects/, /lab/, /hardware-hub/) yield honest 404 until migrated in Decap CMS.
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 1. CORE MIGRATED ARTICLES (1-to-1 across EN / UK / RU)
+# ----------------------------------------------------------------------------
+/blog/rfid_technologies/rfid_grain/  /en/p/rfid-for-grain-elevators-vehicle-tracking-implementation-guide-roi/  301!
+/eng/blog/rfid_technologies/rfid_grain/  /en/p/rfid-for-grain-elevators-vehicle-tracking-implementation-guide-roi/  301!
+/ukr/blog/rfid_technologies/rfid_grain/  /p/rfid-dlya-elevatora-avtomatizatsiya-obliku-zerna-dosvid-vprovadzhennya-v/  301!
+/rus/blog/rfid_technologies/rfid_grain/  /ru/p/rfid-dlya-elevatora-avtomatizatsiya-ucheta-transporta-po-standartam-gs1/  301!
+/blog/rfid_technologies/rfid_in_smart_city/  /en/p/rfid-for-smart-city-municipal-asset-management/  301!
+/eng/blog/rfid_technologies/rfid_in_smart_city/  /en/p/rfid-for-smart-city-municipal-asset-management/  301!
+/ukr/blog/rfid_technologies/rfid_in_smart_city/  /p/rfid-dlya-smart-city-upravlinnya-munitsipalnimi-aktivami/  301!
+/rus/blog/rfid_technologies/rfid_in_smart_city/  /ru/p/rfid-dlya-smart-city-upravlenie-munitsipalnymi-aktivami/  301!
+/blog/rfid_technologies/rfid_railway/  /en/p/rfid-in-railways-aar-s-918-standard-global-case-studies-on-wagon-tracking/  301!
+/eng/blog/rfid_technologies/rfid_railway/  /en/p/rfid-in-railways-aar-s-918-standard-global-case-studies-on-wagon-tracking/  301!
+/ukr/blog/rfid_technologies/rfid_railway/  /p/rfid-na-zaliznitsi-standart-aar-s-918-i-svitoviy-dosvid-avtomatizatsiyi-obliku/  301!
+/rus/blog/rfid_technologies/rfid_railway/  /ru/p/rfid-na-zheleznoy-doroge-standart-aar-s-918-opyt-norfolk-southern-i/  301!
+/blog/rfid_technologies/rfid_in_healthcare/  /en/p/rfid-in-healthcare-cut-inventory-losses-by-30-gs1-who-standards-roi/  301!
+/eng/blog/rfid_technologies/rfid_in_healthcare/  /en/p/rfid-in-healthcare-cut-inventory-losses-by-30-gs1-who-standards-roi/  301!
+/ukr/blog/rfid_technologies/rfid_in_healthcare/  /p/rfid-u-meditsini-znizhennya-vtrat-zapasiv-na-30-standarti-gs1-who-roi/  301!
+/rus/blog/rfid_technologies/rfid_in_healthcare/  /ru/p/rfid-v-meditsine-snizhenie-poter-zapasov-na-30-standarty-gs1-who-roi/  301!
+/blog/rfid_technologies/rfid-sports-events/  /en/p/rfid-in-sports-and-events-e-ticketing-access-control-and-participant-tracking/  301!
+/eng/blog/rfid_technologies/rfid-sports-events/  /en/p/rfid-in-sports-and-events-e-ticketing-access-control-and-participant-tracking/  301!
+/ukr/blog/rfid_technologies/rfid-sports-events/  /p/rfid-u-sporti-ta-iventakh-elektronni-kvitki-kontrol-dostupu-ta-treking/  301!
+/rus/blog/rfid_technologies/rfid-sports-events/  /ru/p/rfid-v-sporte-i-iventakh-elektronnye-bilety-kontrol-dostupa-i-treking/  301!
+/blog/rfid_technologies/rfid-manufacturing/  /en/p/rfid-in-manufacturing-component-tracking-quality-control-and-defect-reduction/  301!
+/eng/blog/rfid_technologies/rfid-manufacturing/  /en/p/rfid-in-manufacturing-component-tracking-quality-control-and-defect-reduction/  301!
+/ukr/blog/rfid_technologies/rfid-manufacturing/  /p/rfid-u-virobnitstvi-kontrol-komponentiv-upravlinnya-yakistyu-ta-znizhennya-braku/  301!
+/rus/blog/rfid_technologies/rfid-manufacturing/  /ru/p/rfid-v-proizvodstve-kontrol-komponentov-upravlenie-kachestvom-i-snizhenie-braka/  301!
+/blog/rfid_technologies/RFID_in_mines/  /en/p/rfid-in-coal-mining-personnel-tracking-safety-equipment-control/  301!
+/eng/blog/rfid_technologies/RFID_in_mines/  /en/p/rfid-in-coal-mining-personnel-tracking-safety-equipment-control/  301!
+/ukr/blog/rfid_technologies/RFID_in_mines/  /p/rfid-u-vugilniy-promislovosti-bezpeka-kontrol-personalu-ta-obladnannya/  301!
+/rus/blog/rfid_technologies/RFID_in_mines/  /ru/p/rfid-v-ugolnoy-promyshlennosti-bezopasnost-kontrol-personala-standarty-iso/  301!
+/blog/rfid_technologies/rfid_in_agri/  /en/p/rfid-in-agri-food-traceability-from-farm-to-fork/  301!
+/eng/blog/rfid_technologies/rfid_in_agri/  /en/p/rfid-in-agri-food-traceability-from-farm-to-fork/  301!
+/ukr/blog/rfid_technologies/rfid_in_agri/  /p/rfid-v-apk-ta-kharchopromi-prostezhuvanist-vid-polya-do-prilavka/  301!
+/rus/blog/rfid_technologies/rfid_in_agri/  /ru/p/rfid-v-apk-i-pishcheprome-proslezhivaemost-ot-polya-do-prilavka/  301!
+/blog/rfid_technologies/rfid_in_logistic/  /en/p/rfid-in-logistics-implementation-guide-roi/  301!
+/eng/blog/rfid_technologies/rfid_in_logistic/  /en/p/rfid-in-logistics-implementation-guide-roi/  301!
+/ukr/blog/rfid_technologies/rfid_in_logistic/  /p/rfid-v-logistitsi-zastosuvannya-perevagi-ta-vprovadzhennya/  301!
+/rus/blog/rfid_technologies/rfid_in_logistic/  /ru/p/rfid-v-logistike-primenenie-preimushchestva-i-vnedrenie/  301!
+/blog/rfid_technologies/rfid_laundry/  /en/p/rfid-in-commercial-laundries-40-loss-reduction-heat-resistant-tags-automation/  301!
+/eng/blog/rfid_technologies/rfid_laundry/  /en/p/rfid-in-commercial-laundries-40-loss-reduction-heat-resistant-tags-automation/  301!
+/ukr/blog/rfid_technologies/rfid_laundry/  /p/rfid-v-pralnyakh-znizhennya-vtrat-tekstilyu-na-40-termostiyki-mitki/  301!
+/rus/blog/rfid_technologies/rfid_laundry/  /ru/p/rfid-v-prachechnykh-snizhenie-poter-tekstilya-na-40-termostoykie-metki/  301!
+/blog/rfid_technologies/rfid_in_retail0/  /en/p/rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi/  301!
+/eng/blog/rfid_technologies/rfid_in_retail0/  /en/p/rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi/  301!
+/ukr/blog/rfid_technologies/rfid_in_retail0/  /p/rfid-v-riteyli-pidvishchennya-tochnosti-inventarizatsiyi-do-99-dosvid-zara-roi/  301!
+/rus/blog/rfid_technologies/rfid_in_retail0/  /ru/p/rfid-v-riteyle-povyshenie-tochnosti-inventarizatsii-do-99-opyt-zara-decathlon/  301!
+/blog/rfid_technologies/uhf-rfid-markirovka-avtomobilnykh-shin-mirovoy-opyt/  /en/p/uhf-rfid-for-tire-labeling-global-experience-standards-and-technology/  301!
+/eng/blog/rfid_technologies/uhf-rfid-markirovka-avtomobilnykh-shin-mirovoy-opyt/  /en/p/uhf-rfid-for-tire-labeling-global-experience-standards-and-technology/  301!
+/ukr/blog/rfid_technologies/uhf-rfid-markirovka-avtomobilnykh-shin-mirovoy-opyt/  /p/uhf-rfid-dlya-markuvannya-shin-svitoviy-dosvid-standarti-ta-tekhnologiyi/  301!
+/rus/blog/rfid_technologies/uhf-rfid-markirovka-avtomobilnykh-shin-mirovoy-opyt/  /ru/p/uhf-rfid-dlya-markirovki-shin-mirovoy-opyt-standarty-i-tekhnologii/  301!
+/blog/rfid_technologies/auto-id-zheleznaya-doroga-standarty-gs1-rfid/  /en/p/automatic-identification-auto-id-in-railways-gs1-standards-rfid-tags-and/  301!
+/eng/blog/rfid_technologies/auto-id-zheleznaya-doroga-standarty-gs1-rfid/  /en/p/automatic-identification-auto-id-in-railways-gs1-standards-rfid-tags-and/  301!
+/ukr/blog/rfid_technologies/auto-id-zheleznaya-doroga-standarty-gs1-rfid/  /p/avtomatichna-identifikatsiya-auto-id-na-zaliznitsyakh-standarti-gs1-rfid-mitki/  301!
+/rus/blog/rfid_technologies/auto-id-zheleznaya-doroga-standarty-gs1-rfid/  /ru/p/avtomaticheskaya-identifikatsiya-auto-id-na-zheleznykh-dorogakh-standarty-gs1/  301!
+/blog/rfid-system-architecture-design-guide/rfid-readers-classification-poe-protocols-guide/  /en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/  301!
+/eng/blog/rfid-system-architecture-design-guide/rfid-readers-classification-poe-protocols-guide/  /en/p/classification-of-industrial-uhf-readers-poe-power-classes-protocols-and/  301!
+/ukr/blog/rfid-system-architecture-design-guide/rfid-readers-classification-poe-protocols-guide/  /p/klasifikatsiya-rfid-zchituvachiv-promislovi-klasi-zhivlennya-poe-poe-i-protokoli/  301!
+/rus/blog/rfid-system-architecture-design-guide/rfid-readers-classification-poe-protocols-guide/  /ru/p/klassifikatsiya-rfid-schityvateley-promyshlennye-klassy-pitanie-poe-poe-i/  301!
+/blog/rfid-system-architecture-design-guide/rfid-antenna-selection-polarization-gain-beamwidth/  /en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/  301!
+/eng/blog/rfid-system-architecture-design-guide/rfid-antenna-selection-polarization-gain-beamwidth/  /en/p/rfid-antenna-selection-polarization-gain-and-beamwidth/  301!
+/ukr/blog/rfid-system-architecture-design-guide/rfid-antenna-selection-polarization-gain-beamwidth/  /p/vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti/  301!
+/rus/blog/rfid-system-architecture-design-guide/rfid-antenna-selection-polarization-gain-beamwidth/  /ru/p/vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti/  301!
+
+# Flagship RFID-U page
+/blog/rfid-u/  /en/rfid-u/  301!
+/eng/blog/rfid-u/  /en/rfid-u/  301!
+/ukr/blog/rfid-u/  /rfid-u/  301!
+/rus/blog/rfid-u/  /ru/rfid-u/  301!
+
+# Top-clicked /projects/ case studies -> thematic articles
+/projects/uhf-rfid-retail/projects-zara-inditex-rfid/  /en/p/rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi/  301!
+/eng/projects/uhf-rfid-retail/projects-zara-inditex-rfid/  /en/p/rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi/  301!
+/ukr/projects/uhf-rfid-retail/projects-zara-inditex-rfid/  /p/rfid-v-riteyli-pidvishchennya-tochnosti-inventarizatsiyi-do-99-dosvid-zara-roi/  301!
+/rus/projects/uhf-rfid-retail/projects-zara-inditex-rfid/  /ru/p/rfid-v-riteyle-povyshenie-tochnosti-inventarizatsii-do-99-opyt-zara-decathlon/  301!
+
+/projects/uhf-rfid-manufacturing/projects-boeing-rfid-aerospace0/  /en/p/uhf-rfid-in-aviation-mro-99-9-read-reliability-on-turbine-blades-at-250-c/  301!
+/eng/projects/uhf-rfid-manufacturing/projects-boeing-rfid-aerospace0/  /en/p/uhf-rfid-in-aviation-mro-99-9-read-reliability-on-turbine-blades-at-250-c/  301!
+/ukr/projects/uhf-rfid-manufacturing/projects-boeing-rfid-aerospace0/  /p/rfid-u-virobnitstvi-kontrol-komponentiv-upravlinnya-yakistyu-ta-znizhennya-braku/  301!
+/rus/projects/uhf-rfid-manufacturing/projects-boeing-rfid-aerospace0/  /ru/p/rfid-v-proizvodstve-kontrol-komponentov-upravlenie-kachestvom-i-snizhenie-braka/  301!
+
+# ----------------------------------------------------------------------------
+# 2. EUROPEAN RFID SOLUTIONS HUB ARTICLES (1-to-1)
+# ----------------------------------------------------------------------------
+/blog/rfid_solutions_eu/CS/bezpecnostni-logisticka-integrace-uhf-rfid-cez-temelin-dukovany/  /cs/p/bezpecnostni-logisticka-integrace-uhf-rfid-pres-tunel-dukovany/  301!
+/blog/rfid_solutions_eu/CS/rfid-na-kovu-volba-podkladu-a-antikolizni-algoritmy-technicka-analyza-vyrobni-prumysl/  /cs/p/rfid-na-kovu-volba-podkladu-a-antikolizni-algoritmy-technicka-analyza-pro/  301!
+/blog/rfid_solutions_eu/CS/rfid-pivovarnictvi-prazdroj/  /cs/p/rfid-v-pivovarnictvi-sledovani-vratnych-sudu-a-cip-odolnost/  301!
+/blog/rfid_solutions_eu/DA/ambient-iot-green-logistics-da/  /da/p/ambient-iot-i-dansk-gron-logistik-2026-2027-ble-vs-3gpp-tco-og-csrd/  301!
+/blog/rfid_solutions_eu/DA/q-algoritme-vs-adaptiv-anti-kollision-uhf-rfid-teknisk-analyse-logistik/  /da/p/q-algoritme-vs-adaptiv-anti-kollision-uhf-rfid-teknisk-analyse-for-dansk/  301!
+/blog/rfid_solutions_eu/DA/returkasser-rfid-99-9-vad-85c-naoh-vask/  /da/p/rfid-til-returkasser-99-9-aflaesning-ved-vad-rengoring/  301!
+/blog/rfid_solutions_eu/DA/rfid-agri-processing-99-9-ip69k--30c-til-80c/  /da/p/rfid-i-agri-food-ip69k-fra-30-c-til-80-c/  301!
+/blog/rfid_solutions_eu/DA/rfid-blind-pallet-logistik-da/  /da/p/blind-pallet-hvordan-taetstablede-varer-blokerer-rfid-signalet/  301!
+/blog/rfid_solutions_eu/DA/rfid-offshore-wind-99-9-ip69k-saltvand-100m/  /da/p/rfid-til-havvindmoller-ip68-ip69k-i-saltvand-og-100-m-dybde/  301!
+/blog/rfid_solutions_eu/DE/ambient-iot-industry4-de/  /de/p/ambient-iot-in-der-industrie-4-0-batterielose-sensorik-fur-predictive/  301!
+/blog/rfid_solutions_eu/DE/bayer-smarte-kaeltekette-uhf-temperatursensoren-gs1-epcis/  /de/p/smarte-pharma-kuhlkette-uhf-rfid-mit-temperatursensoren-gs1-epcis-2-0/  301!
+/blog/rfid_solutions_eu/DE/merck-faelschungssicherheit-dna-rfid-mikrochips/  /de/p/falschungssicherheit-in-der-pharmalogistik-dual-frequenz-dna-rfid-unter/  301!
+/blog/rfid_solutions_eu/DE/rfid-bierproduktion-weihenstephan/  /de/p/uhf-rfid-in-der-bierproduktion-cip-sip-bestandigkeit-keg-tracking-und-ehedg/  301!
+/blog/rfid_solutions_eu/DE/rfid-bundeswehr-vibrationsfestigkeit-technische-notiz-ueberarbeitet/  /de/p/vibrationsfestigkeit-von-uhf-hf-rfid-transpondern-in-der-verteidigungslogistik/  301!
+/blog/rfid_solutions_eu/DE/rfid-cross-reading-automotive-de/  /de/p/parasitares-cross-reading-im-automobilbau-reflexionen-in-roboterzellen-vermeiden/  301!
+/blog/rfid_solutions_eu/DE/rfid-luftfahrt-instandhaltung-99-9-lesesicherheit-turbinenschaufeln-250c/  /de/p/rfid-in-der-luftfahrt-instandhaltung-99-9-lesesicherheit-an-turbinenschaufeln/  301!
+/blog/rfid_solutions_eu/DE/rfid-pharmazeutische-produktion-bayer/  /de/p/rfid-in-der-pharmazeutischen-produktion-eu-gmp-autoklav-134-c-und-reinraum-iso-5/  301!
+/blog/rfid_solutions_eu/DE/rfid-recycling-99-sortiergenauigkeit-200c-schredder/  /de/p/uhf-rfid-in-der-recycling-sortierung-99-sortiergenauigkeit-bei-200-c-und/  301!
+/blog/rfid_solutions_eu/DE/rfid-schienenverkehr-deutsche-bahn/  /de/p/uhf-rfid-im-schienenverkehr-fahrzeugidentifikation-nach-din-en-17230-bei-160-km/  301!
+/blog/rfid_solutions_eu/DE/rfid-sportartikel-retail-adidas/  /de/p/uhf-rfid-im-sportartikel-retail-echtzeit-inventur-omnichannel-und-eas/  301!
+/blog/rfid_solutions_eu/DE/uhf-rfid-automobilproduktion-leistungsanalyse-iatf/  /de/p/uhf-rfid-in-der-automobilproduktion-leistungsanalyse-und-iatf-16949-konformitat/  301!
+/blog/rfid_solutions_eu/DE/uhf-rfid-in-der-kuehlkette-technische-analyse-fertigung/  /de/p/uhf-rfid-in-der-kuhlkette-technische-analyse-fur-tiefkuhlfertigung-und-logistik/  301!
+/blog/rfid_solutions_eu/DE/uhf-rfid-thermosensoren-pue-optimierung-bsi-c5/  /de/p/passive-uhf-rfid-thermosensoren-zur-pue-optimierung-in-rechenzentren/  301!
+/blog/rfid_solutions_eu/EN/boehringer-sterile-automation-autoclave-rfid/  /en/p/sterile-zone-automation-autoclave-resistant-uhf-rfid-in-uk-biopharma/  301!
+/blog/rfid_solutions_eu/EN/q-algorithm-vs-adaptive-anti-collision-uhf-rfid-technical-analysis-logistics/  /en/p/q-algorithm-vs-adaptive-anti-collision-in-uhf-rfid-logistics-uk-engineering/  301!
+/blog/rfid_solutions_eu/EN/rfid-aviation-mro-99-9-read-reliability-turbine-blades-250c/  /en/p/uhf-rfid-in-aviation-mro-99-9-read-reliability-on-turbine-blades-at-250-c/  301!
+/blog/rfid_solutions_eu/EN/rfid-computer-vision-fusion-uk/  /en/p/sensor-fusion-uhf-rfid-and-computer-vision-in-automated-uk-logistics/  301!
+/blog/rfid_solutions_eu/EN/rfid-military-logistics-hybrid-tracking-2026/  /en/p/rfid-in-defence-logistics-hybrid-866-mhz-433-mhz-tracking-cavity-physics/  301!
+/blog/rfid_solutions_eu/EN/rtls-hybrid-mining-australia/  /en/p/hybrid-rtls-for-surface-mining-passive-uhf-rfid-and-active-uwb-tracking-in-uk/  301!
+/blog/rfid_solutions_eu/EN/rtls-hybrid-mining-canada/  /en/p/hybrid-rtls-for-deep-mining-passive-uhf-rfid-and-active-uwb-tracking-in-uk/  301!
+/blog/rfid_solutions_eu/EN/rtls-hybrid-mining-south-africa/  /en/p/hybrid-rtls-for-south-african-mining-passive-uhf-rfid-and-active-uwb-tracking/  301!
+/blog/rfid_solutions_eu/EN/uhf-rfid-blade-server-tracking-hyperscale-racks/  /en/p/high-density-uhf-rfid-architecture-for-blade-server-tracking-in-uk-data-centres/  301!
+/blog/rfid_solutions_eu/EN/uhf-rfid-rtls-nuclear-containment-radiation-zones/  /en/p/uhf-rfid-and-rtls-in-uk-nuclear-containment-structures-radiation-hardened/  301!
+/blog/rfid_solutions_eu/EN/uhf-rfid-shipbuilding-weld-tracking-dnv-iso/  /en/p/high-durability-uhf-rfid-framework-for-pipe-and-structural-weld-tracking-in/  301!
+/blog/rfid_solutions_eu/ES/ambient-iot-agro-retail-es/  /es/p/ambient-iot-en-vinedos-y-retail-de-espana-analisis-tecnico/  301!
+/blog/rfid_solutions_eu/ES/dpp-espr-rfid-es/  /es/p/pasaporte-digital-de-producto-dpp-y-espr-rfid-en-textil-y-baterias/  301!
+/blog/rfid_solutions_eu/ES/rfid-agro-textil-dielelectrico-es/  /es/p/rfid-en-vino-aceite-y-moda-como-la-constante-dielectrica-arruina-la-lectura/  301!
+/blog/rfid_solutions_eu/ES/rfid-armaduras-hormigon-99-9-fiabilidad-obra--20c/  /es/p/rfid-para-armaduras-de-hormigon-trazabilidad-del-99-9-en-obra-a-20-c/  301!
+/blog/rfid_solutions_eu/ES/rfid-en-la-fabricacion-de-automoviles-analisis-tecnico/  /es/p/rfid-en-la-fabricacion-de-automoviles-analisis-tecnico-y-trazabilidad-iatf-16949/  301!
+/blog/rfid_solutions_eu/ES/rfid-equipamiento-deportivo-decathlon/  /es/p/rfid-en-equipamiento-deportivo-analisis-del-caso-decathlon/  301!
+/blog/rfid_solutions_eu/ES/rfid-produccion-farmaceutica-merck/  /es/p/rfid-en-produccion-farmaceutica-serializacion-trazabilidad-y-el-caso-merck/  301!
+/blog/rfid_solutions_eu/FI/rfid-kaivosteollisuus-99-9-luotettavuus--40c-500m/  /fi/p/rfid-kaivosteollisuudessa-99-9-luotettavuus-40-c-ssa-ja-500-metrin-matkalla/  301!
+/blog/rfid_solutions_eu/FI/rfid-metallilla-alustan-valinta-ja-tormayksenestomenetelmat-tekninen-analyysi-valmistavassa-teollisuudessa/  /fi/p/rfid-metallilla-alustan-valinta-ja-tormayksenestomenetelmat-tekninen-analyysi/  301!
+/blog/rfid_solutions_eu/FI/rfid-tallennusmediat-elinkaari-tietoturva/  /fi/p/rfid-tallennusmediat-elinkaari-ja-tietoturva/  301!
+/blog/rfid_solutions_eu/FR/defis-techniques-tags-rfid-textiles-militaires/  /fr/p/defis-techniques-des-etiquettes-rfid-textiles-pour-equipements-militaires/  301!
+/blog/rfid_solutions_eu/FR/rfid-armatures-beton-99-9-fiabilite-chantier--20c/  /fr/p/rfid-pour-armatures-de-beton-tracabilite-99-9-sur-chantier-a-20-c/  301!
+/blog/rfid_solutions_eu/FR/rfid-dans-la-construction-automobile-analyse-technique/  /fr/p/rfid-dans-la-construction-automobile-tracabilite-iatf-16949-et-analyse-technique/  301!
+/blog/rfid_solutions_eu/FR/rfid-dans-la-production-de-batteries-stellantis-douvrin/  /fr/p/rfid-dans-la-production-de-batteries-tracabilite-iatf-16949-en-gigafactory/  301!
+/blog/rfid_solutions_eu/FR/rfid-vision-logistique-automatisee-fr/  /fr/p/fusion-rfid-et-vision-par-ordinateur-en-logistique-automatisee/  301!
+/blog/rfid_solutions_eu/FR/tracabilite-rfid-composants-primaires-reacteur-edf/  /fr/p/tracabilite-rfid-des-composants-primaires-de-reacteur-analyse-technique/  301!
+/blog/rfid_solutions_eu/FR/tracabilite-rfid-tuyauteries-coque-naval-group/  /fr/p/tracabilite-rfid-passive-durcie-des-tuyauteries-et-elements-de-coque-en/  301!
+/blog/rfid_solutions_eu/IT/dpp-espr-rfid-it/  /it/p/passaporto-digitale-del-prodotto-dpp-ed-espr-rfid-nel-tessile-e-batterie/  301!
+/blog/rfid_solutions_eu/IT/ottimizzazione-logistica-componenti-navali-fincantieri/  /it/p/ottimizzazione-logistica-componenti-navali-tracciabilita-rfid-nei-cantieri/  301!
+/blog/rfid_solutions_eu/IT/rfid-abbigliamento-sportivo-jd-sports/  /it/p/rfid-nellabbigliamento-sportivo-il-caso-jd-sports-e-la-tracciabilita/  301!
+/blog/rfid_solutions_eu/IT/rfid-armature-calcestruzzo-99-9-affidabilita-cantiere--20c/  /it/p/rfid-per-armature-in-calcestruzzo-tracciabilita-99-9-in-cantiere-a-20-c/  301!
+/blog/rfid_solutions_eu/IT/rfid-nella-produzione-automobilistica-analisi-tecnica/  /it/p/rfid-nella-produzione-automobilistica-analisi-tecnica/  301!
+/blog/rfid_solutions_eu/IT/rfid-produzione-farmaceutica-chiesi/  /it/p/rfid-nella-produzione-farmaceutica-serializzazione-tracciabilita-e-il-caso/  301!
+/blog/rfid_solutions_eu/IT/rfid-visione-artificiale-robotica-it/  /it/p/fusione-rfid-e-visione-artificiale-nella-robotica-industriale-architettura/  301!
+/blog/rfid_solutions_eu/NL/RFID%20in%20recycling-Technische%20afwegingen/  /nl/p/rfid-in-recycling-technische-afwegingen-voor-extreme-omstandigheden/  301!
+/blog/rfid_solutions_eu/NL/RFID%20in%20recycling-Technische/  /nl/p/rfid-in-recycling-technische-afwegingen-voor-extreme-omstandigheden/  301!
+/blog/rfid_solutions_eu/NL/q-algoritme-vs-adaptieve-anti-collision-uhf-rfid-technische-analyse-logistiek/  /nl/p/q-algoritme-versus-adaptief-anti-collision-uhf-rfid-in-logistiek/  301!
+/blog/rfid_solutions_eu/NL/retourneerbare-kratten-rfid-99-9-nat-85c-naoh/  /nl/p/retourneerbare-kratten-en-rfid-99-9-betrouwbaarheid-bij-85-c-en-naoh/  301!
+/blog/rfid_solutions_eu/NL/rfid-agri-processing-99-9-ip69k--30c-tot-80c/  /nl/p/rfid-in-agri-food-99-9-betrouwbaarheid-bij-30-c-tot-80-c-en-ip69k/  301!
+/blog/rfid_solutions_eu/NL/rfid-aviation-mro-99-9-leesbetrouwbaarheid-turbinebladen-250c/  /nl/p/rfid-in-aviation-mro-99-9-leesbetrouwbaarheid-bij-250-c-turbinebladen/  301!
+/blog/rfid_solutions_eu/NL/rfid-bierproductie-ab-inbev/  /nl/p/rfid-in-de-bierproductie-fustentraceerbaarheid-in-de-benelux/  301!
+/blog/rfid_solutions_eu/NL/rfid-chemische-productie-lotte/  /nl/p/rfid-in-de-chemische-productie-traceerbaarheid-in-agressieve-omgevingen/  301!
+/blog/rfid_solutions_eu/NO/returkasser-rfid-99-9-vat-85c-naoh-vask/  /no/p/returkasser-med-rfid-99-9-ved-85-c-og-naoh-vask/  301!
+/blog/rfid_solutions_eu/NO/rfid-borrplattformer-nordsjoen/  /no/p/rfid-pa-boreplattformer-og-rorledninger-i-nordsjoen/  301!
+/blog/rfid_solutions_eu/NO/rfid-i-olje-og-gassproduksjon-offshore/  /no/p/rfid-i-olje-og-gassproduksjon-teknisk-analyse-offshore/  301!
+/blog/rfid_solutions_eu/NO/rfid-jernbane-bane-nor/  /no/p/rfid-pa-jernbanen-teknisk-analyse-for-norsk-godstrafikk/  301!
+/blog/rfid_solutions_eu/NO/rfid-kjemisk-industri-yara/  /no/p/rfid-i-kjemisk-industri-yara-analyse/  301!
+/blog/rfid_solutions_eu/NO/rfid-offshore-wind-99-9-ip69k-saltvann-100m/  /no/p/rfid-offshore-vind-99-9-ved-ip69k-saltvann-og-100-m-hubhoyde/  301!
+/blog/rfid_solutions_eu/NO/uhf-rfid-i-kjolekjeden-teknisk-analyse-produksjonsindustrien/  /no/p/uhf-rfid-i-kjolekjeden-teknisk-analyse-for-produksjonsindustrien/  301!
+/blog/rfid_solutions_eu/PL/PL/  /pl/p/uhf-rfid-w-lancuchu-chlodniczym-analiza-techniczna-i-adaptacyjny-algorytm-q/  301!
+/blog/rfid_solutions_eu/PL/dpp-espr-rfid-pl/  /pl/p/cyfrowe-paszporty-produktu-dpp-w-lancuchach-dostaw-tekstyliow-i-baterii/  301!
+/blog/rfid_solutions_eu/PL/rfid-gornictwo-99-9-niezawodnosc--40c-500m/  /pl/p/rfid-w-gornictwie-hybrydowa-architektura-rtls-i-uhf-w-ekstremalnych-warunkach/  301!
+/blog/rfid_solutions_eu/PL/rfid-przemysl-chemiczny-basf/  /pl/p/rfid-w-przemysle-chemicznym-analiza-techniczna-procesow-produkcyjnych/  301!
+/blog/rfid_solutions_eu/PL/rfid-w-produkcji-baterii-litowo-jonowych-lg-chem-wroclaw/  /pl/p/rfid-w-produkcji-baterii-litowo-jonowych-analiza-techniczna-gigafabryki/  301!
+/blog/rfid_solutions_eu/PT/rfid-industria-petrolifera-pre-sal/  /pt/p/rfid-na-industria-petrolifera-analise-tecnica-para-o-pre-sal/  301!
+/blog/rfid_solutions_eu/RO/uhf-rfid-productie-auto-analiza-performanta-iatf/  /ro/p/uhf-rfid-in-productia-auto-analiza-de-performanta-si-conformitate-iatf/  301!
+/blog/rfid_solutions_eu/SV/rfid-atervinning-99-sortering-200c-fragmentering/  /sv/p/rfid-i-atervinning-99-sortering-vid-200-c-och-fragmentering/  301!
+/blog/rfid_solutions_eu/SV/rfid-gruvdrift-99-9-tillforlitlighet--40c-500m/  /sv/p/rfid-i-gruvdrift-99-9-tillforlitlighet-vid-40-c-och-500-meter/  301!
+/blog/rfid_solutions_eu/SV/rfid-havsbaserad-vindkraft-99-9-ip69k-saltvatten-100m/  /sv/p/rfid-for-havsbaserad-vindkraft-99-9-ip69k-saltvatten-och-100-meters-djup/  301!
+/blog/rfid_solutions_eu/SV/rfid-i-batteriproduktion-northvolt-skellefta/  /sv/p/rfid-i-batteriproduktion-teknisk-analys-for-gigafabriker-i-norra-sverige/  301!
+/blog/rfid_solutions_eu/SV/rfid-jarnvag-trafikverket/  /sv/p/rfid-pa-jarnvag-teknisk-analys-for-fordonsidentifiering-och-underhall/  301!
+/blog/rfid_solutions_eu/SV/rfid-pa-metall-val-av-underlag-och-antikollisionsalgoritmer-teknisk-analys-tillverkningsindustrin/  /sv/p/rfid-pa-metall-val-av-underlag-och-antikollisionsalgoritmer-teknisk-analys-for/  301!
+
+# Unmigrated EU hub articles -> relevant language archive
+/blog/rfid_solutions_eu/BG/uhf-rfid-avtomobilno-proizvodstvo-analiz-iatf/  /bg/archives/  301!
+/blog/rfid_solutions_eu/NO/rfid-agri-processing-99-9-ip69k--30c-til-80c/  /no/archives/  301!
+/blog/rfid_solutions_eu/EN/test_code_page/  /404.html  410
+
+# EU language folder indexes
+/blog/rfid_solutions_eu/BG/  /bg/  301!
+/blog/rfid_solutions_eu/CS/  /cs/  301!
+/blog/rfid_solutions_eu/DA/  /da/  301!
+/blog/rfid_solutions_eu/DE/  /de/  301!
+/blog/rfid_solutions_eu/EN/  /en/  301!
+/blog/rfid_solutions_eu/ES/  /es/  301!
+/blog/rfid_solutions_eu/FI/  /fi/  301!
+/blog/rfid_solutions_eu/FR/  /fr/  301!
+/blog/rfid_solutions_eu/IT/  /it/  301!
+/blog/rfid_solutions_eu/NL/  /nl/  301!
+/blog/rfid_solutions_eu/NO/  /no/  301!
+/blog/rfid_solutions_eu/PL/  /pl/  301!
+/blog/rfid_solutions_eu/PT/  /pt/  301!
+/blog/rfid_solutions_eu/RO/  /ro/  301!
+/blog/rfid_solutions_eu/SV/  /sv/  301!
+/blog/rfid_solutions_eu/  /en/archives/  301!
+/ukr/blog/rfid_solutions_eu/  /archives/  301!
+/rus/blog/rfid_solutions_eu/  /ru/archives/  301!
+
+# ----------------------------------------------------------------------------
+# 3. CATALOG CATEGORIES, FILTER QUERIES & DELETED product.html?id=*
+# Note: /catalog/ itself is live Ukrainian catalog in Hugo, so only legacy subpaths redirect.
+# ----------------------------------------------------------------------------
+/catalog/rfid_tags/  /en/catalog/?type=tag  301!
+/catalog/rfid_tags/*  /en/catalog/?type=tag  301!
+/catalog/rfid_hardware/  /en/catalog/?type=reader  301!
+/catalog/rfid_hardware/*  /en/catalog/?type=reader  301!
+/catalog/rfidsoft/  /en/rfid-u/  301!
+/catalog/rfidsoft/*  /en/rfid-u/  301!
+/catalog/rfid_solutions/  /en/catalog/  301!
+/catalog/rfid_solutions/*  /en/catalog/  301!
+/catalog/nailmaster/  /en/catalog/  301!
+/catalog/nailmaster/*  /en/catalog/  301!
+/catalog/cart/  /en/catalog/  301!
+/catalog/cart/*  /en/catalog/  301!
+/ukr/catalog/rfid_tags/  /catalog/?type=tag  301!
+/ukr/catalog/rfid_tags/*  /catalog/?type=tag  301!
+/ukr/catalog/rfid_hardware/  /catalog/?type=reader  301!
+/ukr/catalog/rfid_hardware/*  /catalog/?type=reader  301!
+/ukr/catalog/rfidsoft/  /rfid-u/  301!
+/ukr/catalog/rfidsoft/*  /rfid-u/  301!
+/ukr/catalog/  /catalog/  301!
+/ukr/catalog/*  /catalog/  301!
+/rus/catalog/rfid_tags/  /ru/catalog/?type=tag  301!
+/rus/catalog/rfid_tags/*  /ru/catalog/?type=tag  301!
+/rus/catalog/rfid_hardware/  /ru/catalog/?type=reader  301!
+/rus/catalog/rfid_hardware/*  /ru/catalog/?type=reader  301!
+/rus/catalog/rfidsoft/  /ru/rfid-u/  301!
+/rus/catalog/rfidsoft/*  /ru/rfid-u/  301!
+/rus/catalog/  /ru/catalog/  301!
+/rus/catalog/*  /ru/catalog/  301!
+/eng/catalog/rfid_tags/  /en/catalog/?type=tag  301!
+/eng/catalog/rfid_tags/*  /en/catalog/?type=tag  301!
+/eng/catalog/rfid_hardware/  /en/catalog/?type=reader  301!
+/eng/catalog/rfid_hardware/*  /en/catalog/?type=reader  301!
+/eng/catalog/rfidsoft/  /en/rfid-u/  301!
+/eng/catalog/rfidsoft/*  /en/rfid-u/  301!
+/eng/catalog/  /en/catalog/  301!
+/eng/catalog/*  /en/catalog/  301!
+
+# ----------------------------------------------------------------------------
+# 4. CLEANUP OF LEGACY FORM SPAM (422 GSC /about/send/?frmp=*) & AUTH JUNK -> 410 Gone
+# ----------------------------------------------------------------------------
+/about/send/  /404.html  410!
+/about/send/*  /404.html  410!
+/login/  /404.html  410
+/reg/  /404.html  410
+/reg/*  /404.html  410
+/ukr/about/send/  /404.html  410!
+/ukr/about/send/*  /404.html  410!
+/ukr/login/  /404.html  410
+/ukr/reg/  /404.html  410
+/ukr/reg/*  /404.html  410
+/rus/about/send/  /404.html  410!
+/rus/about/send/*  /404.html  410!
+/rus/login/  /404.html  410
+/rus/reg/  /404.html  410
+/rus/reg/*  /404.html  410
+/eng/about/send/  /404.html  410!
+/eng/about/send/*  /404.html  410!
+/eng/login/  /404.html  410
+/eng/reg/  /404.html  410
+/eng/reg/*  /404.html  410
+/ukr/subscribe/*  /404.html  410
+/rus/subscribe/*  /404.html  410
+/blog/dictionaries012/  /404.html  410
+/ukr/blog/dictionaries012/  /404.html  410
+/rus/blog/dictionaries012/  /404.html  410
+/rus/404.html  /404.html  410
+
+# ----------------------------------------------------------------------------
+# 5. SITEMAPS, SEARCH, NEWS & LANGUAGE ROOTS
+# ----------------------------------------------------------------------------
+/sitemap/  /archives/  301!
+/ukr/sitemap/  /archives/  301!
+/rus/sitemap/  /ru/archives/  301!
+/eng/sitemap/  /en/archives/  301!
+/ukr/search/  /search/  301!
+/ukr/search/*  /search/  301!
+/rus/search/  /ru/search/  301!
+/rus/search/*  /ru/search/  301!
+/eng/search/  /en/search/  301!
+/eng/search/*  /en/search/  301!
+/news/  /en/archives/  301!
+/news/*  /en/archives/  301!
+/ukr/news/  /archives/  301!
+/ukr/news/*  /archives/  301!
+/rus/news/  /ru/archives/  301!
+/rus/news/*  /ru/archives/  301!
+/ukr/  /  301!
+/rus/  /ru/  301!
+/eng/  /en/  301!
+
+# ----------------------------------------------------------------------------
+# 6. GENERAL SECTION FALLBACKS FOR UNMIGRATED BLOG ARTICLES (KEEP AT BOTTOM)
+# ----------------------------------------------------------------------------
+/blog/  /en/  301!
+/blog/*  /en/archives/  301!
+/eng/blog/  /en/  301!
+/eng/blog/*  /en/archives/  301!
+/ukr/blog/  /  301!
+/ukr/blog/*  /archives/  301!
+/rus/blog/  /ru/  301!
+/rus/blog/*  /ru/archives/  301!
