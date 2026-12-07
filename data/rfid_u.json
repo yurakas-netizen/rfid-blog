@@ -1,0 +1,448 @@
+{
+  "appUrl": "https://rfid-u.netlify.app/",
+  "version": "1.5",
+  "bridgeVersion": "1.0-RC",
+  "langs": {
+    "ru": {
+      "metaTitle": "RFID-U v1.5 — Облачный UHF RFID терминал, аудит активов и Android Bridge для Urovo",
+      "metaDescription": "Интерактивный обзор корпоративной PWA-платформы RFID-U v1.5 и аппаратного шлюза RFID-U Bridge для Urovo DT50/RT40/CT58: аудит с 5 статусами, NXP UCODE G2iL+ Tamper Lab, Гейгер-радар и обмен с 1С/BAS/Excel.",
+      "eyebrow": "FLAGSHIP SOFTWARE · PWA TERMINAL v1.5 · UROVO ANDROID BRIDGE",
+      "title": "RFID-U: Облачный и офлайн-терминал инвентаризации UHF RFID",
+      "lead": "Корпоративная мульти-тенантная PWA-платформа для учёта активов, мгновенной покомнатной инвентаризации, аппаратного контроля вскрытия NXP UCODE G2iL+ и прямого обмена с 1С / BAS / Excel — прямо в браузере на ПК, планшете или терминале Urovo.",
+      "ctaPrimary": "Открыть RFID-U Web App",
+      "ctaSecondary": "Окна и режимы экранов",
+      "ctaInquiry": "Запросить внедрение и лицензию",
+      "heroStats": [
+        { "val": "9", "label": "Инженерных модулей" },
+        { "val": "5", "label": "Статусов верификации активов" },
+        { "val": ":5084", "label": "Локальный WebSocket-шлюз" },
+        { "val": "GDPR", "label": "Google Cloud & Tenant Isolation" }
+      ],
+      "stageTitle": "Живой обзор интерфейса RFID-U v1.5",
+      "stageSubtitle": "Переключайте форм-фактор (ПК, планшет iPad, терминал Urovo), выбирайте одну из 4 производственных тем оформления или откройте живое приложение.",
+      "modeInteractive": "Интерактивные экраны",
+      "modeLive": "Live App (rfid-u.netlify.app)",
+      "deviceDesktop": "Десктоп 1280×800",
+      "deviceTablet": "Планшет 768×1024",
+      "devicePhone": "Телефон / Urovo 390×844",
+      "themeLabel": "Тема UI:",
+      "liveNotice": "Живое окно загружает реальное приложение rfid-u.netlify.app. Если вход через Google OAuth ограничен политикой iframe в браузере, используйте «Интерактивные экраны» или откройте приложение в отдельной вкладке.",
+      "openExternal": "Открыть в новой вкладке",
+      "screenTabs": [
+        { "id": "hub", "label": "Command Hub" },
+        { "id": "audits", "label": "Аудиты (5 статусов)" },
+        { "id": "tamper", "label": "G2iL+ Tamper Lab" },
+        { "id": "radar", "label": "Радар Гейгера" },
+        { "id": "sync", "label": "1С / Excel импорт" },
+        { "id": "bridge", "label": "Urovo Bridge :5084" }
+      ],
+      "uiDemo": {
+        "brandSub": "Мульти-тенантная UHF-платформа",
+        "wsConnected": "Urovo DT50 · WS 127.0.0.1:5084 · 30 dBm EU",
+        "offlineReady": "IndexedDB Sync · Онлайн",
+        "tenantBadge": "Тенант: Logistics Kyiv Hub",
+        "shiftPin": "Смена #04 · PIN OK",
+        "simulateScan": "Симулировать скан (Trigger)",
+        "triggerHint": "Нажмите курок или кнопку для теста считывания UHF",
+        "hubTitle": "Command Hub · Сводка по объектам",
+        "hubKpis": [
+          { "k": "Всего активов", "v": "1 482", "sub": "EPC привязано: 98.4%" },
+          { "k": "Активные аудиты", "v": "3", "sub": "Склад А, Серверная, Цех 2" },
+          { "k": "Tamper-тревоги", "v": "2", "sub": "NXP G2iL+ Bit 200h = 0" },
+          { "k": "Офлайн-очередь", "v": "0", "sub": "Firestore синхронизирован" }
+        ],
+        "auditsTitle": "Ведомость #INV-2026-12 · Главный серверный зал",
+        "auditStates": [
+          { "code": "FOUND", "label": "Найден", "count": "124", "tone": "ok" },
+          { "code": "TAMPER", "label": "Вскрытие", "count": "2", "tone": "danger" },
+          { "code": "MISPLACED", "label": "Не в комнате", "count": "4", "tone": "warn" },
+          { "code": "SURPLUS", "label": "Излишек", "count": "3", "tone": "info" },
+          { "code": "MISSING", "label": "Недостача", "count": "5", "tone": "muted" }
+        ],
+        "auditRows": [
+          { "name": "Коммутатор Cisco Nexus 93180", "epc": "3034 257B F460 0001", "room": "Серверная 02", "state": "FOUND", "rssi": "-41 dBm", "tamper": "1 (OK)" },
+          { "name": "Пломба сейфа казначейства", "epc": "E280 1105 2000 7A9C", "room": "Сейф №1", "state": "TAMPER", "rssi": "-38 dBm", "tamper": "0 (ОБРЫВ)" },
+          { "name": "Термоконтейнер Cryo-Lab #09", "epc": "3034 257B F460 0418", "room": "Зона приёмки", "state": "MISPLACED", "rssi": "-57 dBm", "tamper": "1 (OK)" },
+          { "name": "Осциллограф Tektronix MSO54", "epc": "E280 6894 0000 40B2", "room": "Лаборатория B", "state": "FOUND", "rssi": "-49 dBm", "tamper": "1 (OK)" }
+        ],
+        "tamperTitle": "NXP UCODE G2iL+ · Проверка петли вскрытия (EPC Bank 01, Bit 200h)",
+        "tamperWord": "Word 0x20 · MSB 0x8000",
+        "tamperLoopClosed": "Целостность петли (< 2 MΩ) · Bit = 1 · ОК",
+        "tamperLoopBroken": "Шлейф разорван (> 20 MΩ) · Bit = 0 · TAMPER",
+        "tamperToggle": "Переключить состояние петли (Test Bit 200h)",
+        "radarTitle": "Tag Finder · 2D Радар близости и звуковой Гейгер",
+        "radarTarget": "Цель EPC: 3034 257B F460 0001 (Cisco Nexus)",
+        "radarPulse": "Изменить дистанцию (RssiNormalizer)",
+        "syncTitle": "Двусторонний обмен 1С / BAS / Excel (.xlsx / .csv / Ctrl+V)",
+        "syncCol1": "Внешний код (1С / ERP)",
+        "syncCol2": "Наименование",
+        "syncCol3": "Сохранённый EPC (Upsert)",
+        "syncCol4": "Статус санитизации",
+        "bridgeTitle": "RFID-U Bridge v1.0-RC · Urovo DT50 / RT40 / CT58",
+        "bridgePkg": "com.aistudio.rfidubridge.kxmrfd",
+        "bridgePower": "ETSI EN 302 208: 30 dBm (2W ERP)"
+      },
+      "pillarsTitle": "Ключевые инженерные возможности",
+      "pillarsLead": "Архитектура разделена на облачное PWA-ядро и нативный Android-мост, что исключает блокировки браузера и работает даже в экранированных подвалах без сети.",
+      "pillars": [
+        {
+          "kicker": "ARCHITECTURE · PWA + INDEXEDDB",
+          "title": "Облачная изоляция и 100% автономный офлайн",
+          "text": "Авторизация через Google OAuth, строгая изоляция тенантов на уровне Firestore и автоматическая синхронизация при появлении связи. Завершённый аудит блокируется от изменений для финансовой отчётности."
+        },
+        {
+          "kicker": "HARDWARE SECURITY · BIT 200h",
+          "title": "Контроль вскрытия NXP UCODE G2iL+",
+          "text": "Встроенная лаборатория и WS-команда check_tamper опрашивают старший бит (MSB 0x8000) слова 0x20 в банке EPC (Bank 01): сопротивление < 2 MΩ возвращает «1» (норма), обрыв > 20 MΩ мгновенно фиксирует статус TAMPER."
+        },
+        {
+          "kicker": "PROXIMITY · GEIGER RADAR",
+          "title": "2D-радар поиска меток и безопасная запись EPC",
+          "text": "Модуль RssiNormalizer переводит сырые значения Урово в точные отрицательные дБм (setRssiInDbm), управляя 2D-индикатором и звуковым Гейгером. При кодировании write_epc мощность автоматически ограничивается до уровня 1–2."
+        },
+        {
+          "kicker": "ERP SYNC · 1C / BAS / EXCEL",
+          "title": "Безопасный Upsert без затирания привязанных EPC",
+          "text": "Импорт и экспорт .xlsx / .csv (UTF-8 и Windows-1251) плюс прямая вставка Ctrl+V из таблиц 1С/BAS. Автоматическая очистка формульных инъекций (=, +, -, @) и сохранение уже привязанных радиочастотных меток."
+        }
+      ],
+      "modulesTitle": "9 модулей единой рабочей среды",
+      "modulesLead": "Каждый экран адаптирован для работы с экрана офисного ПК, планшета аудитора и одной рукой на терминале с пистолетной рукояткой.",
+      "modules": [
+        { "num": "01", "name": "Command Hub", "desc": "Сводная аналитика по тенанту, статус подключения Urovo Bridge (:5084), очередь офлайн-синхронизации и последние тревоги." },
+        { "num": "02", "name": "Documents / Audits", "desc": "Покомнатные инвентаризационные ведомости с 5 статусами (FOUND, TAMPER, MISPLACED, SURPLUS, MISSING), Shift PIN и заморозкой завершённых актов." },
+        { "num": "03", "name": "Assets Registry", "desc": "Картотека ОС с привязкой EPC, пользовательскими полями s1–s5, серийными номерами, локациями и историей перемещений." },
+        { "num": "04", "name": "Tag Finder (Geiger)", "desc": "Режим направленного поиска конкретной метки (find_epc) с визуальным 2D-радаром, шкалой dBm и акустической индикацией." },
+        { "num": "05", "name": "Tag Encoder", "desc": "Генерация и перезапись EPC-памяти (write_epc) с принудительным снижением RF-мощности до 1–2 для защиты соседних меток." },
+        { "num": "06", "name": "Locations & [RFID:...]", "desc": "Иерархия складов и помещений с поддержкой входных маркеров [RFID:...]: автоматическое переключение комнаты при проходе мимо дверной метки." },
+        { "num": "07", "name": "Offline Sync Engine", "desc": "Буфер IndexedDB с визуализацией невыгруженных пакетов, ручным и фоновым дозаливом данных в Firestore." },
+        { "num": "08", "name": "G2iL+ Tamper Lab", "desc": "Инженерная диагностика анти-тамперных меток: прямое чтение Bank 01 Word 0x20 и верификация разрыва защитного шлейфа." },
+        { "num": "09", "name": "Settings & Themes", "desc": "6 языков интерфейса, 4 производственные темы (Nordic, Midnight, Steel, Sandstone), профиль мощности RF, Pairing Token и экспорт." }
+      ],
+      "bridgeSectionTitle": "Аппаратный шлюз RFID-U Bridge для Urovo (DT50 / RT40 / CT58)",
+      "bridgeSectionLead": "Нативное Android-приложение на Kotlin + Jetpack Compose с интеграцией URFIDLibrary-v2.5.0718.aar. Устраняет необходимость локального SDK на клиенте за счёт WebSocket-сервера на порту 5084.",
+      "bridgeSpecs": [
+        { "k": "Пакет Android", "v": "com.aistudio.rfidubridge.kxmrfd" },
+        { "k": "Транспорт и порт", "v": "ws://127.0.0.1:5084 (Java-WebSocket 1.6.0) / LAN 0.0.0.0 + Pairing Token" },
+        { "k": "Аппаратный триггер", "v": "TriggerBroadcastReceiver (Key Remap) + TriggerAccessibilityService fallback" },
+        { "k": "Мощность и регион", "v": "EU ETSI EN 302 208 (865–868 МГц), предел 2W ERP (30 dBm)" },
+        { "k": "Безопасность сети", "v": "Allowlist Origin, 6-символьный PIN, разрешение Chrome 142+ Local Network Access" },
+        { "k": "Android 15+ Watchdog", "v": "Контроль 6h/24h квоты dataSync с событием service_timeout и Battery Unrestricted" }
+      ],
+      "wsTitle": "Справочник WebSocket JSON-команд (:5084)",
+      "wsHeaders": ["Команда / Событие", "Направление", "Назначение в протоколе"],
+      "wsRows": [
+        { "cmd": "start_inventory / stop_inventory", "dir": "Browser → Bridge", "desc": "Запуск и остановка циклического опроса UHF-модуля Urovo (либо через курок)" },
+        { "cmd": "check_tamper", "dir": "Browser → Bridge", "desc": "Чтение бита 200h (EPC Bank 01, Word 0x20) чипа NXP UCODE G2iL+" },
+        { "cmd": "find_epc", "dir": "Browser → Bridge", "desc": "Прицельный поиск одной метки для 2D-радара и звука Гейгера" },
+        { "cmd": "write_epc / set_config", "dir": "Browser → Bridge", "desc": "Запись нового EPC при низкой мощности RF и настройка параметров (ETSI EU / dBm)" },
+        { "cmd": "tag / tamper_result / trigger_down / service_timeout", "dir": "Bridge → Browser", "desc": "Поток считанных EPC с нормализованным RSSI (dBm), статусом петли и телеметрией" }
+      ],
+      "deployTitle": "Быстрое развёртывание за 4 шага",
+      "deploySteps": [
+        { "step": "01", "title": "Откройте Web-терминал", "text": "Войдите на rfid-u.netlify.app через Google-аккаунт в режиме Sandbox или активированного тенанта." },
+        { "step": "02", "title": "Установите RFID-U Bridge", "text": "Разверните APK на Urovo DT50/RT40/CT58, переведите батарею в режим Unrestricted и привяжите кнопку курка." },
+        { "step": "03", "title": "Загрузите справочник из 1С / Excel", "text": "Вставьте таблицу через Ctrl+V или импортируйте XLSX/CSV — формулы очистятся, а привязанные EPC сохранятся." },
+        { "step": "04", "title": "Проведите аудит по комнатам", "text": "Считывайте входную метку [RFID:...], контролируйте статусы FOUND / TAMPER / MISPLACED и зафиксируйте акт." }
+      ],
+      "ctaBannerTitle": "Готовы протестировать RFID-U на своём складе или терминале Urovo?",
+      "ctaBannerText": "Запустите живой терминал прямо сейчас в браузере или напишите нашей инженерной команде для подключения пилотного тенанта и получения APK RFID-U Bridge.",
+      "ctaBannerMail": "Запросить пилот и APK",
+      "ctaBannerTg": "Написать в Telegram"
+    },
+    "uk": {
+      "metaTitle": "RFID-U v1.5 — Хмарний UHF RFID термінал, аудит активів та Android Bridge для Urovo",
+      "metaDescription": "Інтерактивний огляд корпоративної PWA-платформи RFID-U v1.5 та апаратного шлюзу RFID-U Bridge для Urovo DT50/RT40/CT58: аудит із 5 статусами, NXP UCODE G2iL+ Tamper Lab, Гейгер-радар і обмін з 1С/BAS/Excel.",
+      "eyebrow": "FLAGSHIP SOFTWARE · PWA TERMINAL v1.5 · UROVO ANDROID BRIDGE",
+      "title": "RFID-U: Хмарний та офлайн-термінал інвентаризації UHF RFID",
+      "lead": "Корпоративна мульти-тенантна PWA-платформа для обліку активів, швидкої покімнатної інвентаризації, апаратного контролю розкриття NXP UCODE G2iL+ та прямого обміну з 1С / BAS / Excel — у браузері на ПК, планшеті чи терміналі Urovo.",
+      "ctaPrimary": "Відкрити RFID-U Web App",
+      "ctaSecondary": "Вікна та режими екранів",
+      "ctaInquiry": "Запросити впровадження та ліцензію",
+      "heroStats": [
+        { "val": "9", "label": "Інженерних модулів" },
+        { "val": "5", "label": "Статусів верифікації активів" },
+        { "val": ":5084", "label": "Локальний WebSocket-шлюз" },
+        { "val": "GDPR", "label": "Google Cloud & Tenant Isolation" }
+      ],
+      "stageTitle": "Живий огляд інтерфейсу RFID-U v1.5",
+      "stageSubtitle": "Перемикайте форм-фактор (ПК, планшет iPad, термінал Urovo), обирайте одну з 4 виробничих тем оформлення або відкрийте живий застосунок.",
+      "modeInteractive": "Інтерактивні екрани",
+      "modeLive": "Live App (rfid-u.netlify.app)",
+      "deviceDesktop": "Десктоп 1280×800",
+      "deviceTablet": "Планшет 768×1024",
+      "devicePhone": "Телефон / Urovo 390×844",
+      "themeLabel": "Тема UI:",
+      "liveNotice": "Живе вікно завантажує реальний застосунок rfid-u.netlify.app. Якщо вхід через Google OAuth обмежено політикою iframe у браузері, скористайтеся режимом «Інтерактивні екрани» або відкрийте у новій вкладці.",
+      "openExternal": "Відкрити у новій вкладці",
+      "screenTabs": [
+        { "id": "hub", "label": "Command Hub" },
+        { "id": "audits", "label": "Аудити (5 статусів)" },
+        { "id": "tamper", "label": "G2iL+ Tamper Lab" },
+        { "id": "radar", "label": "Радар Гейгера" },
+        { "id": "sync", "label": "1С / Excel імпорт" },
+        { "id": "bridge", "label": "Urovo Bridge :5084" }
+      ],
+      "uiDemo": {
+        "brandSub": "Мульти-тенантна UHF-платформа",
+        "wsConnected": "Urovo DT50 · WS 127.0.0.1:5084 · 30 dBm EU",
+        "offlineReady": "IndexedDB Sync · Онлайн",
+        "tenantBadge": "Тенант: Logistics Kyiv Hub",
+        "shiftPin": "Зміна #04 · PIN OK",
+        "simulateScan": "Симулювати скан (Trigger)",
+        "triggerHint": "Натисніть курок або кнопку для тесту зчитування UHF",
+        "hubTitle": "Command Hub · Зведення по об'єктах",
+        "hubKpis": [
+          { "k": "Всього активів", "v": "1 482", "sub": "EPC прив'язано: 98.4%" },
+          { "k": "Активні аудити", "v": "3", "sub": "Склад А, Серверна, Цех 2" },
+          { "k": "Tamper-тривоги", "v": "2", "sub": "NXP G2iL+ Bit 200h = 0" },
+          { "k": "Офлайн-черга", "v": "0", "sub": "Firestore синхронізовано" }
+        ],
+        "auditsTitle": "Відомість #INV-2026-12 · Головна серверна",
+        "auditStates": [
+          { "code": "FOUND", "label": "Знайдено", "count": "124", "tone": "ok" },
+          { "code": "TAMPER", "label": "Розкриття", "count": "2", "tone": "danger" },
+          { "code": "MISPLACED", "label": "Інша кімната", "count": "4", "tone": "warn" },
+          { "code": "SURPLUS", "label": "Надлишок", "count": "3", "tone": "info" },
+          { "code": "MISSING", "label": "Нестача", "count": "5", "tone": "muted" }
+        ],
+        "auditRows": [
+          { "name": "Комутатор Cisco Nexus 93180", "epc": "3034 257B F460 0001", "room": "Серверна 02", "state": "FOUND", "rssi": "-41 dBm", "tamper": "1 (OK)" },
+          { "name": "Пломба сейфа казначейства", "epc": "E280 1105 2000 7A9C", "room": "Сейф №1", "state": "TAMPER", "rssi": "-38 dBm", "tamper": "0 (ОБРИВ)" },
+          { "name": "Термоконтейнер Cryo-Lab #09", "epc": "3034 257B F460 0418", "room": "Зона приймання", "state": "MISPLACED", "rssi": "-57 dBm", "tamper": "1 (OK)" },
+          { "name": "Осцилограф Tektronix MSO54", "epc": "E280 6894 0000 40B2", "room": "Лабораторія B", "state": "FOUND", "rssi": "-49 dBm", "tamper": "1 (OK)" }
+        ],
+        "tamperTitle": "NXP UCODE G2iL+ · Перевірка петлі розкриття (EPC Bank 01, Bit 200h)",
+        "tamperWord": "Word 0x20 · MSB 0x8000",
+        "tamperLoopClosed": "Цілісність петлі (< 2 MΩ) · Bit = 1 · ОК",
+        "tamperLoopBroken": "Шлейф розірвано (> 20 MΩ) · Bit = 0 · TAMPER",
+        "tamperToggle": "Перемкнути стан петлі (Test Bit 200h)",
+        "radarTitle": "Tag Finder · 2D Радар близькості та звуковий Гейгер",
+        "radarTarget": "Ціль EPC: 3034 257B F460 0001 (Cisco Nexus)",
+        "radarPulse": "Змінити дистанцію (RssiNormalizer)",
+        "syncTitle": "Двосторонній обмін 1С / BAS / Excel (.xlsx / .csv / Ctrl+V)",
+        "syncCol1": "Зовнішній код (1С / ERP)",
+        "syncCol2": "Найменування",
+        "syncCol3": "Збережений EPC (Upsert)",
+        "syncCol4": "Статус санітизації",
+        "bridgeTitle": "RFID-U Bridge v1.0-RC · Urovo DT50 / RT40 / CT58",
+        "bridgePkg": "com.aistudio.rfidubridge.kxmrfd",
+        "bridgePower": "ETSI EN 302 208: 30 dBm (2W ERP)"
+      },
+      "pillarsTitle": "Ключові інженерні можливості",
+      "pillarsLead": "Архітектура розділена на хмарне PWA-ядро та нативний Android-міст, що усуває обмеження браузера і працює навіть в екранованих підвалах без інтернету.",
+      "pillars": [
+        {
+          "kicker": "ARCHITECTURE · PWA + INDEXEDDB",
+          "title": "Хмарна ізоляція та 100% автономний офлайн",
+          "text": "Авторизація через Google OAuth, жорстка ізоляція тенантів на рівні Firestore та автоматична синхронізація при відновленні зв'язку. Завершений аудит блокується від редагування для бухгалтерської звітності."
+        },
+        {
+          "kicker": "HARDWARE SECURITY · BIT 200h",
+          "title": "Контроль розкриття NXP UCODE G2iL+",
+          "text": "Вбудована лабораторія та WS-команда check_tamper опитують старший біт (MSB 0x8000) слова 0x20 у банку EPC (Bank 01): опір < 2 MΩ повертає «1» (норма), розрив > 20 MΩ миттєво фіксує статус TAMPER."
+        },
+        {
+          "kicker": "PROXIMITY · GEIGER RADAR",
+          "title": "2D-радар пошуку міток і безпечний запис EPC",
+          "text": "Модуль RssiNormalizer перетворює сирі значення Urovo у точні від'ємні дБм (setRssiInDbm), керуючи 2D-індикатором та звуковим Гейгером. Під час запису write_epc потужність автоматично знижується до рівня 1–2."
+        },
+        {
+          "kicker": "ERP SYNC · 1C / BAS / EXCEL",
+          "title": "Безпечний Upsert без затирання прив'язаних EPC",
+          "text": "Імпорт і експорт .xlsx / .csv (UTF-8 та Windows-1251) плюс пряме вставлення Ctrl+V з таблиць 1С/BAS. Автоматичне очищення формульних ін'єкцій (=, +, -, @) і збереження вже прив'язаних міток."
+        }
+      ],
+      "modulesTitle": "9 модулів єдиного робочого середовища",
+      "modulesLead": "Кожен екран адаптований для роботи з монітора офісного ПК, планшета аудитора та однією рукою на терміналі з пістолетним руків'ям.",
+      "modules": [
+        { "num": "01", "name": "Command Hub", "desc": "Зведена аналітика по тенанту, статус підключення Urovo Bridge (:5084), черга офлайн-синхронізації та останні тривоги." },
+        { "num": "02", "name": "Documents / Audits", "desc": "Покімнатні інвентаризаційні відомості з 5 статусами (FOUND, TAMPER, MISPLACED, SURPLUS, MISSING), Shift PIN і блокуванням актів." },
+        { "num": "03", "name": "Assets Registry", "desc": "Картотека ОЗ із прив'язкою EPC, кастомними полями s1–s5, серійними номерами, локаціями та історією переміщень." },
+        { "num": "04", "name": "Tag Finder (Geiger)", "desc": "Режим спрямованого пошуку конкретної мітки (find_epc) із візуальним 2D-радаром, шкалою dBm та акустичною індикацією." },
+        { "num": "05", "name": "Tag Encoder", "desc": "Генерація та перезапис EPC-пам'яті (write_epc) із примусовим обмеженням RF-потужності до 1–2 для захисту сусідніх міток." },
+        { "num": "06", "name": "Locations & [RFID:...]", "desc": "Ієрархія складів і приміщень із підтримкою вхідних маркерів [RFID:...]: автоперемикання кімнати при проході повз дверну мітку." },
+        { "num": "07", "name": "Offline Sync Engine", "desc": "Буфер IndexedDB із візуалізацією невивантажених пакетів, ручним і фоновим дозавантаженням даних у Firestore." },
+        { "num": "08", "name": "G2iL+ Tamper Lab", "desc": "Інженерна діагностика анти-тамперних міток: пряме читання Bank 01 Word 0x20 та верифікація розриву захисного шлейфу." },
+        { "num": "09", "name": "Settings & Themes", "desc": "6 мов інтерфейсу, 4 виробничі теми (Nordic, Midnight, Steel, Sandstone), профіль потужності RF, Pairing Token та експорт." }
+      ],
+      "bridgeSectionTitle": "Апаратний шлюз RFID-U Bridge для Urovo (DT50 / RT40 / CT58)",
+      "bridgeSectionLead": "Нативний Android-застосунок на Kotlin + Jetpack Compose з інтеграцією URFIDLibrary-v2.5.0718.aar. Усуває потребу в локальному SDK на клієнті завдяки WebSocket-серверу на порту 5084.",
+      "bridgeSpecs": [
+        { "k": "Пакет Android", "v": "com.aistudio.rfidubridge.kxmrfd" },
+        { "k": "Транспорт і порт", "v": "ws://127.0.0.1:5084 (Java-WebSocket 1.6.0) / LAN 0.0.0.0 + Pairing Token" },
+        { "k": "Апаратний тригер", "v": "TriggerBroadcastReceiver (Key Remap) + TriggerAccessibilityService fallback" },
+        { "k": "Потужність і регіон", "v": "EU ETSI EN 302 208 (865–868 МГц), ліміт 2W ERP (30 dBm)" },
+        { "k": "Мережева безпека", "v": "Allowlist Origin, 6-символьний PIN, дозвіл Chrome 142+ Local Network Access" },
+        { "k": "Android 15+ Watchdog", "v": "Контроль 6h/24h квоти dataSync із подією service_timeout та Battery Unrestricted" }
+      ],
+      "wsTitle": "Довідник WebSocket JSON-команд (:5084)",
+      "wsHeaders": ["Команда / Подія", "Напрямок", "Призначення у протоколі"],
+      "wsRows": [
+        { "cmd": "start_inventory / stop_inventory", "dir": "Browser → Bridge", "desc": "Запуск і зупинка циклічного опитування UHF-модуля Urovo (або через курок)" },
+        { "cmd": "check_tamper", "dir": "Browser → Bridge", "desc": "Читання біта 200h (EPC Bank 01, Word 0x20) чипа NXP UCODE G2iL+" },
+        { "cmd": "find_epc", "dir": "Browser → Bridge", "desc": "Прицільний пошук однієї мітки для 2D-радара та звуку Гейгера" },
+        { "cmd": "write_epc / set_config", "dir": "Browser → Bridge", "desc": "Запис нового EPC за низької потужності RF та налаштування параметрів (ETSI EU / dBm)" },
+        { "cmd": "tag / tamper_result / trigger_down / service_timeout", "dir": "Bridge → Browser", "desc": "Потік зчитаних EPC із нормалізованим RSSI (dBm), станом петлі та телеметрією" }
+      ],
+      "deployTitle": "Швидке розгортання за 4 кроки",
+      "deploySteps": [
+        { "step": "01", "title": "Відкрийте Web-термінал", "text": "Увійдіть на rfid-u.netlify.app через Google-акаунт у режимі Sandbox або активованого тенанта." },
+        { "step": "02", "title": "Встановіть RFID-U Bridge", "text": "Розгорніть APK на Urovo DT50/RT40/CT58, переведіть батарею в режим Unrestricted та прив'яжіть кнопку курка." },
+        { "step": "03", "title": "Завантажте довідник з 1С / Excel", "text": "Вставте таблицю через Ctrl+V або імпортуйте XLSX/CSV — формули очистяться, а прив'язані EPC збережуться." },
+        { "step": "04", "title": "Проведіть аудит по кімнатах", "text": "Зчитайте вхідну мітку [RFID:...], контролюйте статуси FOUND / TAMPER / MISPLACED та зафіксуйте акт." }
+      ],
+      "ctaBannerTitle": "Готові протестувати RFID-U на своєму складі чи терміналі Urovo?",
+      "ctaBannerText": "Запустіть живий термінал просто зараз у браузері або зверніться до нашої інженерної команди для підключення пілотного тенанта та отримання APK RFID-U Bridge.",
+      "ctaBannerMail": "Запросити пілот та APK",
+      "ctaBannerTg": "Написати у Telegram"
+    },
+    "en": {
+      "metaTitle": "RFID-U v1.5 — Cloud & Offline UHF RFID Terminal + Urovo Android Bridge",
+      "metaDescription": "Interactive showcase of the RFID-U v1.5 multi-tenant PWA terminal and RFID-U Bridge for Urovo DT50/RT40/CT58: 5-state audits, NXP UCODE G2iL+ Tamper Lab, Geiger RSSI radar, and 1C/Excel sync.",
+      "eyebrow": "FLAGSHIP SOFTWARE · PWA TERMINAL v1.5 · UROVO ANDROID BRIDGE",
+      "title": "RFID-U: Cloud & Offline-First UHF RFID Inventory Terminal",
+      "lead": "Enterprise multi-tenant PWA platform for asset tracking, room-by-room audits, hardware tamper verification via NXP UCODE G2iL+, and direct 1C / BAS / Excel sync — running natively in Desktop, Tablet, and Urovo handheld browsers.",
+      "ctaPrimary": "Launch RFID-U Web App",
+      "ctaSecondary": "Inspect Device Viewports",
+      "ctaInquiry": "Request Pilot & Bridge APK",
+      "heroStats": [
+        { "val": "9", "label": "Engineering Modules" },
+        { "val": "5", "label": "Asset Verification States" },
+        { "val": ":5084", "label": "Local WebSocket Bridge" },
+        { "val": "GDPR", "label": "Google Cloud Tenant Isolation" }
+      ],
+      "stageTitle": "Interactive Multi-Device Showcase — RFID-U v1.5",
+      "stageSubtitle": "Switch between Desktop, Tablet, and Urovo Phone form factors, test the 4 built-in industrial UI themes, or load the live application directly.",
+      "modeInteractive": "Interactive Screens",
+      "modeLive": "Live App (rfid-u.netlify.app)",
+      "deviceDesktop": "Desktop 1280×800",
+      "deviceTablet": "Tablet 768×1024",
+      "devicePhone": "Phone / Urovo 390×844",
+      "themeLabel": "App Theme:",
+      "liveNotice": "Live frame embeds rfid-u.netlify.app. Because Google OAuth sign-in may restrict embedded iframes, use Interactive Screens to explore full workflows or open the live app in a dedicated tab.",
+      "openExternal": "Open in New Tab",
+      "screenTabs": [
+        { "id": "hub", "label": "Command Hub" },
+        { "id": "audits", "label": "Audits (5 States)" },
+        { "id": "tamper", "label": "G2iL+ Tamper Lab" },
+        { "id": "radar", "label": "Geiger Radar" },
+        { "id": "sync", "label": "1C / Excel Sync" },
+        { "id": "bridge", "label": "Urovo Bridge :5084" }
+      ],
+      "uiDemo": {
+        "brandSub": "Multi-Tenant UHF Platform",
+        "wsConnected": "Urovo DT50 · WS 127.0.0.1:5084 · 30 dBm EU",
+        "offlineReady": "IndexedDB Sync · Online",
+        "tenantBadge": "Tenant: Logistics Kyiv Hub",
+        "shiftPin": "Shift #04 · PIN OK",
+        "simulateScan": "Simulate UHF Trigger",
+        "triggerHint": "Press trigger or button to test real-time UHF read feedback",
+        "hubTitle": "Command Hub · Site Overview",
+        "hubKpis": [
+          { "k": "Tracked Assets", "v": "1,482", "sub": "EPC Bound: 98.4%" },
+          { "k": "Active Audits", "v": "3", "sub": "Warehouse A, Server Room, Bay 2" },
+          { "k": "Tamper Alerts", "v": "2", "sub": "NXP G2iL+ Bit 200h = 0" },
+          { "k": "Offline Queue", "v": "0", "sub": "Firestore Synced" }
+        ],
+        "auditsTitle": "Audit #INV-2026-12 · Core Server Room",
+        "auditStates": [
+          { "code": "FOUND", "label": "Found", "count": "124", "tone": "ok" },
+          { "code": "TAMPER", "label": "Tampered", "count": "2", "tone": "danger" },
+          { "code": "MISPLACED", "label": "Misplaced", "count": "4", "tone": "warn" },
+          { "code": "SURPLUS", "label": "Surplus", "count": "3", "tone": "info" },
+          { "code": "MISSING", "label": "Missing", "count": "5", "tone": "muted" }
+        ],
+        "auditRows": [
+          { "name": "Cisco Nexus 93180 Switch", "epc": "3034 257B F460 0001", "room": "Server Room 02", "state": "FOUND", "rssi": "-41 dBm", "tamper": "1 (OK)" },
+          { "name": "Treasury Vault Seal", "epc": "E280 1105 2000 7A9C", "room": "Vault #1", "state": "TAMPER", "rssi": "-38 dBm", "tamper": "0 (OPEN)" },
+          { "name": "Cryo-Lab Thermal Box #09", "epc": "3034 257B F460 0418", "room": "Receiving Bay", "state": "MISPLACED", "rssi": "-57 dBm", "tamper": "1 (OK)" },
+          { "name": "Tektronix MSO54 Scope", "epc": "E280 6894 0000 40B2", "room": "Bench Lab B", "state": "FOUND", "rssi": "-49 dBm", "tamper": "1 (OK)" }
+        ],
+        "tamperTitle": "NXP UCODE G2iL+ · Security Loop Inspection (EPC Bank 01, Bit 200h)",
+        "tamperWord": "Word 0x20 · MSB 0x8000",
+        "tamperLoopClosed": "Loop Intact (< 2 MΩ) · Bit = 1 · OK",
+        "tamperLoopBroken": "Loop Broken (> 20 MΩ) · Bit = 0 · TAMPER",
+        "tamperToggle": "Toggle Loop State (Test Bit 200h)",
+        "radarTitle": "Tag Finder · 2D Proximity Radar & Acoustic Geiger",
+        "radarTarget": "Target EPC: 3034 257B F460 0001 (Cisco Nexus)",
+        "radarPulse": "Step Distance (RssiNormalizer)",
+        "syncTitle": "Bidirectional 1C / BAS / Excel Sync (.xlsx / .csv / Ctrl+V)",
+        "syncCol1": "External ERP ID",
+        "syncCol2": "Asset Description",
+        "syncCol3": "Preserved EPC (Upsert)",
+        "syncCol4": "Sanitization Status",
+        "bridgeTitle": "RFID-U Bridge v1.0-RC · Urovo DT50 / RT40 / CT58",
+        "bridgePkg": "com.aistudio.rfidubridge.kxmrfd",
+        "bridgePower": "ETSI EN 302 208: 30 dBm (2W ERP)"
+      },
+      "pillarsTitle": "Core Engineering Architecture",
+      "pillarsLead": "Split between a zero-install cloud PWA core and a local Kotlin Android WebSocket bridge, operating reliably even inside shielded basements without Wi-Fi.",
+      "pillars": [
+        {
+          "kicker": "ARCHITECTURE · PWA + INDEXEDDB",
+          "title": "Tenant Isolation & 100% Offline-First Queue",
+          "text": "Google OAuth authentication with server-side Firestore tenant isolation and automatic offline sync on reconnect. Completed audits lock immutably to preserve compliance integrity."
+        },
+        {
+          "kicker": "HARDWARE SECURITY · BIT 200h",
+          "title": "NXP UCODE G2iL+ Tamper Loop Detection",
+          "text": "Dedicated diagnostics lab and check_tamper WebSocket command inspect EPC Bank 01 Word 0x20 MSB 0x8000: < 2 MΩ reads '1' (intact), while > 20 MΩ flips to '0' and flags TAMPER."
+        },
+        {
+          "kicker": "PROXIMITY · GEIGER RADAR",
+          "title": "2D Proximity Radar & Safe Low-Power Encoding",
+          "text": "RssiNormalizer converts raw handheld figures into calibrated negative dBm (setRssiInDbm), driving a 2D Geiger tracker. Tag Encoder automatically clamps RF output to level 1–2 during write_epc."
+        },
+        {
+          "kicker": "ERP SYNC · 1C / BAS / EXCEL",
+          "title": "Non-Destructive Upsert & Formula Sanitization",
+          "text": "Import/export .xlsx and .csv (UTF-8 & Windows-1251) or paste directly via Ctrl+V from ERP tables. Strips dangerous spreadsheet formulas (=, +, -, @) while preserving bound EPC tags."
+        }
+      ],
+      "modulesTitle": "9 Operational Modules",
+      "modulesLead": "Every workflow adapts fluidly across wide desktop monitors, auditor tablets, and single-handed pistol-grip Urovo handhelds.",
+      "modules": [
+        { "num": "01", "name": "Command Hub", "desc": "Real-time tenant KPIs, Urovo Bridge (:5084) connection telemetry, offline sync queue status, and recent alerts." },
+        { "num": "02", "name": "Documents / Audits", "desc": "Room-scoped inventory sheets tracking 5 verification states (FOUND, TAMPER, MISPLACED, SURPLUS, MISSING) with Shift PIN and audit lock." },
+        { "num": "03", "name": "Assets Registry", "desc": "Master asset catalog with EPC bindings, s1–s5 custom flags, serial numbers, assigned rooms, and audit trail." },
+        { "num": "04", "name": "Tag Finder (Geiger)", "desc": "Directed single-tag search (find_epc) featuring a 2D proximity radar, calibrated dBm meter, and audio Geiger pulses." },
+        { "num": "05", "name": "Tag Encoder", "desc": "Safe EPC provisioning and re-encoding (write_epc) with mandatory RF power clamp (1–2) to prevent stray neighbor writes." },
+        { "num": "06", "name": "Locations & [RFID:...]", "desc": "Warehouse and room hierarchy supporting [RFID:...] doorway entrance markers that auto-switch active scan zones on walk-in." },
+        { "num": "07", "name": "Offline Sync Engine", "desc": "IndexedDB mutation buffer with visual pending packet counter and automatic conflict-free Firestore reconciliation." },
+        { "num": "08", "name": "G2iL+ Tamper Lab", "desc": "Engineering bit-level verifier for security-seal transponders reading EPC Bank 01 Word 0x20 directly over WebSocket." },
+        { "num": "09", "name": "Settings & Themes", "desc": "6 UI languages, 4 visual themes (Nordic, Midnight, Steel, Sandstone), RF power presets, Pairing Token, and data export." }
+      ],
+      "bridgeSectionTitle": "RFID-U Bridge for Urovo Terminals (DT50 / RT40 / CT58)",
+      "bridgeSectionLead": "Native Kotlin + Jetpack Compose Android gateway built on URFIDLibrary-v2.5.0718.aar. Exposes a local WebSocket server on port 5084 so Chrome communicates directly with the UHF sled.",
+      "bridgeSpecs": [
+        { "k": "Android Package", "v": "com.aistudio.rfidubridge.kxmrfd" },
+        { "k": "Transport & Port", "v": "ws://127.0.0.1:5084 (Java-WebSocket 1.6.0) / LAN 0.0.0.0 + Pairing Token" },
+        { "k": "Hardware Trigger", "v": "TriggerBroadcastReceiver (Key Remap) + TriggerAccessibilityService fallback" },
+        { "k": "RF Compliance", "v": "EU ETSI EN 302 208 (865–868 MHz), 2W ERP cap (30 dBm)" },
+        { "k": "Network Security", "v": "Origin allowlist, 6-char Pairing PIN, Chrome 142+ Local Network Access consent" },
+        { "k": "Android 15+ Watchdog", "v": "6h/24h Foreground dataSync quota monitor (service_timeout) + Battery Unrestricted" }
+      ],
+      "wsTitle": "WebSocket JSON Protocol Reference (:5084)",
+      "wsHeaders": ["Command / Event", "Direction", "Protocol Purpose"],
+      "wsRows": [
+        { "cmd": "start_inventory / stop_inventory", "dir": "Browser → Bridge", "desc": "Start or stop continuous UHF inventory stream on the Urovo reader (or via pistol trigger)" },
+        { "cmd": "check_tamper", "dir": "Browser → Bridge", "desc": "Inspect NXP UCODE G2iL+ bit 200h (EPC Bank 01, Word 0x20)" },
+        { "cmd": "find_epc", "dir": "Browser → Bridge", "desc": "Target-locked single EPC polling for 2D proximity radar and Geiger audio" },
+        { "cmd": "write_epc / set_config", "dir": "Browser → Bridge", "desc": "Low-power EPC write and RF profile configuration (ETSI EU / dBm / session)" },
+        { "cmd": "tag / tamper_result / trigger_down / service_timeout", "dir": "Bridge → Browser", "desc": "Live EPC telemetry with normalized negative dBm RSSI, tamper bit state, and watchdog alerts" }
+      ],
+      "deployTitle": "4-Step Field Deployment",
+      "deploySteps": [
+        { "step": "01", "title": "Launch Web Terminal", "text": "Sign in at rfid-u.netlify.app using Google OAuth in Sandbox mode or an activated enterprise tenant." },
+        { "step": "02", "title": "Install RFID-U Bridge", "text": "Deploy the APK onto Urovo DT50/RT40/CT58, set battery optimization to Unrestricted, and bind the trigger key." },
+        { "step": "03", "title": "Import ERP / Excel Data", "text": "Paste directly via Ctrl+V or upload XLSX/CSV — formulas are sanitized while bound EPC tags remain intact." },
+        { "step": "04", "title": "Execute Room Audits", "text": "Scan [RFID:...] doorway tags, verify FOUND / TAMPER / MISPLACED items, and lock the final report." }
+      ],
+      "ctaBannerTitle": "Ready to test RFID-U on your warehouse or Urovo handheld?",
+      "ctaBannerText": "Open the live web terminal right in your browser or contact our engineering team to provision a pilot tenant and receive the RFID-U Bridge APK.",
+      "ctaBannerMail": "Request Pilot & APK",
+      "ctaBannerTg": "Message on Telegram"
+    }
+  }
+}

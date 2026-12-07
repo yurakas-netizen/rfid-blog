@@ -125,6 +125,26 @@
       "urls": {}
     },
     {
+      "id": "rfid-u",
+      "enabled": true,
+      "icon": "sparkles",
+      "defaultLabel": "RFID-U Terminal",
+      "defaultUrl": "/rfid-u/",
+      "newTab": false,
+      "visibilityMode": "only",
+      "visibilityLangs": [
+        "uk",
+        "ru",
+        "en"
+      ],
+      "labels": {
+        "uk": "RFID-U Термінал",
+        "ru": "RFID-U Терминал",
+        "en": "RFID-U Terminal"
+      },
+      "urls": {}
+    },
+    {
       "id": "archives",
       "enabled": true,
       "icon": "archives",

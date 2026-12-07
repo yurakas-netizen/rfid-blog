@@ -88,6 +88,7 @@ import {
   generateAndWriteStaticManifests,
   safeRefreshStaticManifests,
 } from './src/manifest.js';
+import { getRfidUPageData, isSupportedRfidULang } from './src/rfid-u-data.js';
 
 const ROOT_DIR = process.cwd();
 const PORT = 3000;
@@ -266,9 +267,21 @@ async function renderView(
     catalogList,
   });
   const hreflangAlternates: Array<{ lang: string; href: string }> = [];
+  const customHreflangAlternates = (data as { customHreflangAlternates?: Array<{ lang: string; href: string }> }).customHreflangAlternates;
+  const customSidebarLangUrls = (data as { customSidebarLangUrls?: Record<string, string> }).customSidebarLangUrls;
+  if (customSidebarLangUrls && ctx.sidebar && Array.isArray(ctx.sidebar.languages)) {
+    ctx.sidebar.languages = ctx.sidebar.languages.map((sl) => ({
+      ...sl,
+      url: customSidebarLangUrls[sl.code] || sl.url,
+    }));
+  }
   const currentPost = (ctx as { post?: PostItem }).post;
   const translatedPosts = (ctx as { translatedPosts?: PostItem[] }).translatedPosts;
-  if (currentPost && Array.isArray(translatedPosts) && translatedPosts.length > 0) {
+  if (Array.isArray(customHreflangAlternates) && customHreflangAlternates.length > 0) {
+    for (const alt of customHreflangAlternates) {
+      hreflangAlternates.push(alt);
+    }
+  } else if (currentPost && Array.isArray(translatedPosts) && translatedPosts.length > 0) {
     const allPostLangs = [currentPost, ...translatedPosts];
     for (const tp of allPostLangs) {
       hreflangAlternates.push({ lang: tp.lang, href: toAbsoluteSiteUrl(tp.permalink) });
@@ -1201,6 +1214,51 @@ app.get(
     });
   }
 );
+
+// Flagship Anchor Product Showcase: RFID-U (RU / UK / EN)
+app.get(['/rfid-u', '/rfid-u/', '/:lang/rfid-u', '/:lang/rfid-u/'], async (req: Request, res: Response, next: NextFunction) => {
+  const reqLang = req.params.lang ? String(req.params.lang) : undefined;
+  if (reqLang && !isValidLang(reqLang)) {
+    next();
+    return;
+  }
+  const lang: LangCode = reqLang && isValidLang(reqLang) ? reqLang : SITE_CONFIG.defaultLanguage;
+  if (!isSupportedRfidULang(lang)) {
+    res.redirect(302, '/en/rfid-u/');
+    return;
+  }
+
+  const siteContent = loadSiteContent();
+  const data = getRfidUPageData(lang);
+  const rfidUDemoJson = JSON.stringify({
+    appUrl: data.appUrl,
+    screenTabs: data.copy.screenTabs,
+    uiDemo: data.copy.uiDemo,
+  }).replace(/</g, '\\u003c');
+
+  await renderView(res, siteContent, 'rfid-u', lang, {
+    activeNav: 'rfid-u',
+    bodyClass: 'rfid-u-page',
+    hideRightSidebar: true,
+    extraCss: ['/css/rfid-u.css'],
+    pageTitle: data.copy.metaTitle,
+    pageDescription: data.copy.metaDescription,
+    appUrl: data.appUrl,
+    rfidU: data.copy,
+    rfidUDemoJson,
+    customSidebarLangUrls: {
+      uk: '/rfid-u/',
+      ru: '/ru/rfid-u/',
+      en: '/en/rfid-u/',
+    },
+    customHreflangAlternates: [
+      { lang: 'uk', href: toAbsoluteSiteUrl('/rfid-u/') },
+      { lang: 'ru', href: toAbsoluteSiteUrl('/ru/rfid-u/') },
+      { lang: 'en', href: toAbsoluteSiteUrl('/en/rfid-u/') },
+      { lang: 'x-default', href: toAbsoluteSiteUrl('/en/rfid-u/') },
+    ],
+  });
+});
 
 // Categories filter
 app.get(['/categories/:slug', '/categories/:slug/', '/:lang/categories/:slug', '/:lang/categories/:slug/'], async (req: Request, res: Response, next: NextFunction) => {

@@ -28,7 +28,9 @@
   </nav>
 </footer>
 </main>
-<%- include('right-sidebar') %>
+<% if (typeof hideRightSidebar === 'undefined' || !hideRightSidebar) { %>
+  <%- include('right-sidebar') %>
+<% } %>
 </div>
 
 <div class="floating-messengers" aria-label="<%= t.contactsTitle %>">

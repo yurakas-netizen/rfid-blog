@@ -6,3 +6,6 @@
 <link rel="alternate" type="text/plain" title="LLM Discovery (.well-known)" href="{{ ".well-known/llms.txt" | absURL }}" />
 <link rel="alternate" type="text/markdown" title="LLM Full Knowledge Base (llms-full.txt)" href="{{ "llms-full.txt" | absURL }}" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "sitemap.xml" | absURL }}" />
+{{- if eq .Layout "rfid-u" -}}
+<link rel="stylesheet" href="{{ "css/rfid-u.css" | relURL }}" />
+{{- end -}}

@@ -32,9 +32,14 @@
   <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="/vendor/hljs/github-dark.min.css" />
   <link rel="stylesheet" href="/css/stack.css" />
+  <% if (typeof extraCss !== 'undefined' && Array.isArray(extraCss)) { %>
+    <% extraCss.forEach(function (cssHref) { %>
+      <link rel="stylesheet" href="<%= cssHref %>" />
+    <% }) %>
+  <% } %>
   <% if (typeof jsonLd !== 'undefined' && jsonLd) { %>
     <script type="application/ld+json"><%- jsonLd %></script>
   <% } %>
 </head>
-<body>
+<body class="<%= typeof bodyClass !== 'undefined' && bodyClass ? bodyClass : '' %>">
 <div class="container main-container">
