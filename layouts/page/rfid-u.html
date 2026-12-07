@@ -57,8 +57,8 @@
     </div>
 
     <div class="rfidu-segmented" role="group" aria-label="Preview Mode">
-      <button type="button" class="rfidu-seg-btn is-active" data-mode-btn="interactive">{{ $copy.modeInteractive }}</button>
-      <button type="button" class="rfidu-seg-btn" data-mode-btn="live">{{ $copy.modeLive }}</button>
+      <button type="button" class="rfidu-seg-btn is-active" data-mode-btn="live">{{ $copy.modeLive }}</button>
+      <button type="button" class="rfidu-seg-btn" data-mode-btn="interactive">{{ $copy.modeInteractive }}</button>
     </div>
 
     <div class="rfidu-theme-picker">
@@ -74,8 +74,8 @@
 
   <div class="rfidu-stage-toolbar" style="margin-top: -8px; padding: 8px 12px;">
     <div class="rfidu-segmented" style="width: 100%;" role="tablist" aria-label="Application Screens">
-      {{- range $idx, $tab := $copy.screenTabs -}}
-        <button type="button" class="rfidu-seg-btn{{ if eq $idx 0 }} is-active{{ end }}" data-screen-btn="{{ $tab.id }}">{{ $tab.label }}</button>
+      {{- range $copy.screenTabs -}}
+        <button type="button" class="rfidu-seg-btn" data-screen-btn="{{ .id }}">{{ .label }}</button>
       {{- end -}}
     </div>
   </div>
@@ -212,7 +212,7 @@
 </section>
 
 {{- $payload := dict "appUrl" $appUrl "screenTabs" $copy.screenTabs "uiDemo" $copy.uiDemo -}}
-<script id="rfidu-i18n-data" type="application/json">{{ $payload | jsonify | safeHTML }}</script>
+<textarea id="rfidu-i18n-data" hidden aria-hidden="true">{{ $payload | jsonify }}</textarea>
 <script src="{{ "js/rfid-u-showcase.js" | relURL }}"></script>
 
 {{ partialCached "footer/footer" . }}

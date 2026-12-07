@@ -5,6 +5,7 @@ main.main.rfidu-main {
   max-width: 100%;
   flex: 1 1 0%;
   min-width: 0;
+  font-size: 16px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -29,7 +30,7 @@ main.main.rfidu-main {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(640px 260px at 94% -10%, rgba(56, 189, 248, 0.14), transparent 65%),
+    radial-gradient(640px 260px at 94% -10%, rgba(249, 115, 22, 0.12), transparent 65%),
     var(--card-background);
 }
 
@@ -51,7 +52,7 @@ html[data-scheme="light"] .rfidu-hero {
 
 .rfidu-hero__title {
   margin: 0;
-  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+  font-size: clamp(26px, 2.7vw, 36px);
   line-height: 1.18;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -61,7 +62,7 @@ html[data-scheme="light"] .rfidu-hero {
 
 .rfidu-hero__lead {
   margin: 14px 0 0;
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.65;
   color: var(--card-text-color-secondary);
   max-width: 68ch;
@@ -151,7 +152,7 @@ html[data-scheme="light"] .rfidu-hero {
 
 .rfidu-stat__val {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 1.45rem;
+  font-size: 23px;
   font-weight: 800;
   color: var(--card-text-color-main);
   line-height: 1.15;
@@ -175,7 +176,7 @@ html[data-scheme="light"] .rfidu-hero {
 
 .rfidu-sec-title {
   margin: 0;
-  font-size: 1.32rem;
+  font-size: 21px;
   line-height: 1.3;
   font-weight: 700;
   color: var(--card-text-color-main);
@@ -184,7 +185,7 @@ html[data-scheme="light"] .rfidu-hero {
 
 .rfidu-sec-lead {
   margin: 6px 0 0;
-  font-size: 0.94rem;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--card-text-color-secondary);
   max-width: 68ch;
@@ -201,7 +202,7 @@ html[data-scheme="light"] .rfidu-hero {
   border-radius: 12px;
   background: var(--card-background-selected);
   border: 1px solid var(--card-separator-color);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .rfidu-segmented {
@@ -279,7 +280,7 @@ html[data-scheme="light"] .rfidu-hero {
   box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
 }
 
-.rfidu-swatch[data-app-theme="midnight"] { background: linear-gradient(135deg, #0b1120 50%, #38bdf8 50%); }
+.rfidu-swatch[data-app-theme="midnight"] { background: linear-gradient(135deg, #0b1120 50%, #f97316 50%); }
 .rfidu-swatch[data-app-theme="nordic"]   { background: linear-gradient(135deg, #f8fafc 50%, #0284c7 50%); }
 .rfidu-swatch[data-app-theme="steel"]    { background: linear-gradient(135deg, #1f242c 50%, #22c55e 50%); }
 .rfidu-swatch[data-app-theme="desert"]   { background: linear-gradient(135deg, #f5efe6 50%, #d97706 50%); }
@@ -295,7 +296,7 @@ html[data-scheme="light"] .rfidu-hero {
   padding: 20px 14px;
   border-radius: 14px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
+    radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.08), transparent 65%),
     var(--body-background);
   border: 1px solid var(--card-separator-color);
   overflow: hidden;
@@ -312,7 +313,7 @@ html[data-scheme="light"] .rfidu-hero {
 .rfidu-device-bezel {
   transform-origin: top center;
   flex-shrink: 0;
-  background: #0f172a;
+  background: #0a0f1a;
   border: 1px solid rgba(148, 163, 184, 0.28);
   box-shadow: 0 24px 60px -20px rgba(2, 6, 23, 0.72);
   overflow: hidden;
@@ -321,14 +322,14 @@ html[data-scheme="light"] .rfidu-hero {
   transition: border-radius 0.2s ease;
 }
 
-/* Desktop Browser Bezel (1280 x 780) */
+/* Desktop Browser Bezel (1280 x 800) */
 .rfidu-device-bezel.is-desktop {
   width: 1280px;
-  height: 780px;
+  height: 800px;
   border-radius: 14px;
 }
 
-/* Tablet Bezel (768 x 960) */
+/* Tablet Bezel (788 x 980) */
 .rfidu-device-bezel.is-tablet {
   width: 788px;
   height: 980px;
@@ -338,7 +339,7 @@ html[data-scheme="light"] .rfidu-hero {
   border: 2px solid rgba(148, 163, 184, 0.35);
 }
 
-/* Phone / Urovo Rugged Handheld Bezel (410 x 810 inner 390) */
+/* Phone / Urovo Rugged Handheld Bezel (414 x 814) */
 .rfidu-device-bezel.is-phone {
   width: 414px;
   height: 814px;
@@ -356,7 +357,7 @@ html[data-scheme="light"] .rfidu-hero {
   justify-content: space-between;
   gap: 12px;
   padding: 8px 14px;
-  background: #090e1a;
+  background: #070b14;
   border-bottom: 1px solid rgba(148, 163, 184, 0.16);
   color: #94a3b8;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -391,7 +392,7 @@ html[data-scheme="light"] .rfidu-hero {
 }
 
 .rfidu-bezel-ext {
-  color: #38bdf8;
+  color: #f97316;
   text-decoration: none;
   font-weight: 700;
   white-space: nowrap;
@@ -408,7 +409,7 @@ html[data-scheme="light"] .rfidu-hero {
   position: relative;
   overflow: hidden;
   border-radius: 0;
-  background: #0b1120;
+  background: #0a0f1a;
 }
 
 .rfidu-device-bezel.is-tablet .rfidu-bezel-screen {
@@ -426,7 +427,7 @@ html[data-scheme="light"] .rfidu-hero {
   height: 100%;
   border: 0;
   display: block;
-  background: #0b1120;
+  background: #0a0f1a;
 }
 
 .rfidu-live-bar {
@@ -440,22 +441,23 @@ html[data-scheme="light"] .rfidu-hero {
   border-radius: 10px;
   background: var(--card-background-selected);
   border: 1px solid var(--card-separator-color);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--card-text-color-secondary);
 }
 
 /* ========================================================
-   Simulated RFID-U App Themes inside the Viewport Screen
+   Simulated RFID-U App Themes (Matching Original App UI)
    ======================================================== */
 .rfidu-app {
-  --app-bg: #0b1120;
-  --app-surface: #111a2e;
-  --app-surface-2: #17233b;
-  --app-border: rgba(56, 189, 248, 0.18);
-  --app-text: #f1f5f9;
+  --app-bg: #0a0f1a;
+  --app-surface: #0e1624;
+  --app-surface-2: #141f33;
+  --app-border: rgba(148, 163, 184, 0.16);
+  --app-text: #f8fafc;
   --app-muted: #94a3b8;
-  --app-accent: #38bdf8;
-  --app-accent-fg: #08101d;
+  --app-accent: #f97316;
+  --app-accent-soft: rgba(249, 115, 22, 0.15);
+  --app-accent-fg: #0b1120;
   --app-ok: #22c55e;
   --app-warn: #f59e0b;
   --app-danger: #ef4444;
@@ -476,6 +478,7 @@ html[data-scheme="light"] .rfidu-hero {
   --app-text: #0f172a;
   --app-muted: #475569;
   --app-accent: #0284c7;
+  --app-accent-soft: rgba(2, 132, 199, 0.12);
   --app-accent-fg: #ffffff;
 }
 
@@ -487,6 +490,7 @@ html[data-scheme="light"] .rfidu-hero {
   --app-text: #f8fafc;
   --app-muted: #9ca3af;
   --app-accent: #22c55e;
+  --app-accent-soft: rgba(34, 197, 94, 0.15);
   --app-accent-fg: #052e16;
 }
 
@@ -498,23 +502,24 @@ html[data-scheme="light"] .rfidu-hero {
   --app-text: #292018;
   --app-muted: #6b5b4b;
   --app-accent: #c2610c;
+  --app-accent-soft: rgba(194, 97, 12, 0.14);
   --app-accent-fg: #ffffff;
 }
 
 /* Desktop Sidebar inside App */
 .rfidu-app__sidebar {
-  width: 224px;
+  width: 230px;
   flex-shrink: 0;
   background: var(--app-surface);
   border-right: 1px solid var(--app-border);
-  padding: 18px 14px;
+  padding: 16px 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .rfidu-device-bezel.is-tablet .rfidu-app__sidebar {
-  width: 176px;
+  width: 185px;
   padding: 14px 10px;
 }
 
@@ -523,9 +528,25 @@ html[data-scheme="light"] .rfidu-hero {
 }
 
 .rfidu-app__brand {
-  padding: 4px 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 6px 14px;
   border-bottom: 1px solid var(--app-border);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.rfidu-app__logo-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--app-accent);
+  color: #0b1120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(249, 115, 22, 0.35);
 }
 
 .rfidu-app__brand-name {
@@ -538,7 +559,7 @@ html[data-scheme="light"] .rfidu-hero {
 .rfidu-app__brand-sub {
   font-size: 11px;
   color: var(--app-muted);
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 .rfidu-app__nav {
@@ -550,14 +571,14 @@ html[data-scheme="light"] .rfidu-hero {
 .rfidu-app__nav-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: 10px;
+  padding: 9px 11px;
   border-radius: 8px;
-  border: 0;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--app-muted);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -569,18 +590,18 @@ html[data-scheme="light"] .rfidu-hero {
 }
 
 .rfidu-app__nav-btn.is-active {
-  background: var(--app-accent);
-  color: var(--app-accent-fg);
+  background: var(--app-accent-soft);
+  border-color: rgba(249, 115, 22, 0.32);
+  color: var(--app-accent);
 }
 
 .rfidu-app__sidebar-foot {
   margin-top: auto;
-  padding: 10px;
-  border-radius: 8px;
+  padding: 11px 10px;
+  border-radius: 9px;
   background: var(--app-surface-2);
   border: 1px solid var(--app-border);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.45;
   color: var(--app-muted);
 }
@@ -599,7 +620,7 @@ html[data-scheme="light"] .rfidu-hero {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 11px 18px;
+  padding: 11px 20px;
   background: var(--app-surface);
   border-bottom: 1px solid var(--app-border);
   font-size: 12px;
@@ -610,51 +631,73 @@ html[data-scheme="light"] .rfidu-hero {
   padding: 10px 12px;
 }
 
-.rfidu-app__ws-pill {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
+.rfidu-app__crumb {
+  font-size: 13px;
   font-weight: 700;
-  color: var(--app-ok);
+  color: var(--app-text);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.rfidu-app__meta-line {
+.rfidu-app__top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rfidu-app__lang-strip {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 11px;
   color: var(--app-muted);
   white-space: nowrap;
 }
 
-.rfidu-device-bezel.is-phone .rfidu-app__meta-line {
+.rfidu-device-bezel.is-phone .rfidu-app__lang-strip {
   display: none;
+}
+
+.rfidu-app__sync-cta {
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: var(--app-accent);
+  color: var(--app-accent-fg);
+  font-size: 12px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .rfidu-app__body {
   flex: 1 1 0%;
   min-height: 0;
   overflow-y: auto;
-  padding: 18px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .rfidu-device-bezel.is-phone .rfidu-app__body {
   padding: 12px;
-  gap: 10px;
+  gap: 12px;
 }
 
 .rfidu-app__h2 {
   margin: 0;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 21px;
+  font-weight: 800;
   color: var(--app-text);
+  letter-spacing: -0.01em;
 }
 
 .rfidu-device-bezel.is-phone .rfidu-app__h2 {
-  font-size: 14px;
+  font-size: 16px;
+}
+
+.rfidu-app__sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--app-muted);
 }
 
 .rfidu-app__kpi-grid {
@@ -676,26 +719,103 @@ html[data-scheme="light"] .rfidu-hero {
   background: var(--app-surface);
   border: 1px solid var(--app-border);
   border-radius: 10px;
-  padding: 12px;
+  padding: 13px 14px;
 }
 
 .rfidu-app__kpi-k {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--app-muted);
   font-weight: 600;
 }
 
 .rfidu-app__kpi-v {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 800;
   color: var(--app-text);
-  margin: 4px 0 2px;
+  margin: 6px 0 2px;
 }
 
 .rfidu-app__kpi-s {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--app-muted);
+}
+
+/* 8 Working Modules Grid inside App (matching original screenshot) */
+.rfidu-app__mod-title {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.rfidu-app__mod-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rfidu-device-bezel.is-tablet .rfidu-app__mod-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rfidu-device-bezel.is-phone .rfidu-app__mod-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rfidu-app__mod-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--app-text);
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.rfidu-app__mod-card:hover {
+  border-color: var(--app-accent);
+  transform: translateY(-1px);
+}
+
+.rfidu-app__mod-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--app-muted);
+  font-size: 13px;
+}
+
+.rfidu-app__mod-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.rfidu-app__mod-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.rfidu-app__mod-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: var(--app-muted);
+  margin-top: 2px;
 }
 
 .rfidu-app__panel {
@@ -821,8 +941,7 @@ html[data-scheme="light"] .rfidu-hero {
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.2) 0%, transparent 68%);
 }
 
 .rfidu-radar-ring {
@@ -873,7 +992,7 @@ html[data-scheme="light"] .rfidu-hero {
 }
 
 .rfidu-app__bottom-btn.is-active {
-  background: var(--app-surface-2);
+  background: var(--app-accent-soft);
   color: var(--app-accent);
 }
 
@@ -910,14 +1029,14 @@ html[data-scheme="light"] .rfidu-hero {
 
 .rfidu-pillar__title {
   margin: 0 0 8px;
-  font-size: 1.04rem;
+  font-size: 17px;
   font-weight: 700;
   color: var(--card-text-color-main);
 }
 
 .rfidu-pillar__text {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 14.5px;
   line-height: 1.6;
   color: var(--card-text-color-secondary);
 }
@@ -965,14 +1084,14 @@ html[data-scheme="light"] .rfidu-hero {
 }
 
 .rfidu-module-card__name {
-  font-size: 0.96rem;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--card-text-color-main);
 }
 
 .rfidu-module-card__desc {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--card-text-color-secondary);
 }
@@ -1018,7 +1137,7 @@ html[data-scheme="light"] .rfidu-hero {
 
 .rfidu-ws-title {
   margin: 18px 0 10px;
-  font-size: 1.02rem;
+  font-size: 16.5px;
   font-weight: 700;
   color: var(--card-text-color-main);
 }
@@ -1033,7 +1152,7 @@ html[data-scheme="light"] .rfidu-hero {
 .rfidu-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .rfidu-table th,
@@ -1100,14 +1219,14 @@ html[data-scheme="light"] .rfidu-hero {
 
 .rfidu-step-card__title {
   margin: 0 0 6px;
-  font-size: 0.96rem;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--card-text-color-main);
 }
 
 .rfidu-step-card__text {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--card-text-color-secondary);
 }
@@ -1115,7 +1234,7 @@ html[data-scheme="light"] .rfidu-hero {
 /* Closing Banner */
 .rfidu-cta-banner {
   background:
-    radial-gradient(480px 220px at 100% 50%, rgba(56, 189, 248, 0.14), transparent 70%),
+    radial-gradient(480px 220px at 100% 50%, rgba(249, 115, 22, 0.12), transparent 70%),
     var(--card-background);
 }
 
@@ -1133,14 +1252,14 @@ html[data-scheme="light"] .rfidu-hero {
 
 .rfidu-cta-banner__title {
   margin: 0 0 6px;
-  font-size: 1.2rem;
+  font-size: 19px;
   font-weight: 700;
   color: var(--card-text-color-main);
 }
 
 .rfidu-cta-banner__text {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--card-text-color-secondary);
 }

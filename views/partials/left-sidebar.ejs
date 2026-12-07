@@ -93,7 +93,7 @@ function renderSidebarIcon(name) {
       <% if (notice.title) { %><div class="rfid-sidebar-notice__title"><%= notice.title %></div><% } %>
       <% if (notice.text) { %><p class="rfid-sidebar-notice__text"><%= notice.text %></p><% } %>
       <% if (notice.linkLabel && notice.linkUrl) { %>
-        <a class="rfid-sidebar-notice__link" href="<%= notice.linkUrl %>" <%= notice.newTab ? 'target="_blank" rel="noopener noreferrer"' : '' %>><%= notice.linkLabel %> &rarr;</a>
+        <a class="rfid-sidebar-notice__link" href="<%= notice.linkUrl %>" <%- notice.newTab ? 'target="_blank" rel="noopener noreferrer"' : '' %>><%= notice.linkLabel %> &rarr;</a>
       <% } %>
     </div>
   <% }); %>
@@ -135,7 +135,7 @@ function renderSidebarIcon(name) {
   <ol class="menu" id="main-menu">
     <% sidebar.menuItems.forEach(function(item) { %>
       <li class="<%= activeNav === item.navKey ? 'current' : '' %>">
-        <a href="<%= item.url %>" <%= item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '' %>>
+        <a href="<%= item.url %>" <%- item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '' %>>
           <%- renderSidebarIcon(item.icon) %>
           <span><%= item.label %></span>
         </a>
@@ -149,7 +149,7 @@ function renderSidebarIcon(name) {
           <% if (notice.title) { %><div class="rfid-sidebar-notice__title"><%= notice.title %></div><% } %>
           <% if (notice.text) { %><p class="rfid-sidebar-notice__text"><%= notice.text %></p><% } %>
           <% if (notice.linkLabel && notice.linkUrl) { %>
-            <a class="rfid-sidebar-notice__link" href="<%= notice.linkUrl %>" <%= notice.newTab ? 'target="_blank" rel="noopener noreferrer"' : '' %>><%= notice.linkLabel %> &rarr;</a>
+            <a class="rfid-sidebar-notice__link" href="<%= notice.linkUrl %>" <%- notice.newTab ? 'target="_blank" rel="noopener noreferrer"' : '' %>><%= notice.linkLabel %> &rarr;</a>
           <% } %>
         </div>
       </li>
@@ -194,7 +194,7 @@ function renderSidebarIcon(name) {
           <% if (notice.title) { %><div class="rfid-sidebar-notice__title"><%= notice.title %></div><% } %>
           <% if (notice.text) { %><p class="rfid-sidebar-notice__text"><%= notice.text %></p><% } %>
           <% if (notice.linkLabel && notice.linkUrl) { %>
-            <a class="rfid-sidebar-notice__link" href="<%= notice.linkUrl %>" <%= notice.newTab ? 'target="_blank" rel="noopener noreferrer"' : '' %>><%= notice.linkLabel %> &rarr;</a>
+            <a class="rfid-sidebar-notice__link" href="<%= notice.linkUrl %>" <%- notice.newTab ? 'target="_blank" rel="noopener noreferrer"' : '' %>><%= notice.linkLabel %> &rarr;</a>
           <% } %>
         </div>
       <% }); %>

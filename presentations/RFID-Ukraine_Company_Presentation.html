@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="nordic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RFID Ukraine — Презентация компании (2015–2026)</title>
+  <style>
+    :root,
+    html[data-theme="nordic"] {
+      --desk-bg: #e8eef6;
+      --sheet-bg: #ffffff;
+      --surface: #f5f8fc;
+      --surface-alt: #edf2f8;
+      --ink: #0f172a;
+      --ink-sec: #334155;
+      --ink-muted: #64748b;
+      --border: #d8e2ee;
+      --border-strong: #94a3b8;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.09);
+      --accent-ink: #0369a1;
+      --ok: #059669;
+      --warn: #d97706;
+      --logo-primary: #2c2b27;
+      --logo-secondary: #3f3b33;
+      --logo-accent: #e94539;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --shadow: 0 18px 44px rgba(15, 23, 42, 0.14);
+    }
+
+    html[data-theme="midnight"] {
+      --desk-bg: #050811;
+      --sheet-bg: #0b1220;
+      --surface: #111b2e;
+      --surface-alt: #162238;
+      --ink: #f1f5f9;
+      --ink-sec: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --border: rgba(56, 189, 248, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.4);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-ink: #7dd3fc;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --logo-primary: #f8fafc;
+      --logo-secondary: #cbd5e1;
+      --logo-accent: #e94539;
+      --topbar-bg: rgba(11, 18, 32, 0.94);
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="industrial"] {
+      --desk-bg: #0b1015;
+      --sheet-bg: #141a21;
+      --surface: #1b232d;
+      --surface-alt: #222c38;
+      --ink: #f8fafc;
+      --ink-sec: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --border: #2a3644;
+      --border-strong: #475569;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.12);
+      --accent-ink: #4ade80;
+      --ok: #4ade80;
+      --warn: #f59e0b;
+      --logo-primary: #f8fafc;
+      --logo-secondary: #cbd5e1;
+      --logo-accent: #e94539;
+      --topbar-bg: rgba(20, 26, 33, 0.94);
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+    }
+
+    html[data-theme="desert"] {
+      --desk-bg: #e7dfd2;
+      --sheet-bg: #fcf8f2;
+      --surface: #f4ece0;
+      --surface-alt: #ebe0cf;
+      --ink: #231d18;
+      --ink-sec: #4a3f35;
+      --ink-muted: #786a5c;
+      --border: #ddd0be;
+      --border-strong: #b8a58f;
+      --accent: #c2590c;
+      --accent-soft: rgba(194, 89, 12, 0.1);
+      --accent-ink: #9a3412;
+      --ok: #0f766e;
+      --warn: #b45309;
+      --logo-primary: #2c2b27;
+      --logo-secondary: #4a3f35;
+      --logo-accent: #e94539;
+      --topbar-bg: rgba(252, 248, 242, 0.95);
+      --shadow: 0 18px 44px rgba(35, 29, 24, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--desk-bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Studio Control Bar (Hidden in Print / PDF) */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--topbar-bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      padding: 10px 20px;
+    }
+
+    .studio-bar__inner {
+      max-width: 210mm;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .studio-bar__left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .studio-bar__tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.is-active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    html[data-theme="midnight"] .seg-btn.is-active,
+    html[data-theme="industrial"] .seg-btn.is-active {
+      color: #06101d;
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    html[data-theme="midnight"] .print-btn,
+    html[data-theme="industrial"] .print-btn {
+      color: #06101d;
+    }
+
+    /* A4 Deck Workspace */
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 16px 48px;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      background: var(--sheet-bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 13mm 14mm 11mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sheet-body {
+      flex: 1 1 0%;
+      display: flex;
+      flex-direction: column;
+      gap: 5.5mm;
+      min-height: 0;
+    }
+
+    /* Brand Header */
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 4.5mm;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .hdr-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-box {
+      width: 56px;
+      height: 38px;
+      padding: 5px 7px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-box .logo-primary { fill: var(--logo-primary); }
+    .brand-box .logo-secondary { fill: var(--logo-secondary); }
+    .brand-box .logo-accent { fill: var(--logo-accent); }
+
+    .hdr-name {
+      font-size: 16pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .hdr-sub {
+      font-size: 8.5pt;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .hdr-meta {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8pt;
+      line-height: 1.45;
+      color: var(--ink-sec);
+    }
+
+    .hdr-meta strong {
+      color: var(--accent-ink);
+    }
+
+    /* Typography & Section Blocks */
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      margin-bottom: 2mm;
+    }
+
+    .hero-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5.5mm 6mm;
+    }
+
+    .h1 {
+      margin: 0;
+      font-size: 20pt;
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .lead {
+      margin: 3mm 0 0;
+      font-size: 9.8pt;
+      line-height: 1.48;
+      color: var(--ink-sec);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3.5mm;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3.5mm 4mm;
+    }
+
+    .kpi-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 16pt;
+      font-weight: 800;
+      color: var(--accent-ink);
+      line-height: 1.15;
+    }
+
+    .kpi-lbl {
+      font-size: 8pt;
+      color: var(--ink-sec);
+      margin-top: 1.5mm;
+      line-height: 1.3;
+    }
+
+    .sec-title {
+      margin: 0 0 2.5mm;
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5mm;
+    }
+
+    .sec-title span.mono-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3.5mm;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3.5mm;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3mm;
+    }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3.5mm 4mm;
+    }
+
+    .box-alt {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3.2mm 3.8mm;
+    }
+
+    .box-title {
+      margin: 0 0 1.4mm;
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .box-text {
+      margin: 0;
+      font-size: 8.3pt;
+      line-height: 1.42;
+      color: var(--ink-sec);
+    }
+
+    .sector-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.2mm 3mm;
+    }
+
+    .sector-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2.2mm 3mm;
+      font-size: 8.2pt;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .sector-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 7.2pt;
+      color: var(--accent-ink);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    table.tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .tbl th, .tbl td {
+      padding: 2.4mm 3mm;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tbl tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tbl th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 7.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tbl td {
+      background: var(--sheet-bg);
+      color: var(--ink-sec);
+    }
+
+    .tbl strong {
+      color: var(--ink);
+    }
+
+    /* Flagship Software Box on Page 2 */
+    .software-banner {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 4mm 4.5mm;
+    }
+
+    .software-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 2.5mm;
+    }
+
+    .software-head h3 {
+      margin: 0;
+      font-size: 10.8pt;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .software-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8pt;
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    /* Case Card */
+    .case-loc {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 7.3pt;
+      font-weight: 700;
+      color: var(--accent-ink);
+      text-transform: uppercase;
+      margin-bottom: 1mm;
+    }
+
+    /* Contact Card on Page 3 */
+    .contact-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      border-radius: 9px;
+      padding: 4.5mm 5mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-list {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8.6pt;
+      line-height: 1.55;
+      color: var(--ink);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Sheet Footer */
+    .sheet-foot {
+      margin-top: 3mm;
+      padding-top: 2.5mm;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 7.6pt;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Preview on Smaller Screens */
+    @media screen and (max-width: 840px) {
+      .sheet {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 18px 16px;
+      }
+      .kpi-grid, .grid-4, .sector-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-2, .grid-3, .contact-panel {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .contact-list {
+        text-align: left;
+      }
+    }
+
+    /* Exact 3-Page A4 Print / Save as PDF */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .studio-bar {
+        display: none !important;
+      }
+      .deck {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: page;
+        page-break-after: always;
+      }
+      .sheet:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      body.print-paper .sheet {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        --sheet-bg: #ffffff;
+        --surface: #f8fafc;
+        --surface-alt: #f1f5f9;
+        --ink: #0f172a;
+        --ink-sec: #334155;
+        --ink-muted: #64748b;
+        --border: #cbd5e1;
+        --border-strong: #94a3b8;
+        --accent: #0284c7;
+        --accent-soft: #e0f2fe;
+        --accent-ink: #0369a1;
+        --logo-primary: #2c2b27;
+        --logo-secondary: #3f3b33;
+        --logo-accent: #e94539;
+      }
+    }
+  </style>
+</head>
+<body class="print-paper">
+
+  <!-- Studio Interactive Controls (Non-printable) -->
+  <header class="studio-bar">
+    <div class="studio-bar__inner">
+      <div class="studio-bar__left">
+        <span>RFID Ukraine</span>
+        <span class="studio-bar__tag" data-i18n="docBadge">COMPANY PROFILE · 3 × A4</span>
+      </div>
+
+      <div class="studio-controls">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" class="seg-btn" data-lang="uk">UA</button>
+          <button type="button" class="seg-btn is-active" data-lang="ru">RU</button>
+          <button type="button" class="seg-btn" data-lang="en">EN</button>
+          <button type="button" class="seg-btn" data-lang="de">DE</button>
+        </div>
+
+        <div class="seg" role="group" aria-label="Theme">
+          <button type="button" class="seg-btn is-active" data-theme-btn="nordic">Nordic</button>
+          <button type="button" class="seg-btn" data-theme-btn="midnight">Midnight</button>
+          <button type="button" class="seg-btn" data-theme-btn="industrial">Steel</button>
+          <button type="button" class="seg-btn" data-theme-btn="desert">Desert</button>
+        </div>
+
+        <button type="button" class="seg-btn" id="printModeToggle" style="border:1px solid var(--border);background:var(--surface);" data-i18n="printWhiteMode">PDF: Белая бумага</button>
+
+        <button type="button" class="print-btn" onclick="window.print()">
+          <span aria-hidden="true">&#128424;</span>
+          <span data-i18n="printBtn">Печать / PDF (3 стр.)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="deck">
+
+    <!-- =========================================================
+         PAGE 1 / 03 — EXECUTIVE PROFILE, CAPABILITIES & VERTICALS
+         ========================================================= -->
+    <section class="sheet">
+      <div class="sheet-body">
+        <header class="hdr">
+          <div class="hdr-brand">
+            <div class="brand-box" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896.41 595.46">
+                <path class="logo-primary" d="M175.35,468.61l-59.34-186.01h-38.67v186.01H0V1.9h120.68c70.67,0,117.34,28,117.34,98.67v83.34c0,44.67-18.67,72.67-50.67,86.67l66.67,198.01h-78.67ZM77.34,215.92h40.67c25.34,0,42.67-9.33,42.67-42.67v-60.67c0-33.34-17.33-42.67-42.67-42.67h-40.67v146.01Z"/>
+                <path class="logo-primary" d="M295.35,1.9h202.02v68h-124.68v131.34h104.01v68h-104.01v199.35h-77.34V1.9Z"/>
+                <path class="logo-primary" d="M538.69,468.61V1.9h77.34v466.7h-77.34Z"/>
+                <path class="logo-secondary" d="M59.09,564.97c0,10.27-2.61,17.92-7.84,22.95-5.23,5.03-12.43,7.54-21.61,7.54s-16.27-2.51-21.48-7.54c-5.21-5.03-7.81-12.68-7.81-22.95v-51.32h14.43v51.42c0,6.49,1.21,11.2,3.63,14.15,2.42,2.95,6.17,4.43,11.23,4.43s8.93-1.48,11.37-4.43c2.44-2.95,3.66-7.67,3.66-14.15v-51.42h14.43v51.32Z"/>
+                <path class="logo-secondary" d="M176.42,554.58l.38-11.09,32.24,50.77h-15.9l-24.65-39.67,6.67.93-12.41,16.61,1.26-9.13v31.26h-14.37v-80.61h14.37v42.68l-2.73-1.86,30.6-40.82h15.41l-30.88,40.93Z"/>
+                <path class="logo-secondary" d="M295.66,594.26v-80.61h31.04c8.12,0,14.23,1.86,18.31,5.57,4.08,3.72,6.12,9.18,6.12,16.39,0,4.23-.8,7.81-2.4,10.77-1.6,2.95-3.55,5.23-5.85,6.83-2.29,1.6-4.48,2.51-6.56,2.73,2.11.15,4.15.69,6.12,1.64,1.97.95,3.58,2.43,4.84,4.45,1.26,2.02,1.89,4.75,1.89,8.17v16.34c0,1.71.15,3.29.44,4.73.29,1.44.66,2.43,1.09,2.98h-14.48c-.36-.66-.68-1.67-.96-3.03-.27-1.37-.41-2.92-.41-4.67v-14.65c0-3.31-.93-5.83-2.79-7.54-1.86-1.71-4.66-2.57-8.42-2.57h-17.76l3.83-4.86v37.33h-14.04ZM309.7,555.73l-3.83-5.41h17.87c2.37,0,4.5-.55,6.39-1.67,1.89-1.11,3.4-2.67,4.51-4.67,1.11-2,1.67-4.35,1.67-7.05,0-3.93-1.13-6.89-3.39-8.85-2.26-1.97-5.46-2.95-9.62-2.95h-17.82l4.21-5.08v35.68Z"/>
+                <path class="logo-secondary" d="M436.65,594.26l20.82-80.72h22.73l20.66,80.72h-14.81l-17.27-71.81h.11l-17.43,71.81h-14.81ZM450.09,574.64v-11.53h37.49v11.53h-37.49Z"/>
+                <path class="logo-secondary" d="M587.42,594.26v-80.61h14.21v80.61h-14.21Z"/>
+                <path class="logo-secondary" d="M706.34,594.26h-13.99v-80.61h22.57l29.46,74.76-2.13.6v-75.36h14.04v80.61h-22.9l-29.35-74.59,2.3-.55v75.14Z"/>
+                <path class="logo-secondary" d="M854.82,525.13l6.5-7.16v34.43l-3.39-4.32h30.17v11.48h-30.17l3.39-4.26v34.65l-6.5-7.16h39.35v11.48h-47.33v-80.61h47.33v11.48h-39.35Z"/>
+                <path class="logo-accent" d="M779.07,0h-119.34v69.93h124.42c27.79,3.38,34.23,18.06,35.32,44.2v243.8c-1.32,31.13-15.1,41.44-37.89,42.43l-44.08.16.02-271.95h24.58s-.29,168.47,0,247.18h12.86c11.84-1.17,18.15-8.71,19.3-19.72v-227.46c-.69-14.9-3.45-32.33-32.16-34.11h-102.34l-.03,372.24h119.34c70.67,0,117.34-28,117.34-98.67V98.67c0-70.67-46.67-98.67-117.34-98.67Z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="hdr-name">RFID Ukraine</div>
+              <div class="hdr-sub" data-i18n="brandSub">Инженерная платформа UHF RFID, RTLS и IIoT</div>
+            </div>
+          </div>
+          <div class="hdr-meta">
+            <strong>https://rfid.org.ua</strong><br>
+            info@rfid.org.ua · +380 66 153 60 30<br>
+            <span data-i18n="cityLine">Киев, Украина · Работаем с 2015 года</span>
+          </div>
+        </header>
+
+        <div class="hero-panel">
+          <div class="kicker" data-i18n="p1Kicker">01 · ПРОФИЛЬ КОМПАНИИ И ИНЖЕНЕРНАЯ ЭКСПЕРТИЗА</div>
+          <h1 class="h1" data-i18n="p1Title">Системный интегратор промышленных решений RAIN RFID, RTLS и корпоративного ПО</h1>
+          <p class="lead" data-i18n="p1Lead">Проектируем, поставляем и внедряем законченные комплексы радиочастотной идентификации под ключ: от подбора специализированных меток и портальных считывателей мировых брендов до собственной облачно-офлайновой платформы RFID-U v1.5 и прямой интеграции с 1С / BAS / ERP.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val">2015+</div>
+            <div class="kpi-lbl" data-i18n="kpi1">Более 10 лет практических промышленных внедрений</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">7+</div>
+            <div class="kpi-lbl" data-i18n="kpi2">Ведущих мировых производителей оборудования (США, ЕС, Азия)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">180+</div>
+            <div class="kpi-lbl" data-i18n="kpi3">Типов RFID-меток и доступ к крупнейшим мировым каталогам</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">ETSI / Gen2</div>
+            <div class="kpi-lbl" data-i18n="kpi4">Строгое соответствие EU 865–868 МГц, ISO 18000-63 и GS1</div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="sec-title">
+            <span data-i18n="p1CycleTitle">Полный инженерный цикл внедрения</span>
+            <span class="mono-tag">TURNKEY DELIVERY</span>
+          </h2>
+          <div class="grid-4">
+            <div class="box">
+              <div class="box-title" data-i18n="c1Title">1. RF-аудит и PoC</div>
+              <p class="box-text" data-i18n="c1Text">Обследование радиообстановки на объекте, тесты считывания на реальных материалах (металл, жидкости, резина) и расчёт ROI.</p>
+            </div>
+            <div class="box">
+              <div class="box-title" data-i18n="c2Title">2. Оборудование и метки</div>
+              <p class="box-text" data-i18n="c2Text">Подбор стационарных порталов, антенн, ТСД и индустриальных транспондеров (включая On-Metal, высокотемпературные и Tamper).</p>
+            </div>
+            <div class="box">
+              <div class="box-title" data-i18n="c3Title">3. ПО и интеграция с ERP</div>
+              <p class="box-text" data-i18n="c3Text">Развёртывание облачного и офлайн-терминала RFID-U v1.5, Android-шлюзов Urovo и бесшовный обмен с 1С / BAS / WMS / Excel.</p>
+            </div>
+            <div class="box">
+              <div class="box-title" data-i18n="c4Title">4. Монтаж и поддержка</div>
+              <p class="box-text" data-i18n="c4Text">Сборка шкафов автоматики, калибровка зон считывания, подключение шлагбаумов и светофоров, обучение персонала.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="sec-title">
+            <span data-i18n="p1SectorsTitle">Отраслевые направления и готовые решения</span>
+            <span class="mono-tag">12 VERTICALS</span>
+          </h2>
+          <div class="sector-list">
+            <div class="sector-item"><span class="sector-num">01</span><span data-i18n="s01">Склад, 3PL-логистика и ТМЦ</span></div>
+            <div class="sector-item"><span class="sector-num">02</span><span data-i18n="s02">Элеваторы, АПК и весовые комплексы</span></div>
+            <div class="sector-item"><span class="sector-num">03</span><span data-i18n="s03">Карьеры, ЖБК и цементные заводы</span></div>
+            <div class="sector-item"><span class="sector-num">04</span><span data-i18n="s04">Паркинги и контроль транспорта</span></div>
+            <div class="sector-item"><span class="sector-num">05</span><span data-i18n="s05">Производство (WIP) и инструмент</span></div>
+            <div class="sector-item"><span class="sector-num">06</span><span data-i18n="s06">Медицина, лаборатории и автоклавы</span></div>
+            <div class="sector-item"><span class="sector-num">07</span><span data-i18n="s07">Газовые баллоны, кеги и оборотная тара</span></div>
+            <div class="sector-item"><span class="sector-num">08</span><span data-i18n="s08">Нефтегаз, силовые и таможенные пломбы</span></div>
+            <div class="sector-item"><span class="sector-num">09</span><span data-i18n="s09">Ритейл, текстиль и прачечные</span></div>
+            <div class="sector-item"><span class="sector-num">10</span><span data-i18n="s10">Шины, ЖД-подвижной состав и порты</span></div>
+            <div class="sector-item"><span class="sector-num">11</span><span data-i18n="s11">Архивы, библиотеки и документооборот</span></div>
+            <div class="sector-item"><span class="sector-num">12</span><span data-i18n="s12">Дата-центры, ИТ-активы и ювелирка</span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sheet-foot">
+        <span>RFID Ukraine · https://rfid.org.ua · info@rfid.org.ua</span>
+        <span>01 / 03</span>
+      </footer>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2 / 03 — HARDWARE ECOSYSTEM & RFID-U v1.5 SOFTWARE
+         ========================================================= -->
+    <section class="sheet">
+      <div class="sheet-body">
+        <header class="hdr">
+          <div class="hdr-brand">
+            <div class="hdr-name" style="font-size: 13.5pt;">RFID Ukraine</div>
+            <div class="hdr-sub" style="margin-top: 0;" data-i18n="p2HdrSub">Технологический стек: оборудование, метки и ПО RFID-U</div>
+          </div>
+          <div class="hdr-meta">
+            <strong data-i18n="p2HdrTag">HARDWARE &amp; SOFTWARE STACK</strong><br>
+            ISO/IEC 18000-63 · RAIN UHF
+          </div>
+        </header>
+
+        <div>
+          <div class="kicker" data-i18n="p2Kicker">02 · ПОРТФЕЛЬ ОБОРУДОВАНИЯ И ТРАНСПРОНДЕРОВ</div>
+          <h2 class="sec-title">
+            <span data-i18n="p2HwTitle">Промышленный каталог оборудования (актуальные линейки 2026)</span>
+            <span class="mono-tag">CATALOG PORTFOLIO</span>
+          </h2>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th style="width: 24%;" data-i18n="thClass">Класс устройств</th>
+                <th style="width: 44%;" data-i18n="thModels">Ключевые бренды и модели</th>
+                <th style="width: 32%;" data-i18n="thUse">Типовые задачи и особенности</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="hw1C">Стационарные считыватели и порталы</strong></td>
+                <td><strong>Impinj</strong> (R700, R720, Speedway R420), <strong>Zebra</strong> (FX7500, FXR90), <strong>CAEN</strong> (Proton R4320P, Quattro, Hex), <strong>Brady</strong> FR22, <strong>Newland</strong> URF520, RFID Gate XR400</td>
+                <td data-i18n="hw1U">Ворота доков, весовые элеваторов, конвейеры, PoE / PoE+, 4–32 антенных порта, IP67</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="hw2C">Мобильные ТСД и UHF-насадки</strong></td>
+                <td><strong>Urovo</strong> (DT50, RT40, CT58), <strong>Zebra</strong> (MC3300xR, RFD40, RFD90), <strong>Chainway</strong> C72 (E710), <strong>Brady</strong> HH83/HH85, <strong>Newland</strong> MT93, <strong>CAEN</strong> FIDO / Slate3</td>
+                <td data-i18n="hw2U">Покомнатная и складская инвентаризация до 1 000+ меток/сек, поиск по Гейгер-радару</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="hw3C">Специализированные промышленные метки</strong></td>
+                <td><strong>Xerafy</strong> (Metal Skin Mercury U9, Data TRAK II, ROSWELL Autoclavable, XPLORER Surface, Titanium HF), <strong>NXP UCODE G2iL+</strong> (Tamper)</td>
+                <td data-i18n="hw3U">Прямой монтаж на металл, автоклавирование, агрессивная среда IP68, контроль разрыва шлейфа</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="software-banner">
+          <div class="software-head">
+            <h3 data-i18n="swTitle">Флагманская программная платформа: RFID-U v1.5 + Urovo Android Bridge</h3>
+            <span class="software-url">https://rfid-u.netlify.app/</span>
+          </div>
+          <p class="box-text" style="margin-bottom: 3mm;" data-i18n="swLead">Собственная мульти-тенантная PWA-платформа для корпоративного учёта и аудита активов. Работает в браузере на ПК, планшетах и терминалах Urovo без проприетарного клиентского софта, сочетая облачную изоляцию данных и 100% автономную работу в офлайне.</p>
+          <div class="grid-3">
+            <div class="box-alt">
+              <div class="box-title" data-i18n="swF1T">5 статусов и [RFID:...] вход</div>
+              <p class="box-text" data-i18n="swF1D">Автоматическая классификация FOUND, TAMPER, MISPLACED, SURPLUS, MISSING. Автопереключение комнаты при считывании дверного маркера.</p>
+            </div>
+            <div class="box-alt">
+              <div class="box-title" data-i18n="swF2T">NXP G2iL+ Tamper Lab</div>
+              <p class="box-text" data-i18n="swF2D">Аппаратный опрос бита 200h (EPC Bank 01 Word 0x20) через команду check_tamper: мгновенное выявление обрыва защитной пломбы (&gt; 20 MΩ).</p>
+            </div>
+            <div class="box-alt">
+              <div class="box-title" data-i18n="swF3T">Радар Гейгера и безопасная запись</div>
+              <p class="box-text" data-i18n="swF3D">Модуль RssiNormalizer переводит сигнал в дБм для 2D-радара (find_epc). При записи write_epc мощность снижается до 1–2.</p>
+            </div>
+            <div class="box-alt">
+              <div class="box-title" data-i18n="swF4T">Обмен с 1С / BAS / Excel</div>
+              <p class="box-text" data-i18n="swF4D">Импорт/экспорт .xlsx / .csv (UTF-8, Win-1251) и вставка Ctrl+V с очисткой формул (=, +, -, @) и сохранением привязанных EPC.</p>
+            </div>
+            <div class="box-alt">
+              <div class="box-title" data-i18n="swF5T">Android Bridge :5084</div>
+              <p class="box-text" data-i18n="swF5D">Нативный шлюз на Kotlin (URFIDLibrary v2.5) для Urovo DT50/RT40/CT58: перехват курка, EU ETSI 30 dBm, WebSocket + Pairing PIN.</p>
+            </div>
+            <div class="box-alt">
+              <div class="box-title" data-i18n="swF6T">GDPR, Cloud и Offline Sync</div>
+              <p class="box-text" data-i18n="swF6D">Google OAuth, серверная изоляция тенантов в Firestore, Shift PIN, заморозка закрытых актов и буфер IndexedDB для подвалов.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="sec-title">
+            <span data-i18n="p2ArchTitle">Схема обмена данными: Терминал → Браузер → ERP</span>
+            <span class="mono-tag">SYSTEM ARCHITECTURE</span>
+          </h2>
+          <div class="grid-3">
+            <div class="box">
+              <div class="box-title" data-i18n="arch1T">Физический уровень (UHF / HF)</div>
+              <p class="box-text" data-i18n="arch1D">Метки Xerafy / NXP Gen2v2 и дверные маркеры считываются Urovo или стационарными шлюзами (865–868 МГц EU, до 2 Вт ERP).</p>
+            </div>
+            <div class="box">
+              <div class="box-title" data-i18n="arch2T">Мост и PWA-ядро (:5084)</div>
+              <p class="box-text" data-i18n="arch2D">Локальный ws://127.0.0.1:5084 транслирует теги, RSSI (dBm) и биты tamper в браузерный интерфейс RFID-U с очередью IndexedDB.</p>
+            </div>
+            <div class="box">
+              <div class="box-title" data-i18n="arch3T">Учётная система предприятия</div>
+              <p class="box-text" data-i18n="arch3D">Синхронизация с облачной БД Firestore (Google Cloud GDPR) и двусторонняя выгрузка ведомостей в 1С / BAS / SAP / Excel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sheet-foot">
+        <span>RFID Ukraine · https://rfid.org.ua · https://rfid-u.netlify.app/</span>
+        <span>02 / 03</span>
+      </footer>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3 / 03 — DEPLOYED CASES, COMPLIANCE & ENGAGEMENT
+         ========================================================= -->
+    <section class="sheet">
+      <div class="sheet-body">
+        <header class="hdr">
+          <div class="hdr-brand">
+            <div class="hdr-name" style="font-size: 13.5pt;">RFID Ukraine</div>
+            <div class="hdr-sub" style="margin-top: 0;" data-i18n="p3HdrSub">Реализованные объекты, партнёрство и запуск пилота</div>
+          </div>
+          <div class="hdr-meta">
+            <strong data-i18n="p3HdrTag">TRACK RECORD &amp; CONTACT</strong><br>
+            2015–2026
+          </div>
+        </header>
+
+        <div>
+          <div class="kicker" data-i18n="p3Kicker">03 · ПРОВЕРЕННЫЕ ВНЕДРЕНИЯ И ОТРАСЛЕВОЙ ОПЫТ</div>
+          <h2 class="sec-title">
+            <span data-i18n="p3CasesTitle">Реализованные промышленные и коммерческие объекты</span>
+            <span class="mono-tag">FIELD DEPLOYMENTS</span>
+          </h2>
+          <div class="grid-2">
+            <div class="box">
+              <div class="case-loc" data-i18n="case1Loc">Киев · Банковский сектор</div>
+              <div class="box-title" data-i18n="case1T">Юнисон Банк — учёт ТМЦ и контроль персонала</div>
+              <p class="box-text" data-i18n="case1D">Комплексная автоматизация инвентаризации основных средств, маркировка банковского оборудования и контроль перемещения сотрудников в помещениях.</p>
+            </div>
+            <div class="box">
+              <div class="case-loc" data-i18n="case2Loc">Киев · Транспортная инфраструктура</div>
+              <div class="box-title" data-i18n="case2T">Автоматизированный паркинг — &gt; 1 500 меток</div>
+              <p class="box-text" data-i18n="case2D">Бесконтактная идентификация автомобилей на въездных/выездных группах, регистрация и трекинг более 1 500 UHF-транспондеров в единой базе.</p>
+            </div>
+            <div class="box">
+              <div class="case-loc" data-i18n="case3Loc">Каменец-Подольский · Добыча и стройматериалы</div>
+              <div class="box-title" data-i18n="case3T">Гранитный карьер и Цементный завод</div>
+              <p class="box-text" data-i18n="case3D">Дальнее считывание карьерных самосвалов и спецтехники на КПП и автомобильных весах в условиях высокой запылённости и промышленных помех.</p>
+            </div>
+            <div class="box">
+              <div class="case-loc" data-i18n="case4Loc">Миргород и регионы · Агрологистика</div>
+              <div class="box-title" data-i18n="case4T">Элеваторы и автовесовые комплексы (ПКФ «Булат»)</div>
+              <p class="box-text" data-i18n="case4D">Всепогодные RFID-порталы (Impinj Speedway / Motorola), управление светофорами, шлагбаумами и электронными табло без участия оператора весовой.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="sec-title">
+            <span data-i18n="p3TrustTitle">Технологическое партнёрство, стандарты и база знаний</span>
+            <span class="mono-tag">ECOSYSTEM &amp; COMPLIANCE</span>
+          </h2>
+          <div class="grid-3">
+            <div class="box">
+              <div class="box-title" data-i18n="tr1T">Прямые вендорские цепочки</div>
+              <p class="box-text" data-i18n="tr1D">Опыт проектирования и поставок оборудования Impinj, Zebra Technologies, CAEN RFID, Brady, Newland, Chainway, Xerafy и Alien Technology с 2014–2017 гг.</p>
+            </div>
+            <div class="box">
+              <div class="box-title" data-i18n="tr2T">Инженерные стандарты и безопасность</div>
+              <p class="box-text" data-i18n="tr2D">Соответствие ETSI EN 302 208 (EU UHF), EPC Gen2v2, Google Cloud GDPR DPA, аппаратному анти-тамперу и санитизации корпоративных ERP-выгрузок.</p>
+            </div>
+            <div class="box">
+              <div class="box-title" data-i18n="tr3T">Открытый портал документации</div>
+              <p class="box-text" data-i18n="tr3D">На rfid.org.ua собраны спецификации, проверенные PDF-даташиты, инженерные руководства и машиночитаемый Knowledge Graph для системных интеграторов.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="sec-title">
+            <span data-i18n="p3StartTitle">Форматы старта: от пилота на складе до тиражирования</span>
+            <span class="mono-tag">ENGAGEMENT MODEL</span>
+          </h2>
+          <div class="grid-3">
+            <div class="box-alt">
+              <div class="box-title" data-i18n="st1T">1. Онлайн-демо и Sandbox</div>
+              <p class="box-text" data-i18n="st1D">Мгновенный запуск терминала rfid-u.netlify.app под вашим Google-аккаунтом, загрузка тестовой таблицы Excel и проверка интерфейса на ПК или ТСД.</p>
+            </div>
+            <div class="box-alt">
+              <div class="box-title" data-i18n="st2T">2. Тест-комплект под задачу</div>
+              <p class="box-text" data-i18n="st2D">Подбор 5–10 образцов меток под металл/тару, предоставление Urovo + APK RFID-U Bridge (:5084) или стационарного считывателя на выездной тест.</p>
+            </div>
+            <div class="box-alt">
+              <div class="box-title" data-i18n="st3T">3. Промышленный запуск</div>
+              <p class="box-text" data-i18n="st3D">Выделенный тенант, настройка 1С/BAS/API, монтаж порталов и весовых ворот, передача документации и сервисная поддержка.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-panel">
+          <div>
+            <div class="kicker" style="margin-bottom: 1mm;" data-i18n="ctaKicker">КОНТАКТЫ ИНЖЕНЕРНОЙ КОМАНДЫ</div>
+            <div style="font-size: 11pt; font-weight: 800; color: var(--ink);" data-i18n="ctaTitle">Обсудить проект, заказать тест меток или получить RFID-U Bridge APK</div>
+            <div style="font-size: 8.5pt; color: var(--ink-sec); margin-top: 1mm;" data-i18n="ctaSub">Подготовим спецификацию оборудования, подбор транспондеров и расчёт бюджета под ваш объект.</div>
+          </div>
+          <div class="contact-list">
+            <strong>https://rfid.org.ua</strong><br>
+            info@rfid.org.ua<br>
+            +380 66 153 60 30 (TG / WA)<br>
+            https://rfid-u.netlify.app/
+          </div>
+        </div>
+      </div>
+
+      <footer class="sheet-foot">
+        <span>&copy; 2015–2026 RFID Ukraine · Industrial RAIN RFID &amp; Software Engineering</span>
+        <span>03 / 03</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var I18N = {
+        ru: {
+          docBadge: "ПРЕЗЕНТАЦИЯ КОМПАНИИ · 3 × A4",
+          printWhiteMode: "PDF: Белая бумага",
+          printMatchMode: "PDF: Как на экране",
+          printBtn: "Печать / PDF (3 стр.)",
+          brandSub: "Инженерная платформа UHF RFID, RTLS и IIoT",
+          cityLine: "Киев, Украина · Работаем с 2015 года",
+          p1Kicker: "01 · ПРОФИЛЬ КОМПАНИИ И ИНЖЕНЕРНАЯ ЭКСПЕРТИЗА",
+          p1Title: "Системный интегратор промышленных решений RAIN RFID, RTLS и корпоративного ПО",
+          p1Lead: "Проектируем, поставляем и внедряем законченные комплексы радиочастотной идентификации под ключ: от подбора специализированных меток и портальных считывателей мировых брендов до собственной облачно-офлайновой платформы RFID-U v1.5 и прямой интеграции с 1С / BAS / ERP.",
+          kpi1: "Более 10 лет практических промышленных внедрений",
+          kpi2: "Ведущих мировых производителей оборудования (США, ЕС, Азия)",
+          kpi3: "Типов RFID-меток и доступ к крупнейшим мировым каталогам",
+          kpi4: "Строгое соответствие EU 865–868 МГц, ISO 18000-63 и GS1",
+          p1CycleTitle: "Полный инженерный цикл внедрения",
+          c1Title: "1. RF-аудит и PoC",
+          c1Text: "Обследование радиообстановки на объекте, тесты считывания на реальных материалах (металл, жидкости, резина) и расчёт ROI.",
+          c2Title: "2. Оборудование и метки",
+          c2Text: "Подбор стационарных порталов, антенн, ТСД и индустриальных транспондеров (включая On-Metal, высокотемпературные и Tamper).",
+          c3Title: "3. ПО и интеграция с ERP",
+          c3Text: "Развёртывание облачного и офлайн-терминала RFID-U v1.5, Android-шлюзов Urovo и бесшовный обмен с 1С / BAS / WMS / Excel.",
+          c4Title: "4. Монтаж и поддержка",
+          c4Text: "Сборка шкафов автоматики, калибровка зон считывания, подключение шлагбаумов и светофоров, обучение персонала.",
+          p1SectorsTitle: "Отраслевые направления и готовые решения",
+          s01: "Склад, 3PL-логистика и ТМЦ",
+          s02: "Элеваторы, АПК и весовые комплексы",
+          s03: "Карьеры, ЖБК и цементные заводы",
+          s04: "Паркинги и контроль транспорта",
+          s05: "Производство (WIP) и инструмент",
+          s06: "Медицина, лаборатории и автоклавы",
+          s07: "Газовые баллоны, кеги и оборотная тара",
+          s08: "Нефтегаз, силовые и таможенные пломбы",
+          s09: "Ритейл, текстиль и прачечные",
+          s10: "Шины, ЖД-подвижной состав и порты",
+          s11: "Архивы, библиотеки и документооборот",
+          s12: "Дата-центры, ИТ-активы и ювелирка",
+          p2HdrSub: "Технологический стек: оборудование, метки и ПО RFID-U",
+          p2HdrTag: "HARDWARE & SOFTWARE STACK",
+          p2Kicker: "02 · ПОРТФЕЛЬ ОБОРУДОВАНИЯ И ТРАНСПРОНДЕРОВ",
+          p2HwTitle: "Промышленный каталог оборудования (актуальные линейки 2026)",
+          thClass: "Класс устройств",
+          thModels: "Ключевые бренды и модели",
+          thUse: "Типовые задачи и особенности",
+          hw1C: "Стационарные считыватели и порталы",
+          hw1U: "Ворота доков, весовые элеваторов, конвейеры, PoE / PoE+, 4–32 антенных порта, IP67",
+          hw2C: "Мобильные ТСД и UHF-насадки",
+          hw2U: "Покомнатная и складская инвентаризация до 1 000+ меток/сек, поиск по Гейгер-радару",
+          hw3C: "Специализированные промышленные метки",
+          hw3U: "Прямой монтаж на металл, автоклавирование, агрессивная среда IP68, контроль разрыва шлейфа",
+          swTitle: "Флагманская программная платформа: RFID-U v1.5 + Urovo Android Bridge",
+          swLead: "Собственная мульти-тенантная PWA-платформа для корпоративного учёта и аудита активов. Работает в браузере на ПК, планшетах и терминалах Urovo без проприетарного клиентского софта, сочетая облачную изоляцию данных и 100% автономную работу в офлайне.",
+          swF1T: "5 статусов и [RFID:...] вход",
+          swF1D: "Автоматическая классификация FOUND, TAMPER, MISPLACED, SURPLUS, MISSING. Автопереключение комнаты при считывании дверного маркера.",
+          swF2T: "NXP G2iL+ Tamper Lab",
+          swF2D: "Аппаратный опрос бита 200h (EPC Bank 01 Word 0x20) через команду check_tamper: мгновенное выявление обрыва защитной пломбы (> 20 MΩ).",
+          swF3T: "Радар Гейгера и безопасная запись",
+          swF3D: "Модуль RssiNormalizer переводит сигнал в дБм для 2D-радара (find_epc). При записи write_epc мощность снижается до 1–2.",
+          swF4T: "Обмен с 1С / BAS / Excel",
+          swF4D: "Импорт/экспорт .xlsx / .csv (UTF-8, Win-1251) и вставка Ctrl+V с очисткой формул (=, +, -, @) и сохранением привязанных EPC.",
+          swF5T: "Android Bridge :5084",
+          swF5D: "Нативный шлюз на Kotlin (URFIDLibrary v2.5) для Urovo DT50/RT40/CT58: перехват курка, EU ETSI 30 dBm, WebSocket + Pairing PIN.",
+          swF6T: "GDPR, Cloud и Offline Sync",
+          swF6D: "Google OAuth, серверная изоляция тенантов в Firestore, Shift PIN, заморозка закрытых актов и буфер IndexedDB для подвалов.",
+          p2ArchTitle: "Схема обмена данными: Терминал → Браузер → ERP",
+          arch1T: "Физический уровень (UHF / HF)",
+          arch1D: "Метки Xerafy / NXP Gen2v2 и дверные маркеры считываются Urovo или стационарными шлюзами (865–868 МГц EU, до 2 Вт ERP).",
+          arch2T: "Мост и PWA-ядро (:5084)",
+          arch2D: "Локальный ws://127.0.0.1:5084 транслирует теги, RSSI (dBm) и биты tamper в браузерный интерфейс RFID-U с очередью IndexedDB.",
+          arch3T: "Учётная система предприятия",
+          arch3D: "Синхронизация с облачной БД Firestore (Google Cloud GDPR) и двусторонняя выгрузка ведомостей в 1С / BAS / SAP / Excel.",
+          p3HdrSub: "Реализованные объекты, партнёрство и запуск пилота",
+          p3HdrTag: "TRACK RECORD & CONTACT",
+          p3Kicker: "03 · ПРОВЕРЕННЫЕ ВНЕДРЕНИЯ И ОТРАСЛЕВОЙ ОПЫТ",
+          p3CasesTitle: "Реализованные промышленные и коммерческие объекты",
+          case1Loc: "Киев · Банковский сектор",
+          case1T: "Юнисон Банк — учёт ТМЦ и контроль персонала",
+          case1D: "Комплексная автоматизация инвентаризации основных средств, маркировка банковского оборудования и контроль перемещения сотрудников в помещениях.",
+          case2Loc: "Киев · Транспортная инфраструктура",
+          case2T: "Автоматизированный паркинг — > 1 500 меток",
+          case2D: "Бесконтактная идентификация автомобилей на въездных/выездных группах, регистрация и трекинг более 1 500 UHF-транспондеров в единой базе.",
+          case3Loc: "Каменец-Подольский · Добыча и стройматериалы",
+          case3T: "Гранитный карьер и Цементный завод",
+          case3D: "Дальнее считывание карьерных самосвалов и спецтехники на КПП и автомобильных весах в условиях высокой запылённости и промышленных помех.",
+          case4Loc: "Миргород и регионы · Агрологистика",
+          case4T: "Элеваторы и автовесовые комплексы (ПКФ «Булат»)",
+          case4D: "Всепогодные RFID-порталы (Impinj Speedway / Motorola), управление светофорами, шлагбаумами и электронными табло без участия оператора весовой.",
+          p3TrustTitle: "Технологическое партнёрство, стандарты и база знаний",
+          tr1T: "Прямые вендорские цепочки",
+          tr1D: "Опыт проектирования и поставок оборудования Impinj, Zebra Technologies, CAEN RFID, Brady, Newland, Chainway, Xerafy и Alien Technology с 2014–2017 гг.",
+          tr2T: "Инженерные стандарты и безопасность",
+          tr2D: "Соответствие ETSI EN 302 208 (EU UHF), EPC Gen2v2, Google Cloud GDPR DPA, аппаратному анти-тамперу и санитизации корпоративных ERP-выгрузок.",
+          tr3T: "Открытый портал документации",
+          tr3D: "На rfid.org.ua собраны спецификации, проверенные PDF-даташиты, инженерные руководства и машиночитаемый Knowledge Graph для системных интеграторов.",
+          p3StartTitle: "Форматы старта: от пилота на складе до тиражирования",
+          st1T: "1. Онлайн-демо и Sandbox",
+          st1D: "Мгновенный запуск терминала rfid-u.netlify.app под вашим Google-аккаунтом, загрузка тестовой таблицы Excel и проверка интерфейса на ПК или ТСД.",
+          st2T: "2. Тест-комплект под задачу",
+          st2D: "Подбор 5–10 образцов меток под металл/тару, предоставление Urovo + APK RFID-U Bridge (:5084) или стационарного считывателя на выездной тест.",
+          st3T: "3. Промышленный запуск",
+          st3D: "Выделенный тенант, настройка 1С/BAS/API, монтаж порталов и весовых ворот, передача документации и сервисная поддержка.",
+          ctaKicker: "КОНТАКТЫ ИНЖЕНЕРНОЙ КОМАНДЫ",
+          ctaTitle: "Обсудить проект, заказать тест меток или получить RFID-U Bridge APK",
+          ctaSub: "Подготовим спецификацию оборудования, подбор транспондеров и расчёт бюджета под ваш объект."
+        },
+        uk: {
+          docBadge: "ПРЕЗЕНТАЦІЯ КОМПАНІЇ · 3 × A4",
+          printWhiteMode: "PDF: Білий папір",
+          printMatchMode: "PDF: Як на екрані",
+          printBtn: "Друк / PDF (3 стор.)",
+          brandSub: "Інженерна платформа UHF RFID, RTLS та IIoT",
+          cityLine: "Київ, Україна · Працюємо з 2015 року",
+          p1Kicker: "01 · ПРОФІЛЬ КОМПАНІЇ ТА ІНЖЕНЕРНА ЕКСПЕРТИЗА",
+          p1Title: "Системний інтегратор промислових рішень RAIN RFID, RTLS та корпоративного ПЗ",
+          p1Lead: "Проєктуємо, постачаємо та впроваджуємо завершені комплекси радіочастотної ідентифікації під ключ: від підбору спеціалізованих міток і портальних зчитувачів світових брендів до власної хмарно-офлайнової платформи RFID-U v1.5 та прямої інтеграції з 1С / BAS / ERP.",
+          kpi1: "Понад 10 років практичних промислових впроваджень",
+          kpi2: "Провідних світових виробників обладнання (США, ЄС, Азія)",
+          kpi3: "Типів RFID-міток і доступ до найбільших світових каталогів",
+          kpi4: "Повна відповідність EU 865–868 МГц, ISO 18000-63 та GS1",
+          p1CycleTitle: "Повний інженерний цикл впровадження",
+          c1Title: "1. RF-аудит і PoC",
+          c1Text: "Обстеження радіообстановки на об'єкті, тести зчитування на реальних матеріалах (метал, рідини, гума) та розрахунок ROI.",
+          c2Title: "2. Обладнання та мітки",
+          c2Text: "Підбір стаціонарних порталів, антен, ТЗД та індустріальних транспондерів (включно з On-Metal, термостійкими й Tamper).",
+          c3Title: "3. ПЗ та інтеграція з ERP",
+          c3Text: "Розгортання хмарного й офлайн-терміналу RFID-U v1.5, Android-шлюзів Urovo та безшовний обмін з 1С / BAS / WMS / Excel.",
+          c4Title: "4. Монтаж і підтримка",
+          c4Text: "Збірка шаф автоматики, калібрування зон зчитування, підключення шлагбаумів і світлофорів, навчання персоналу.",
+          p1SectorsTitle: "Галузеві напрями та готові рішення",
+          s01: "Склад, 3PL-логістика та ТМЦ",
+          s02: "Елеватори, АПК і вагові комплекси",
+          s03: "Кар'єри, ЗБК та цементні заводи",
+          s04: "Паркінги та контроль транспорту",
+          s05: "Виробництво (WIP) та інструмент",
+          s06: "Медицина, лабораторії та автоклави",
+          s07: "Газові балони, кеги й оборотна тара",
+          s08: "Нафтогаз, силові та митні пломби",
+          s09: "Ритейл, текстиль і пральні",
+          s10: "Шини, залізничний рухомий склад і порти",
+          s11: "Архіви, бібліотеки та документообіг",
+          s12: "Дата-центри, ІТ-активи та ювелірка",
+          p2HdrSub: "Технологічний стек: обладнання, мітки та ПЗ RFID-U",
+          p2HdrTag: "HARDWARE & SOFTWARE STACK",
+          p2Kicker: "02 · ПОРТФЕЛЬ ОБЛАДНАННЯ ТА ТРАНСПРОНДЕРІВ",
+          p2HwTitle: "Промисловий каталог обладнання (актуальні лінійки 2026)",
+          thClass: "Клас пристроїв",
+          thModels: "Ключові бренди та моделі",
+          thUse: "Типові завдання й особливості",
+          hw1C: "Стаціонарні зчитувачі та портали",
+          hw1U: "Ворота доків, вагові елеваторів, конвеєри, PoE / PoE+, 4–32 антенних порти, IP67",
+          hw2C: "Мобільні ТЗД і UHF-насадки",
+          hw2U: "Покімнатна та складська інвентаризація до 1 000+ міток/сек, пошук за Гейгер-радаром",
+          hw3C: "Спеціалізовані промислові мітки",
+          hw3U: "Прямий монтаж на метал, автоклавування, агресивне середовище IP68, контроль розриву шлейфу",
+          swTitle: "Флагманська програмна платформа: RFID-U v1.5 + Urovo Android Bridge",
+          swLead: "Власна мульти-тенантна PWA-платформа для корпоративного обліку та аудиту активів. Працює в браузері на ПК, планшетах і терміналах Urovo без пропрієтарного клієнтського софту, поєднуючи хмарну ізоляцію даних і 100% автономну роботу в офлайні.",
+          swF1T: "5 статусів і [RFID:...] вхід",
+          swF1D: "Автоматична класифікація FOUND, TAMPER, MISPLACED, SURPLUS, MISSING. Автоперемикання кімнати при зчитуванні дверного маркера.",
+          swF2T: "NXP G2iL+ Tamper Lab",
+          swF2D: "Апаратне опитування біта 200h (EPC Bank 01 Word 0x20) через команду check_tamper: миттєве виявлення обриву захисної пломби (> 20 MΩ).",
+          swF3T: "Радар Гейгера і безпечний запис",
+          swF3D: "Модуль RssiNormalizer переводить сигнал у дБм для 2D-радара (find_epc). Під час запису write_epc потужність знижується до 1–2.",
+          swF4T: "Обмін з 1С / BAS / Excel",
+          swF4D: "Імпорт/експорт .xlsx / .csv (UTF-8, Win-1251) і вставлення Ctrl+V з очищенням формул (=, +, -, @) та збереженням прив'язаних EPC.",
+          swF5T: "Android Bridge :5084",
+          swF5D: "Нативний шлюз на Kotlin (URFIDLibrary v2.5) для Urovo DT50/RT40/CT58: перехоплення курка, EU ETSI 30 dBm, WebSocket + Pairing PIN.",
+          swF6T: "GDPR, Cloud та Offline Sync",
+          swF6D: "Google OAuth, серверна ізоляція тенантів у Firestore, Shift PIN, заморозка закритих актів і буфер IndexedDB для підвалів.",
+          p2ArchTitle: "Схема обміну даними: Термінал → Браузер → ERP",
+          arch1T: "Фізичний рівень (UHF / HF)",
+          arch1D: "Мітки Xerafy / NXP Gen2v2 і дверні маркери зчитуються Urovo або стаціонарними шлюзами (865–868 МГц EU, до 2 Вт ERP).",
+          arch2T: "Міст і PWA-ядро (:5084)",
+          arch2D: "Локальний ws://127.0.0.1:5084 транслює теги, RSSI (dBm) і біти tamper у браузерний інтерфейс RFID-U з чергою IndexedDB.",
+          arch3T: "Облікова система підприємства",
+          arch3D: "Синхронізація з хмарною БД Firestore (Google Cloud GDPR) і двостороннє вивантаження відомостей у 1С / BAS / SAP / Excel.",
+          p3HdrSub: "Реалізовані об'єкти, партнерство та запуск пілоту",
+          p3HdrTag: "TRACK RECORD & CONTACT",
+          p3Kicker: "03 · ПЕРЕВІРЕНІ ВПРОВАДЖЕННЯ ТА ГАЛУЗЕВИЙ ДОСВІД",
+          p3CasesTitle: "Реалізовані промислові та комерційні об'єкти",
+          case1Loc: "Київ · Банківський сектор",
+          case1T: "Юнісон Банк — облік ТМЦ і контроль персоналу",
+          case1D: "Комплексна автоматизація інвентаризації основних засобів, маркування банківського обладнання та контроль переміщення співробітників у приміщеннях.",
+          case2Loc: "Київ · Транспортна інфраструктура",
+          case2T: "Автоматизований паркінг — > 1 500 міток",
+          case2D: "Безконтактна ідентифікація автомобілів на в'їзних/виїзних групах, реєстрація та трекінг понад 1 500 UHF-транспондерів у єдиній базі.",
+          case3Loc: "Кам'янець-Подільський · Видобуток і будматеріали",
+          case3T: "Гранітний кар'єр і Цементний завод",
+          case3D: "Далекобійне зчитування кар'єрних самоскидів і спецтехніки на КПП та автомобільних вагах в умовах високої запиленості й промислових завад.",
+          case4Loc: "Миргород і регіони · Агрологістика",
+          case4T: "Елеватори та автовагові комплекси (ВКФ «Булат»)",
+          case4D: "Всепогодні RFID-портали (Impinj Speedway / Motorola), керування світлофорами, шлагбаумами й електронними табло без участі оператора вагової.",
+          p3TrustTitle: "Технологічне партнерство, стандарти та база знань",
+          tr1T: "Прямі вендорські ланцюжки",
+          tr1D: "Досвід проєктування й постачання обладнання Impinj, Zebra Technologies, CAEN RFID, Brady, Newland, Chainway, Xerafy та Alien Technology з 2014–2017 рр.",
+          tr2T: "Інженерні стандарти та безпека",
+          tr2D: "Відповідність ETSI EN 302 208 (EU UHF), EPC Gen2v2, Google Cloud GDPR DPA, апаратному анти-тамперу та санітизації корпоративних ERP-вивантажень.",
+          tr3T: "Відкритий портал документації",
+          tr3D: "На rfid.org.ua зібрано специфікації, перевірені PDF-даташити, інженерні настанови та машиночитний Knowledge Graph для системних інтеграторів.",
+          p3StartTitle: "Формати старту: від пілоту на складі до тиражування",
+          st1T: "1. Онлайн-демо та Sandbox",
+          st1D: "Миттєвий запуск терміналу rfid-u.netlify.app під вашим Google-акаунтом, завантаження тестової таблиці Excel і перевірка інтерфейсу на ПК або ТЗД.",
+          st2T: "2. Тест-комплект під завдання",
+          st2D: "Підбір 5–10 зразків міток під метал/тару, надання Urovo + APK RFID-U Bridge (:5084) або стаціонарного зчитувача для виїзного тесту.",
+          st3T: "3. Промисловий запуск",
+          st3D: "Виділений тенант, налаштування 1С/BAS/API, монтаж порталів і вагових воріт, передача документації та сервісна підтримка.",
+          ctaKicker: "КОНТАКТИ ІНЖЕНЕРНОЇ КОМАНДИ",
+          ctaTitle: "Обговорити проєкт, замовити тест міток або отримати RFID-U Bridge APK",
+          ctaSub: "Підготуємо специфікацію обладнання, підбір транспондерів і розрахунок бюджету під ваш об'єкт."
+        },
+        en: {
+          docBadge: "COMPANY PROFILE · 3 × A4",
+          printWhiteMode: "PDF: White Paper",
+          printMatchMode: "PDF: Screen Theme",
+          printBtn: "Print / Save PDF (3 pp)",
+          brandSub: "UHF RFID, RTLS & IIoT Engineering Platform",
+          cityLine: "Kyiv, Ukraine · Operating Since 2015",
+          p1Kicker: "01 · COMPANY PROFILE & ENGINEERING EXPERTISE",
+          p1Title: "Systems Integrator for Industrial RAIN RFID, RTLS & Enterprise Software",
+          p1Lead: "We design, supply, and commission turnkey radio-frequency identification systems: from specialized On-Metal tags and industrial portal readers by tier-1 vendors to our cloud-and-offline RFID-U v1.5 software suite and direct ERP/1C/Excel integration.",
+          kpi1: "Over 10 years of hands-on industrial RFID deployments",
+          kpi2: "Tier-1 global hardware manufacturers (USA, EU, Asia)",
+          kpi3: "Specialized tag form-factors + global sourcing access",
+          kpi4: "Strict compliance with EU 865–868 MHz, ISO 18000-63 & GS1",
+          p1CycleTitle: "End-to-End Engineering Delivery",
+          c1Title: "1. RF Survey & PoC",
+          c1Text: "On-site RF spectrum assessment, material read testing (metal, liquids, rubber tires), and ROI modeling.",
+          c2Title: "2. Hardware & Tags",
+          c2Text: "Selection of fixed dock portals, antennas, rugged handhelds, and industrial transponders (On-Metal, autoclave, tamper-evident).",
+          c3Title: "3. Software & ERP Sync",
+          c3Text: "Deployment of cloud & offline RFID-U v1.5 PWA, Urovo Android WebSocket bridge, and seamless 1C / BAS / WMS / Excel workflows.",
+          c4Title: "4. Commissioning",
+          c4Text: "Control cabinet assembly, gate zone tuning, traffic-signal and barrier automation, plus operator training.",
+          p1SectorsTitle: "Target Industrial Verticals",
+          s01: "Warehousing, 3PL & Fixed Assets",
+          s02: "Grain Elevators & Weighbridges",
+          s03: "Mining Quarries & Cement Plants",
+          s04: "Automated Parking & Fleet Gates",
+          s05: "Manufacturing WIP & Tool Cribs",
+          s06: "Healthcare, Labs & Autoclaves",
+          s07: "Gas Cylinders, Kegs & RTI Crates",
+          s08: "Oil & Gas, Security & Customs Seals",
+          s09: "Retail Inventory, Apparel & Laundry",
+          s10: "Tires, Railway Rolling Stock & Ports",
+          s11: "Archives, Libraries & Records",
+          s12: "Data Centers, IT Assets & Jewelry",
+          p2HdrSub: "Technology Stack: Hardware, Transponders & RFID-U Software",
+          p2HdrTag: "HARDWARE & SOFTWARE STACK",
+          p2Kicker: "02 · HARDWARE PORTFOLIO & TRANSPONDERS",
+          p2HwTitle: "Industrial Equipment Portfolio (2026 Active Lines)",
+          thClass: "Device Class",
+          thModels: "Featured Brands & Models",
+          thUse: "Primary Applications & Specs",
+          hw1C: "Fixed Readers & Portals",
+          hw1U: "Dock gates, truck weighbridges, conveyors, PoE/PoE+, 4–32 antenna ports, IP67",
+          hw2C: "Mobile Computers & Sleds",
+          hw2U: "Room & warehouse cycle counting up to 1,000+ tags/s, Geiger proximity tracking",
+          hw3C: "Industrial & Specialty Tags",
+          hw3U: "Direct metal mounting, autoclave sterilization, rugged IP68, tamper loop telemetry",
+          swTitle: "Flagship Software Platform: RFID-U v1.5 + Urovo Android Bridge",
+          swLead: "Proprietary multi-tenant PWA terminal for enterprise asset tracking and room-by-room audits. Runs directly in browsers across PCs, tablets, and Urovo handhelds with zero client SDK overhead, uniting cloud tenant isolation and 100% offline operation.",
+          swF1T: "5 States & [RFID:...] Entry",
+          swF1D: "Automatic FOUND, TAMPER, MISPLACED, SURPLUS, and MISSING classification plus doorway tag auto-room switching.",
+          swF2T: "NXP G2iL+ Tamper Lab",
+          swF2D: "Hardware inspection of bit 200h (EPC Bank 01 Word 0x20) via check_tamper: flags broken loops (> 20 MΩ) instantly.",
+          swF3T: "Geiger Radar & Safe Write",
+          swF3D: "RssiNormalizer calibrates negative dBm for 2D proximity tracking (find_epc). Clamps write_epc RF output to level 1–2.",
+          swF4T: "1C / BAS / Excel Exchange",
+          swF4D: "Bidirectional .xlsx / .csv (UTF-8, Win-1251) and Ctrl+V paste with formula sanitization (=, +, -, @) & EPC preservation.",
+          swF5T: "Android Bridge :5084",
+          swF5D: "Native Kotlin gateway (URFIDLibrary v2.5) for Urovo DT50/RT40/CT58: pistol-trigger capture, ETSI 30 dBm, WS + Pairing PIN.",
+          swF6T: "GDPR Cloud & Offline Sync",
+          swF6D: "Google OAuth, server-side Firestore tenant isolation, Shift PIN, immutable audit locks, and IndexedDB bunker buffer.",
+          p2ArchTitle: "System Data Flow: Handheld → Browser → Enterprise ERP",
+          arch1T: "Physical Layer (UHF / HF)",
+          arch1D: "Xerafy / NXP Gen2v2 transponders and doorway markers polled by Urovo or fixed gates (865–868 MHz EU, up to 2W ERP).",
+          arch2T: "Bridge & PWA Core (:5084)",
+          arch2D: "Local ws://127.0.0.1:5084 streams EPC, calibrated RSSI (dBm), and tamper bits to RFID-U with IndexedDB queueing.",
+          arch3T: "Enterprise Accounting",
+          arch3D: "Syncs to Firestore (Google Cloud GDPR) and exports clean reconciliation tables to 1C / BAS / SAP / Excel.",
+          p3HdrSub: "Deployed Sites, Partner Ecosystem & Pilot Engagement",
+          p3HdrTag: "TRACK RECORD & CONTACT",
+          p3Kicker: "03 · PROVEN DEPLOYMENTS & INDUSTRY TRACK RECORD",
+          p3CasesTitle: "Selected Industrial & Commercial Installations",
+          case1Loc: "Kyiv · Banking Sector",
+          case1T: "Unison Bank — Fixed-Asset Audits & Access",
+          case1D: "End-to-end automation of bank IT/TMQ inventory cycles and personnel zone movement monitoring across branches.",
+          case2Loc: "Kyiv · Mobility Infrastructure",
+          case2T: "Automated Parking — > 1,500 Vehicle Tags",
+          case2D: "Hands-free vehicle identification at entry/exit barriers with over 1,500 registered UHF windshield transponders.",
+          case3Loc: "Kamianets-Podilskyi · Heavy Quarry & Cement",
+          case3T: "Granite Quarry & Cement Plant Gate Portals",
+          case3D: "Long-range identification of heavy dump trucks and haulers at security gates and truck scales under severe dust and vibration.",
+          case4Loc: "Myrhorod & Regions · Agro Weighbridges",
+          case4T: "Grain Elevators & Scale Automation (Bulat)",
+          case4D: "All-weather RFID portals (Impinj Speedway / Motorola) driving traffic signals, barrier arms, and digital weighbridge displays.",
+          p3TrustTitle: "Partner Ecosystem, Compliance & Documentation",
+          tr1T: "Tier-1 Vendor Supply Chain",
+          tr1D: "Engineering design & supply experience across Impinj, Zebra Technologies, CAEN RFID, Brady, Newland, Chainway, Xerafy, and Alien since 2014–2017.",
+          tr2T: "Compliance & Security Standards",
+          tr2D: "Full alignment with ETSI EN 302 208 (EU UHF), EPC Gen2v2, Google Cloud GDPR DPA, hardware anti-tamper, and safe ERP parsing.",
+          tr3T: "Open Engineering Portal",
+          tr3D: "rfid.org.ua hosts multilingual hardware specs, verified PDF datasheets, architectural guides, and a machine-readable Knowledge Graph.",
+          p3StartTitle: "Engagement Options: From Pilot Kit to Full Rollout",
+          st1T: "1. Live Sandbox Demo",
+          st1D: "Sign in immediately at rfid-u.netlify.app with Google OAuth, paste sample Excel rows, and test all 9 modules on PC or Android.",
+          st2T: "2. Custom Pilot Test Kit",
+          st2D: "Curated set of 5–10 specialty metal/RTI tags plus Urovo + RFID-U Bridge APK (:5084) or fixed gate hardware for field validation.",
+          st3T: "3. Production Rollout",
+          st3D: "Dedicated multi-tenant cloud workspace, 1C/BAS/API sync, portal installation, weighbridge integration, and SLA support.",
+          ctaKicker: "ENGINEERING TEAM CONTACTS",
+          ctaTitle: "Discuss Your Project, Order Tag Samples, or Request RFID-U Bridge APK",
+          ctaSub: "We provide turnkey hardware BOMs, transponder recommendations, and budget estimates tailored to your facility."
+        },
+        de: {
+          docBadge: "UNTERNEHMENSPROFIL · 3 × A4",
+          printWhiteMode: "PDF: Weißes Papier",
+          printMatchMode: "PDF: Bildschirm-Theme",
+          printBtn: "Drucken / PDF (3 S.)",
+          brandSub: "Engineering-Plattform für UHF RFID, RTLS & IIoT",
+          cityLine: "Kiew, Ukraine · Aktiv seit 2015",
+          p1Kicker: "01 · UNTERNEHMENSPROFIL & ENGINEERING-KOMPETENZ",
+          p1Title: "Systemintegrator für industrielle RAIN-RFID-, RTLS- und Enterprise-Softwarelösungen",
+          p1Lead: "Wir planen, liefern und implementieren schlüsselfertige RFID-Gesamtsysteme: von spezialisierten Industrie-Transpondern und Portal-Readern führender Hersteller bis zur eigenen Offline-first-Plattform RFID-U v1.5 samt direkter ERP-/Excel-Anbindung.",
+          kpi1: "Über 10 Jahre Praxis in industriellen RFID-Projekten",
+          kpi2: "Weltweit führende Hardware-Hersteller (USA, EU, Asien)",
+          kpi3: "Transponder-Bauformen und direkter globaler Zugang",
+          kpi4: "Volle Konformität mit EU 865–868 MHz, ISO 18000-63 & GS1",
+          p1CycleTitle: "Durchgängiger Engineering-Zyklus",
+          c1Title: "1. RF-Audit & PoC",
+          c1Text: "Funkfeldanalyse vor Ort, Lesetests auf realen Materialien (Metall, Flüssigkeiten, Reifen) und ROI-Kalkulation.",
+          c2Title: "2. Hardware & Tags",
+          c2Text: "Auswahl stationärer Portale, Antennen, mobiler Terminals und Industrie-Tags (On-Metal, Autoklav, Tamper-Schleife).",
+          c3Title: "3. Software & ERP-Sync",
+          c3Text: "Rollout der PWA RFID-U v1.5, Urovo-Android-Bridge (:5084) sowie bidirektionaler Datenaustausch mit ERP / WMS / Excel.",
+          c4Title: "4. Montage & Betrieb",
+          c4Text: "Schaltschrankbau, Zonen-Kalibrierung, Schranken- und Ampelsteuerung sowie Schulung des Betriebspersonals.",
+          p1SectorsTitle: "Branchenlösungen & Einsatzgebiete",
+          s01: "Lager, 3PL-Logistik & Anlagevermögen",
+          s02: "Getreidesilos & Fahrzeugwaagen",
+          s03: "Steinbrüche & Zementwerke",
+          s04: "Parkhäuser & Zufahrtskontrolle",
+          s05: "Produktion (WIP) & Werkzeugbau",
+          s06: "Medizin, Labore & Autoklaven",
+          s07: "Gasflaschen, Fässer & Mehrwegbehälter",
+          s08: "Öl & Gas, Sicherheits- & Zollplomben",
+          s09: "Einzelhandel, Textil & Wäschereien",
+          s10: "Reifen, Schienenverkehr & Häfen",
+          s11: "Archive, Bibliotheken & Aktenverwaltung",
+          s12: "Rechenzentren, IT-Assets & Schmuck",
+          p2HdrSub: "Technologie-Stack: Hardware, Transponder & RFID-U Software",
+          p2HdrTag: "HARDWARE & SOFTWARE STACK",
+          p2Kicker: "02 · HARDWARE-PORTFOLIO & TRANSPONDER",
+          p2HwTitle: "Industrieller Hardware-Katalog (Aktive Linien 2026)",
+          thClass: "Geräteklasse",
+          thModels: "Marken & Modelle",
+          thUse: "Einsatzbereiche & Merkmale",
+          hw1C: "Stationäre Reader & Portale",
+          hw1U: "Verladetore, Lkw-Waagen, Förderbänder, PoE / PoE+, 4–32 Antennenports, IP67",
+          hw2C: "Mobile MDE-Geräte & Sleds",
+          hw2U: "Raum- und Lagerinventur bis 1.000+ Tags/s, zielgerichtete Suche per Geiger-Radar",
+          hw3C: "Industrie- & Spezial-Tags",
+          hw3U: "Direktmontage auf Metall, Autoklav-Sterilisation, IP68, Manipulationserkennung",
+          swTitle: "Flaggschiff-Software: RFID-U v1.5 + Urovo Android Bridge",
+          swLead: "Mandantenfähige PWA-Plattform für Inventarverwaltung und Raumaudits. Läuft nativ im Browser auf PCs, Tablets und Urovo-Terminals — mit Cloud-Mandantentrennung und 100 % Offline-Pufferung.",
+          swF1T: "5 Status & [RFID:...]-Zonen",
+          swF1D: "Automatische Klassifizierung (FOUND, TAMPER, MISPLACED, SURPLUS, MISSING) und Türtag-Raumwechsel.",
+          swF2T: "NXP G2iL+ Tamper Lab",
+          swF2D: "Bit-Prüfung 200h (EPC Bank 01 Word 0x20) via check_tamper: erkennt unterbrochene Sicherheitsschleifen (> 20 MΩ) sofort.",
+          swF3T: "Geiger-Radar & Safe Write",
+          swF3D: "RssiNormalizer kalibriert dBm-Werte für 2D-Ortung (find_epc). Begrenzt Sendeleistung beim Schreiben (write_epc).",
+          swF4T: "ERP / Excel-Austausch",
+          swF4D: "Bidirektionaler .xlsx/.csv-Import (UTF-8, Win-1251) und Ctrl+V mit Formelbereinigung ohne Verlust gebundener EPCs.",
+          swF5T: "Android Bridge :5084",
+          swF5D: "Nativer Kotlin-Dienst (URFIDLibrary v2.5) für Urovo DT50/RT40/CT58: Trigger-Taste, ETSI 30 dBm, WebSocket + PIN.",
+          swF6T: "DSGVO Cloud & Offline Sync",
+          swF6D: "Google OAuth, serverseitige Firestore-Mandantentrennung, Shift PIN, Audit-Sperre und IndexedDB-Puffer.",
+          p2ArchTitle: "Datenfluss: Terminal → Browser → Unternehmens-ERP",
+          arch1T: "Physische Ebene (UHF / HF)",
+          arch1D: "Xerafy / NXP Gen2v2 Tags werden per Urovo oder Portal-Reader erfasst (865–868 MHz EU, bis 2 W ERP).",
+          arch2T: "Bridge & PWA-Kern (:5084)",
+          arch2D: "Lokaler ws://127.0.0.1:5084 streamt EPC, dBm-RSSI und Tamper-Status an RFID-U mit IndexedDB-Puffer.",
+          arch3T: "Unternehmenssysteme",
+          arch3D: "Synchronisation mit Firestore (Google Cloud DSGVO) und Export bereinigter Listen an ERP / SAP / Excel.",
+          p3HdrSub: "Referenzprojekte, Partnerökosystem & Pilotstart",
+          p3HdrTag: "TRACK RECORD & CONTACT",
+          p3Kicker: "03 · REFERENZPROJEKTE & PRAXISERFAHRUNG",
+          p3CasesTitle: "Ausgewählte industrielle und kommerzielle Projekte",
+          case1Loc: "Kiew · Bankensektor",
+          case1T: "Unison Bank — Inventar- & Zutrittskontrolle",
+          case1D: "Automatisierte Inventarisierung von Bank-Equipment und Erfassung von Personalbewegungen in Sicherheitsbereichen.",
+          case2Loc: "Kiew · Verkehrsinfrastruktur",
+          case2T: "Automatisiertes Parkhaus — > 1.500 Tags",
+          case2D: "Kontaktlose Fahrzeugidentifikation an Ein- und Ausfahrten mit über 1.500 registrierten UHF-Windschutzscheiben-Tags.",
+          case3Loc: "Kamjanez-Podilskyj · Bergbau & Zement",
+          case3T: "Granitsteinbruch & Zementwerk",
+          case3D: "Langstrecken-Erfassung schwerer Muldenkipper an Werkstoren und Lkw-Waagen bei starker Staubbelastung.",
+          case4Loc: "Myrhorod & Regionen · Agrarlogistik",
+          case4T: "Getreide-Silos & Lkw-Waagen (Bulat)",
+          case4D: "Wetterfeste RFID-Portale (Impinj Speedway / Motorola) zur automatischen Steuerung von Ampeln, Schranken und Anzeigen.",
+          p3TrustTitle: "Partnerökosystem, Standards & Wissensbasis",
+          tr1T: "Direkte Lieferantenbeziehungen",
+          tr1D: "Projekt- und Liefererfahrung mit Impinj, Zebra, CAEN RFID, Brady, Newland, Chainway, Xerafy und Alien Technology seit 2014–2017.",
+          tr2T: "Normen & Datensicherheit",
+          tr2D: "Konform mit ETSI EN 302 208 (EU UHF), EPC Gen2v2, Google Cloud DSGVO DPA und sicherer ERP-Datenbereinigung.",
+          tr3T: "Offenes Technikportal",
+          tr3D: "Auf rfid.org.ua stehen Datenblätter, Engineering-Leitfäden und ein maschinenlesbarer Knowledge Graph für Integratoren bereit.",
+          p3StartTitle: "Einstiegsmodelle: Vom Pilotprojekt bis zum Rollout",
+          st1T: "1. Live-Sandbox-Demo",
+          st1D: "Direkter Start unter rfid-u.netlify.app mit Google-Login, Excel-Importtest und voller Modulvorschau auf PC oder Android.",
+          st2T: "2. Maßgeschneidertes Testkit",
+          st2D: "Auswahl von 5–10 Spezial-Tags für Metall/Behälter sowie Urovo + RFID-U Bridge APK (:5084) für Ihren Feldtest.",
+          st3T: "3. Produktiv-Rollout",
+          st3D: "Dedizierter Mandant, ERP-Anbindung, Portalmontage an Toren/Waagen, technische Dokumentation und SLA-Support.",
+          ctaKicker: "KONTAKT ZUM ENGINEERING-TEAM",
+          ctaTitle: "Projekt besprechen, Tag-Muster bestellen oder RFID-U Bridge APK anfordern",
+          ctaSub: "Wir erstellen Stücklisten, Transponder-Empfehlungen und Budgetkalkulationen passgenau für Ihren Standort."
+        }
+      };
+
+      var currentLang = localStorage.getItem('rfidu_pres_lang') || 'ru';
+      var currentTheme = localStorage.getItem('rfidu_pres_theme') || 'nordic';
+      var printWhite = localStorage.getItem('rfidu_pres_print_white') !== '0';
+
+      function applyLang(lang) {
+        if (!I18N[lang]) lang = 'ru';
+        currentLang = lang;
+        localStorage.setItem('rfidu_pres_lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+
+        var dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-lang]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-lang') === lang);
+        });
+
+        var pToggle = document.getElementById('printModeToggle');
+        if (pToggle) {
+          pToggle.textContent = printWhite ? dict.printWhiteMode : dict.printMatchMode;
+        }
+      }
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        localStorage.setItem('rfidu_pres_theme', theme);
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-theme-btn') === theme);
+        });
+      }
+
+      function applyPrintMode() {
+        document.body.classList.toggle('print-paper', printWhite);
+        var pToggle = document.getElementById('printModeToggle');
+        var dict = I18N[currentLang] || I18N.ru;
+        if (pToggle) {
+          pToggle.textContent = printWhite ? dict.printWhiteMode : dict.printMatchMode;
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        var lBtn = e.target.closest('[data-lang]');
+        if (lBtn) {
+          applyLang(lBtn.getAttribute('data-lang'));
+          return;
+        }
+        var tBtn = e.target.closest('[data-theme-btn]');
+        if (tBtn) {
+          applyTheme(tBtn.getAttribute('data-theme-btn'));
+          return;
+        }
+        if (e.target.closest('#printModeToggle')) {
+          printWhite = !printWhite;
+          localStorage.setItem('rfidu_pres_print_white', printWhite ? '1' : '0');
+          applyPrintMode();
+        }
+      });
+
+      applyTheme(currentTheme);
+      applyLang(currentLang);
+      applyPrintMode();
+    })();
+  </script>
+</body>
+</html>

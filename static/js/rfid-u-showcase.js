@@ -4,14 +4,19 @@
 
   var DATA;
   try {
-    DATA = JSON.parse(dataEl.textContent || '{}');
+    DATA = JSON.parse((dataEl.value !== undefined ? dataEl.value : dataEl.textContent) || '{}');
+    if (typeof DATA === 'string') {
+      DATA = JSON.parse(DATA);
+    }
   } catch (_e) {
     return;
   }
 
+  if (!DATA || typeof DATA !== 'object') return;
+
   var APP_URL = DATA.appUrl || 'https://rfid-u.netlify.app/';
   var DEMO = DATA.uiDemo || {};
-  var SCREEN_TABS = DATA.screenTabs || [];
+  var SCREEN_TABS = Array.isArray(DATA.screenTabs) ? DATA.screenTabs : [];
 
   var stageOuter = document.getElementById('rfiduViewportOuter');
   var scaleSlot = document.getElementById('rfiduScaleSlot');
@@ -21,11 +26,12 @@
 
   if (!stageOuter || !scaleSlot || !bezel || !bezelScreen) return;
 
+  // Default to LIVE embedded app (https://rfid-u.netlify.app/ allows framing directly)
   var state = {
-    mode: 'interactive', // 'interactive' | 'live'
-    device: 'desktop',   // 'desktop' | 'tablet' | 'phone'
-    appTheme: 'midnight', // 'midnight' | 'nordic' | 'steel' | 'desert'
-    screen: 'hub',       // 'hub' | 'audits' | 'tamper' | 'radar' | 'sync' | 'bridge'
+    mode: 'live',          // 'live' | 'interactive'
+    device: 'desktop',     // 'desktop' | 'tablet' | 'phone'
+    appTheme: 'midnight',  // 'midnight' | 'nordic' | 'steel' | 'desert'
+    screen: 'hub',         // 'hub' | 'audits' | 'tamper' | 'radar' | 'sync' | 'bridge'
     tamperBroken: false,
     radarIdx: 1,
     scanPulseCount: 1482
@@ -48,7 +54,7 @@
   function applyScale() {
     var availW = Math.max(260, stageOuter.clientWidth - 28);
     var baseW = state.device === 'desktop' ? 1280 : state.device === 'tablet' ? 788 : 414;
-    var baseH = state.device === 'desktop' ? 780 : state.device === 'tablet' ? 980 : 814;
+    var baseH = state.device === 'desktop' ? 800 : state.device === 'tablet' ? 980 : 814;
     var scale = Math.min(1, availW / baseW);
 
     bezel.style.transform = scale < 0.999 ? 'scale(' + scale.toFixed(4) + ')' : 'none';
@@ -82,6 +88,22 @@
         '</div>';
       }).join('');
 
+      var modCards = [
+        { target: 'audits', ico: 'DOC', title: (SCREEN_TABS[1] && SCREEN_TABS[1].label) || 'Audits', meta: '5 statuses' },
+        { target: 'hub', ico: 'AST', title: (DEMO.hubKpis && DEMO.hubKpis[0] && DEMO.hubKpis[0].k) || 'Assets', meta: 'EPC · s1-s5' },
+        { target: 'radar', ico: 'RSSI', title: (SCREEN_TABS[3] && SCREEN_TABS[3].label) || 'Geiger', meta: 'RSSI · dBm' },
+        { target: 'bridge', ico: 'WRT', title: 'Tag Encoder', meta: 'RF Lv 1-2' },
+        { target: 'audits', ico: 'LOC', title: '[RFID:...] Zones', meta: 'Room Trigger' },
+        { target: 'sync', ico: 'ERP', title: (SCREEN_TABS[4] && SCREEN_TABS[4].label) || 'Sync', meta: '1C · XLSX · CSV' },
+        { target: 'tamper', ico: '200h', title: (SCREEN_TABS[2] && SCREEN_TABS[2].label) || 'Tamper Lab', meta: 'NXP G2iL+' },
+        { target: 'bridge', ico: 'WS', title: (SCREEN_TABS[5] && SCREEN_TABS[5].label) || 'Bridge', meta: '127.0.0.1:5084' }
+      ].map(function (c) {
+        return '<button type="button" class="rfidu-app__mod-card" data-screen-btn="' + esc(c.target) + '">' +
+          '<div class="rfidu-app__mod-top"><span class="rfidu-app__mod-ico">' + esc(c.ico) + '</span><span>&rarr;</span></div>' +
+          '<div><div class="rfidu-app__mod-name">' + esc(c.title) + '</div><div class="rfidu-app__mod-meta">' + esc(c.meta) + '</div></div>' +
+        '</button>';
+      }).join('');
+
       var rows = (DEMO.auditRows || []).slice(0, 3).map(function (r) {
         return '<tr>' +
           '<td><strong>' + esc(r.name) + '</strong></td>' +
@@ -93,10 +115,11 @@
       }).join('');
 
       return '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">' +
-          '<h3 class="rfidu-app__h2">' + esc(DEMO.hubTitle) + '</h3>' +
+          '<div><h3 class="rfidu-app__h2">' + esc(DEMO.hubTitle) + '</h3><p class="rfidu-app__sub">' + esc(DEMO.wsConnected) + '</p></div>' +
           '<button type="button" class="rfidu-app__action-btn" data-act="pulse-scan">' + esc(DEMO.simulateScan) + '</button>' +
         '</div>' +
         '<div class="rfidu-app__kpi-grid">' + kpis + '</div>' +
+        '<div class="rfidu-app__mod-grid">' + modCards + '</div>' +
         '<div class="rfidu-app__panel">' +
           '<table class="rfidu-app__table"><thead><tr><th>Asset</th><th>EPC</th><th>Room</th><th>State</th><th>RSSI</th></tr></thead>' +
           '<tbody>' + rows + '</tbody></table>' +
@@ -182,7 +205,6 @@
         '</div>';
     }
 
-    // bridge
     return '<h3 class="rfidu-app__h2">' + esc(DEMO.bridgeTitle) + '</h3>' +
       '<div class="rfidu-app__panel" style="display:flex;flex-direction:column;gap:10px">' +
         '<div class="rfidu-app__mono">Package: ' + esc(DEMO.bridgePkg) + '</div>' +
@@ -197,7 +219,6 @@
   function render() {
     bezel.className = 'rfidu-device-bezel is-' + state.device;
 
-    // Sync active buttons
     document.querySelectorAll('[data-device-btn]').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.getAttribute('data-device-btn') === state.device);
     });
@@ -208,7 +229,7 @@
       btn.classList.toggle('is-active', btn.getAttribute('data-app-theme') === state.appTheme);
     });
     document.querySelectorAll('[data-screen-btn]').forEach(function (btn) {
-      btn.classList.toggle('is-active', btn.getAttribute('data-screen-btn') === state.screen);
+      btn.classList.toggle('is-active', state.mode === 'interactive' && btn.getAttribute('data-screen-btn') === state.screen);
     });
 
     if (liveNoticeBar) {
@@ -219,30 +240,44 @@
       var existingIframe = bezelScreen.querySelector('iframe.rfidu-live-iframe');
       if (!existingIframe) {
         bezelScreen.innerHTML =
-          '<iframe class="rfidu-live-iframe" src="' + esc(APP_URL) + '" title="RFID-U Live Web App" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>';
+          '<iframe class="rfidu-live-iframe" src="' + esc(APP_URL) + '" title="RFID-U Live Web App" allow="clipboard-read; clipboard-write; fullscreen"></iframe>';
       }
       applyScale();
       return;
     }
 
+    var activeTab = SCREEN_TABS.find(function (x) { return x.id === state.screen; }) || { label: 'Command Hub' };
+
     bezelScreen.innerHTML =
       '<div class="rfidu-app" data-app-theme="' + esc(state.appTheme) + '">' +
         '<aside class="rfidu-app__sidebar">' +
           '<div class="rfidu-app__brand">' +
-            '<div class="rfidu-app__brand-name">RFID-U v1.5</div>' +
-            '<div class="rfidu-app__brand-sub">' + esc(DEMO.brandSub) + '</div>' +
+            '<span class="rfidu-app__logo-badge" aria-hidden="true">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none">' +
+                '<circle cx="12" cy="12" r="2.2" fill="currentColor"/>' +
+                '<path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+                '<path d="M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+              '</svg>' +
+            '</span>' +
+            '<div>' +
+              '<div class="rfidu-app__brand-name">RFID-U</div>' +
+              '<div class="rfidu-app__brand-sub">' + esc(DEMO.brandSub) + '</div>' +
+            '</div>' +
           '</div>' +
           '<nav class="rfidu-app__nav">' + renderNavButtons() + '</nav>' +
           '<div class="rfidu-app__sidebar-foot">' +
-            esc(DEMO.tenantBadge) + '<br>' +
+            '<strong style="color:var(--app-text)">RFID UKRAINE</strong><br>' +
             esc(DEMO.shiftPin) + '<br>' +
             esc(DEMO.offlineReady) +
           '</div>' +
         '</aside>' +
         '<div class="rfidu-app__workspace">' +
           '<header class="rfidu-app__topbar">' +
-            '<span class="rfidu-app__ws-pill">' + esc(DEMO.wsConnected) + '</span>' +
-            '<span class="rfidu-app__meta-line">' + esc(DEMO.offlineReady) + '</span>' +
+            '<span class="rfidu-app__crumb">RFID-U / ' + esc(activeTab.label) + '</span>' +
+            '<div class="rfidu-app__top-right">' +
+              '<span class="rfidu-app__lang-strip">UA · EN · DA · DE · FR · RU</span>' +
+              '<button type="button" class="rfidu-app__sync-cta" data-screen-btn="sync">Sync</button>' +
+            '</div>' +
           '</header>' +
           '<div class="rfidu-app__body">' +
             renderScreenBody() +
@@ -266,7 +301,7 @@
 
     var modeBtn = e.target.closest('[data-mode-btn]');
     if (modeBtn) {
-      state.mode = modeBtn.getAttribute('data-mode-btn') || 'interactive';
+      state.mode = modeBtn.getAttribute('data-mode-btn') || 'live';
       render();
       return;
     }
@@ -274,7 +309,7 @@
     var themeBtn = e.target.closest('[data-app-theme]');
     if (themeBtn) {
       state.appTheme = themeBtn.getAttribute('data-app-theme') || 'midnight';
-      if (state.mode !== 'interactive') state.mode = 'interactive';
+      state.mode = 'interactive';
       render();
       return;
     }
@@ -282,7 +317,7 @@
     var scrBtn = e.target.closest('[data-screen-btn]');
     if (scrBtn) {
       state.screen = scrBtn.getAttribute('data-screen-btn') || 'hub';
-      if (state.mode !== 'interactive') state.mode = 'interactive';
+      state.mode = 'interactive';
       render();
       return;
     }

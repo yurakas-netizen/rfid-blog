@@ -131,16 +131,49 @@
       "defaultLabel": "RFID-U Terminal",
       "defaultUrl": "/rfid-u/",
       "newTab": false,
-      "visibilityMode": "only",
-      "visibilityLangs": [
-        "uk",
-        "ru",
-        "en"
-      ],
+      "visibilityMode": "all",
+      "visibilityLangs": [],
       "labels": {
         "uk": "RFID-U Термінал",
         "ru": "RFID-U Терминал",
-        "en": "RFID-U Terminal"
+        "en": "RFID-U Terminal",
+        "de": "RFID-U Terminal",
+        "fr": "RFID-U Terminal",
+        "da": "RFID-U Terminal"
+      },
+      "urls": {
+        "da": "/en/rfid-u/",
+        "de": "/en/rfid-u/",
+        "fr": "/en/rfid-u/",
+        "pl": "/en/rfid-u/",
+        "es": "/en/rfid-u/",
+        "it": "/en/rfid-u/",
+        "nl": "/en/rfid-u/",
+        "pt": "/en/rfid-u/",
+        "sv": "/en/rfid-u/",
+        "no": "/en/rfid-u/",
+        "fi": "/en/rfid-u/",
+        "cs": "/en/rfid-u/",
+        "sk": "/en/rfid-u/",
+        "ro": "/en/rfid-u/",
+        "bg": "/en/rfid-u/",
+        "et": "/en/rfid-u/",
+        "lt": "/en/rfid-u/"
+      }
+    },
+    {
+      "id": "rfid-u-live",
+      "enabled": true,
+      "icon": "external",
+      "defaultLabel": "RFID-U Web App",
+      "defaultUrl": "https://rfid-u.netlify.app/",
+      "newTab": true,
+      "visibilityMode": "all",
+      "visibilityLangs": [],
+      "labels": {
+        "uk": "Відкрити RFID-U App",
+        "ru": "Открыть RFID-U App",
+        "en": "Launch RFID-U App"
       },
       "urls": {}
     },
