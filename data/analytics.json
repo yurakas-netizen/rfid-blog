@@ -2,7 +2,7 @@
   "version": 1,
   "provider": "clarity",
   "clarityEnabled": false,
-  "clarityProjectId": "",
+  "clarityProjectId": "zqwhwpk2ac",
   "trackLocalhost": false,
   "trackAdminPages": false,
   "respectDoNotTrack": false,
