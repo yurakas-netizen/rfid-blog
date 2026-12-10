@@ -7,7 +7,7 @@ description: "Technische Analyse kryptografischer RFID-Architekturen für die
   DNA (UHF, ISO/IEC 18000-63, ISO/IEC 29167-10), duale HF/UHF-Inleys (EM
   em|echo-V, Avery Dennison) sowie TCO-Vergleich für 100.000 Flaschen gegen
   EU-FMD (2011/62/EU, VO (EU) 2016/161) und securPharm."
-date: 2026-06-08T22:00:00.000Z
+date: 2026-05-13T12:41:00.000Z
 image: industry_4.0_identification-3_1.jpg
 categories:
   - RFID Solutions

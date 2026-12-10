@@ -12,7 +12,7 @@
     "metrics": [
       {
         "value": "20",
-        "label": "Languages"
+        "label": "Языковых версий"
       },
       {
         "value": "865–928 MHz",
@@ -47,7 +47,7 @@
     }
   ],
   "latest": {
-    "enabled": true,
+    "enabled": false,
     "heading": "Последние технические материалы",
     "subtitle": "Свежие разборы, стандарты и прикладные кейсы",
     "limit": 6,

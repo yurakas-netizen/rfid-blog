@@ -43,7 +43,7 @@
           <% archivesByYear.slice(0, site.widgets.archivesLimit).forEach(function(group) { %>
             <a href="<%= langPrefix %>/archives/#year-<%= group.year %>" class="widget-archive-item">
               <span><%= group.year %></span>
-              <span class="count"><%= group.posts.length %></span>
+              <span class="count"><%= formatArticleCount(group.posts.length, lang) %></span>
             </a>
           <% }); %>
         </div>

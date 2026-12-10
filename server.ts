@@ -9,6 +9,9 @@ import {
   I18N,
   isValidLang,
   formatDate,
+  formatArticleCount,
+  getContactCtaLabel,
+  getLangHubCaption,
   type LangCode,
 } from './src/config.js';
 import {
@@ -208,6 +211,9 @@ function buildViewContext(
     langPostCounts: getLangPostCounts(siteContent),
     sidebar,
     formatDate,
+    formatArticleCount,
+    contactCtaLabel: getContactCtaLabel(lang),
+    langHubCaption: getLangHubCaption(lang),
     slugify,
     archivesByYear: taxonomies.archivesByYear,
     categories: taxonomies.categories,

@@ -4,7 +4,7 @@ slug: rfid-i-batteriproduktion-teknisk-analys-for-gigafabriker-i-norra-sverige
 description: Teknisk analys av UHF RFID-system i batteriproduktion, inklusive
   keramiska Al₂O₃-etiketter, torra rum, adaptiv Q-algoritm och GS1 EPCIS
   2.0-integration, med en 5-årig TCO-beräkning i SEK.
-date: 2026-11-15T10:00:00.000Z
+date: 2026-10-30T08:24:00.000Z
 image: image01_9.webp
 categories:
   - UHF RFID

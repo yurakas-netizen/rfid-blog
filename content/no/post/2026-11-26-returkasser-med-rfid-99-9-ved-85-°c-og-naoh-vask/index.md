@@ -5,7 +5,7 @@ description: "Teknisk analyse av UHF RFID på returkasser i meieri- og
   dagligvareindustrien: NaOH-bestandighet ved +85 °C, 3 000+ vaskesykluser, PP-
   og PVDF-etiketter med silikonbasert lim, EU Reg. 178/2002, ISO 22000, EHEDG,
   DIN 10502-1, GS1 EPCIS 2.0 og femårig TCO i NOK for 10 000 returkasser."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-10-02T16:34:00.000Z
 image: матриця_екстремальної_індустрії-5_4.jpg
 categories:
   - RFID Solutions

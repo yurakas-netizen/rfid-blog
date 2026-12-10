@@ -2,10 +2,10 @@
 title: "RFID in Coal Mining: Personnel Tracking, Safety & Equipment Control"
 slug: rfid-in-coal-mining-personnel-tracking-safety-equipment-control
 description: "Technical analysis of RFID implementation in coal mines: real-time personnel tracking, equipment control, 67% accident reduction, compliance with ATEX/IECEx and ISO 45001 standards."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-01T11:30:00.000Z
 image: Image01.webp
 categories:
-  - RFID Технологии
+  - RFID Technologies
 tags:
   - ATEX
   - IECEx

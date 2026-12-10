@@ -216,12 +216,16 @@
 /catalog/nailmaster/*  /en/catalog/  301!
 /catalog/cart/  /en/catalog/  301!
 /catalog/cart/*  /en/catalog/  301!
+/catalog/product.html  id=:id  /en/catalog/  301!
+/catalog/product.html  /en/catalog/  301!
 /ukr/catalog/rfid_tags/  /catalog/?type=tag  301!
 /ukr/catalog/rfid_tags/*  /catalog/?type=tag  301!
 /ukr/catalog/rfid_hardware/  /catalog/?type=reader  301!
 /ukr/catalog/rfid_hardware/*  /catalog/?type=reader  301!
 /ukr/catalog/rfidsoft/  /rfid-u/  301!
 /ukr/catalog/rfidsoft/*  /rfid-u/  301!
+/ukr/catalog/product.html  id=:id  /catalog/  301!
+/ukr/catalog/product.html  /catalog/  301!
 /ukr/catalog/  /catalog/  301!
 /ukr/catalog/*  /catalog/  301!
 /rus/catalog/rfid_tags/  /ru/catalog/?type=tag  301!
@@ -230,6 +234,8 @@
 /rus/catalog/rfid_hardware/*  /ru/catalog/?type=reader  301!
 /rus/catalog/rfidsoft/  /ru/rfid-u/  301!
 /rus/catalog/rfidsoft/*  /ru/rfid-u/  301!
+/rus/catalog/product.html  id=:id  /ru/catalog/  301!
+/rus/catalog/product.html  /ru/catalog/  301!
 /rus/catalog/  /ru/catalog/  301!
 /rus/catalog/*  /ru/catalog/  301!
 /eng/catalog/rfid_tags/  /en/catalog/?type=tag  301!
@@ -238,6 +244,8 @@
 /eng/catalog/rfid_hardware/*  /en/catalog/?type=reader  301!
 /eng/catalog/rfidsoft/  /en/rfid-u/  301!
 /eng/catalog/rfidsoft/*  /en/rfid-u/  301!
+/eng/catalog/product.html  id=:id  /en/catalog/  301!
+/eng/catalog/product.html  /en/catalog/  301!
 /eng/catalog/  /en/catalog/  301!
 /eng/catalog/*  /en/catalog/  301!
 

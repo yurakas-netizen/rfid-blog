@@ -7,7 +7,7 @@ description: "Technische Analyse validierter RFID-Chargenrückverfolgung in der
   II, HID Global) für 134 °C / 3 bar, FRAM-Speicher für 25–50 kGy
   Gammasterilisation, Miller M=4 / Q = 7–8 bei 600 Fläschchen/min, EU-GMP Annex
   1/11, FDA 21 CFR Part 11 und ISPE GAMP 5."
-date: 2026-06-09T22:00:00.000Z
+date: 2026-06-20T16:22:00.000Z
 image: industry_4.0_identification-1_3.jpg
 categories:
   - RFID Solutions

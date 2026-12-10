@@ -5,7 +5,7 @@ slug: rfid-na-kovu-volba-podkladu-a-antikolizni-algoritmy-technicka-analyza-pro
 description: Technická analýza UHF RFID systémů na kovových površích ve výrobním
   průmyslu. Zabývá se on-metal etiketami (ferit, Al₂O₃), adaptivním
   Q-algoritmem, integrací GS1 EPCIS 2.0 a 5letým výpočtem TCO v CZK.
-date: 2026-11-15T10:00:00.000Z
+date: 2026-11-17T14:06:00.000Z
 image: image01_4.webp
 categories:
   - UHF RFID

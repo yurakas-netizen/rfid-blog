@@ -2,10 +2,10 @@
 title: "Classification of Industrial UHF Readers: PoE Power Classes, Protocols, and Standards"
 slug: classification-of-industrial-uhf-readers-poe-power-classes-protocols-and
 description: "Technical overview of industrial UHF readers: distinguishing 2 W ERP (ETSI EN 302 208) from 4 W EIRP (FCC Part 15.247), choosing between PoE+ and PoE++, the role of IEEE 1588 PTP, management protocols (LLRP v1.1, OPC UA, EPCIS 2.0), and a 5-year TCO model in EUR."
-date: 2026-11-19T22:00:00.000Z
+date: 2026-12-04T11:48:00.000Z
 image: Image01.webp
 categories:
-  - Архитектура RFID-систем
+  - RFID System Architecture
 tags:
   - UHF RFID
   - PoE+

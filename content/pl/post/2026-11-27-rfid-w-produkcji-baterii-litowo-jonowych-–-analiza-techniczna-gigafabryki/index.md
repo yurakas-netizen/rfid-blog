@@ -5,7 +5,7 @@ description: "Analiza techniczna UHF RFID w produkcji ogniw Li-ion: tagi
   ceramiczne Al₂O₃ w obudowie ze stali 316L, odporność na 260 °C, suche komory o
   punkcie rosy −55 °C, elektrolit LiPF₆, IATF 16949, rozporządzenie bateryjne
   2023/1542, GS1 EPCIS 2.0 i 5-letnie TCO w PLN dla 1200 ogniw na minutę."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-08-17T09:02:00.000Z
 image: industrial_rfid_ecosystem-1_3.jpg
 categories:
   - RFID Solutions

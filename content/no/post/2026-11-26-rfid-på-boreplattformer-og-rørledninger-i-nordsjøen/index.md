@@ -5,7 +5,7 @@ description: "Teknisk analyse av UHF RFID for rørledninger i Nordsjøen:
   fabrikasjonsfasen på yard, on-metal-merker, BAP-loggere for
   temperaturdokumentasjon, DNV-ST-F101, ISO 13623, NORSOK M-001, GS1 EPCIS 2.0
   og femårig TCO i NOK for 800 rørseksjoner i året."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-09-11T09:35:00.000Z
 image: industrial_rfid_in_extreme_environments-5_1.jpg
 categories:
   - RFID Solutions

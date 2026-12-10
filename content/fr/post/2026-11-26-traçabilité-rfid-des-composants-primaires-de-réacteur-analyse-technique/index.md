@@ -6,7 +6,7 @@ description: "Analyse technique de la RFID UHF passive (ISO/IEC 18000-63) pour
   céramique brasées sur bossages 316L, résistance à 350 °C et à l'acide borique,
   ISO 19443, RCC-M, IEEE 323/344, GIAI-96/EPCIS 2.0 et TCO sur cinq ans en EUR
   pour 5 000 composants."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-10-19T13:16:00.000Z
 image: next-gen_industrial_rfid_applications-2_3.jpg
 categories:
   - RFID Solutions

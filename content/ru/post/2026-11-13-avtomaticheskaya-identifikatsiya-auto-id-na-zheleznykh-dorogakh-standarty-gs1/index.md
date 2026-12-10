@@ -2,7 +2,7 @@
 title: "Автоматическая идентификация (Auto-ID) на железных дорогах: стандарты GS1, RFID-метки и цифровая трансформация"
 slug: avtomaticheskaya-identifikatsiya-auto-id-na-zheleznykh-dorogakh-standarty-gs1
 description: Экспертный анализ применения стандартов GS1 и RFID-технологий для цифровизации активов, контроля цепочек поставок и повышения безопасности на международных железных дорогах.
-date: 2026-11-13T10:00:00.000Z
+date: 2026-08-02T13:37:00.000Z
 image: Image01.webp
 categories:
   - UHF RFID

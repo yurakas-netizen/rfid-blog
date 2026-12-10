@@ -5,7 +5,7 @@ description: "Teknisk analyse av passiv UHF RFID i ATEX-sone 2 for offshore
   olje- og gassproduksjon: saltvannsdempning, on-metal-tilpasning, NORSOK Z-010,
   IEC 60079-0, ATEX 2014/34/EU, ETSI EN 302 208, GS1 EPCIS 2.0 og femårig TCO i
   NOK for 2 000 komponenter."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-09-09T08:18:00.000Z
 image: матриця_екстремальної_індустрії-3_3.jpg
 categories:
   - RFID Solutions

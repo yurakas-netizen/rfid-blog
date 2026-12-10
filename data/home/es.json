@@ -11,12 +11,12 @@
     "secondaryCtaUrl": "/search/",
     "metrics": [
       {
-        "value": "1",
-        "label": "Articles"
+        "value": "7",
+        "label": "Artículos"
       },
       {
-        "value": "15",
-        "label": "Tags"
+        "value": "31",
+        "label": "Etiquetas técnicas"
       },
       {
         "value": "865–928 MHz",
@@ -49,7 +49,7 @@
     }
   ],
   "latest": {
-    "enabled": true,
+    "enabled": false,
     "heading": "Últimas publicaciones técnicas",
     "subtitle": "Especificaciones recientes, estándares y casos reales",
     "limit": 6,

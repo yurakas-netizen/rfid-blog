@@ -7,7 +7,7 @@ description: "Technische Analyse von UHF-RFID in deutschen Sortier- und
   M=2, PPS-Hardtags und Keramik-On-Metal-Transponder (Al₂O₃) mit gesintertem
   Ferrit, Wirbelstrom-Störungen in WEEE-Linien sowie Hybrid-TCO für 100.000
   Tonnen Jahresdurchsatz."
-date: 2026-06-08T22:00:00.000Z
+date: 2026-05-22T15:32:00.000Z
 image: industry_4.0_identification-2_3.jpg
 categories:
   - RFID Solutions

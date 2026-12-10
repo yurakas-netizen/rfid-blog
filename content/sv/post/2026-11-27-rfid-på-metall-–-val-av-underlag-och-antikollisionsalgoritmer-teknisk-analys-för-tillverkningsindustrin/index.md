@@ -5,7 +5,7 @@ slug: rfid-pa-metall-val-av-underlag-och-antikollisionsalgoritmer-teknisk-analys
 description: Teknisk analys av UHF RFID-system på metallytor i
   tillverkningsindustrin. Behandlar on-metal-etiketter (ferrit, Al₂O₃), adaptiv
   Q-algoritm, GS1 EPCIS 2.0-integration och en 5-årig TCO-beräkning i SEK.
-date: 2026-11-15T10:00:00.000Z
+date: 2026-11-17T14:06:00.000Z
 image: image01_8.webp
 categories:
   - UHF RFID

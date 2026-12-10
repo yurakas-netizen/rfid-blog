@@ -4,7 +4,7 @@ slug: rfid-dlya-elevatora-avtomatizatsiya-ucheta-transporta-po-standartam-gs1
 description: "Технический анализ внедрения UHF RFID на зерновых терминалах:
   автоматическая идентификация автомобилей, интеграция с весовыми системами,
   снижение потерь и манипуляций, соответствие стандартам GS1 и ISO 22005."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-07T13:04:00.000Z
 image: image01_6.webp
 categories:
   - RFID Технологии

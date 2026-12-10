@@ -5,7 +5,7 @@ description: Technická analýza UHF RFID systémů pro automatickou identifikac
   vozidel a nákladu v bezpečnostní logistice tunelu Dukovany. Zabývá se
   adaptivním Q-algoritmem, kruhovou polarizací, integrací GS1 EPCIS 2.0 a 5letým
   výpočtem TCO v CZK.
-date: 2026-11-15T10:00:00.000Z
+date: 2026-11-28T09:14:00.000Z
 image: image01_6.webp
 categories:
   - UHF RFID

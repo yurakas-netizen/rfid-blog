@@ -7,7 +7,7 @@ description: "Technische Analyse von UHF-RFID in der industriellen
   Kondensat-Detuning, ETSI EN 302 208, ISO/IEC 18000-63, Q = 6–7, Miller M=4,
   passive Sensor-Transponder vs. semi-passive BAP-Logger mit FRAM, DIN EN
   12830:2018 und TCO für 15.000 Mehrwegbehälter."
-date: 2026-06-08T22:00:00.000Z
+date: 2026-04-26T15:59:00.000Z
 image: industry_4.0_identification-1_1.jpg
 categories:
   - RFID Solutions

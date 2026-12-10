@@ -2,7 +2,7 @@
 title: "RFID в логистике: Применение, преимущества и внедрение"
 slug: rfid-v-logistike-primenenie-preimushchestva-i-vnedrenie
 description: "Технический анализ UHF RFID в складской логистике: ускорение приемки на 90%, снижение ошибок комплектации до 5%, расчет ROI (18–24 месяца) и интеграция с WMS."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-13T15:38:00.000Z
 image: Image01_8.webp
 categories:
   - RFID Технологии

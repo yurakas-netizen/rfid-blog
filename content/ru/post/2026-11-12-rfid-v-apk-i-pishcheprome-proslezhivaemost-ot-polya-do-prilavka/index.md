@@ -2,7 +2,7 @@
 title: "RFID в АПК и пищепроме: Прослеживаемость от поля до прилавка"
 slug: rfid-v-apk-i-pishcheprome-proslezhivaemost-ot-polya-do-prilavka
 description: "Технический анализ внедрения RFID в агропродовольственном секторе: идентификация скота (ISO 11784/85), контроль холодовой цепи, оборотная тара (GRAI) и соответствие стандартам ISO 22005."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-06-29T10:13:00.000Z
 image: Image01_10.webp
 categories:
   - RFID Технологии

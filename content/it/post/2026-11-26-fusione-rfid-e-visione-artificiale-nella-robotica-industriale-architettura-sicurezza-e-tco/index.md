@@ -7,7 +7,7 @@ description: "Analisi tecnica della fusione tra RFID UHF (ISO/IEC 18000-63) e
   architettura asincrona, ISO 10218:2025, ISO/TS 15066, ETSI EN 302 208, due
   scenari applicativi e TCO a cinque anni in EUR per una cella di bin picking da
   500.000 pezzi/anno."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-10-07T09:08:00.000Z
 image: next-gen_industrial_rfid_applications-2_2.jpg
 categories:
   - RFID Solutions

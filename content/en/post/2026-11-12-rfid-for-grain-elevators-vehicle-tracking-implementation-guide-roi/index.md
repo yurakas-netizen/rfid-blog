@@ -4,10 +4,10 @@ slug: rfid-for-grain-elevators-vehicle-tracking-implementation-guide-roi
 description: "Technical analysis of UHF RFID implementation at grain terminals:
   automatic vehicle identification, integration with weighing systems, reduction
   of losses and manipulation, compliance with GS1 and ISO 22005 standards."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-07T13:04:00.000Z
 image: image01_6.webp
 categories:
-  - RFID Технологии
+  - RFID Technologies
 tags:
   - GS1
   - ISO 22005

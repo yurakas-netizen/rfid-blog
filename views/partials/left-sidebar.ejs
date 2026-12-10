@@ -155,6 +155,20 @@ function renderSidebarIcon(name) {
       </li>
     <% }); %>
 
+    <li class="sidebar-contact-li">
+      <div class="sidebar-contact-card">
+        <a class="sidebar-contact-card__btn" href="#site-contacts">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>
+          <span><%= contactCtaLabel %></span>
+        </a>
+        <div class="sidebar-contact-card__meta">
+          <a href="<%= site.contacts.phoneHref %>" class="sidebar-contact-card__link"><%= site.contacts.phoneDisplay %></a>
+          <a href="mailto:<%= site.contacts.email %>" class="sidebar-contact-card__link"><%= site.contacts.email %></a>
+          <span class="sidebar-contact-card__city"><%= t.city %></span>
+        </div>
+      </div>
+    </li>
+
     <li class="menu-bottom-section">
       <% if (sidebar.controls.showLanguageSwitcher && sidebar.languages.length > 0) { %>
         <div class="i18n-switcher">

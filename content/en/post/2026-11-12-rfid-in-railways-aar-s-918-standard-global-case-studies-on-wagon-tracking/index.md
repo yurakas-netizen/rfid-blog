@@ -6,10 +6,10 @@ description: "Technical analysis of Automatic Equipment Identification (AEI)
   systems in the railway industry: AAR S-918 standard, integration with machine
   vision, Norfolk Southern and CPKC case studies, reduction of rolling stock
   losses."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-19T08:12:00.000Z
 image: image01_7.webp
 categories:
-  - RFID Технологии
+  - RFID Technologies
 tags:
   - AAR S-918
   - AEI

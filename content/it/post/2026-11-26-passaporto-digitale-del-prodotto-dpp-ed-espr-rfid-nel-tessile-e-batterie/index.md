@@ -5,7 +5,7 @@ description: "Analisi tecnica del Passaporto Digitale del Prodotto (DPP) tra
   ESPR e Regolamento Batterie: scadenze normative, EN 18220:2026, GS1 Digital
   Link, EPCIS 2.0, confronto RAIN RFID vs QR vs NFC e TCO a cinque anni in EUR
   per una catena fast-fashion e un produttore di batterie."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-08-31T14:27:00.000Z
 image: industrial_rfid_ecosystem-4_1.jpg
 categories:
   - RFID Solutions

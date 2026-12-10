@@ -5,7 +5,7 @@ description: Teknisk analys av hybrid-RTLS-arkitektur (aktiv 433 MHz och passiv
   UHF) för identifiering och positionering i underjordsgruvor. Behandlar
   ATEX-krav, Li-SOCl₂-batteriers köldtålighet, adaptiv Q-algoritm och en 5-årig
   TCO-beräkning i SEK.
-date: 2026-11-15T10:00:00.000Z
+date: 2026-10-25T15:50:00.000Z
 image: image01_1.webp
 categories:
   - RTLS

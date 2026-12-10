@@ -213,6 +213,24 @@
             {{- end -}}
         {{- end -}}
 
+        {{- $sbContactMap := dict "uk" "Зв'язатися з нами" "ru" "Связаться с нами" "en" "Contact Us" "da" "Kontakt os" "de" "Kontakt aufnehmen" "fr" "Nous contacter" "pl" "Skontaktuj się" "es" "Contáctenos" "it" "Contattaci" "nl" "Neem contact op" "pt" "Fale conosco" "sv" "Kontakta oss" "no" "Kontakt oss" "fi" "Ota yhteyttä" "cs" "Kontaktujte nás" "sk" "Kontaktujte nás" "ro" "Contactați-ne" "bg" "Свържете се с нас" "et" "Võtke ühendust" "lt" "Susisiekite su mumis" -}}
+        {{- $sbContactLabel := default "Contact Us" (index $sbContactMap $lang) -}}
+        {{- $sbCityMap := dict "uk" "м. Київ" "ru" "г. Киев" "en" "Kyiv, Ukraine" "de" "Kiew, Ukraine" "pl" "Kijów, Ukraina" "bg" "Киев, Украйна" -}}
+        {{- $sbCityLabel := default "Kyiv, Ukraine" (index $sbCityMap $lang) -}}
+        <li class="sidebar-contact-li">
+            <div class="sidebar-contact-card">
+                <a class="sidebar-contact-card__btn" href="#site-contacts">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>
+                    <span>{{ $sbContactLabel }}</span>
+                </a>
+                <div class="sidebar-contact-card__meta">
+                    <a href="tel:+380661536030" class="sidebar-contact-card__link">+380 66 153 60 30</a>
+                    <a href="mailto:info@rfid.org.ua" class="sidebar-contact-card__link">info@rfid.org.ua</a>
+                    <span class="sidebar-contact-card__city">{{ $sbCityLabel }}</span>
+                </div>
+            </div>
+        </li>
+
         <li class="menu-bottom-section">
             <ol class="menu">
                 {{- $currentLanguageCode := .Language.Lang -}}

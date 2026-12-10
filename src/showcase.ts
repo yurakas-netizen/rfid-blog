@@ -1219,8 +1219,16 @@ export function resolveShowcaseForLang(
     };
   });
 
+  const shownIds = new Set<string>(featuredIds);
+  for (const rt of resolvedTracks) {
+    for (const rp of rt.posts) {
+      shownIds.add(rp.id);
+    }
+  }
+
+  const remainingForLatest = langPosts.filter((p) => !shownIds.has(p.id));
   const latestPosts = config.latest.enabled
-    ? langPosts.slice(0, config.latest.limit)
+    ? remainingForLatest.slice(0, config.latest.limit)
     : [];
 
   const hiddenHubLangs = getHiddenHubLangs(siteContent);

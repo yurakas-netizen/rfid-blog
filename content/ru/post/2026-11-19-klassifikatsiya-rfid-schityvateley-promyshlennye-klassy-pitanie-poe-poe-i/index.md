@@ -2,7 +2,7 @@
 title: "Классификация RFID-считывателей: промышленные классы, питание PoE/PoE+ и протоколы"
 slug: klassifikatsiya-rfid-schityvateley-promyshlennye-klassy-pitanie-poe-poe-i
 description: "Технический обзор промышленных UHF-считывателей: классы питания PoE/PoE+/PoE++, проводимая и излучаемая мощность (2 W ERP / 33 dBm ERP по ETSI EN 302 208 против 4 W EIRP по FCC Part 15.247), протоколы LLRP v1.1 / OPC UA / EPCIS 2.0, синхронизация IEEE 1588 PTP и 5-летняя модель TCO в EUR."
-date: 2026-11-19T22:00:00.000Z
+date: 2026-12-04T11:48:00.000Z
 image: Image01.webp
 categories:
   - Архитектура RFID-систем

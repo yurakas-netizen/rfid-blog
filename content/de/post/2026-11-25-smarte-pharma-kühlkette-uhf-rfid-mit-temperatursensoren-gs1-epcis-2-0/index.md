@@ -6,7 +6,7 @@ description: "Technische Analyse hybrider UHF-RFID-Temperatursensorik in der
   semi-passive BAP-Logger (CAEN qLog, Identiv), Q = 8 bei 120–200 Etiketten,
   5-mm-PE-Schaum-Entkopplung für Aluminium-Blister, EU GDP (2013/C 343/01),
   EU-FMD und GS1 EPCIS 2.0."
-date: 2026-06-08T22:00:00.000Z
+date: 2026-05-16T13:58:00.000Z
 image: industry_4.0_identification-2_4.jpg
 categories:
   - RFID Solutions

@@ -5,7 +5,7 @@ description: "Analyse technique de la RFID UHF on-metal (ISO/IEC 18000-63) pour
   la traçabilité des armatures de béton armé : NF EN 1090-2, NF EN 13670, ISO
   3834-2, lecture à -20 °C à travers neige et givre, GIAI-96/EPCIS 2.0 et TCO
   sur cinq ans en EUR pour 100 000 éléments d'armature."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-08-28T13:10:00.000Z
 image: next-gen_industrial_rfid_applications-1_4.jpg
 categories:
   - RFID Solutions

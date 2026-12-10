@@ -5,7 +5,7 @@ description: "Technische analyse van UHF RFID in de recyclingindustrie: WEEE,
   ESPR, EPR, mechanische stress in shredders, robuuste roestvrijstalen en
   PPS-tags, GRAI-96/SGTIN-96, GS1 EPCIS 2.0 en een vijfjarige TCO in EUR voor
   50.000 recyclebare items."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-09-23T13:43:00.000Z
 image: матриця_екстремальної_індустрії-2_3.jpg
 categories:
   - RFID Solutions

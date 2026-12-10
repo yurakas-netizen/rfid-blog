@@ -5,7 +5,7 @@ description: Teknisk analys av UHF RFID-system för identifiering och
   positionering av järnvägsfordon i rörelse. Behandlar vibrationsklasser (DIN EN
   61373), PPS-kapslade on-metal-taggar, adaptiv Q-algoritm och GS1 EPCIS
   2.0-integration, med en 5-årig TCO-beräkning i SEK.
-date: 2026-11-15T10:00:00.000Z
+date: 2026-11-20T15:23:00.000Z
 image: image01.webp
 categories:
   - UHF RFID

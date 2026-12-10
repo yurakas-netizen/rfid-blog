@@ -2,10 +2,10 @@
 title: "UHF RFID for Tire Labeling: Global Experience, Standards and Technology"
 slug: uhf-rfid-for-tire-labeling-global-experience-standards-and-technology
 description: "Technical analysis of UHF RFID (ISO/IEC 18000-63) in the tire industry: vulcanized vs. tread tags, ISO 20909–20912 durability standards, ASTM D8331-21 testing, SGTIN-96 serialization, TPMS coexistence, and EU ESPR compliance for 2026–2027."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-30T12:20:00.000Z
 image: Image01_2.webp
 categories:
-  - RFID Технологии
+  - RFID Technologies
 tags:
   - ISO 20909
   - ASTM D8331
