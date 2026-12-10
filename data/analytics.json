@@ -1,8 +1,8 @@
 {
   "version": 1,
   "provider": "clarity",
-  "clarityEnabled": false,
-  "clarityProjectId": "",
+  "clarityEnabled": true,
+  "clarityProjectId": "zqwhwpk2ac",
   "trackLocalhost": false,
   "trackAdminPages": false,
   "respectDoNotTrack": false,
