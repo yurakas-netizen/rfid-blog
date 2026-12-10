@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "provider": "clarity",
+  "clarityEnabled": false,
+  "clarityProjectId": "",
+  "trackLocalhost": false,
+  "trackAdminPages": false,
+  "respectDoNotTrack": false,
+  "events": {
+    "pageContextTags": true,
+    "datasheetDownloads": true,
+    "messengerAndInquiryClicks": true,
+    "catalogFiltersAndSearch": true,
+    "scrollDepthAndEngagement": true
+  }
+}

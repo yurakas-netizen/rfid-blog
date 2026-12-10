@@ -9,6 +9,9 @@ import {
   I18N,
   isValidLang,
   formatDate,
+  formatArticleCount,
+  getContactCtaLabel,
+  getLangHubCaption,
   type LangCode,
 } from './src/config.js';
 import {
@@ -89,6 +92,11 @@ import {
   safeRefreshStaticManifests,
 } from './src/manifest.js';
 import { getRfidUPageData, isSupportedRfidULang } from './src/rfid-u-data.js';
+import {
+  loadAnalyticsState,
+  applyAnalyticsUpdate,
+  buildDefaultAnalyticsConfig,
+} from './src/analytics.js';
 
 const ROOT_DIR = process.cwd();
 const PORT = 3000;
@@ -208,6 +216,9 @@ function buildViewContext(
     langPostCounts: getLangPostCounts(siteContent),
     sidebar,
     formatDate,
+    formatArticleCount,
+    contactCtaLabel: getContactCtaLabel(lang),
+    langHubCaption: getLangHubCaption(lang),
     slugify,
     archivesByYear: taxonomies.archivesByYear,
     categories: taxonomies.categories,
@@ -302,12 +313,44 @@ async function renderView(
       }
     }
   }
+  const analyticsState = loadAnalyticsState();
+  const postObj = (ctx as { post?: PostItem }).post;
+  const isHomeFlag = Boolean((ctx as { isHome?: boolean }).isHome);
+  const analyticsPageType =
+    viewName === 'article'
+      ? 'article'
+      : viewName === 'catalog-item'
+      ? 'catalog_item'
+      : viewName === 'catalog-list'
+      ? 'catalog_list'
+      : viewName === 'index'
+      ? isHomeFlag
+        ? 'home'
+        : 'taxonomy'
+      : viewName === 'rfid-u'
+      ? 'rfid_u'
+      : viewName === '404'
+      ? 'not_found'
+      : viewName;
+  const analyticsCtx = {
+    lang,
+    pageType: analyticsPageType,
+    slug: postObj?.slug || catalogResolved?.item.slug || '',
+    translationKey: postObj?.translationKey || catalogResolved?.item.translationKey || '',
+    sku: catalogResolved?.item.sku || '',
+    brand: catalogResolved?.item.manufacturer || '',
+    catalogType: catalogResolved?.item.catalogType || '',
+    categories: postObj?.categories || [],
+  };
+
   const html = await ejs.renderFile(path.join(viewsDir, `${viewName}.ejs`), {
     ...ctx,
     canonicalUrl,
     ogImageUrl,
     jsonLd,
     hreflangAlternates,
+    analytics: analyticsState.config,
+    analyticsCtx,
   });
   if (status === 200) {
     const origin = SITE_CONFIG.baseUrl.replace(/\/+$/, '');
@@ -690,6 +733,39 @@ app.post('/api/sidebar-builder/apply', (req: Request, res: Response) => {
 
 app.get(['/sidebar-builder', '/sidebar-builder/'], (_req: Request, res: Response) => {
   res.redirect('/admin/sidebar-builder.html');
+});
+
+// Analytics & Behavior Tracking Settings API (Microsoft Clarity)
+app.use('/api/analytics', express.json({ limit: '512kb' }));
+
+app.get('/api/analytics/state', (_req: Request, res: Response) => {
+  const analyticsState = loadAnalyticsState();
+  res.json({
+    mode: 'local',
+    repo: 'yurakas-netizen/rfid-blog',
+    branch: 'master',
+    exists: analyticsState.exists,
+    relPath: analyticsState.relPath,
+    fileHash: analyticsState.fileHash,
+    config: analyticsState.config,
+    defaults: buildDefaultAnalyticsConfig(),
+  });
+});
+
+app.post('/api/analytics/apply', (req: Request, res: Response) => {
+  if (!verifySameOrigin(req)) {
+    res.status(403).json({ ok: false, error: 'Запрос отклонён (несовпадение Origin)' });
+    return;
+  }
+  const result = applyAnalyticsUpdate({
+    config: req.body?.config,
+    expectedHash: typeof req.body?.expectedHash === 'string' ? req.body.expectedHash : '',
+  });
+  res.status(result.status).json(result);
+});
+
+app.get(['/analytics-admin', '/analytics-admin/'], (_req: Request, res: Response) => {
+  res.redirect('/admin/analytics.html');
 });
 
 // Multi-Language Anchor-Linked Publisher API (local filesystem mode)

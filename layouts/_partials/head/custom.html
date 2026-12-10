@@ -1,4 +1,14 @@
 {{- partial "head/schema-org.html" . -}}
+{{- if gt (len .AllTranslations) 0 -}}
+    {{- $xDefault := .Permalink -}}
+    {{- range .AllTranslations -}}
+        {{- if eq .Language.Lang "uk" -}}{{- $xDefault = .Permalink -}}{{- end -}}
+<link rel="alternate" hreflang="{{ default .Language.Lang .Language.LanguageCode }}" href="{{ .Permalink }}" />
+    {{- end -}}
+<link rel="alternate" hreflang="x-default" href="{{ $xDefault }}" />
+{{- else -}}
+<link rel="alternate" hreflang="{{ default .Language.Lang .Language.LanguageCode }}" href="{{ .Permalink }}" />
+{{- end -}}
 <link rel="alternate" type="application/jsonl" title="RFID Knowledge Graph (JSONL)" href="{{ "site-manifest.jsonl" | absURL }}" />
 <link rel="alternate" type="application/x-ndjson" title="Semantic Site Manifest (JSONL)" href="{{ "site-manifest.jsonl" | absURL }}" />
 <link rel="alternate" type="application/json" title="Semantic Site Manifest (JSON)" href="{{ "site-manifest.json" | absURL }}" />
@@ -9,3 +19,45 @@
 {{- if eq .Layout "rfid-u" -}}
 <link rel="stylesheet" href="{{ "css/rfid-u.css" | relURL }}" />
 {{- end -}}
+{{- $an := index hugo.Data "analytics" | default dict -}}
+{{- $anEvents := index $an "events" | default dict -}}
+{{- $anPageType := .Kind -}}
+{{- if .IsHome -}}{{- $anPageType = "home" -}}
+{{- else if and (eq .Section "catalog") .IsNode -}}{{- $anPageType = "catalog_list" -}}
+{{- else if and (eq .Section "catalog") .IsPage -}}{{- $anPageType = "catalog_item" -}}
+{{- else if eq .Layout "rfid-u" -}}{{- $anPageType = "rfid_u" -}}
+{{- else if eq .Layout "archives" -}}{{- $anPageType = "archives" -}}
+{{- else if eq .Layout "search" -}}{{- $anPageType = "search" -}}
+{{- else if eq .Layout "links" -}}{{- $anPageType = "links" -}}
+{{- else if .IsPage -}}{{- $anPageType = "article" -}}
+{{- else if eq .Kind "404" -}}{{- $anPageType = "not_found" -}}
+{{- end -}}
+{{- $anSlug := .Params.slug | default (path.BaseName .RelPermalink) -}}
+{{- if .IsHome -}}{{- $anSlug = "" -}}{{- end -}}
+{{- $anCtx := dict
+  "lang" .Language.Lang
+  "pageType" $anPageType
+  "slug" $anSlug
+  "translationKey" (default "" .Params.translationKey)
+  "sku" (default "" .Params.sku)
+  "brand" (default "" .Params.manufacturer)
+  "catalogType" (default "" .Params.catalogType)
+  "categories" (.Params.categories | default slice)
+-}}
+{{- $anPayload := dict
+  "clarityEnabled" (cond (isset $an "clarityEnabled") (index $an "clarityEnabled") false)
+  "clarityProjectId" (default "" (index $an "clarityProjectId"))
+  "trackLocalhost" (cond (isset $an "trackLocalhost") (index $an "trackLocalhost") false)
+  "trackAdminPages" (cond (isset $an "trackAdminPages") (index $an "trackAdminPages") false)
+  "respectDoNotTrack" (cond (isset $an "respectDoNotTrack") (index $an "respectDoNotTrack") false)
+  "events" (dict
+    "pageContextTags" (cond (isset $anEvents "pageContextTags") (index $anEvents "pageContextTags") true)
+    "datasheetDownloads" (cond (isset $anEvents "datasheetDownloads") (index $anEvents "datasheetDownloads") true)
+    "messengerAndInquiryClicks" (cond (isset $anEvents "messengerAndInquiryClicks") (index $anEvents "messengerAndInquiryClicks") true)
+    "catalogFiltersAndSearch" (cond (isset $anEvents "catalogFiltersAndSearch") (index $anEvents "catalogFiltersAndSearch") true)
+    "scrollDepthAndEngagement" (cond (isset $anEvents "scrollDepthAndEngagement") (index $anEvents "scrollDepthAndEngagement") true)
+  )
+  "ctx" $anCtx
+-}}
+<script>window.__RFID_ANALYTICS__ = {{ $anPayload | jsonify | safeJS }};</script>
+<script defer src="{{ "js/rfid-clarity.js" | relURL }}"></script>

@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RFID Ukraine — Аналитика и поведение (Microsoft Clarity)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --ok-border: #86efac;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --err-border: #fca5a5;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-left, .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .mode-badge.is-local { background: #ecfeff; border-color: #a5f3fc; color: #0e7490; }
+    .mode-badge.is-github { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 33px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-muted); border-color: #94a3b8; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-accent-soft { background: var(--accent-soft); border-color: #7dd3fc; color: var(--accent-hover); }
+    .btn-sm { height: 28px; padding: 0 9px; font-size: 11.5px; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gh-banner {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      font-size: 12.5px;
+    }
+    .gh-banner.is-visible { display: flex; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-val {
+      font-size: 19px;
+      font-weight: 800;
+      font-family: var(--mono);
+      margin-top: 4px;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .input, .select {
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+    .is-mono { font-family: var(--mono); font-size: 12.5px; }
+
+    .switch-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: var(--surface-muted);
+      cursor: pointer;
+    }
+    .switch-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .switch-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+      display: block;
+    }
+    .switch-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .event-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 12px 13px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .event-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .event-head input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--mono);
+      border: 1px solid transparent;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .badge-err { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
+    .badge-info { background: var(--accent-soft); color: var(--accent-hover); border-color: #7dd3fc; }
+    .badge-muted { background: var(--surface-muted); color: var(--text-muted); border-color: var(--border); }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.8px;
+      color: var(--text-muted);
+    }
+    .steps-list strong { color: var(--text); }
+
+    .code-box {
+      margin: 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .inline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+      display: none;
+    }
+    .toast.is-visible { display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="/admin/" class="btn btn-sm">&larr; В CMS</a>
+      <a href="/admin/catalog.html" class="btn btn-sm">Каталог</a>
+      <a href="/admin/manifest.html" class="btn btn-sm">Карта сайта</a>
+      <h1 class="brand-title">Аналитика и поведение (Microsoft Clarity)</h1>
+      <span id="modeBadge" class="mode-badge">Определение режима...</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="saveBtn" class="btn btn-primary" disabled>Сохранить настройки</button>
+      <a id="clarityDashLink" href="https://clarity.microsoft.com/" target="_blank" rel="noopener noreferrer" class="btn btn-accent-soft">Открыть Clarity ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="githubAuthBanner" class="gh-banner">
+      <strong>GitHub API режим:</strong>
+      <input type="text" id="ghRepoInput" class="input is-mono" style="height:30px; width:210px;" value="yurakas-netizen/rfid-blog" />
+      <input type="text" id="ghBranchInput" class="input is-mono" style="height:30px; width:95px;" value="master" />
+      <input type="password" id="ghTokenInput" class="input is-mono" style="height:30px; width:210px;" placeholder="GitHub Token (или войдите в CMS)" />
+      <button type="button" id="ghConnectBtn" class="btn btn-sm btn-primary">Подключиться</button>
+      <span id="ghAuthStatus" class="hint"></span>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Статус трекера</div>
+        <div class="kpi-val" id="kpiStatus">—</div>
+        <div class="kpi-sub" id="kpiStatusSub">Загрузка конфигурации...</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Clarity Project ID</div>
+        <div class="kpi-val" id="kpiProjectId">—</div>
+        <div class="kpi-sub">Публичный идентификатор тега</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Поведенческие модули</div>
+        <div class="kpi-val" id="kpiEventsCount">0 / 5</div>
+        <div class="kpi-sub">PDF, мессенджеры, фильтры, скролл</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Покрытие страниц</div>
+        <div class="kpi-val">20 языков</div>
+        <div class="kpi-sub">Hugo + Express (статьи и каталог)</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2 class="panel-title">
+          <span>1. Подключение Microsoft Clarity</span>
+          <span id="idValidBadge" class="badge badge-muted">ID не задан</span>
+        </h2>
+
+        <label class="switch-row">
+          <input type="checkbox" id="clarityEnabledInput" />
+          <span>
+            <span class="switch-title">Включить сбор статистики и записей сессий</span>
+            <span class="switch-desc">Скрипт Clarity загружается асинхронно и не замедляет загрузку страниц.</span>
+          </span>
+        </label>
+
+        <div class="field">
+          <label for="clarityIdInput">Clarity Project ID</label>
+          <input
+            type="text"
+            id="clarityIdInput"
+            class="input is-mono"
+            placeholder="Например: p7x9k2m3ab"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <span class="hint">Только строчные латинские буквы и цифры (6–20 символов). Можно вставить целиком URL вида <code>clarity.microsoft.com/projects/view/...</code> — ID выделится автоматически.</span>
+        </div>
+
+        <label class="switch-row">
+          <input type="checkbox" id="trackLocalhostInput" />
+          <span>
+            <span class="switch-title">Отслеживать локальный предпросмотр (localhost / 127.0.0.1)</span>
+            <span class="switch-desc">Рекомендуется держать выключенным, чтобы ваши тестовые переходы не смешивались с реальными клиентами.</span>
+          </span>
+        </label>
+
+        <label class="switch-row">
+          <input type="checkbox" id="trackAdminInput" />
+          <span>
+            <span class="switch-title">Отслеживать разделы админки (/admin/*)</span>
+            <span class="switch-desc">Обычно выключено, чтобы не записывать работу редактора внутри CMS.</span>
+          </span>
+        </label>
+
+        <label class="switch-row">
+          <input type="checkbox" id="dntInput" />
+          <span>
+            <span class="switch-title">Учитывать заголовок браузера Do Not Track (DNT)</span>
+            <span class="switch-desc">Отключает трекер для посетителей, у которых в браузере явно включён запрет отслеживания.</span>
+          </span>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">2. Как получить Project ID за 60 секунд</h2>
+        <ol class="steps-list">
+          <li>Откройте <a href="https://clarity.microsoft.com/" target="_blank" rel="noopener noreferrer"><strong>clarity.microsoft.com</strong></a> и войдите через аккаунт Microsoft (или Google/GitHub-привязку).</li>
+          <li>Нажмите <strong>New project</strong>, укажите название <strong>RFID Ukraine</strong> и адрес <strong>https://rfid.org.ua</strong>.</li>
+          <li>В разделе <strong>Settings → Overview</strong> (или в адресной строке браузера) скопируйте короткий <strong>Project ID</strong> и вставьте его в поле слева.</li>
+          <li>Нажмите <strong>Сохранить настройки</strong>, затем обновите репозиторий (через GitHub Desktop, если правили локально) — всё заработает автоматически на всех 20 языках.</li>
+        </ol>
+
+        <div class="inline-row" style="padding-top:4px;">
+          <a href="/?clarity_debug=1" target="_blank" rel="noopener noreferrer" class="btn btn-accent-soft">Проверить главную (?clarity_debug=1) ↗</a>
+          <a href="/catalog/?clarity_debug=1" target="_blank" rel="noopener noreferrer" class="btn">Проверить каталог (?clarity_debug=1) ↗</a>
+        </div>
+        <span class="hint">В режиме <code>?clarity_debug=1</code> откройте консоль разработчика (F12 → Console): все срабатывания тегов и событий видны в реальном времени даже на localhost.</span>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2 class="panel-title">
+        <span>3. Поведенческая телеметрия и события RFID-бизнеса</span>
+        <span class="badge badge-info">/js/rfid-clarity.js</span>
+      </h2>
+      <p class="hint" style="margin:0;">
+        Помимо стандартных тепловых карт кликов, скролла и видеозаписей сессий, сайт автоматически передаёт в Clarity структурированные теги и события, чтобы в панели Clarity можно было фильтровать реальный спрос.
+      </p>
+
+      <div class="events-grid">
+        <div class="event-card">
+          <label class="event-head">
+            <span>
+              <span class="switch-title">Контекст страницы и товара</span>
+              <span class="switch-desc">Разделяет сессии и тепловые карты по языкам, моделям и брендам.</span>
+            </span>
+            <input type="checkbox" data-event-key="pageContextTags" />
+          </label>
+          <div class="tags-list">
+            <span class="badge badge-muted">lang</span>
+            <span class="badge badge-muted">page_type</span>
+            <span class="badge badge-muted">catalog_sku</span>
+            <span class="badge badge-muted">catalog_brand</span>
+            <span class="badge badge-muted">catalog_type</span>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <label class="event-head">
+            <span>
+              <span class="switch-title">Скачивание даташитов и CAD</span>
+              <span class="switch-desc">Фиксирует клик по PDF, STEP/CAD, мануалам и прошивкам.</span>
+            </span>
+            <input type="checkbox" data-event-key="datasheetDownloads" />
+          </label>
+          <div class="tags-list">
+            <span class="badge badge-ok">datasheet_download</span>
+            <span class="badge badge-muted">last_doc_file</span>
+            <span class="badge badge-muted">last_doc_sku</span>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <label class="event-head">
+            <span>
+              <span class="switch-title">Лиды: Telegram, WhatsApp, Email, Звонок</span>
+              <span class="switch-desc">Ловит переход в мессенджер или запрос расчёта с конкретной карточки.</span>
+            </span>
+            <input type="checkbox" data-event-key="messengerAndInquiryClicks" />
+          </label>
+          <div class="tags-list">
+            <span class="badge badge-ok">lead_telegram</span>
+            <span class="badge badge-ok">lead_whatsapp</span>
+            <span class="badge badge-ok">catalog_inquiry</span>
+            <span class="badge badge-ok">lead_email</span>
+            <span class="badge badge-ok">lead_phone</span>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <label class="event-head">
+            <span>
+              <span class="switch-title">Фильтры и пустой поиск</span>
+              <span class="switch-desc">Показывает популярные бренды и запросы, по которым ничего не нашлось.</span>
+            </span>
+            <input type="checkbox" data-event-key="catalogFiltersAndSearch" />
+          </label>
+          <div class="tags-list">
+            <span class="badge badge-info">catalog_filter_type</span>
+            <span class="badge badge-info">catalog_filter_brand</span>
+            <span class="badge badge-warn">catalog_search_empty</span>
+            <span class="badge badge-warn">site_search_empty</span>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <label class="event-head">
+            <span>
+              <span class="switch-title">Глубина чтения и вовлечённость</span>
+              <span class="switch-desc">Дочитывание до 50%/90%, копирование характеристик, смена языка.</span>
+            </span>
+            <input type="checkbox" data-event-key="scrollDepthAndEngagement" />
+          </label>
+          <div class="tags-list">
+            <span class="badge badge-muted">scroll_50</span>
+            <span class="badge badge-muted">scroll_90</span>
+            <span class="badge badge-muted">copy_technical_text</span>
+            <span class="badge badge-muted">related_article_click</span>
+            <span class="badge badge-muted">language_switch</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">
+        <span>4. Конфигурация data/analytics.json</span>
+        <span class="inline-row">
+          <button type="button" id="copyJsonBtn" class="btn btn-sm">Копировать JSON</button>
+          <button type="button" id="resetBtn" class="btn btn-sm">Сбросить к стандарту</button>
+        </span>
+      </h2>
+      <pre id="jsonPreview" class="code-box"></pre>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var CLARITY_ID_RE = /^[a-z0-9]{6,20}$/;
+
+      var state = {
+        mode: 'local',
+        exists: false,
+        fileHash: '',
+        originalJson: '',
+        ghRepo: 'yurakas-netizen/rfid-blog',
+        ghBranch: 'master',
+        ghToken: '',
+        ghHeadCommitSha: '',
+        ghHeadTreeSha: '',
+        config: defaultConfig()
+      };
+
+      function defaultConfig() {
+        return {
+          version: 1,
+          provider: 'clarity',
+          clarityEnabled: false,
+          clarityProjectId: '',
+          trackLocalhost: false,
+          trackAdminPages: false,
+          respectDoNotTrack: false,
+          events: {
+            pageContextTags: true,
+            datasheetDownloads: true,
+            messengerAndInquiryClicks: true,
+            catalogFiltersAndSearch: true,
+            scrollDepthAndEngagement: true
+          }
+        };
+      }
+
+      function normalizeClientConfig(raw) {
+        var d = defaultConfig();
+        if (!raw || typeof raw !== 'object') return d;
+        var id = typeof raw.clarityProjectId === 'string' ? raw.clarityProjectId.trim().toLowerCase() : '';
+        var ev = raw.events && typeof raw.events === 'object' ? raw.events : {};
+        return {
+          version: 1,
+          provider: 'clarity',
+          clarityEnabled: Boolean(raw.clarityEnabled),
+          clarityProjectId: id,
+          trackLocalhost: Boolean(raw.trackLocalhost),
+          trackAdminPages: Boolean(raw.trackAdminPages),
+          respectDoNotTrack: Boolean(raw.respectDoNotTrack),
+          events: {
+            pageContextTags: ev.pageContextTags !== undefined ? Boolean(ev.pageContextTags) : true,
+            datasheetDownloads: ev.datasheetDownloads !== undefined ? Boolean(ev.datasheetDownloads) : true,
+            messengerAndInquiryClicks: ev.messengerAndInquiryClicks !== undefined ? Boolean(ev.messengerAndInquiryClicks) : true,
+            catalogFiltersAndSearch: ev.catalogFiltersAndSearch !== undefined ? Boolean(ev.catalogFiltersAndSearch) : true,
+            scrollDepthAndEngagement: ev.scrollDepthAndEngagement !== undefined ? Boolean(ev.scrollDepthAndEngagement) : true
+          }
+        };
+      }
+
+      function extractClarityId(val) {
+        var s = String(val || '').trim();
+        var m = s.match(/projects\/view\/([a-z0-9]{6,20})/i);
+        if (m && m[1]) return m[1].toLowerCase();
+        return s.toLowerCase();
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () {
+          el.classList.remove('is-visible');
+        }, 3200);
+      }
+
+      function isDirty() {
+        return JSON.stringify(state.config) !== state.originalJson;
+      }
+
+      function render() {
+        var c = state.config;
+        var id = c.clarityProjectId || '';
+        var idOk = CLARITY_ID_RE.test(id);
+
+        document.getElementById('clarityEnabledInput').checked = Boolean(c.clarityEnabled);
+        document.getElementById('clarityIdInput').value = id;
+        document.getElementById('trackLocalhostInput').checked = Boolean(c.trackLocalhost);
+        document.getElementById('trackAdminInput').checked = Boolean(c.trackAdminPages);
+        document.getElementById('dntInput').checked = Boolean(c.respectDoNotTrack);
+
+        document.querySelectorAll('input[data-event-key]').forEach(function (chk) {
+          var key = chk.getAttribute('data-event-key');
+          chk.checked = Boolean(c.events[key]);
+        });
+
+        var idBadge = document.getElementById('idValidBadge');
+        if (!id) {
+          idBadge.className = 'badge badge-muted';
+          idBadge.textContent = 'ID не задан';
+        } else if (idOk) {
+          idBadge.className = 'badge badge-ok';
+          idBadge.textContent = 'Формат корректен';
+        } else {
+          idBadge.className = 'badge badge-err';
+          idBadge.textContent = 'Неверный формат ID';
+        }
+
+        var kpiStatus = document.getElementById('kpiStatus');
+        var kpiStatusSub = document.getElementById('kpiStatusSub');
+        if (c.clarityEnabled && idOk) {
+          kpiStatus.textContent = 'Активен';
+          kpiStatus.style.color = 'var(--ok-text)';
+          kpiStatusSub.textContent = c.trackLocalhost ? 'Продакшн + localhost' : 'Только боевой домен';
+        } else if (!idOk) {
+          kpiStatus.textContent = 'Ожидает ID';
+          kpiStatus.style.color = 'var(--warn-text)';
+          kpiStatusSub.textContent = 'Вставьте Project ID из Clarity';
+        } else {
+          kpiStatus.textContent = 'Пауза';
+          kpiStatus.style.color = 'var(--text-muted)';
+          kpiStatusSub.textContent = 'Скрипт отключён переключателем';
+        }
+
+        document.getElementById('kpiProjectId').textContent = id || '—';
+
+        var activeEvCount = Object.keys(c.events).filter(function (k) { return Boolean(c.events[k]); }).length;
+        document.getElementById('kpiEventsCount').textContent = activeEvCount + ' / 5';
+
+        var dashLink = document.getElementById('clarityDashLink');
+        dashLink.href = idOk
+          ? 'https://clarity.microsoft.com/projects/view/' + encodeURIComponent(id) + '/dashboard'
+          : 'https://clarity.microsoft.com/';
+
+        document.getElementById('jsonPreview').textContent = JSON.stringify(c, null, 2);
+
+        var saveBtn = document.getElementById('saveBtn');
+        var canSave = isDirty() && (!id || idOk) && !(c.clarityEnabled && !idOk);
+        saveBtn.disabled = !canSave;
+      }
+
+      function readDecapToken() {
+        var keys = ['decap-cms-user', 'netlify-cms-user'];
+        for (var i = 0; i < keys.length; i++) {
+          try {
+            var raw = localStorage.getItem(keys[i]);
+            if (!raw) continue;
+            var obj = JSON.parse(raw);
+            if (obj && obj.token) return { token: String(obj.token), login: obj.login || '' };
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      function decodeBase64Utf8(b64) {
+        var bin = atob(String(b64 || '').replace(/\s+/g, ''));
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      async function loadFromGithub() {
+        var repo = document.getElementById('ghRepoInput').value.trim() || state.ghRepo;
+        var branch = document.getElementById('ghBranchInput').value.trim() || state.ghBranch;
+        var tokenIn = document.getElementById('ghTokenInput').value.trim();
+        if (tokenIn) state.ghToken = tokenIn;
+        state.ghRepo = repo;
+        state.ghBranch = branch;
+
+        var statusEl = document.getElementById('ghAuthStatus');
+        var headers = { Accept: 'application/vnd.github+json' };
+        if (state.ghToken) headers.Authorization = 'Bearer ' + state.ghToken;
+
+        statusEl.textContent = 'Загрузка data/analytics.json из GitHub...';
+        var refRes = await fetch('https://api.github.com/repos/' + repo + '/git/ref/heads/' + encodeURIComponent(branch), { headers: headers });
+        if (!refRes.ok) throw new Error('GitHub HTTP ' + refRes.status);
+        var refJson = await refRes.json();
+        state.ghHeadCommitSha = refJson.object.sha;
+
+        var commitRes = await fetch('https://api.github.com/repos/' + repo + '/git/commits/' + state.ghHeadCommitSha, { headers: headers });
+        if (!commitRes.ok) throw new Error('Не удалось загрузить commit');
+        var commitJson = await commitRes.json();
+        state.ghHeadTreeSha = commitJson.tree.sha;
+
+        var fileRes = await fetch('https://api.github.com/repos/' + repo + '/contents/data/analytics.json?ref=' + encodeURIComponent(branch), { headers: headers });
+        if (fileRes.ok) {
+          var fileJson = await fileRes.json();
+          var text = decodeBase64Utf8(fileJson.content || '');
+          state.config = normalizeClientConfig(JSON.parse(text));
+          state.originalJson = JSON.stringify(state.config);
+          state.exists = true;
+          statusEl.textContent = 'Загружен data/analytics.json';
+        } else if (fileRes.status === 404) {
+          state.config = defaultConfig();
+          state.originalJson = '';
+          state.exists = false;
+          statusEl.textContent = 'data/analytics.json ещё не создан — загружен шаблон';
+        } else {
+          throw new Error('GitHub HTTP ' + fileRes.status);
+        }
+
+        state.mode = 'github';
+        var badge = document.getElementById('modeBadge');
+        badge.className = 'mode-badge is-github';
+        badge.textContent = 'GitHub · ' + repo + '@' + branch;
+        render();
+      }
+
+      async function loadState() {
+        try {
+          var res = await fetch('/api/analytics/state');
+          if (res.ok) {
+            var json = await res.json();
+            if (json && json.mode === 'local') {
+              state.mode = 'local';
+              state.exists = Boolean(json.exists);
+              state.fileHash = json.fileHash || '';
+              state.config = normalizeClientConfig(json.config);
+              state.originalJson = state.exists ? JSON.stringify(state.config) : '';
+              var badge = document.getElementById('modeBadge');
+              badge.className = 'mode-badge is-local';
+              badge.textContent = 'Локальный диск · data/analytics.json';
+              document.getElementById('githubAuthBanner').classList.remove('is-visible');
+              render();
+              return;
+            }
+          }
+        } catch (_) {}
+
+        state.mode = 'github';
+        document.getElementById('modeBadge').className = 'mode-badge is-github';
+        document.getElementById('modeBadge').textContent = 'GitHub API режим';
+        document.getElementById('githubAuthBanner').classList.add('is-visible');
+
+        var decap = readDecapToken();
+        if (decap && decap.token) {
+          state.ghToken = decap.token;
+          await loadFromGithub().catch(function (err) {
+            document.getElementById('ghAuthStatus').textContent = 'Ошибка: ' + err.message;
+            state.config = defaultConfig();
+            state.originalJson = '';
+            render();
+          });
+        } else {
+          document.getElementById('ghAuthStatus').textContent = 'Войдите в CMS или введите GitHub Token и нажмите «Подключиться»';
+          state.config = defaultConfig();
+          state.originalJson = '';
+          render();
+        }
+      }
+
+      async function saveConfig() {
+        var btn = document.getElementById('saveBtn');
+        btn.disabled = true;
+        try {
+          if (state.mode === 'local') {
+            var res = await fetch('/api/analytics/apply', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ expectedHash: state.fileHash, config: state.config })
+            });
+            var json = await res.json();
+            if (!res.ok || !json.ok) throw new Error(json.error || 'Ошибка сохранения');
+            showToast('Настройки аналитики сохранены в data/analytics.json');
+            await loadState();
+          } else {
+            if (!state.ghToken) {
+              throw new Error('Нет GitHub токена — войдите в CMS или вставьте токен вверху');
+            }
+            var repo = state.ghRepo;
+            var branch = state.ghBranch;
+            var headers = {
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + state.ghToken
+            };
+            var refCheck = await fetch('https://api.github.com/repos/' + repo + '/git/ref/heads/' + encodeURIComponent(branch), { headers: headers });
+            if (!refCheck.ok) throw new Error('Не удалось проверить HEAD ветки');
+            var refData = await refCheck.json();
+            if (refData.object.sha !== state.ghHeadCommitSha) {
+              throw new Error('В ветке появились новые коммиты — нажмите «Подключиться» ещё раз');
+            }
+
+            var content = JSON.stringify(state.config, null, 2) + '\n';
+            var blobRes = await fetch('https://api.github.com/repos/' + repo + '/git/blobs', {
+              method: 'POST',
+              headers: headers,
+              body: JSON.stringify({ content: content, encoding: 'utf-8' })
+            });
+            if (!blobRes.ok) throw new Error('Ошибка создания blob в GitHub');
+            var blobJson = await blobRes.json();
+
+            var treeRes = await fetch('https://api.github.com/repos/' + repo + '/git/trees', {
+              method: 'POST',
+              headers: headers,
+              body: JSON.stringify({
+                base_tree: state.ghHeadTreeSha,
+                tree: [{ path: 'data/analytics.json', mode: '100644', type: 'blob', sha: blobJson.sha }]
+              })
+            });
+            if (!treeRes.ok) throw new Error('Ошибка создания Git tree');
+            var treeJson = await treeRes.json();
+
+            var commitRes = await fetch('https://api.github.com/repos/' + repo + '/git/commits', {
+              method: 'POST',
+              headers: headers,
+              body: JSON.stringify({
+                message: 'chore(analytics): update Microsoft Clarity configuration',
+                tree: treeJson.sha,
+                parents: [state.ghHeadCommitSha]
+              })
+            });
+            if (!commitRes.ok) throw new Error('Ошибка создания коммита');
+            var commitJson = await commitRes.json();
+
+            var patchRes = await fetch('https://api.github.com/repos/' + repo + '/git/refs/heads/' + encodeURIComponent(branch), {
+              method: 'PATCH',
+              headers: headers,
+              body: JSON.stringify({ sha: commitJson.sha, force: false })
+            });
+            if (!patchRes.ok) throw new Error('Ошибка обновления ветки (HTTP ' + patchRes.status + ')');
+
+            showToast('Сохранено в GitHub (коммит ' + commitJson.sha.slice(0, 7) + ')');
+            await loadFromGithub();
+          }
+        } catch (err) {
+          showToast('Ошибка: ' + err.message);
+          render();
+        }
+      }
+
+      // Wire UI listeners
+      document.getElementById('clarityEnabledInput').addEventListener('change', function () {
+        state.config.clarityEnabled = this.checked;
+        render();
+      });
+
+      document.getElementById('clarityIdInput').addEventListener('input', function () {
+        var cleaned = extractClarityId(this.value);
+        state.config.clarityProjectId = cleaned;
+        if (CLARITY_ID_RE.test(cleaned) && !state.config.clarityEnabled && !state.exists) {
+          state.config.clarityEnabled = true;
+        }
+        render();
+      });
+
+      document.getElementById('trackLocalhostInput').addEventListener('change', function () {
+        state.config.trackLocalhost = this.checked;
+        render();
+      });
+
+      document.getElementById('trackAdminInput').addEventListener('change', function () {
+        state.config.trackAdminPages = this.checked;
+        render();
+      });
+
+      document.getElementById('dntInput').addEventListener('change', function () {
+        state.config.respectDoNotTrack = this.checked;
+        render();
+      });
+
+      document.querySelectorAll('input[data-event-key]').forEach(function (chk) {
+        chk.addEventListener('change', function () {
+          var key = this.getAttribute('data-event-key');
+          state.config.events[key] = this.checked;
+          render();
+        });
+      });
+
+      document.getElementById('saveBtn').addEventListener('click', saveConfig);
+
+      document.getElementById('ghConnectBtn').addEventListener('click', function () {
+        loadFromGithub().catch(function (err) {
+          document.getElementById('ghAuthStatus').textContent = 'Ошибка: ' + err.message;
+        });
+      });
+
+      document.getElementById('copyJsonBtn').addEventListener('click', function () {
+        navigator.clipboard.writeText(JSON.stringify(state.config, null, 2) + '\n').then(function () {
+          showToast('JSON скопирован в буфер обмена');
+        });
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        var keepId = state.config.clarityProjectId;
+        state.config = defaultConfig();
+        state.config.clarityProjectId = keepId;
+        state.config.clarityEnabled = Boolean(CLARITY_ID_RE.test(keepId));
+        render();
+      });
+
+      loadState();
+    })();
+  </script>
+</body>
+</html>

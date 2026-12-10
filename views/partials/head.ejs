@@ -40,6 +40,18 @@
   <% if (typeof jsonLd !== 'undefined' && jsonLd) { %>
     <script type="application/ld+json"><%- jsonLd %></script>
   <% } %>
+  <% if (typeof analytics !== 'undefined' && analytics) { %>
+    <script>window.__RFID_ANALYTICS__ = <%- JSON.stringify({
+      clarityEnabled: Boolean(analytics.clarityEnabled),
+      clarityProjectId: analytics.clarityProjectId || '',
+      trackLocalhost: Boolean(analytics.trackLocalhost),
+      trackAdminPages: Boolean(analytics.trackAdminPages),
+      respectDoNotTrack: Boolean(analytics.respectDoNotTrack),
+      events: analytics.events || {},
+      ctx: typeof analyticsCtx !== 'undefined' && analyticsCtx ? analyticsCtx : { lang }
+    }).replace(/</g, '\\u003c') %>;</script>
+    <script defer src="/js/rfid-clarity.js"></script>
+  <% } %>
 </head>
 <body class="<%= typeof bodyClass !== 'undefined' && bodyClass ? bodyClass : '' %>">
 <div class="container main-container">
