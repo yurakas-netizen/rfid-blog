@@ -2,10 +2,10 @@
 title: "RFID Antenna Selection: Polarization, Gain, and Beamwidth"
 slug: rfid-antenna-selection-polarization-gain-and-beamwidth
 description: "Technical breakdown of RFID antenna selection: gain, polarization, beamwidth, VSWR/axial ratio, ETSI EN 302 208 and FCC Part 15.247 limits, deployment scenarios, and a 5-year TCO model in EUR."
-date: 2026-11-19T22:00:00.000Z
+date: 2026-12-01T10:31:00.000Z
 image: Image01_1.webp
 categories:
-  - Архитектура RFID-систем
+  - RFID System Architecture
 tags:
   - ETSI EN 302 208
   - VSWR

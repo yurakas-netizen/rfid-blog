@@ -5,7 +5,7 @@ description: "Teknisk analyse af IP69K-kapslede UHF RFID-transpondere til
   plastreturkasser i dansk fødevareindustri: radiofysik ved 865–868 MHz,
   AutoTune-chips, Q = 8 ved 200 kasser, 2 % NaOH ved 80–85 °C, GS1 GRAI/EPCIS
   2.0 og TCO/ROI for 80.000 kasser."
-date: 2026-06-08T22:00:00.000Z
+date: 2026-05-25T16:49:00.000Z
 image: image01_1.webp
 categories:
   - RFID Solutions

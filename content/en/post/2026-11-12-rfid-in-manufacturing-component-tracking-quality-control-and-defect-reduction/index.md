@@ -2,7 +2,7 @@
 title: "RFID in Manufacturing: Component Tracking, Quality Control, and Defect Reduction"
 slug: rfid-in-manufacturing-component-tracking-quality-control-and-defect-reduction
 description: "Technical analysis of RFID implementation in Industry 4.0: component tracking on conveyors, error-proofing assembly (Poka-Yoke), FOD tool control, and creating digital product passports."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-16T16:55:00.000Z
 image: Image03_1.webp
 categories:
   - RFID Technologies

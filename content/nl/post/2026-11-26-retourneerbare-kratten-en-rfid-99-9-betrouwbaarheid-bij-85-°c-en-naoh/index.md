@@ -5,7 +5,7 @@ description: "Technische analyse van UHF RFID voor retourneerbare
   transportkratten in zuivel en verse producten: reiniging met 85 °C water en
   NaOH, IP69K PPS- en overmolded tags, EHEDG, Verordening 1935/2004, GRAI-96,
   GS1 EPCIS 2.0 en een vijfjarige TCO in EUR voor 100.000 kratten."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-10-02T16:34:00.000Z
 image: матриця_екстремальної_індустрії-5_4.jpg
 categories:
   - RFID Solutions

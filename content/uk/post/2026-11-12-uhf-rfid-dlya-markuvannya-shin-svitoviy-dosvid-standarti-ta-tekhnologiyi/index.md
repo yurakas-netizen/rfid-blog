@@ -2,10 +2,10 @@
 title: "UHF RFID для маркування шин: світовий досвід, стандарти та технології"
 slug: uhf-rfid-dlya-markuvannya-shin-svitoviy-dosvid-standarti-ta-tekhnologiyi
 description: "Технічний аналіз UHF RFID (ISO/IEC 18000-63) у шинній промисловості: ввулканізовані та протекторні мітки, стандарти довговічності ISO 20909–20912, тестування за ASTM D8331-21, серіалізація SGTIN-96, співіснування з TPMS та відповідність EU ESPR на 2026–2027 роки."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-30T12:20:00.000Z
 image: Image01_2.webp
 categories:
-  - RFID Технологии
+  - RFID технології
 tags:
   - ISO 20909
   - ASTM D8331

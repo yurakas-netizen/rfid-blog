@@ -2,10 +2,10 @@
 title: "RFID in Logistics: Implementation Guide & ROI"
 slug: rfid-in-logistics-implementation-guide-roi
 description: "Technical analysis of UHF RFID in warehouse logistics: 90% faster receiving, 95% reduction in picking errors, ROI calculation (18–24 months), and WMS integration."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-13T15:38:00.000Z
 image: Image01_8.webp
 categories:
-  - RFID Технологии
+  - RFID Technologies
 tags:
   - WMS
   - GS1

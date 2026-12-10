@@ -5,7 +5,7 @@ description: "Análisis técnico de UHF RFID en vino, aceite y textil: efecto de
   la permitividad dieléctrica, separadores de espuma, etiquetas on-metal con
   ferrita, polarización circular, ETSI EN 302 208, ISO/IEC 18000-63, GS1 EPCIS
   2.0 y TCO a cinco años en EUR para una bodega de 1.000 barricas."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-10-13T11:42:00.000Z
 image: next-gen_industrial_rfid_applications-4_2.jpg
 categories:
   - RFID Solutions

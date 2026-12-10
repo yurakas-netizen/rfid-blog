@@ -6,7 +6,7 @@ description: "Technische analyse van UHF RFID voor retourneerbare
   °C tot +80 °C), hogedrukreiniging (IP69K), voedselveiligheid (Verordening
   1935/2004, EHEDG), GRAI-96, GS1 EPCIS 2.0 en een vijfjarige TCO in EUR voor
   50.000 kratten."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-08-05T14:54:00.000Z
 image: матриця_екстремальної_індустрії-4_4.jpg
 categories:
   - RFID Solutions

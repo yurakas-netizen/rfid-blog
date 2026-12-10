@@ -5,10 +5,10 @@ slug: rfid-na-zaliznitsi-standart-aar-s-918-i-svitoviy-dosvid-avtomatizatsiyi-ob
 description: "Технічний аналіз систем автоматичної ідентифікації обладнання
   (AEI) у залізничній галузі: стандарт AAR S-918, інтеграція з машинним зором,
   кейси Norfolk Southern та CPKC, зниження втрат рухомого складу."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-19T08:12:00.000Z
 image: image01_7.webp
 categories:
-  - RFID Технологии
+  - RFID технології
 tags:
   - AAR S-918
   - AEI

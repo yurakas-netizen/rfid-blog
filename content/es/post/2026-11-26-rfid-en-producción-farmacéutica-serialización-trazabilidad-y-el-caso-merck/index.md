@@ -5,7 +5,7 @@ description: "Análisis técnico de UHF RFID (ISO/IEC 18000-63) en producción
   farmacéutica: serialización EU FMD, validación GMP Annex 11, lectura fiable de
   líquidos y metales, y TCO a cinco años en EUR para una línea de envasado
   primario."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-09-17T11:09:00.000Z
 image: next-gen_industrial_rfid_applications-3_3.jpg
 categories:
   - RFID Solutions

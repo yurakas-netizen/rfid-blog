@@ -5,7 +5,7 @@ description: Analiza techniczna wdrożeń identyfikacji UHF RFID w ekstremalnych
   warunkach zakładów chemicznych. Omówiono odporność chemiczną materiałów (PVDF,
   ceramika), adaptacyjny algorytm Q, integrację z GS1 EPCIS 2.0 oraz wymagania
   normatywne ATEX i Seveso III.
-date: 2026-11-15T10:00:00.000Z
+date: 2026-11-05T10:58:00.000Z
 image: magnific_ov3euiy829.jpeg
 tags:
   - ATEX

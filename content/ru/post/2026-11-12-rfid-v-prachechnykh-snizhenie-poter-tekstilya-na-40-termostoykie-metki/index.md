@@ -2,7 +2,7 @@
 title: "RFID в прачечных: снижение потерь текстиля на 40% | Термостойкие метки, автоматизация"
 slug: rfid-v-prachechnykh-snizhenie-poter-tekstilya-na-40-termostoykie-metki
 description: "Технический анализ UHF RFID в коммерческих прачечных: термостойкие транспондеры (PPS, керамика), кейсы внедрения (Crowne Plaza, University Hospital Zurich), снижение потерь (shrinkage) и расчет ROI для гостиниц и больниц."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-04T12:47:00.000Z
 image: Image01_4.webp
 categories:
   - RFID Технологии

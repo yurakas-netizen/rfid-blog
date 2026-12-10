@@ -2,7 +2,7 @@
 title: "Automatic Identification (Auto-ID) in Railways: GS1 Standards, RFID Tags and Digital Transformation"
 slug: automatic-identification-auto-id-in-railways-gs1-standards-rfid-tags-and
 description: Expert analysis of GS1 standards and RFID technology application for asset digitalization, supply chain control, and safety enhancement in international railway operations.
-date: 2026-11-13T10:00:00.000Z
+date: 2026-08-02T13:37:00.000Z
 image: Image01.webp
 categories:
   - UHF RFID

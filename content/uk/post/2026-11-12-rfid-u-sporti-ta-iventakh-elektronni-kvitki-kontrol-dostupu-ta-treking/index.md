@@ -2,7 +2,7 @@
 title: "RFID у спорті та івентах: електронні квитки, контроль доступу та трекінг учасників"
 slug: rfid-u-sporti-ta-iventakh-elektronni-kvitki-kontrol-dostupu-ta-treking
 description: "Технічний аналіз застосування RFID на масових заходах: UHF-квитки для пропускної здатності до 1000 осіб/хв, NFC-браслети для cashless-платежів, RTLS для спортсменів та захист від шахрайства."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-27T11:03:00.000Z
 image: Image01_11.webp
 categories:
   - RFID технології

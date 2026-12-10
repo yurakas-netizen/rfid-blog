@@ -6,7 +6,7 @@ description: Tekninen analyysi UHF RFID -järjestelmien käytöstä metallipinno
   valmistavassa teollisuudessa. Käsittelee on-metal-tunnisteiden (Al₂O₃,
   ferriitti) fysiikkaa, adaptiivista Q-algoritmia, GS1 EPCIS 2.0 -integraatiota
   ja 5 vuoden TCO-laskentaa.
-date: 2026-11-15T10:00:00.000Z
+date: 2026-11-17T14:06:00.000Z
 image: image01_5.webp
 categories:
   - UHF RFID

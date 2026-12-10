@@ -5,7 +5,7 @@ description: "Analyse technique de la RFID UHF passive (ISO/IEC 18000-63) en
   production de cellules lithium-ion : étiquettes céramique et inox-verre,
   résistance à 280 °C et aux vapeurs de LiPF₆, salles sèches ESD, VDA 5500, GS1
   EPCIS 2.0 et TCO sur cinq ans en EUR pour 2 000 cellules/minute."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-08-17T09:02:00.000Z
 image: next-gen_industrial_rfid_applications-1_3.jpg
 categories:
   - RFID Solutions

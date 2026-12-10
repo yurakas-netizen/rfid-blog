@@ -2,10 +2,10 @@
 title: "RFID у вугільній промисловості: безпека, контроль персоналу та обладнання"
 slug: rfid-u-vugilniy-promislovosti-bezpeka-kontrol-personalu-ta-obladnannya
 description: "Технічний аналіз впровадження RFID у вугільних шахтах: відстеження персоналу в реальному часі, контроль обладнання, зниження аварійності на 67%, відповідність стандартам ATEX/IECEx та ISO 45001."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-01T11:30:00.000Z
 image: Image01.webp
 categories:
-  - RFID Технологии
+  - RFID технології
 tags:
   - ATEX
   - IECEx

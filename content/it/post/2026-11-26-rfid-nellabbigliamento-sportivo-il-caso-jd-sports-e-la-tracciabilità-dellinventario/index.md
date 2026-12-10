@@ -6,7 +6,7 @@ description: "Analisi tecnica di RAIN RFID (UHF passiva, ISO/IEC 18000-63) nel
   retail di abbigliamento sportivo: etichettatura a livello di articolo con
   SGTIN-96, GS1 EPCIS 2.0, due scenari di implementazione nel retail italiano e
   TCO a cinque anni in EUR per un punto vendita medio di 3.000 m²."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-09-29T15:17:00.000Z
 image: next-gen_industrial_rfid_applications-3_2.jpg
 categories:
   - RFID Solutions

@@ -5,7 +5,7 @@ description: "Analyse technique des étiquettes RFID UHF pour textiles militaire
   : lavage industriel à 90 °C, permittivité de l'eau piégée, film micro-perforé,
   STANAG 2233, AQAP 4107, MIL-STD-810H, ETSI EN 302 208 et TCO sur cinq ans en
   EUR pour 5 000 tenues de combat."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-09-03T15:44:00.000Z
 image: image01_7.webp
 categories:
   - RFID Solutions

@@ -7,7 +7,7 @@ description: "Análisis técnico de Ambient IoT (backscatter ambiental y BLE
   EN 302 208 V3.4.1, EN 300 328), comparativa técnica, GS1 EPCIS 2.0, ESPR (EU)
   2024/1781 y TCO a cinco años en EUR para 50 sensores agrícolas y 500 etiquetas
   retail."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-08-08T15:11:00.000Z
 image: next-gen_industrial_rfid_applications-4_3.jpg
 categories:
   - RFID Solutions

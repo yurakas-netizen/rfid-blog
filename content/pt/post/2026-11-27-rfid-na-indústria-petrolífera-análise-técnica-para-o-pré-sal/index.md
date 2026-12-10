@@ -5,7 +5,7 @@ description: Análise técnica da implementação de UHF RFID em condições ext
   de plataformas FPSO no pré-sal. Aborda a resistência de materiais (cerâmica
   Al₂O₃, PVDF), algoritmo Q adaptativo, certificação ATEX Zona 2 e integração
   com GS1 EPCIS 2.0, incluindo TCO de 5 anos em EUR.
-date: 2026-11-15T10:00:00.000Z
+date: 2026-11-11T12:32:00.000Z
 image: image01_3.webp
 categories:
   - UHF RFID

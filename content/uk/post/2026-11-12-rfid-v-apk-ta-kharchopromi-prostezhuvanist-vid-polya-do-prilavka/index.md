@@ -2,7 +2,7 @@
 title: "RFID в АПК та харчопромі: Простежуваність від поля до прилавка"
 slug: rfid-v-apk-ta-kharchopromi-prostezhuvanist-vid-polya-do-prilavka
 description: "Технічний аналіз впровадження RFID в агропродовольчому секторі: ідентифікація худоби (ISO 11784/85), контроль холодового ланцюга, оборотна тара (GRAI) та відповідність стандартам ISO 22005."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-06-29T10:13:00.000Z
 image: Image01_10.webp
 categories:
   - RFID технології

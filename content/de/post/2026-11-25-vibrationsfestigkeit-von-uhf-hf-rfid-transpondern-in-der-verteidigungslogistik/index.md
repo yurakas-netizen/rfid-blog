@@ -6,7 +6,7 @@ description: "Technische Analyse der Vibrations- und Schockfestigkeit von
   Waffensystemen: MIL-STD-810H (10–15 g RMS, 40–50 g Schock), AECTP-400, ETSI EN
   302 208, Q = 8, Miller M=4, keramische Al₂O₃-On-Metal-Transponder mit
   Sandwich-Dämpfung, IP69K und TCO für 2.500 Fahrzeuge."
-date: 2026-06-08T22:00:00.000Z
+date: 2026-05-05T09:50:00.000Z
 image: industry_4.0_identification-3_3.jpg
 categories:
   - RFID Solutions

@@ -2,7 +2,7 @@
 title: "UHF RFID для маркировки шин: мировой опыт, стандарты и технологии"
 slug: uhf-rfid-dlya-markirovki-shin-mirovoy-opyt-standarty-i-tekhnologii
 description: "Технический анализ UHF RFID (ISO/IEC 18000-63) в шинной промышленности: ввулканизированные и протекторные метки, стандарты долговечности ISO 20909–20912, тестирование по ASTM D8331-21, сериализация SGTIN-96, сосуществование с TPMS и соответствие EU ESPR на 2026–2027 годы."
-date: 2026-11-12T22:00:00.000Z
+date: 2026-07-30T12:20:00.000Z
 image: Image01_2.webp
 categories:
   - RFID Технологии

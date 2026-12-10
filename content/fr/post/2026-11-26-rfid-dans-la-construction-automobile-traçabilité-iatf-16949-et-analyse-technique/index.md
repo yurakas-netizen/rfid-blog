@@ -7,7 +7,7 @@ description: "Analyse technique de la RFID UHF passive (ISO/IEC 18000-63) en
   16949, ETSI EN 302 208 (865–868 MHz, 2 W ERP), GIAI-96/SGTIN-96 avec GS1 EPCIS
   2.0, Q = 4–6 à 3 m/s et TCO sur cinq ans en EUR pour une ligne de 50 000
   véhicules par an."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-08-11T16:28:00.000Z
 image: next-gen_industrial_rfid_applications-3_1.jpg
 categories:
   - RFID Solutions

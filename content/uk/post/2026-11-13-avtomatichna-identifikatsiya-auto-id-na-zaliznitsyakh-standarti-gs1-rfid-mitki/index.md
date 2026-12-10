@@ -2,7 +2,7 @@
 title: "Автоматична ідентифікація (Auto-ID) на залізницях: стандарти GS1, RFID-мітки та цифрова трансформація"
 slug: avtomatichna-identifikatsiya-auto-id-na-zaliznitsyakh-standarti-gs1-rfid-mitki
 description: Експертний аналіз застосування стандартів GS1 та RFID-технологій для цифровізації активів, контролю ланцюгів поставок і підвищення безпеки на міжнародних залізницях.
-date: 2026-11-13T10:00:00.000Z
+date: 2026-08-02T13:37:00.000Z
 image: Image01.webp
 categories:
   - UHF RFID

@@ -6,7 +6,7 @@ description: Analiza techniczna wdrożeń hybrydowych systemów RTLS (aktywny RF
   433 MHz) i pasywnego UHF w kopalniach podziemnych. Omówiono odporność baterii
   Li-SOCl₂ na temperatury -40°C, normy ATEX (IEC 60079), adaptacyjny algorytm Q
   oraz 5-letni TCO w PLN.
-date: 2026-11-15T10:00:00.000Z
+date: 2026-10-25T15:50:00.000Z
 image: 123.webp
 tags:
   - RTLS

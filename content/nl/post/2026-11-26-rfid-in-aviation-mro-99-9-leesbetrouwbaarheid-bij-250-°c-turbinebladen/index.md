@@ -5,7 +5,7 @@ description: "Technische analyse van UHF RFID voor turbinebladen in de
   luchtvaart: SAE AS5678, ATA Spec 2000, EASA Part-145, SOI CMOS met
   FRAM-geheugen, keramische on-metal tags bestand tegen 250 °C, GIAI-96, GS1
   EPCIS 2.0 en een vijfjarige TCO in EUR voor 5.000 turbinebladen."
-date: 2026-11-14T22:00:00.000Z
+date: 2026-08-14T08:45:00.000Z
 image: матриця_екстремальної_індустрії-3_1.jpg
 categories:
   - RFID Solutions

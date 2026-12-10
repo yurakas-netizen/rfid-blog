@@ -9,7 +9,7 @@ description: "Technical analysis of hybrid real-time location systems for UK
   Huber estimation, Bayesian RFID fusion, Ofcom IR 2030, ISO 17757:2019,
   Quarries Regulations 1999, UKEX/ATEX Zone 21/22 and 5-year TCO in GBP for
   1,200 assets / 120 machines."
-date: 2026-06-08T22:00:00.000Z
+date: 2026-06-03T10:40:00.000Z
 image: industrial_rfid_in_extreme_environments-3_4.jpg
 categories:
   - RFID Solutions
