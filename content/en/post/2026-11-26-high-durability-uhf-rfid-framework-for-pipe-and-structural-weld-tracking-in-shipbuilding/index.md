@@ -8,7 +8,7 @@ description: "Technical framework for rugged UHF RFID weld traceability in UK
   sintered-ferrite decoupling on high-tensile steel, Q = 4–5, Miller M=4, Ofcom
   IR 2030, UKEX/ATEX readers, ECDSA P-256 weld passports, and 5-year TCO in GBP
   for 45,000 welds per year."
-date: 2026-06-08T12:14:00.000Z
+date: 2026-06-08T22:00:00.000Z
 image: next-gen_industrial_rfid_applications-2_4.jpg
 categories:
   - RFID Solutions

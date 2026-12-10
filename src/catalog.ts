@@ -1619,34 +1619,185 @@ const EN_UI: CatalogUiStrings = {
   openCardLabel: 'Specification',
 };
 
-const CATALOG_UI_PATH = path.resolve(DATA_DIR, 'catalog-ui.json');
-
-let cachedCatalogUiMap: Partial<Record<LangCode, CatalogUiStrings>> | null = null;
-let cachedCatalogUiMtime = 0;
-
-function loadCatalogUiMap(): Partial<Record<LangCode, CatalogUiStrings>> {
-  try {
-    const stat = fs.statSync(CATALOG_UI_PATH);
-    if (cachedCatalogUiMap && stat.mtimeMs === cachedCatalogUiMtime) {
-      return cachedCatalogUiMap;
-    }
-    const raw = JSON.parse(fs.readFileSync(CATALOG_UI_PATH, 'utf8')) as Record<string, Partial<CatalogUiStrings>>;
-    const next: Partial<Record<LangCode, CatalogUiStrings>> = {};
-    for (const [code, entry] of Object.entries(raw)) {
-      if (isValidLang(code) && entry && typeof entry === 'object') {
-        next[code] = { ...EN_UI, ...entry };
-      }
-    }
-    cachedCatalogUiMap = next;
-    cachedCatalogUiMtime = stat.mtimeMs;
-    return next;
-  } catch {
-    return { en: EN_UI };
-  }
-}
+const CATALOG_UI: Partial<Record<LangCode, CatalogUiStrings>> = {
+  uk: {
+    sectionTitle: 'Інженерний каталог: обладнання, мітки та ПЗ',
+    sectionSubtitle: 'Промислові UHF RFID зчитувачі, секторні та лінійні антени, спеціалізовані мітки та проміжне програмне забезпечення з технічною документацією та польовими оглядами.',
+    searchPlaceholder: 'Пошук за моделлю, артикулом, протоколом або частотою...',
+    allTypes: 'Усі позиції',
+    typeReader: 'Зчитувачі та термінали',
+    typeAntenna: 'RFID-антени',
+    typeTag: 'Мітки та транспондери',
+    typeSoftware: 'ПЗ та Middleware',
+    typeAccessory: 'Кабелі та оснащення',
+    availInStock: 'Доступно для тестування',
+    availOrder: 'Під замовлення / проєкт',
+    availDiscontinued: 'Архівна модель',
+    availLicense: 'Ліцензія ПЗ / SDK',
+    priceOnRequest: 'Специфікація під проєкт',
+    referencePrice: 'Орієнтовна вартість',
+    specsHeading: 'Технічні характеристики',
+    docsHeading: 'Даташити, схеми та документація',
+    articlesHeading: 'Огляди та інженерні порівняння',
+    highlightsHeading: 'Ключові інженерні параметри',
+    overviewHeading: 'Архітектура та особливості впровадження',
+    inquiryHeading: 'Системна інтеграція та пілотне тестування',
+    inquiryAction: 'Запросити інженерний розрахунок',
+    backToCatalog: 'Весь каталог обладнання',
+    downloadFile: 'Завантажити',
+    skuLabel: 'Артикул / SKU',
+    manufacturerLabel: 'Бренд',
+    brandsLabel: 'Бренди',
+    allBrands: 'Усі бренди',
+    availabilityLabel: 'Статус',
+    itemsCountLabel: 'позицій',
+    noItemsFound: 'За обраним фільтром позицій у каталозі не знайдено.',
+    kindReview: 'Інженерний огляд',
+    kindComparison: 'Порівняльний аналіз',
+    kindGuide: 'Настанова з інтеграції',
+    kindCase: 'Польовий кейс',
+    commentsHeading: 'Інженерні нотатки та обговорення',
+    commentsAllHint: 'Відкрите технічне обговорення для інтеграторів та відвідувачів.',
+    commentsMembersHint: 'Увімкнено режим внутрішньої інженерної дискусії команди.',
+    commentsMembersLocked: 'Нотатки до цієї позиції доступні лише учасникам інженерної команди.',
+    commentsDisabledHint: 'Коментування для цієї специфікації вимкнено адміністратором.',
+    commentsEmpty: 'Поки що немає інженерних коментарів. Поділіться результатами польових тестів або запитанням.',
+    commentAuthorLabel: "Ім'я / ПІБ",
+    commentRoleLabel: 'Роль / Компанія (необов’язково)',
+    commentBodyLabel: 'Технічна нотатка або запитання',
+    commentSubmitBtn: 'Надіслати нотатку',
+    teamUnlockLabel: 'Код доступу команди',
+    teamUnlockBtn: 'Увійти',
+    teamCodePlaceholder: 'Введіть код команди...',
+    teamUnlockedBadge: 'Учасник команди підтверджений',
+    otherLanguagesLabel: 'Мови специфікації',
+    openCardLabel: 'Специфікація',
+  },
+  ru: {
+    sectionTitle: 'Инженерный каталог: оборудование, метки и ПО',
+    sectionSubtitle: 'Промышленные UHF RFID считыватели, антенны, специализированные транспондеры и middleware с даташитами, протоколами испытаний и техническими обзорами.',
+    searchPlaceholder: 'Фильтр по модели, артикулу, протоколу или частоте...',
+    allTypes: 'Все позиции',
+    typeReader: 'Считыватели и терминалы',
+    typeAntenna: 'RFID-антенны',
+    typeTag: 'Метки и транспондеры',
+    typeSoftware: 'ПО и Middleware',
+    typeAccessory: 'Кабели и оснастка',
+    availInStock: 'Доступно для пилота',
+    availOrder: 'Под проект / заказ',
+    availDiscontinued: 'Архивная модель',
+    availLicense: 'Лицензия ПО / SDK',
+    priceOnRequest: 'Спецификация под проект',
+    referencePrice: 'Ориентировочная цена',
+    specsHeading: 'Технические характеристики',
+    docsHeading: 'Даташиты, схемы и документация',
+    articlesHeading: 'Инженерные обзоры и сравнения',
+    highlightsHeading: 'Ключевые инженерные особенности',
+    overviewHeading: 'Архитектура и заметки по интеграции',
+    inquiryHeading: 'Системная интеграция и стендовый тест',
+    inquiryAction: 'Запросить инженерный расчёт',
+    backToCatalog: 'Весь каталог оборудования',
+    downloadFile: 'Скачать',
+    skuLabel: 'Артикул / SKU',
+    manufacturerLabel: 'Бренд',
+    brandsLabel: 'Бренды',
+    allBrands: 'Все бренды',
+    availabilityLabel: 'Статус',
+    itemsCountLabel: 'позиций',
+    noItemsFound: 'По заданному фильтру позиции в каталоге не найдены.',
+    kindReview: 'Инженерный обзор',
+    kindComparison: 'Сравнительный анализ',
+    kindGuide: 'Руководство по интеграции',
+    kindCase: 'Полевой кейс',
+    commentsHeading: 'Инженерные заметки и обсуждение',
+    commentsAllHint: 'Открытое техническое обсуждение для интеграторов и посетителей портала.',
+    commentsMembersHint: 'Включён режим закрытого обсуждения для команды инженеров.',
+    commentsMembersLocked: 'Обсуждение этой позиции доступно только авторизованным участникам команды.',
+    commentsDisabledHint: 'Комментирование этой карточки отключено в настройках.',
+    commentsEmpty: 'Пока нет комментариев. Поделитесь замерами RSSI или вопросами по интеграции.',
+    commentAuthorLabel: 'Имя',
+    commentRoleLabel: 'Должность / Организация (необязательно)',
+    commentBodyLabel: 'Технический комментарий или вопрос',
+    commentSubmitBtn: 'Отправить комментарий',
+    teamUnlockLabel: 'Код доступа команды',
+    teamUnlockBtn: 'Открыть доступ',
+    teamCodePlaceholder: 'Введите код команды...',
+    teamUnlockedBadge: 'Доступ команды подтверждён',
+    otherLanguagesLabel: 'Языки спецификации',
+    openCardLabel: 'Спецификация',
+  },
+  en: EN_UI,
+  pl: {
+    ...EN_UI,
+    sectionTitle: 'Katalog inżynieryjny: sprzęt, tagi i oprogramowanie',
+    sectionSubtitle: 'Przemysłowe czytniki UHF RFID, anteny, transpondery specjalne oraz oprogramowanie pośredniczące z kartami katalogowymi i testami terenowymi.',
+    searchPlaceholder: 'Szukaj według modelu, SKU, protokołu lub częstotliwości...',
+    allTypes: 'Wszystkie pozycje',
+    typeReader: 'Czytniki i terminale',
+    typeAntenna: 'Anteny RF',
+    typeTag: 'Tagi i transpondery',
+    typeSoftware: 'Oprogramowanie i SDK',
+    typeAccessory: 'Kable i akcesoria',
+    specsHeading: 'Specyfikacja techniczna',
+    docsHeading: 'Karty katalogowe (Datasheet) i dokumentacja',
+    articlesHeading: 'Recenzje inżynieryjne i porównania',
+    backToCatalog: 'Wróć do katalogu',
+    downloadFile: 'Pobierz',
+    commentsHeading: 'Notatki inżynieryjne i dyskusja',
+    manufacturerLabel: 'Marka',
+    brandsLabel: 'Marki',
+    allBrands: 'Wszystkie marki',
+  },
+  de: {
+    ...EN_UI,
+    sectionTitle: 'Engineering-Katalog: Hardware, Tags & Software',
+    sectionSubtitle: 'Industrielle UHF-RFID-Reader, Antennen, spezialisierte Transponder und Middleware mit Datenblättern und Praxisberichten.',
+    searchPlaceholder: 'Nach Modell, SKU, Protokoll oder Frequenz filtern...',
+    allTypes: 'Alle Systeme',
+    typeReader: 'Stationäre & Mobile Reader',
+    typeAntenna: 'RF-Antennen',
+    typeTag: 'RFID-Tags & Inlays',
+    typeSoftware: 'Software & Middleware',
+    typeAccessory: 'Kabel & Zubehör',
+    specsHeading: 'Technische Spezifikationen',
+    docsHeading: 'Datenblätter, CAD & Dokumentation',
+    articlesHeading: 'Technische Tests & Vergleiche',
+    backToCatalog: 'Zurück zum Katalog',
+    downloadFile: 'Herunterladen',
+    commentsHeading: 'Technische Hinweise & Diskussion',
+    manufacturerLabel: 'Marke',
+    brandsLabel: 'Marken',
+    allBrands: 'Alle Marken',
+  },
+  fr: {
+    ...EN_UI,
+    sectionTitle: 'Catalogue technique : matériel, tags et logiciels',
+    sectionSubtitle: 'Lecteurs UHF RFID industriels, antennes, transpondeurs spécialisés et middleware avec fiches techniques et bancs d’essai.',
+    allTypes: 'Tous les équipements',
+    specsHeading: 'Spécifications techniques',
+    docsHeading: 'Fiches techniques (Datasheets) & CAD',
+    articlesHeading: 'Analyses techniques & comparatifs',
+    backToCatalog: 'Tout le catalogue',
+    downloadFile: 'Télécharger',
+    manufacturerLabel: 'Marque',
+    brandsLabel: 'Marques',
+    allBrands: 'Toutes les marques',
+  },
+  da: {
+    ...EN_UI,
+    sectionTitle: 'Teknisk katalog: Hardware, Tags & Software',
+    allTypes: 'Alle enheder',
+    specsHeading: 'Tekniske specifikationer',
+    docsHeading: 'Datablade og dokumentation',
+    articlesHeading: 'Tekniske anmeldelser og sammenligninger',
+    backToCatalog: 'Tilbage til kataloget',
+    downloadFile: 'Hent',
+    manufacturerLabel: 'Mærke',
+    brandsLabel: 'Mærker',
+    allBrands: 'Alle mærker',
+  },
+};
 
 export function getCatalogUiStrings(lang: LangCode): CatalogUiStrings {
-  const map = loadCatalogUiMap();
-  return map[lang] || map.en || EN_UI;
+  return CATALOG_UI[lang] || EN_UI;
 }
-

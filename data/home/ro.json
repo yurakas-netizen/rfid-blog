@@ -12,7 +12,7 @@
     "metrics": [
       {
         "value": "20",
-        "label": "Versiuni lingvistice"
+        "label": "Languages"
       },
       {
         "value": "865–928 MHz",
@@ -47,7 +47,7 @@
     }
   ],
   "latest": {
-    "enabled": false,
+    "enabled": true,
     "heading": "Ultimele publicații tehnice",
     "subtitle": "Specificații recente, standarde și studii de caz",
     "limit": 6,

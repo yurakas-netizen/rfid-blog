@@ -6,7 +6,7 @@ description: "Analiza techniczna architektury DPP opartej na GS1 Digital Link i
   EPCIS 2.0 dla tekstyliów i baterii: ograniczenia pamięci pasywnej RFID
   (512–2048 bitów) wobec wymagań ESPR (8–10 kbit), fizyka anten w tkaninach i na
   obudowach Li-ion oraz 5-letnie TCO w PLN."
-date: 2026-08-31T14:27:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: next-gen_industrial_rfid_applications-4_1.jpg
 categories:
   - RFID Solutions

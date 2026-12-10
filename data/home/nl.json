@@ -12,7 +12,7 @@
     "metrics": [
       {
         "value": "20",
-        "label": "Taalversies"
+        "label": "Languages"
       },
       {
         "value": "865–928 MHz",
@@ -47,7 +47,7 @@
     }
   ],
   "latest": {
-    "enabled": false,
+    "enabled": true,
     "heading": "Nieuwste technische publicaties",
     "subtitle": "Recente specificaties, normen en praktijkcases",
     "limit": 6,

@@ -2,7 +2,7 @@
 title: "RFID в ритейле: повышение точности инвентаризации до 99% | Опыт Zara, Decathlon, ROI 25%"
 slug: rfid-v-riteyle-povyshenie-tochnosti-inventarizatsii-do-99-opyt-zara-decathlon
 description: "Технический анализ UHF RFID в розничной торговле: сравнение со штрих-кодом, стандарты GS1 SGTIN-96, кейсы внедрения (Zara, Decathlon, Lululemon), снижение потерь (shrinkage) и расчет окупаемости инвестиций."
-date: 2026-07-22T09:29:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01_3.webp
 categories:
   - RFID Технологии

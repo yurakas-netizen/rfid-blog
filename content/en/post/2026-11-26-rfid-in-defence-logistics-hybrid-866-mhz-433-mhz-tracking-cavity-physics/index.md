@@ -8,7 +8,7 @@ description: "Technical analysis of multi-layered hybrid In-Transit Visibility
   Covers resonant cavity physics, STANAG 2233, Ofcom IR 2030, Def Stan 00-35,
   AECTP-400, Q = 5–6, Miller M=4, and 5-year TCO in GBP for 12,000 steel
   containers."
-date: 2026-05-02T08:33:00.000Z
+date: 2026-06-08T22:00:00.000Z
 image: industrial_rfid_ecosystem-2_1.jpg
 categories:
   - RFID Solutions

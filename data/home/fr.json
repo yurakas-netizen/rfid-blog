@@ -15,8 +15,8 @@
         "label": "Articles"
       },
       {
-        "value": "34",
-        "label": "Tags techniques"
+        "value": "21",
+        "label": "Tags"
       },
       {
         "value": "865–928 MHz",
@@ -51,7 +51,7 @@
     }
   ],
   "latest": {
-    "enabled": false,
+    "enabled": true,
     "heading": "Dernières publications techniques",
     "subtitle": "Spécifications récentes, normes et cas industriels",
     "limit": 6,

@@ -2,10 +2,10 @@
 title: "RFID в рітейлі: підвищення точності інвентаризації до 99% | Досвід Zara, ROI 25%"
 slug: rfid-v-riteyli-pidvishchennya-tochnosti-inventarizatsiyi-do-99-dosvid-zara-roi
 description: "Технічний аналіз UHF RFID у роздрібній торгівлі: порівняння зі штрих-кодом, стандарти GS1 SGTIN-96, кейси впровадження (Zara, Decathlon, Lululemon), зниження втрат (shrinkage) та розрахунок окупності інвестицій."
-date: 2026-07-22T09:29:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01_3.webp
 categories:
-  - RFID технології
+  - RFID Технологии
 tags:
   - SGTIN-96
   - Omnichannel

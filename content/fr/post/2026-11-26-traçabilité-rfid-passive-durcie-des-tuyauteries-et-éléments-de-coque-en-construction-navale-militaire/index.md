@@ -7,7 +7,7 @@ description: "Analyse technique de la RFID UHF passive (ISO/IEC 18000-63) pour
   étiquettes 316L encapsulées, compatibilité RAM, DNV-CG-0339, Lloyd's Register
   Type Approval, ETSI EN 302 208, GIAI-96/EPCIS 2.0 et TCO sur cinq ans en EUR
   pour 5 000 tuyauteries."
-date: 2026-09-06T16:01:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: next-gen_industrial_rfid_applications-2_4.jpg
 categories:
   - RFID Solutions

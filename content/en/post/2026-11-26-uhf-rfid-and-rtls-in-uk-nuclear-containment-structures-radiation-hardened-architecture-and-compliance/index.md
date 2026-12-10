@@ -8,7 +8,7 @@ description: "Technical specification for radiation-tolerant UHF RFID and RTLS
   fade margin through reinforced concrete and borated water, unidirectional
   hardware data diode for IEC 62443-3-3 / NCSC CAF compliance, and 5-year TCO in
   GBP for 1,200 assets."
-date: 2026-06-17T15:05:00.000Z
+date: 2026-06-09T22:00:00.000Z
 image: матриця_екстремальної_індустрії-4_1.jpg
 categories:
   - RFID Solutions

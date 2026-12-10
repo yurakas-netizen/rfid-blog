@@ -2,10 +2,10 @@
 title: "RFID в пральнях: зниження втрат текстилю на 40% | Термостійкі мітки, автоматизація"
 slug: rfid-v-pralnyakh-znizhennya-vtrat-tekstilyu-na-40-termostiyki-mitki
 description: "Технічний аналіз UHF RFID у комерційних пральнях: термостійкі транспондери (PPS, кераміка), кейси впровадження (Crowne Plaza, University Hospital Zurich), зниження втрат (shrinkage) та розрахунок ROI для готелів і лікарень."
-date: 2026-07-04T12:47:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01_4.webp
 categories:
-  - RFID технології
+  - RFID Технологии
 tags:
   - ROI
   - ISO 15883

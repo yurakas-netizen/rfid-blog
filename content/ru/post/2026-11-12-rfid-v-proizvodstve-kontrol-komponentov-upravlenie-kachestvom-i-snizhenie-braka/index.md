@@ -2,7 +2,7 @@
 title: "RFID в производстве: контроль компонентов, управление качеством и снижение брака"
 slug: rfid-v-proizvodstve-kontrol-komponentov-upravlenie-kachestvom-i-snizhenie-braka
 description: "Технический анализ внедрения RFID в Industry 4.0: отслеживание компонентов на конвейере, защита от ошибок сборки (Poka-Yoke), контроль инструмента FOD и создание цифровых паспортов продукции."
-date: 2026-07-16T16:55:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image03_1.webp
 categories:
   - RFID Технологии

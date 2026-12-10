@@ -2,10 +2,10 @@
 title: "RFID in Healthcare: Cut Inventory Losses by 30% | GS1/WHO Standards, ROI"
 slug: rfid-in-healthcare-cut-inventory-losses-by-30-gs1-who-standards-roi
 description: "Technical analysis of UHF RFID and RTLS in healthcare: reducing medication and equipment losses, cold chain monitoring, integration with EMR/HIS via GS1 and HL7 FHIR standards."
-date: 2026-07-10T14:21:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01_5.webp
 categories:
-  - RFID Technologies
+  - RFID Технологии
 tags:
   - GS1 Healthcare
   - RTLS

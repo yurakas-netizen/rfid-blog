@@ -5,7 +5,7 @@ description: "Teknisk analyse av fast Q=4 versus adaptiv anti-kollisjon i UHF
   RFID-porter for kjølekjeden: ISO/IEC 18000-63, ETSI EN 302 208, GS1 EPCIS 2.0,
   EU GDP, BAP-loggere, matematisk modell og femårig TCO i NOK for 48 000 enheter
   per år."
-date: 2026-08-25T12:53:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: industrial_rfid_in_extreme_environments-3_1.jpg
 categories:
   - RFID Solutions

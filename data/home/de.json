@@ -12,11 +12,11 @@
     "metrics": [
       {
         "value": "14",
-        "label": "Fachbeiträge"
+        "label": "Articles"
       },
       {
-        "value": "75",
-        "label": "Technische Tags"
+        "value": "0",
+        "label": "Tags"
       },
       {
         "value": "865–928 MHz",
@@ -51,7 +51,7 @@
     }
   ],
   "latest": {
-    "enabled": false,
+    "enabled": true,
     "heading": "Aktuelle Fachpublikationen",
     "subtitle": "Alle kürzlich veröffentlichten Analysen und Normenberichte",
     "limit": 6,

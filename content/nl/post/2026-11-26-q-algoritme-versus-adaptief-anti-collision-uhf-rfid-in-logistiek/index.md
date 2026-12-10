@@ -5,7 +5,7 @@ description: "Technische analyse van Q-algoritme versus adaptieve anti-collision
   in UHF RFID-leespoorten voor logistiek: ISO/IEC 18000-63, ETSI EN 302 208, GS1
   EPCIS 2.0, wiskundig model, scenario's en vijfjarige TCO in EUR voor 50.000
   dozen per jaar."
-date: 2026-10-22T14:33:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: матриця_екстремальної_індустрії-1_3.jpg
 categories:
   - RFID Solutions

@@ -7,7 +7,7 @@ description: "Analisi tecnica di UHF RFID on-metal e RTLS per la tracciabilità
   distribuiti: EN 1090-2, DNV-CG-0339, Regolamento UE 2018/608, ISO 20816-3,
   architettura RFID+RTLS su chiatta e TCO a cinque anni in EUR per 5.000
   componenti critici."
-date: 2026-10-16T12:59:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: матриця_екстремальної_індустрії-1_2.jpg
 categories:
   - RFID Solutions

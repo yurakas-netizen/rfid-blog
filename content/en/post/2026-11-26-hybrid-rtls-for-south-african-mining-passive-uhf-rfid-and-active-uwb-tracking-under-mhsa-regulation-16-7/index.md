@@ -8,7 +8,7 @@ description: "Technical analysis of hybrid real-time location systems for South
   active HRP UWB (IEEE 802.15.4z-2020) on mobile machines and personnel, WLS
   with Huber estimation, Bayesian RFID fusion, ICASA spectrum regulations, SANS
   10108/SANS 60079, and 5-year TCO in ZAR for 1,200 assets / 120 machines."
-date: 2026-05-31T09:23:00.000Z
+date: 2026-06-08T22:00:00.000Z
 image: industry_4.0_identification-5_4.jpg
 categories:
   - RFID Solutions

@@ -8,12 +8,6 @@
 {{- $posts := partial "helper/pages.html" . -}}
 {{- $totalPosts := len $posts -}}
 
-{{- $contactMap := dict "uk" "Зв'язатися з нами" "ru" "Связаться с нами" "en" "Contact Us" "da" "Kontakt os" "de" "Kontakt aufnehmen" "fr" "Nous contacter" "pl" "Skontaktuj się" "es" "Contáctenos" "it" "Contattaci" "nl" "Neem contact op" "pt" "Fale conosco" "sv" "Kontakta oss" "no" "Kontakt oss" "fi" "Ota yhteyttä" "cs" "Kontaktujte nás" "sk" "Kontaktujte nás" "ro" "Contactați-ne" "bg" "Свържете се с нас" "et" "Võtke ühendust" "lt" "Susisiekite su mumis" -}}
-{{- $contactLabel := default "Contact Us" (index $contactMap $lang) -}}
-{{- $cityMap := dict "uk" "м. Київ" "ru" "г. Киев" "en" "Kyiv, Ukraine" "de" "Kiew, Ukraine" "pl" "Kijów, Ukraina" "bg" "Киев, Украйна" -}}
-{{- $cityLabel := default "Kyiv, Ukraine" (index $cityMap $lang) -}}
-{{- $hubCapMap := dict "uk" "Інші мовні розділи (кількість статей):" "ru" "Другие языковые разделы (количество статей):" "en" "Other language editions (published articles):" "da" "Andre sprogudgaver (antal artikler):" "de" "Weitere Sprachversionen (Anzahl der Beiträge):" "fr" "Autres éditions linguistiques (nombre d’articles) :" "pl" "Inne wersje językowe (liczba artykułów):" "es" "Otros idiomas disponibles (artículos publicados):" "it" "Altre edizioni linguistiche (numero di articoli):" "nl" "Andere taalversies (aantal artikelen):" "pt" "Outros idiomas disponíveis (artigos publicados):" "sv" "Andra språkversioner (antal artiklar):" "no" "Andre språkversjoner (antall artikler):" "fi" "Muut kieliversiot (artikkelien määrä):" "cs" "Další jazykové verze (počet článků):" "sk" "Ďalšie jazykové verzie (počet článkov):" "ro" "Alte versiuni lingvistice (număr de articole):" "bg" "Други езикови версии (брой статии):" "et" "Muud keeleversioonid (artiklite arv):" "lt" "Kitos kalbų versijos (straipsnių skaičius):" -}}
-{{- $hubCaption := default "Other language editions (published articles):" (index $hubCapMap $lang) -}}
 {{- if not $cfg -}}
     <section class="article-list">
         {{ range $posts }}
@@ -44,25 +38,6 @@
                 {{- if and $hero.secondaryCtaLabel $secondaryUrl -}}
                     <a class="sc-btn sc-btn--secondary" href="{{ $secondaryUrl }}">{{ $hero.secondaryCtaLabel }}</a>
                 {{- end -}}
-                <a class="sc-btn sc-btn--contact" href="#site-contacts">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>
-                    <span>{{ $contactLabel }}</span>
-                </a>
-            </div>
-            <div class="sc-hero__contacts">
-                <a href="tel:+380661536030" class="sc-hero__contact-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>
-                    <span>+380 66 153 60 30</span>
-                </a>
-                <a href="mailto:info@rfid.org.ua" class="sc-hero__contact-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-                    <span>info@rfid.org.ua</span>
-                </a>
-                <span class="sc-hero__contact-link is-static">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></svg>
-                    <span>{{ $cityLabel }}</span>
-                </span>
-                <a href="https://t.me/+380661536030" target="_blank" rel="noopener noreferrer" class="sc-hero__contact-link">Telegram &rarr;</a>
             </div>
             {{- with $hero.metrics -}}
                 <div class="sc-hero__metrics">
@@ -118,43 +93,11 @@
         {{- end -}}
         {{- if gt (len $populated) 0 -}}
             <section class="sc-empty-branch">
-                <div class="sc-empty-branch__caption">{{ $hubCaption }}</div>
                 <div class="sc-empty-branch__links">
                     {{- range $populated -}}
-                        {{- $c := .Count -}}
-                        {{- $m100 := mod $c 100 -}}
-                        {{- $m10 := mod $c 10 -}}
-                        {{- $cUnit := "articles" -}}
-                        {{- if eq $lang "uk" -}}
-                            {{- if and (eq $m10 1) (ne $m100 11) -}}{{- $cUnit = "стаття" -}}
-                            {{- else if and (ge $m10 2) (le $m10 4) (or (lt $m100 12) (gt $m100 14)) -}}{{- $cUnit = "статті" -}}
-                            {{- else -}}{{- $cUnit = "статей" -}}{{- end -}}
-                        {{- else if eq $lang "ru" -}}
-                            {{- if and (eq $m10 1) (ne $m100 11) -}}{{- $cUnit = "статья" -}}
-                            {{- else if and (ge $m10 2) (le $m10 4) (or (lt $m100 12) (gt $m100 14)) -}}{{- $cUnit = "статьи" -}}
-                            {{- else -}}{{- $cUnit = "статей" -}}{{- end -}}
-                        {{- else if eq $lang "pl" -}}
-                            {{- $cUnit = cond (eq $c 1) "artykuł" (cond (and (ge $m10 2) (le $m10 4) (or (lt $m100 12) (gt $m100 14))) "artykuły" "artykułów") -}}
-                        {{- else if eq $lang "de" -}}
-                            {{- $cUnit = "Artikel" -}}
-                        {{- else if or (eq $lang "da") (eq $lang "sv") (eq $lang "no") -}}
-                            {{- $cUnit = cond (eq $c 1) "artikel" "artiklar" -}}
-                            {{- if eq $lang "da" -}}{{- $cUnit = cond (eq $c 1) "artikel" "artikler" -}}{{- end -}}
-                            {{- if eq $lang "no" -}}{{- $cUnit = cond (eq $c 1) "artikkel" "artikler" -}}{{- end -}}
-                        {{- else if eq $lang "fr" -}}
-                            {{- $cUnit = cond (eq $c 1) "article" "articles" -}}
-                        {{- else if eq $lang "es" -}}
-                            {{- $cUnit = cond (eq $c 1) "artículo" "artículos" -}}
-                        {{- else if eq $lang "it" -}}
-                            {{- $cUnit = cond (eq $c 1) "articolo" "articoli" -}}
-                        {{- else if eq $lang "nl" -}}
-                            {{- $cUnit = cond (eq $c 1) "artikel" "artikelen" -}}
-                        {{- else -}}
-                            {{- $cUnit = cond (eq $c 1) "article" "articles" -}}
-                        {{- end -}}
                         <a class="sc-lang-jump" href="{{ .Permalink }}">
                             <span>{{ .DisplayLabel }}</span>
-                            <span class="sc-lang-jump__count">{{ $c }} {{ $cUnit }}</span>
+                            <span class="sc-lang-jump__count">{{ .Count }}</span>
                         </a>
                     {{- end -}}
                 </div>
@@ -231,7 +174,6 @@
             {{- end -}}
 
             {{- /* 3. CURATED TRACKS */ -}}
-            {{- $shownPermalinks := $featuredPermalinks -}}
 
             {{- range $track := $cfg.tracks -}}
                 {{- $tLimit := int (default 2 $track.limit) -}}
@@ -340,9 +282,6 @@
 
                 {{- $tPosts := first $effectiveLimit $tMatched -}}
                 {{- if gt (len $tPosts) 0 -}}
-                    {{- range $tPosts -}}
-                        {{- $shownPermalinks = $shownPermalinks | append .RelPermalink -}}
-                    {{- end -}}
                     {{- $tRawUrl := default "" $track.linkUrl -}}
                     {{- if not $tRawUrl -}}
                         {{- if and (eq $tType "category") $track.filterValue -}}
@@ -410,17 +349,11 @@
                 {{- end -}}
             {{- end -}}
 
-            {{- /* 4. LATEST INDEX STRIP (only remaining non-duplicate posts) */ -}}
+            {{- /* 4. LATEST INDEX STRIP */ -}}
             {{- $latest := $cfg.latest -}}
             {{- if and $latest (ne $latest.enabled false) -}}
-                {{- $remainingForLatest := slice -}}
-                {{- range $posts -}}
-                    {{- if not (in $shownPermalinks .RelPermalink) -}}
-                        {{- $remainingForLatest = $remainingForLatest | append . -}}
-                    {{- end -}}
-                {{- end -}}
                 {{- $lLimit := int (default 6 $latest.limit) -}}
-                {{- $lPosts := first $lLimit $remainingForLatest -}}
+                {{- $lPosts := first $lLimit $posts -}}
                 {{- if gt (len $lPosts) 0 -}}
                     {{- $archUrl := partial "home/resolve-url.html" (dict "Url" (default "/archives/" $latest.archiveUrl) "Lang" $lang) -}}
                     <section class="sc-section">

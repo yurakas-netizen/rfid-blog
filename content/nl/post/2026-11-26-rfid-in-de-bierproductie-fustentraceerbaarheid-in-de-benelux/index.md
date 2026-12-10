@@ -5,7 +5,7 @@ description: "Technische analyse van UHF RFID on-metal tags voor retourneerbare
   bierfusten: NaOH-reiniging bij 85 °C, PPS- en keramische behuizingen, GRAI-96,
   GS1 EPCIS 2.0, ETSI EN 302 208 en een vijfjarige TCO in EUR voor 100.000
   fusten."
-date: 2026-08-19T10:19:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: industrial_rfid_in_extreme_environments-4_3.jpg
 categories:
   - RFID Solutions

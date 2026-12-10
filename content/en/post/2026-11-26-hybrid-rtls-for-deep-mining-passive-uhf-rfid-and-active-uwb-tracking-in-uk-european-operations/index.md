@@ -9,7 +9,7 @@ description: "Technical analysis of hybrid real-time location systems for UK
   trilateration and Bayesian RFID fusion, Ofcom IR 2030, UKEX/ATEX Group I,
   Mines Regulations 2014, and 5-year TCO in GBP for 1,200 assets / 18 km of
   drifts."
-date: 2026-06-06T11:57:00.000Z
+date: 2026-06-08T22:00:00.000Z
 image: industrial_rfid_in_extreme_environments-1_4.jpg
 categories:
   - RFID Solutions

@@ -12,7 +12,7 @@
     "metrics": [
       {
         "value": "20",
-        "label": "Kalbų versijos"
+        "label": "Languages"
       },
       {
         "value": "865–928 MHz",
@@ -47,7 +47,7 @@
     }
   ],
   "latest": {
-    "enabled": false,
+    "enabled": true,
     "heading": "Naujausios techninės publikacijos",
     "subtitle": "Naujausi standartai, specifikacijos ir diegimo atvejai",
     "limit": 6,

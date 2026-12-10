@@ -7,7 +7,7 @@ description: "Technical analysis of UHF RFID (ISO/IEC 18000-63:2021) and Global
   ≈ 17.3 cm at 866 MHz), IEEE 1588 PTP synchronization, Edge NPU sizing for
   YOLOv8n, Ofcom IR 2030, ISO 3691-4:2023, UK GDPR edge anonymisation, and
   5-year TCO in GBP for a 10,000 m² DC."
-date: 2026-05-28T08:06:00.000Z
+date: 2026-06-08T22:00:00.000Z
 image: next-gen_industrial_rfid_applications-2_2.jpg
 categories:
   - RFID Solutions

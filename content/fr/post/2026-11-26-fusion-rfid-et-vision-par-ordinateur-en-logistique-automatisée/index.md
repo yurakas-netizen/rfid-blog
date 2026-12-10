@@ -5,7 +5,7 @@ description: "Analyse technique de la fusion RFID UHF (ISO/IEC 18000-63) et
   vision par ordinateur en logistique : pipeline asynchrone, coordination
   événementielle, ETSI EN 302 208, GS1 EPCIS 2.0, et TCO sur cinq ans en EUR
   pour un centre de distribution de 50 000 colis/jour."
-date: 2026-10-05T08:51:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: next-gen_industrial_rfid_applications-5_2.jpg
 categories:
   - RFID Solutions

@@ -5,7 +5,7 @@ description: "Technische analyse van UHF RFID in de chemische procesindustrie:
   ATEX 2014/34/EU, IEC 60079, ETSI EN 302 208, chemisch resistente PPS- en
   keramische on-metal tags, GRAI-96, GS1 EPCIS 2.0 en een vijfjarige TCO in EUR
   voor 50.000 transportcontainers."
-date: 2026-08-22T11:36:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: industrial_rfid_in_extreme_environments-3_3.jpg
 categories:
   - RFID Solutions

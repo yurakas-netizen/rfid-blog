@@ -5,7 +5,7 @@ description: "Teknisk analyse av UHF RFID på godsvogner under norske forhold:
   DIN EN 61373 Kategori 2 vibrasjon (5,4 m/s² RMS ≈ 0,55 g), vinterdrift ved −40
   °C, EN 50125-1, EN 50155, DIN EN 17230, GS1 EPCIS 2.0 og femårig TCO i NOK for
   800 godsvogner."
-date: 2026-09-20T12:26:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: матриця_екстремальної_індустрії-4_2.jpg
 categories:
   - RFID Solutions

@@ -5,7 +5,7 @@ description: "Technical analysis of high-temperature UHF RFID for UK CAA / EASA
   Part-145 aero-engine MRO: SOI CMOS with FRAM memory, sintered Al₂O₃ ceramic
   packaging, Q = 7–8, Miller M=4, SAE AS5678, ATA Spec 2000 Chapter 9-5, CS-25
   Appendix F, and 5-year TCO in GBP for 15,000 turbine blades/year."
-date: 2026-04-20T13:25:00.000Z
+date: 2026-06-08T22:00:00.000Z
 image: industry_4.0_identification-5_1.jpg
 categories:
   - RFID Solutions

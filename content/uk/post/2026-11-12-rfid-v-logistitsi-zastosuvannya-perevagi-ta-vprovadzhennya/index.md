@@ -2,10 +2,10 @@
 title: "RFID в логістиці: Застосування, переваги та впровадження"
 slug: rfid-v-logistitsi-zastosuvannya-perevagi-ta-vprovadzhennya
 description: "Технічний аналіз UHF RFID у складській логістиці: прискорення приймання на 90%, зниження помилок комплектації до 5%, розрахунок ROI (18–24 місяці) та інтеграція з WMS."
-date: 2026-07-13T15:38:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01_8.webp
 categories:
-  - RFID технології
+  - RFID Технологии
 tags:
   - WMS
   - GS1

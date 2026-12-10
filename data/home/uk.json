@@ -12,7 +12,7 @@
     "metrics": [
       {
         "value": "20",
-        "label": "Мовних версій"
+        "label": "Languages"
       },
       {
         "value": "865–928 MHz",
@@ -47,7 +47,7 @@
     }
   ],
   "latest": {
-    "enabled": false,
+    "enabled": true,
     "heading": "Останні технічні нотатки",
     "subtitle": "Нові матеріали, стандарти та результати випробувань",
     "limit": 6,

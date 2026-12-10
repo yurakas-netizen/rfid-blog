@@ -12,7 +12,7 @@
     "metrics": [
       {
         "value": "20",
-        "label": "Språkversioner"
+        "label": "Languages"
       },
       {
         "value": "865–928 MHz",
@@ -47,7 +47,7 @@
     }
   ],
   "latest": {
-    "enabled": false,
+    "enabled": true,
     "heading": "Senaste tekniska publikationer",
     "subtitle": "Nya specifikationer, standarder och fallstudier",
     "limit": 6,

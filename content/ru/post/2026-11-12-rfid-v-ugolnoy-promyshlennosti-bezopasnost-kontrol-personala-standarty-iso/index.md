@@ -2,7 +2,7 @@
 title: "RFID в угольной промышленности: безопасность, контроль персонала, стандарты ISO"
 slug: rfid-v-ugolnoy-promyshlennosti-bezopasnost-kontrol-personala-standarty-iso
 description: "Технический анализ внедрения RFID в угольных шахтах: отслеживание персонала в реальном времени, контроль оборудования, снижение аварийности на 67%, соответствие стандартам ATEX/IECEx и ISO 45001."
-date: 2026-07-01T11:30:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01.webp
 categories:
   - RFID Технологии

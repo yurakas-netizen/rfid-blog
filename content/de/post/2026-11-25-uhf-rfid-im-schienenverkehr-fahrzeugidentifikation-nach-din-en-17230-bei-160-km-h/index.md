@@ -7,7 +7,7 @@ description: "Technische Analyse der automatischen Fahrzeugidentifikation (AVI)
   1305/2014), EN 50155/61373, FM0 vs. Miller M=2/M=4 bei 160 km/h (70–90 ms
   Lesefenster), 2 W ERP nach ETSI EN 302 208, Metall-Keramik-Transponder
   316L/Al₂O₃ und GS1 GIAI/EPCIS 2.0."
-date: 2026-06-23T08:39:00.000Z
+date: 2026-06-09T22:00:00.000Z
 image: industry_4.0_identification-2_1.jpg
 categories:
   - RFID Solutions

@@ -2,10 +2,10 @@
 title: "RFID in Commercial Laundries: 40% Loss Reduction | Heat-Resistant Tags, Automation ROI"
 slug: rfid-in-commercial-laundries-40-loss-reduction-heat-resistant-tags-automation
 description: "Technical analysis of UHF RFID in commercial laundries: heat-resistant transponders (PPS, ceramic), implementation cases (Crowne Plaza, University Hospital Zurich), shrinkage reduction, and ROI calculation for hotels and hospitals."
-date: 2026-07-04T12:47:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01_4.webp
 categories:
-  - RFID Technologies
+  - RFID Технологии
 tags:
   - ROI
   - ISO 15883

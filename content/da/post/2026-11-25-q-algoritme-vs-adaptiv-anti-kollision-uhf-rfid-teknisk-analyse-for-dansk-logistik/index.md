@@ -7,7 +7,7 @@ description: Teknisk analyse af Dynamic Q-algoritmen i ISO/IEC 18000-63 (EPC
   Dynamic Q) i danske højhastighedssorteringsanlæg. Belyser FM0 vs. Miller M=4 i
   ETSI EN 302 208 (865–868 MHz, 2 W ERP) og tre danske cases, hvor read rate
   løftes fra 89–90 % til 99,3–99,6 % uden hardwareudskiftning.
-date: 2026-05-11T11:24:00.000Z
+date: 2026-06-08T22:00:00.000Z
 image: матриця_екстремальної_індустрії-1_3.jpg
 categories:
   - RFID Solutions

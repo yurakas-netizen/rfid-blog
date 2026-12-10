@@ -7,7 +7,7 @@ description: "Technische Analyse von Hochtemperatur-Keramik-RFID-Transpondern
   Luftfahrt-MRO: Überlebenstemperatur vs. Betriebslesetemperatur, Q = 7/8 bei
   100 Schaufeln, SAE AS5678, ATA Spec 2000 Chapter 9-5, EASA Part-145 und TCO
   für 15.000 Inconel-Schaufeln."
-date: 2026-04-20T13:25:00.000Z
+date: 2026-06-08T22:00:00.000Z
 image: industry_4.0_identification-3_2.jpg
 categories:
   - RFID Solutions

@@ -127,31 +127,6 @@
       }
     },
     {
-      "id": "rfid-system-architecture",
-      "translations": {
-        "uk": "Архітектура RFID-систем",
-        "en": "RFID System Architecture",
-        "da": "RFID-systemarkitektur",
-        "de": "RFID-Systemarchitektur",
-        "fr": "Architecture des systèmes RFID",
-        "ru": "Архитектура RFID-систем",
-        "pl": "Architektura systemów RFID",
-        "es": "Arquitectura de sistemas RFID",
-        "it": "Architettura dei sistemi RFID",
-        "nl": "RFID-systeemarchitectuur",
-        "pt": "Arquitetura de sistemas RFID",
-        "sv": "RFID-systemarkitektur",
-        "no": "RFID-systemarkitektur",
-        "fi": "RFID-järjestelmäarkkitehtuuri",
-        "cs": "Architektura RFID systémů",
-        "sk": "Architektúra RFID systémov",
-        "ro": "Arhitectura sistemelor RFID",
-        "bg": "Архитектура на RFID системи",
-        "et": "RFID-süsteemide arhitektuur",
-        "lt": "RFID sistemų architektūra"
-      }
-    },
-    {
       "id": "cybersecurity",
       "translations": {
         "uk": "Кібербезпека",

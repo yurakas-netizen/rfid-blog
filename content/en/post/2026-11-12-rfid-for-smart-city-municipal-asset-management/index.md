@@ -2,7 +2,7 @@
 title: "RFID for Smart City: Municipal Asset Management"
 slug: rfid-for-smart-city-municipal-asset-management
 description: "Technical analysis of RFID implementation in the 'Smart City' concept: infrastructure management (lights, signs), waste collection automation (PAYT), dynamic parking pricing, and emergency vehicle priority."
-date: 2026-07-24T10:46:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01_9.webp
 categories:
   - RFID Technologies

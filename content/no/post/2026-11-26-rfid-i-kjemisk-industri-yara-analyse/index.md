@@ -5,7 +5,7 @@ description: "Teknisk analyse av UHF RFID på gjenbrukbare big-bags ved et norsk
   gjødselanlegg: materialvalg (PPS, PVDF, keramikk Al₂O₃), ammoniakk,
   salpetersyre og NH₄NO₃-støv, Seveso III, ATEX, ETSI EN 302 208, GS1 EPCIS 2.0
   og femårig TCO i NOK for 3 000 big-bags."
-date: 2026-08-22T11:36:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: матриця_екстремальної_індустрії-4_1.jpg
 categories:
   - RFID Solutions

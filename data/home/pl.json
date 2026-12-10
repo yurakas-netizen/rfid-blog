@@ -12,7 +12,7 @@
     "metrics": [
       {
         "value": "20",
-        "label": "Wersje językowe"
+        "label": "Languages"
       },
       {
         "value": "865–928 MHz",
@@ -47,7 +47,7 @@
     }
   ],
   "latest": {
-    "enabled": false,
+    "enabled": true,
     "heading": "Najnowsze publikacje techniczne",
     "subtitle": "Bieżące analizy, normy i wdrożenia przemysłowe",
     "limit": 6,

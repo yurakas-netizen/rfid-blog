@@ -2,7 +2,7 @@
 title: "RFID in Sports and Events: E-Ticketing, Access Control, and Participant Tracking"
 slug: rfid-in-sports-and-events-e-ticketing-access-control-and-participant-tracking
 description: "Technical analysis of RFID application at mass events: UHF tickets for throughput up to 1000 people/min, NFC wristbands for cashless payments, RTLS for athletes, and fraud protection."
-date: 2026-07-27T11:03:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01_11.webp
 categories:
   - RFID Technologies

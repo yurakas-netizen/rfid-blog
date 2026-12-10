@@ -2,10 +2,10 @@
 title: "RFID in Retail: Inventory Accuracy to 99% | Zara, Decathlon Case Studies, 25% ROI"
 slug: rfid-in-retail-inventory-accuracy-to-99-zara-decathlon-case-studies-25-roi
 description: "Technical analysis of UHF RFID in retail: comparison with barcodes, GS1 SGTIN-96 standards, implementation cases (Zara, Decathlon, Lululemon), shrinkage reduction, and investment ROI calculation."
-date: 2026-07-22T09:29:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01_3.webp
 categories:
-  - RFID Technologies
+  - RFID Технологии
 tags:
   - SGTIN-96
   - Omnichannel

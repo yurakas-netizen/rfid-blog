@@ -5,7 +5,7 @@ description: Analiză tehnică a implementării UHF RFID în industria auto,
   abordând rezistența materialelor (ceramică Al₂O₃), algoritmul Q adaptiv,
   cerințele IATF 16949 și integrarea cu GS1 EPCIS 2.0, inclusiv un TCO pe 5 ani
   în RON.
-date: 2026-10-28T16:07:00.000Z
+date: 2026-11-15T10:00:00.000Z
 image: image01_4.webp
 categories:
   - UHF RFID

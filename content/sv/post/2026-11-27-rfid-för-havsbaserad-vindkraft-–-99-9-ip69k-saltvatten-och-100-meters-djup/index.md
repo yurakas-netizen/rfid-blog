@@ -5,7 +5,7 @@ description: Teknisk analys av hybrid RFID-arkitektur (UHF i luft, LF under
   vatten) för havsbaserad vindkraft. Behandlar IP69K-kapsling,
   korrosionsbeständighet (ISO 9227), GS1 EPCIS 2.0-integration och en 5-årig
   TCO-beräkning i SEK.
-date: 2026-11-14T13:49:00.000Z
+date: 2026-11-15T10:00:00.000Z
 image: image01_3.webp
 categories:
   - UHF RFID

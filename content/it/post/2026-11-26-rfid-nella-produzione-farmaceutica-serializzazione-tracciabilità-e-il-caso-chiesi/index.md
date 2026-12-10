@@ -6,7 +6,7 @@ description: "Analisi tecnica di UHF RFID (ISO/IEC 18000-63) nella produzione
   farmaceutica: serializzazione EU FMD, validazione GMP Annex 11, tag
   sterilizzabili in PEEK e ceramica, lettura affidabile in camera bianca e TCO a
   cinque anni in EUR per una linea di riempimento aerosol."
-date: 2026-10-10T10:25:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: industry_4.0_identification-1_3.jpg
 categories:
   - RFID Solutions

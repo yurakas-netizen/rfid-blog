@@ -3,18 +3,14 @@
 {{ define "main" }}
 {{- $lang := .Language.Lang -}}
 {{- $cfg := index hugo.Data "catalog-settings" -}}
-{{- $uiAll := index hugo.Data "catalog-ui" | default dict -}}
-{{- $enUi := index $uiAll "en" | default dict -}}
-{{- $langUi := index $uiAll $lang | default dict -}}
-{{- $ui := merge $enUi $langUi -}}
 {{- $pm := "item" -}}
 {{- $defCur := "EUR" -}}
 {{- if $cfg -}}
   {{- $pm = default "item" $cfg.priceVisibilityMode -}}
   {{- $defCur = default "EUR" $cfg.defaultCurrency -}}
 {{- end -}}
-{{- $title := .Title | default ($ui.sectionTitle | default "Catalog: Hardware, Tags & Software") -}}
-{{- $subtitle := .Description | default ($ui.sectionSubtitle | default "Industrial UHF RFID readers, directional antennas, specialized transponders, and middleware SDKs.") -}}
+{{- $title := .Title | default "Catalog: Hardware, Tags & Software" -}}
+{{- $subtitle := .Description | default "Industrial UHF RFID readers, directional antennas, specialized transponders, and middleware SDKs." -}}
 {{- $pages := sort .RegularPages "Weight" "asc" -}}
 {{- $brandDisplay := dict -}}
 {{- $brandCounts := dict -}}
@@ -44,33 +40,33 @@
     </div>
     <div class="rfid-cat-hero__counter">
       <span class="rfid-cat-hero__count" id="catVisibleCount">{{ len $pages }}</span>
-      <span class="rfid-cat-hero__count-label">{{ $ui.itemsCountLabel | default "items" }}</span>
+      <span class="rfid-cat-hero__count-label">{{ if eq $lang "uk" }}позицій{{ else if eq $lang "ru" }}позиций{{ else }}items{{ end }}</span>
     </div>
   </div>
 
   <div class="rfid-cat-toolbar" role="region" aria-label="Catalog Filter">
     <div class="rfid-cat-tabs" role="tablist" id="catTypeTabs">
-      <button type="button" class="rfid-cat-tab is-active" data-type="all">{{ $ui.allTypes | default "All Equipment" }}</button>
-      <button type="button" class="rfid-cat-tab" data-type="reader">{{ $ui.typeReader | default "Readers" }}</button>
-      <button type="button" class="rfid-cat-tab" data-type="antenna">{{ $ui.typeAntenna | default "Antennas" }}</button>
-      <button type="button" class="rfid-cat-tab" data-type="tag">{{ $ui.typeTag | default "Tags" }}</button>
-      <button type="button" class="rfid-cat-tab" data-type="software">{{ $ui.typeSoftware | default "Software" }}</button>
-      <button type="button" class="rfid-cat-tab" data-type="accessory">{{ $ui.typeAccessory | default "Accessories" }}</button>
+      <button type="button" class="rfid-cat-tab is-active" data-type="all">{{ if eq $lang "uk" }}Усі позиції{{ else if eq $lang "ru" }}Все позиции{{ else }}All Equipment{{ end }}</button>
+      <button type="button" class="rfid-cat-tab" data-type="reader">{{ if eq $lang "uk" }}Зчитувачі{{ else if eq $lang "ru" }}Считыватели{{ else }}Readers{{ end }}</button>
+      <button type="button" class="rfid-cat-tab" data-type="antenna">{{ if eq $lang "uk" }}Антени{{ else if eq $lang "ru" }}Антенны{{ else }}Antennas{{ end }}</button>
+      <button type="button" class="rfid-cat-tab" data-type="tag">{{ if eq $lang "uk" }}Мітки{{ else if eq $lang "ru" }}Метки{{ else }}Tags{{ end }}</button>
+      <button type="button" class="rfid-cat-tab" data-type="software">{{ if eq $lang "uk" }}ПЗ та SDK{{ else if eq $lang "ru" }}ПО и SDK{{ else }}Software{{ end }}</button>
+      <button type="button" class="rfid-cat-tab" data-type="accessory">{{ if eq $lang "uk" }}Оснащення{{ else if eq $lang "ru" }}Оснастка{{ else }}Accessories{{ end }}</button>
     </div>
     <div class="rfid-cat-search">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/>
         <path d="M21 21l-6 -6"/>
       </svg>
-      <input type="search" id="catSearchInput" placeholder="{{ $ui.searchPlaceholder | default "Filter by model, SKU, protocol..." }}" aria-label="{{ $ui.searchPlaceholder | default "Filter by model, SKU, protocol..." }}" />
+      <input type="search" id="catSearchInput" placeholder="{{ if eq $lang "uk" }}Пошук за моделлю, артикулом...{{ else if eq $lang "ru" }}Поиск по модели, артикулу...{{ else }}Filter by model, SKU, protocol...{{ end }}" />
     </div>
   </div>
 
   {{- if gt (len $brandKeys) 0 -}}
-    <div class="rfid-cat-brands" role="region" aria-label="{{ $ui.brandsLabel | default "Brands" }}">
-      <span class="rfid-cat-brands__label">{{ $ui.brandsLabel | default "Brands" }}</span>
+    <div class="rfid-cat-brands" role="region" aria-label="{{ if eq $lang "uk" }}Бренди{{ else if eq $lang "ru" }}Бренды{{ else if eq $lang "de" }}Marken{{ else if eq $lang "pl" }}Marki{{ else if eq $lang "fr" }}Marques{{ else if eq $lang "da" }}Mærker{{ else }}Brands{{ end }}">
+      <span class="rfid-cat-brands__label">{{ if eq $lang "uk" }}Бренди{{ else if eq $lang "ru" }}Бренды{{ else if eq $lang "de" }}Marken{{ else if eq $lang "pl" }}Marki{{ else if eq $lang "fr" }}Marques{{ else if eq $lang "da" }}Mærker{{ else }}Brands{{ end }}</span>
       <div class="rfid-cat-brands__list" id="catBrandTabs">
-        <button type="button" class="rfid-cat-brand-btn is-active" data-brand="all">{{ $ui.allBrands | default "All Brands" }}</button>
+        <button type="button" class="rfid-cat-brand-btn is-active" data-brand="all">{{ if eq $lang "uk" }}Усі бренди{{ else if eq $lang "ru" }}Все бренды{{ else if eq $lang "de" }}Alle Marken{{ else if eq $lang "pl" }}Wszystkie marki{{ else if eq $lang "fr" }}Toutes les marques{{ else if eq $lang "da" }}Alle mærker{{ else }}All Brands{{ end }}</button>
         {{- range $bk := $brandKeys -}}
           {{- $bName := index $brandDisplay $bk -}}
           {{- $bCnt := index $brandCounts $bk -}}
@@ -88,19 +84,10 @@
   {{- range $pages -}}
     {{- $p := . -}}
     {{- $ctype := default "reader" .Params.catalogType -}}
-    {{- $typeLabel := $ui.typeReader | default "Readers" -}}
-    {{- if eq $ctype "antenna" -}}{{- $typeLabel = $ui.typeAntenna | default "Antennas" -}}
-    {{- else if eq $ctype "tag" -}}{{- $typeLabel = $ui.typeTag | default "Tags" -}}
-    {{- else if eq $ctype "software" -}}{{- $typeLabel = $ui.typeSoftware | default "Software" -}}
-    {{- else if eq $ctype "accessory" -}}{{- $typeLabel = $ui.typeAccessory | default "Accessories" -}}{{- end -}}
     {{- $sku := default "" .Params.sku -}}
     {{- $mfg := strings.TrimSpace (default "" .Params.manufacturer) -}}
     {{- $brandKey := lower $mfg -}}
     {{- $avail := default "order" .Params.availability -}}
-    {{- $availLabel := $ui.availOrder | default "Build-to-order" -}}
-    {{- if eq $avail "in_stock" -}}{{- $availLabel = $ui.availInStock | default "Available for testing" -}}
-    {{- else if eq $avail "discontinued" -}}{{- $availLabel = $ui.availDiscontinued | default "Legacy / Archive" -}}
-    {{- else if eq $avail "software_license" -}}{{- $availLabel = $ui.availLicense | default "Commercial License / SDK" -}}{{- end -}}
     {{- $showPrice := false -}}
     {{- if isset .Params "price" -}}
       {{- if eq $pm "force_show" -}}
@@ -118,14 +105,14 @@
         {{- if .Params.image -}}
           <img src="{{ .Params.image | relURL }}" alt="{{ .Title }}" loading="lazy" />
         {{- else -}}
-          <div class="rfid-cat-card__placeholder">{{ $sku | default $typeLabel }}</div>
+          <div class="rfid-cat-card__placeholder">{{ $sku | default (upper $ctype) }}</div>
         {{- end -}}
       </a>
       <div class="rfid-cat-card__body">
         <div class="rfid-cat-card__meta">
-          <span class="rfid-cat-mono">{{ $sku | default $typeLabel }}</span>
+          <span class="rfid-cat-mono">{{ $sku | default (upper $ctype) }}</span>
           <span>&middot;</span>
-          <span class="rfid-cat-status is-{{ $avail }}"><i class="rfid-cat-dot" aria-hidden="true"></i>{{ $availLabel }}</span>
+          <span class="rfid-cat-status is-{{ $avail }}"><i class="rfid-cat-dot" aria-hidden="true"></i>{{ $avail }}</span>
         </div>
         {{- if $mfg -}}
           <button type="button" class="rfid-cat-card__brand" data-filter-brand="{{ $brandKey }}">{{ $mfg }}</button>
@@ -147,16 +134,16 @@
             {{- if and $showPrice (isset .Params "price") -}}
               <span class="rfid-cat-price-val">{{ $cur }} {{ .Params.price }}{{ with .Params.priceUnit }} {{ . }}{{ end }}</span>
             {{- else -}}
-              <span class="rfid-cat-price-req">{{ $ui.priceOnRequest | default "Project / BOM specification" }}</span>
+              <span class="rfid-cat-price-req">{{ if eq $lang "uk" }}Специфікація під проєкт{{ else if eq $lang "ru" }}Спецификация под проект{{ else }}Project / BOM specification{{ end }}</span>
             {{- end -}}
           </div>
-          <a href="{{ .RelPermalink }}" class="rfid-cat-card__cta">{{ $ui.openCardLabel | default "Specification" }} &rarr;</a>
+          <a href="{{ .RelPermalink }}" class="rfid-cat-card__cta">{{ if eq $lang "uk" }}Специфікація{{ else if eq $lang "ru" }}Спецификация{{ else }}Specification{{ end }} &rarr;</a>
         </div>
       </div>
     </article>
   {{- end -}}
 </div>
-<p id="catNoMatch" class="rfid-cat-empty__text" style="display:none; padding: 18px 0;">{{ $ui.noItemsFound | default "No catalog items match the selected filter." }}</p>
+<p id="catNoMatch" class="rfid-cat-empty__text" style="display:none; padding: 18px 0;">{{ if eq $lang "uk" }}За обраним фільтром позицій у каталозі не знайдено.{{ else if eq $lang "ru" }}По заданному фильтру позиции в каталоге не найдены.{{ else }}No catalog items match the selected filter.{{ end }}</p>
 
 <script>
 (function () {

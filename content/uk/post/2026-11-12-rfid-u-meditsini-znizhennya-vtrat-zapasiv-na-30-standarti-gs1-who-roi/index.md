@@ -2,10 +2,10 @@
 title: "RFID у медицині: зниження втрат запасів на 30% | Стандарти GS1/WHO, ROI"
 slug: rfid-u-meditsini-znizhennya-vtrat-zapasiv-na-30-standarti-gs1-who-roi
 description: "Технічний аналіз UHF RFID та RTLS у охороні здоров'я: скорочення втрат медикаментів та обладнання, контроль холодового ланцюга, інтеграція з EMR/HIS за стандартами GS1 та HL7 FHIR."
-date: 2026-07-10T14:21:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01_5.webp
 categories:
-  - RFID технології
+  - RFID Технологии
 tags:
   - GS1 Healthcare
   - RTLS

@@ -5,7 +5,7 @@ description: "Análisis técnico de UHF RFID on-metal (ISO/IEC 18000-63) para
   trazabilidad de armaduras de hormigón: EN 1090-2, ISO 3834-2, lectura embebida
   a 5–10 cm, GIAI-96/EPCIS 2.0 e integración BIM (IFC), con TCO a cinco años en
   EUR para 10.000 unidades."
-date: 2026-08-28T13:10:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: industrial_rfid_ecosystem-5_3.jpg
 categories:
   - RFID Solutions

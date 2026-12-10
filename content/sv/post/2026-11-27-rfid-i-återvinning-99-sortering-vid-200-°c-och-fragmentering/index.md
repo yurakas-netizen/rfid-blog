@@ -4,7 +4,7 @@ slug: rfid-i-atervinning-99-sortering-vid-200-c-och-fragmentering
 description: Teknisk analys av UHF RFID-system för materialåtervinning,
   inklusive keramiska och on-metal-taggar, adaptiv Q-algoritm och GS1 EPCIS
   2.0-integration, med en 5-årig TCO-beräkning i SEK.
-date: 2026-11-22T16:40:00.000Z
+date: 2026-11-15T10:00:00.000Z
 image: image01_2.webp
 categories:
   - UHF RFID

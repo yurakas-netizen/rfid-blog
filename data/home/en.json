@@ -11,12 +11,12 @@
     "secondaryCtaUrl": "/search/",
     "metrics": [
       {
-        "value": "26",
+        "value": "11",
         "label": "Articles"
       },
       {
-        "value": "109",
-        "label": "Technical Tags"
+        "value": "45",
+        "label": "Tags"
       },
       {
         "value": "865–928 MHz",

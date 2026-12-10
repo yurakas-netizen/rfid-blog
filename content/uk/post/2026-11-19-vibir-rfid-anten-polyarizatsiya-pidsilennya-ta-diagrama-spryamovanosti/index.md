@@ -2,10 +2,10 @@
 title: "Вибір RFID-антен: поляризація, підсилення та діаграма спрямованості"
 slug: vibir-rfid-anten-polyarizatsiya-pidsilennya-ta-diagrama-spryamovanosti
 description: "Інженерний розбір вибору RFID-антен: підсилення, поляризація, діаграма спрямованості, VSWR/axial ratio, обмеження ETSI EN 302 208 і FCC Part 15.247, сценарії впровадження та 5-річна TCO-модель у EUR."
-date: 2026-12-01T10:31:00.000Z
+date: 2026-11-19T22:00:00.000Z
 image: Image01_1.webp
 categories:
-  - Архітектура RFID-систем
+  - Архитектура RFID-систем
 tags:
   - ETSI EN 302 208
   - VSWR

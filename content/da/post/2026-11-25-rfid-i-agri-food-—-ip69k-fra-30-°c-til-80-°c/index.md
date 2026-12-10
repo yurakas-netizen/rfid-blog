@@ -6,7 +6,7 @@ description: Teknisk analyse af UHF RFID (ISO/IEC 18000-63), LF RFID (ISO
   akvakultur. Belyser ATEX Zone 21/22, Q-parameter ved >500 mærker, dielektrisk
   påvirkning fra is og sporbarhed efter Regulation (EC) 178/2002 og GS1 EPCIS
   2.0.
-date: 2026-04-06T08:00:00.000Z
+date: 2026-06-08T22:00:00.000Z
 image: матриця_екстремальної_індустрії-4_3.jpg
 categories:
   - RFID Solutions

@@ -5,7 +5,7 @@ description: "Analisi tecnica di UHF RFID on-metal (ISO/IEC 18000-63) per la
   tracciabilità delle armature in calcestruzzo armato: NTC 2018, Linee Guida
   ANSAG, UNI EN 10080/13670, lettura a -20 °C attraverso 50 mm di conglomerato,
   GIAI-96/EPCIS 2.0 e TCO a cinque anni in EUR per 18.000 gabbie di armatura."
-date: 2026-08-28T13:10:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: next-gen_industrial_rfid_applications-3_4.jpg
 categories:
   - RFID Solutions

@@ -6,7 +6,7 @@ description: Tekninen analyysi hybridi-RTLS-arkkitehtuurista (aktiivinen 433 MHz
   ja passiivinen UHF) maanalaisessa kaivosteollisuudessa. Käsittelee
   ATEX-vaatimuksia, Li-SOCl₂-paristojen pakkaskestävyyttä, adaptiivista
   Q-algoritmia ja 5 vuoden TCO-laskentaa.
-date: 2026-10-25T15:50:00.000Z
+date: 2026-11-15T10:00:00.000Z
 image: image01_6.webp
 categories:
   - RTLS

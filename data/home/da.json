@@ -12,11 +12,11 @@
     "metrics": [
       {
         "value": "6",
-        "label": "Artikler"
+        "label": "Articles"
       },
       {
-        "value": "28",
-        "label": "Tekniske tags"
+        "value": "0",
+        "label": "Tags"
       },
       {
         "value": "865–928 MHz",
@@ -51,7 +51,7 @@
     }
   ],
   "latest": {
-    "enabled": false,
+    "enabled": true,
     "heading": "Seneste tekniske publikationer",
     "subtitle": "Nye artikler, standarder og industrielle referencecases",
     "limit": 6,

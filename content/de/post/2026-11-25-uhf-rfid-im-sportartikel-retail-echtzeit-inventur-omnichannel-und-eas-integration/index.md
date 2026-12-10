@@ -7,7 +7,7 @@ description: "Technische Analyse von UHF RFID im deutschen
   ETSI EN 302 208, statusbasierte EAS statt Deaktivierung, DSGVO-konforme Smart
   Fitting Rooms, ARC-zertifizierte Inlays, Q = 8–9 und TCO-Vergleich Barcode vs.
   RFID-Inlay vs. ARC-Schuh-Inlay."
-date: 2026-06-26T09:56:00.000Z
+date: 2026-06-09T22:00:00.000Z
 image: industry_4.0_identification-1_2.jpg
 categories:
   - RFID Solutions

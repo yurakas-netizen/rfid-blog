@@ -5,7 +5,7 @@ description: Analiza techniczna wdrożeń UHF RFID w łańcuchu chłodniczym,
   obejmująca fizykę propagacji w warunkach kriogenicznych, adaptacyjny algorytm
   antykolizyjny Q oraz integrację z loggerami BAP i GS1 EPCIS 2.0. Omówiono
   zgodność z normami EU GDP, DIN EN 12830 oraz 5-letni TCO w PLN.
-date: 2026-11-08T11:15:00.000Z
+date: 2026-11-15T10:00:00.000Z
 image: image01.webp
 tags:
   - UHF RFID

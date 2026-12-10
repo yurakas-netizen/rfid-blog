@@ -2,7 +2,7 @@
 title: "Выбор RFID-антенн: поляризация, усиление и диаграмма направленности"
 slug: vybor-rfid-antenn-polyarizatsiya-usilenie-i-diagramma-napravlennosti
 description: "Инженерный разбор выбора RFID-антенн: усиление, поляризация, диаграмма направленности, VSWR/axial ratio, ограничения ETSI EN 302 208 и FCC Part 15.247, сценарии внедрения и 5-летняя TCO-модель в EUR."
-date: 2026-12-01T10:31:00.000Z
+date: 2026-11-19T22:00:00.000Z
 image: Image01_1.webp
 categories:
   - Архитектура RFID-систем

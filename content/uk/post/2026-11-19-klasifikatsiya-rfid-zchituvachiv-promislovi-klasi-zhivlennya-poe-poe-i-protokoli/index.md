@@ -2,10 +2,10 @@
 title: "Класифікація RFID-зчитувачів: промислові класи, живлення PoE/PoE+ і протоколи"
 slug: klasifikatsiya-rfid-zchituvachiv-promislovi-klasi-zhivlennya-poe-poe-i-protokoli
 description: "Технічний огляд промислових UHF-зчитувачів: класи живлення PoE/PoE+/PoE++, провідна та випромінювана потужність (2 W ERP / 33 dBm ERP за ETSI EN 302 208 проти 4 W EIRP за FCC Part 15.247), протоколи LLRP v1.1 / OPC UA / EPCIS 2.0, синхронізація IEEE 1588 PTP і 5-річна модель TCO у EUR."
-date: 2026-12-04T11:48:00.000Z
+date: 2026-11-19T22:00:00.000Z
 image: Image01.webp
 categories:
-  - Архітектура RFID-систем
+  - Архитектура RFID-систем
 tags:
   - UHF RFID
   - PoE+

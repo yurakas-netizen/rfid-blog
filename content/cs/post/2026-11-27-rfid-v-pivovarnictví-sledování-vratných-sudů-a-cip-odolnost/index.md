@@ -5,7 +5,7 @@ description: Technická analýza UHF RFID systémů pro sledování vratných su
   pivovarnictví. Zabývá se odolností on-metal etiket (IP69K, nerez 316L) vůči
   CIP cyklům, adaptivním Q-algoritmem, integrací GS1 EPCIS 2.0 a 5letým výpočtem
   TCO v CZK.
-date: 2026-11-02T09:41:00.000Z
+date: 2026-11-15T10:00:00.000Z
 image: image01_5.webp
 categories:
   - UHF RFID

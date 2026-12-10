@@ -2,7 +2,7 @@
 title: "RFID in Agri-Food: Traceability from Farm to Fork"
 slug: rfid-in-agri-food-traceability-from-farm-to-fork
 description: "Technical analysis of RFID implementation in the agri-food sector: livestock identification (ISO 11784/85), cold chain monitoring, returnable assets (GRAI), and compliance with ISO 22005 standards."
-date: 2026-06-29T10:13:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: Image01_10.webp
 categories:
   - RFID Technologies

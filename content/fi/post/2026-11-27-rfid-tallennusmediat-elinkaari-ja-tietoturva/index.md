@@ -4,7 +4,7 @@ slug: rfid-tallennusmediat-elinkaari-ja-tietoturva
 description: Tekninen analyysi RFID-tunnisteiden elinkaaren hallinnasta ja
   tietoturvasta, keskittyen AES-128-salaukseen, Access- ja Kill-salasanoihin
   sekä GDPR- ja NIS2-vaatimusten mukaiseen hallittuun hävitykseen.
-date: 2026-11-25T08:57:00.000Z
+date: 2026-11-15T10:00:00.000Z
 image: image01_7.webp
 categories:
   - UHF RFID

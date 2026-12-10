@@ -5,7 +5,7 @@ description: "Teknisk analyse av UHF RFID på havvindturbiner: saltspray etter
   ISO 9227, UV-aging, IP69K, IEC 61400-1, DNV-ST-0361, PVDF- og keramiske
   merker, drone-assistert lesing, GS1 EPCIS 2.0 og femårig TCO i NOK for 20
   havvindturbiner."
-date: 2026-09-14T10:52:00.000Z
+date: 2026-11-14T22:00:00.000Z
 image: матриця_екстремальної_індустрії-5_1.jpg
 categories:
   - RFID Solutions

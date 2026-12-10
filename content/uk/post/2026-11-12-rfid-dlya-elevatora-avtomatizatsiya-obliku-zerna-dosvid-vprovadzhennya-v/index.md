@@ -5,10 +5,10 @@ slug: rfid-dlya-elevatora-avtomatizatsiya-obliku-zerna-dosvid-vprovadzhennya-v
 description: "Технічний аналіз впровадження UHF RFID на зернових терміналах:
   автоматична ідентифікація автомобілів, інтеграція з ваговими системами,
   зниження втрат та маніпуляцій, відповідність стандартам GS1 та ISO 22005."
-date: 2026-07-07T13:04:00.000Z
+date: 2026-11-12T22:00:00.000Z
 image: image01_6.webp
 categories:
-  - RFID технології
+  - RFID Технологии
 tags:
   - GS1
   - ISO 22005

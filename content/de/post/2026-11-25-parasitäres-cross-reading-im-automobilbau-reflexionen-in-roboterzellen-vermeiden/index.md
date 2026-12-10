@@ -7,7 +7,7 @@ description: "Technische Analyse von parasitärem UHF-RFID Cross-Reading in
   17,3 cm), Feldminima bei −20…−24 dBm, RSSI −52 dBm bei 3–5 m, FMEA-Matrix,
   fünf Gegenmaßnahmen (18–21 dBm ERP, Miller M=4, Q = 4–5, Session S2,
   RF-Shielding) und TCO für 24 Roboterzellen / 120.000 Karosserien pro Jahr."
-date: 2026-04-15T11:51:00.000Z
+date: 2026-06-08T22:00:00.000Z
 image: industry_4.0_identification-2_2.jpg
 categories:
   - RFID Solutions

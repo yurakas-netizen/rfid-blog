@@ -6,7 +6,7 @@ description: "Technische Analyse der Hochgeschwindigkeits-RFID-Erfassung im
   Karosseriebau: Zonenlänge L = 16,7 m/s × 0,12 s = 2,0 m, Q = 6 (64 Slots),
   Miller M=4 gegen Doppler (Δf ≈ 48 Hz), ETSI EN 302 208 (2 W ERP), IATF
   16949:2016, VDA 5509 und TCO für 32 Portale / 250.000 Karosserien pro Jahr."
-date: 2026-04-18T12:08:00.000Z
+date: 2026-06-08T22:00:00.000Z
 image: industrial_rfid_ecosystem-1_2.jpg
 categories:
   - RFID Solutions
