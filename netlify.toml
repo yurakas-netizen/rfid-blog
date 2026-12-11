@@ -1,5 +1,5 @@
 [build]
-  command = "hugo mod tidy && hugo --gc --minify --baseURL https://rfid.org.ua"
+  command = "curl -fsSL https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-linux-x64.tar.gz | tar -xz -C /tmp && export PATH=/tmp/dart-sass:$PATH && sass --version && hugo mod tidy && hugo --gc --minify --baseURL https://rfid.org.ua"
   publish = "public"
 
 [build.environment]
