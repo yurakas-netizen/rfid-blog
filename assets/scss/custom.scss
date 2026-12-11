@@ -579,6 +579,35 @@ a.footer-contact-item:hover {
     }
 }
 
+.messenger-btn--top {
+    display: none;
+    color: var(--card-text-color-secondary);
+    border-color: var(--card-separator-color);
+
+    &.is-visible {
+        display: flex;
+        animation: rfidTopFadeIn 0.2s ease both;
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: var(--accent-color);
+        border-color: var(--accent-color);
+        box-shadow: 0 8px 24px -4px rgba(56, 189, 248, 0.35);
+    }
+}
+
+@keyframes rfidTopFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .messenger-btn--mail {
     color: #f59e0b;
     border-color: rgba(245, 158, 11, 0.48);
@@ -3444,6 +3473,15 @@ html[data-scheme="dark"] .sidebar-contact-card {
         &:focus {
             outline: none;
             border-color: var(--accent-color);
+        }
+
+        &:-webkit-autofill,
+        &:-webkit-autofill:hover,
+        &:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--card-text-color-main) !important;
+            caret-color: var(--card-text-color-main);
+            -webkit-box-shadow: 0 0 0 1000px var(--card-background-selected, #1e293b) inset !important;
+            transition: background-color 9999s ease-in-out 0s;
         }
     }
 

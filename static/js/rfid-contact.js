@@ -6,6 +6,7 @@
   var I18N = {
     uk: {
       tip: 'Написати нам',
+      toTop: 'Нагору',
       eyebrow: 'ПРЯМИЙ ЗАПИТ · RFID UKRAINE',
       title: 'Надіслати запит або лист',
       sub: 'Опишіть задачу з RFID / UHF / NFC або обладнання — відповімо на пошту чи в месенджер.',
@@ -24,10 +25,12 @@
       copied: 'Скопійовано!',
       openMail: 'Відкрити в пошті',
       contextPrefix: 'Сторінка: ',
+      topicPrefix: 'Запит: ',
       close: 'Закрити',
     },
     ru: {
       tip: 'Написать нам',
+      toTop: 'Наверх',
       eyebrow: 'ПРЯМОЙ ЗАПРОС · RFID UKRAINE',
       title: 'Отправить запрос или письмо',
       sub: 'Опишите задачу по RFID / UHF / NFC или оборудованию — ответим на почту или в мессенджер.',
@@ -46,10 +49,12 @@
       copied: 'Скопировано!',
       openMail: 'Открыть в почте',
       contextPrefix: 'Страница: ',
-      close: 'Закрыть',
+      topicPrefix: 'Запрос: ',
+      close: 'Закрити',
     },
     en: {
       tip: 'Write to us',
+      toTop: 'Back to top',
       eyebrow: 'DIRECT INQUIRY · RFID UKRAINE',
       title: 'Send an engineering inquiry',
       sub: 'Describe your RFID / UHF / NFC requirement or hardware question — we will reply by email or messenger.',
@@ -68,25 +73,26 @@
       copied: 'Copied!',
       openMail: 'Open in mail app',
       contextPrefix: 'Page: ',
+      topicPrefix: 'Topic: ',
       close: 'Close',
     },
-    pl: { tip: 'Napisz do nas', title: 'Wyślij zapytanie', submit: 'Wyślij zapytanie', copyEmail: 'Kopiuj email', openMail: 'Otwórz pocztę', contextPrefix: 'Strona: ' },
-    de: { tip: 'Schreiben Sie uns', title: 'Anfrage senden', submit: 'Anfrage senden', copyEmail: 'E-Mail kopieren', openMail: 'Mail-App öffnen', contextPrefix: 'Seite: ' },
-    fr: { tip: 'Écrivez-nous', title: 'Envoyer une demande', submit: 'Envoyer', copyEmail: 'Copier l’e-mail', openMail: 'Ouvrir messagerie', contextPrefix: 'Page : ' },
-    es: { tip: 'Escríbenos', title: 'Enviar consulta', submit: 'Enviar consulta', copyEmail: 'Copiar email', openMail: 'Abrir correo', contextPrefix: 'Página: ' },
-    it: { tip: 'Scrivici', title: 'Invia richiesta', submit: 'Invia richiesta', copyEmail: 'Copia email', openMail: 'Apri email', contextPrefix: 'Pagina: ' },
-    pt: { tip: 'Escreva-nos', title: 'Enviar pedido', submit: 'Enviar pedido', copyEmail: 'Copiar email', openMail: 'Abrir email', contextPrefix: 'Página: ' },
-    nl: { tip: 'Schrijf ons', title: 'Aanvraag sturen', submit: 'Verzenden', copyEmail: 'E-mail kopiëren', openMail: 'Open mail-app', contextPrefix: 'Pagina: ' },
-    sv: { tip: 'Skriv till oss', title: 'Skicka förfrågan', submit: 'Skicka', copyEmail: 'Kopiera e-post', openMail: 'Öppna e-post', contextPrefix: 'Sida: ' },
-    no: { tip: 'Skriv til oss', title: 'Send forespørsel', submit: 'Send', copyEmail: 'Kopier e-post', openMail: 'Åpne e-post', contextPrefix: 'Side: ' },
-    fi: { tip: 'Kirjoita meille', title: 'Lähetä tiedustelu', submit: 'Lähetä', copyEmail: 'Kopioi sähköposti', openMail: 'Avaa sähköposti', contextPrefix: 'Sivu: ' },
-    et: { tip: 'Kirjuta meile', title: 'Saada päring', submit: 'Saada', copyEmail: 'Kopeeri e-post', openMail: 'Ava e-post', contextPrefix: 'Leht: ' },
-    lt: { tip: 'Parašykite mums', title: 'Siųsti užklausą', submit: 'Siųsti', copyEmail: 'Kopijuoti el. paštą', openMail: 'Atidaryti paštą', contextPrefix: 'Puslapis: ' },
-    ro: { tip: 'Scrie-ne', title: 'Trimite solicitare', submit: 'Trimite', copyEmail: 'Copiază email', openMail: 'Deschide email', contextPrefix: 'Pagină: ' },
-    cs: { tip: 'Napište nám', title: 'Odeslat poptávku', submit: 'Odeslat', copyEmail: 'Kopírovat e-mail', openMail: 'Otevřít e-mail', contextPrefix: 'Stránka: ' },
-    sk: { tip: 'Napíšte nám', title: 'Odoslať dopyt', submit: 'Odoslať', copyEmail: 'Kopírovať e-mail', openMail: 'Otvoriť e-mail', contextPrefix: 'Stránka: ' },
-    hu: { tip: 'Írjon nekünk', title: 'Ajánlatkérés küldése', submit: 'Küldés', copyEmail: 'E-mail másolása', openMail: 'Levelező megnyitása', contextPrefix: 'Oldal: ' },
-    bg: { tip: 'Пишете ни', title: 'Изпратете запитване', submit: 'Изпрати', copyEmail: 'Копирай имейл', openMail: 'Отвори поща', contextPrefix: 'Страница: ' },
+    pl: { tip: 'Napisz do nas', toTop: 'Do góry', title: 'Wyślij zapytanie', submit: 'Wyślij zapytanie', copyEmail: 'Kopiuj email', openMail: 'Otwórz pocztę', contextPrefix: 'Strona: ' },
+    de: { tip: 'Schreiben Sie uns', toTop: 'Nach oben', title: 'Anfrage senden', submit: 'Anfrage senden', copyEmail: 'E-Mail kopieren', openMail: 'Mail-App öffnen', contextPrefix: 'Seite: ' },
+    fr: { tip: 'Écrivez-nous', toTop: 'Haut de page', title: 'Envoyer une demande', submit: 'Envoyer', copyEmail: 'Copier l’e-mail', openMail: 'Ouvrir messagerie', contextPrefix: 'Page : ' },
+    es: { tip: 'Escríbenos', toTop: 'Arriba', title: 'Enviar consulta', submit: 'Enviar consulta', copyEmail: 'Copiar email', openMail: 'Abrir correo', contextPrefix: 'Página: ' },
+    it: { tip: 'Scrivici', toTop: 'Torna su', title: 'Invia richiesta', submit: 'Invia richiesta', copyEmail: 'Copia email', openMail: 'Apri email', contextPrefix: 'Pagina: ' },
+    pt: { tip: 'Escreva-nos', toTop: 'Topo', title: 'Enviar pedido', submit: 'Enviar pedido', copyEmail: 'Copiar email', openMail: 'Abrir email', contextPrefix: 'Página: ' },
+    nl: { tip: 'Schrijf ons', toTop: 'Naar boven', title: 'Aanvraag sturen', submit: 'Verzenden', copyEmail: 'E-mail kopiëren', openMail: 'Open mail-app', contextPrefix: 'Pagina: ' },
+    sv: { tip: 'Skriv till oss', toTop: 'Till toppen', title: 'Skicka förfrågan', submit: 'Skicka', copyEmail: 'Kopiera e-post', openMail: 'Öppna e-post', contextPrefix: 'Sida: ' },
+    no: { tip: 'Skriv til oss', toTop: 'Til toppen', title: 'Send forespørsel', submit: 'Send', copyEmail: 'Kopier e-post', openMail: 'Åpne e-post', contextPrefix: 'Side: ' },
+    fi: { tip: 'Kirjoita meille', toTop: 'Ylös', title: 'Lähetä tiedustelu', submit: 'Lähetä', copyEmail: 'Kopioi sähköposti', openMail: 'Avaa sähköposti', contextPrefix: 'Sivu: ' },
+    et: { tip: 'Kirjuta meile', toTop: 'Üles', title: 'Saada päring', submit: 'Saada', copyEmail: 'Kopeeri e-post', openMail: 'Ava e-post', contextPrefix: 'Leht: ' },
+    lt: { tip: 'Parašykite mums', toTop: 'Į viršų', title: 'Siųsti užklausą', submit: 'Siųsti', copyEmail: 'Kopijuoti el. paštą', openMail: 'Atidaryti paštą', contextPrefix: 'Puslapis: ' },
+    ro: { tip: 'Scrie-ne', toTop: 'Sus', title: 'Trimite solicitare', submit: 'Trimite', copyEmail: 'Copiază email', openMail: 'Deschide email', contextPrefix: 'Pagină: ' },
+    cs: { tip: 'Napište nám', toTop: 'Nahoru', title: 'Odeslat poptávku', submit: 'Odeslat', copyEmail: 'Kopírovat e-mail', openMail: 'Otevřít e-mail', contextPrefix: 'Stránka: ' },
+    sk: { tip: 'Napíšte nám', toTop: 'Hore', title: 'Odoslať dopyt', submit: 'Odoslať', copyEmail: 'Kopírovať e-mail', openMail: 'Otvoriť e-mail', contextPrefix: 'Stránka: ' },
+    hu: { tip: 'Írjon nekünk', toTop: 'Vissza a tetejére', title: 'Ajánlatkérés küldése', submit: 'Küldés', copyEmail: 'E-mail másolása', openMail: 'Levelező megnyitása', contextPrefix: 'Oldal: ' },
+    bg: { tip: 'Пишете ни', toTop: 'Нагоре', title: 'Изпратете запитване', submit: 'Изпрати', copyEmail: 'Копирай имейл', openMail: 'Отвори поща', contextPrefix: 'Страница: ' },
   };
 
   function getLang() {
@@ -106,6 +112,8 @@
     return merged;
   }
 
+  var activeSubjectOverride = '';
+
   function getPageContext() {
     var ctx = (window.__RFID_ANALYTICS__ && window.__RFID_ANALYTICS__.ctx) || {};
     var title = '';
@@ -116,12 +124,15 @@
     try {
       utmSource = new URLSearchParams(window.location.search || '').get('utm_source') || '';
     } catch (_) {}
+    var sku = String(ctx.sku || '').trim();
+    var subject = activeSubjectOverride || '';
     return {
       url: window.location.href,
-      title: title.slice(0, 140),
+      title: (subject || title).slice(0, 140),
       lang: getLang(),
-      sku: String(ctx.sku || '').trim(),
+      sku: sku || subject.slice(0, 120),
       utmSource: utmSource.slice(0, 80),
+      subject: subject,
     };
   }
 
@@ -131,14 +142,21 @@
     } catch (_) {}
   }
 
-  function applyTipLabel() {
-    var tip = document.querySelector('[data-rfid-contact-tip]');
+  function applyTipLabels() {
     var tr = t();
+    var tip = document.querySelector('[data-rfid-contact-tip]');
     if (tip && tr.tip) tip.textContent = tr.tip;
     var trigger = document.getElementById('rfid-contact-trigger');
     if (trigger && tr.tip) {
       trigger.setAttribute('title', tr.tip + ' · ' + CONTACT_EMAIL);
       trigger.setAttribute('aria-label', tr.tip);
+    }
+    var topTip = document.querySelector('[data-rfid-top-tip]');
+    if (topTip && tr.toTop) topTip.textContent = tr.toTop;
+    var topBtn = document.getElementById('rfid-scroll-top');
+    if (topBtn && tr.toTop) {
+      topBtn.setAttribute('title', tr.toTop);
+      topBtn.setAttribute('aria-label', tr.toTop);
     }
   }
 
@@ -146,7 +164,7 @@
 
   function buildMailtoHref(nameVal, contactVal, msgVal) {
     var ctx = getPageContext();
-    var subject = (ctx.sku ? '[' + ctx.sku + '] ' : '') + (ctx.title || 'RFID Ukraine Inquiry');
+    var subject = ctx.subject || (ctx.sku ? '[' + ctx.sku + '] ' : '') + (ctx.title || 'RFID Ukraine Inquiry');
     var lines = [];
     if (msgVal) lines.push(msgVal);
     lines.push('');
@@ -163,10 +181,30 @@
     );
   }
 
+  function refreshModalContext() {
+    if (!modalEl) return;
+    var tr = t();
+    var ctx = getPageContext();
+    var ctxEl = document.getElementById('rfid-contact-ctx');
+    if (ctxEl) {
+      if (ctx.subject) {
+        ctxEl.textContent = tr.topicPrefix + ctx.subject;
+      } else {
+        ctxEl.textContent = tr.contextPrefix + (ctx.sku ? '[' + ctx.sku + '] ' : '') + ctx.title;
+      }
+    }
+    var nameInput = document.getElementById('rfid-cf-name');
+    var contactInput = document.getElementById('rfid-cf-contact');
+    var msgInput = document.getElementById('rfid-cf-msg');
+    var mailtoLink = document.getElementById('rfid-contact-mailto');
+    if (mailtoLink && nameInput && contactInput && msgInput) {
+      mailtoLink.href = buildMailtoHref(nameInput.value.trim(), contactInput.value.trim(), msgInput.value.trim());
+    }
+  }
+
   function ensureModal() {
     if (modalEl) return modalEl;
     var tr = t();
-    var ctx = getPageContext();
 
     var wrap = document.createElement('div');
     wrap.id = 'rfid-contact-modal';
@@ -211,9 +249,7 @@
 
     document.body.appendChild(wrap);
     modalEl = wrap;
-
-    var ctxEl = document.getElementById('rfid-contact-ctx');
-    ctxEl.textContent = tr.contextPrefix + (ctx.sku ? '[' + ctx.sku + '] ' : '') + ctx.title;
+    refreshModalContext();
 
     var formEl = document.getElementById('rfid-contact-form');
     var nameInput = document.getElementById('rfid-cf-name');
@@ -222,16 +258,10 @@
     var statusEl = document.getElementById('rfid-contact-status');
     var submitBtn = document.getElementById('rfid-contact-submit');
     var copyBtn = document.getElementById('rfid-contact-copy');
-    var mailtoLink = document.getElementById('rfid-contact-mailto');
 
-    function syncMailto() {
-      mailtoLink.href = buildMailtoHref(nameInput.value.trim(), contactInput.value.trim(), msgInput.value.trim());
-    }
-
-    nameInput.addEventListener('input', syncMailto);
-    contactInput.addEventListener('input', syncMailto);
-    msgInput.addEventListener('input', syncMailto);
-    syncMailto();
+    nameInput.addEventListener('input', refreshModalContext);
+    contactInput.addEventListener('input', refreshModalContext);
+    msgInput.addEventListener('input', refreshModalContext);
 
     document.getElementById('rfid-contact-close').addEventListener('click', closeModal);
     wrap.addEventListener('click', function (e) {
@@ -326,7 +356,7 @@
           statusEl.textContent = tr.ok;
           emitTelemetry('rfid:contact-submit', { lang: curCtx.lang, sku: curCtx.sku });
           formEl.reset();
-          syncMailto();
+          refreshModalContext();
         })
         .catch(function () {
           statusEl.className = 'rfid-contact-status is-err';
@@ -341,8 +371,15 @@
     return wrap;
   }
 
-  function openModal() {
+  function openModal(subjectOverride) {
+    activeSubjectOverride = typeof subjectOverride === 'string' ? subjectOverride.trim() : '';
     var modal = ensureModal();
+    var statusEl = document.getElementById('rfid-contact-status');
+    if (statusEl) {
+      statusEl.className = 'rfid-contact-status';
+      statusEl.textContent = '';
+    }
+    refreshModalContext();
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
     var ctx = getPageContext();
@@ -359,12 +396,72 @@
     document.body.style.overflow = '';
   }
 
+  function extractSubjectFromMailto(href) {
+    try {
+      var idx = href.indexOf('?');
+      if (idx === -1) return '';
+      var qs = new URLSearchParams(href.slice(idx + 1));
+      return String(qs.get('subject') || '').trim();
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function initScrollTop() {
+    var topBtn = document.getElementById('rfid-scroll-top');
+    if (!topBtn) return;
+    var ticking = false;
+
+    function updateVisibility() {
+      ticking = false;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      topBtn.classList.toggle('is-visible', y > 420);
+    }
+
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateVisibility);
+        }
+      },
+      { passive: true }
+    );
+
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    updateVisibility();
+  }
+
   function init() {
-    applyTipLabel();
+    applyTipLabels();
+    initScrollTop();
+
     var trigger = document.getElementById('rfid-contact-trigger');
     if (trigger) {
-      trigger.addEventListener('click', openModal);
+      trigger.addEventListener('click', function () {
+        openModal('');
+      });
     }
+
+    // Upgrade CTA mailto buttons (Catalog Inquiry, RFID-U Pilot, Showcase CTA) to open our working modal
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || typeof target.closest !== 'function') return;
+      if (target.closest('#rfid-contact-modal')) return;
+      var ctaAnchor = target.closest(
+        '.rfid-cat-commercial__actions a[href^="mailto:"], a.rfidu-btn[href^="mailto:"], a.sc-btn[href^="mailto:"], .sc-cta-box a[href^="mailto:"], [data-rfid-contact]'
+      );
+      if (!ctaAnchor) return;
+      e.preventDefault();
+      var href = String(ctaAnchor.getAttribute('href') || '');
+      var subj = extractSubjectFromMailto(href) || ctaAnchor.getAttribute('data-rfid-subject') || '';
+      openModal(subj);
+    });
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && modalEl && modalEl.classList.contains('is-open')) {
         closeModal();
