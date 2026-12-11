@@ -97,6 +97,12 @@ import {
   applyAnalyticsUpdate,
   buildDefaultAnalyticsConfig,
 } from './src/analytics.js';
+import {
+  scanWorkspaceDiff,
+  buildAndSavePatchZip,
+  LATEST_PATCH_FILENAME,
+  LATEST_PATCH_PATH,
+} from './src/patch.js';
 
 const ROOT_DIR = process.cwd();
 const PORT = 3000;
@@ -766,6 +772,92 @@ app.post('/api/analytics/apply', (req: Request, res: Response) => {
 
 app.get(['/analytics-admin', '/analytics-admin/'], (_req: Request, res: Response) => {
   res.redirect('/admin/analytics.html');
+});
+
+// Workspace Patch Exporter API (build clean ZIP with relative paths for GitHub Desktop sync)
+app.get(['/patch-admin', '/patch-admin/'], (_req: Request, res: Response) => {
+  res.redirect('/admin/patch.html');
+});
+
+app.get('/api/patch/diff', async (_req: Request, res: Response) => {
+  try {
+    const diff = await scanWorkspaceDiff('yurakas-netizen/rfid-blog', 'master');
+    const latestExists = fs.existsSync(LATEST_PATCH_PATH);
+    const latestStat = latestExists ? fs.statSync(LATEST_PATCH_PATH) : null;
+    res.json({
+      ...diff,
+      latestArchive: latestStat
+        ? {
+            exists: true,
+            url: `/patch-zip/${LATEST_PATCH_FILENAME}`,
+            bytes: latestStat.size,
+            updatedAt: new Date(latestStat.mtimeMs).toISOString(),
+          }
+        : { exists: false, url: `/patch-zip/${LATEST_PATCH_FILENAME}` },
+    });
+  } catch (err) {
+    res.status(500).json({
+      ok: false,
+      error: err instanceof Error ? err.message : 'Failed to scan workspace diff',
+    });
+  }
+});
+
+app.post('/api/patch/download', express.json({ limit: '2mb' }), (req: Request, res: Response) => {
+  if (!verifySameOrigin(req)) {
+    res.status(403).json({ ok: false, error: 'Invalid origin' });
+    return;
+  }
+  const paths = Array.isArray(req.body?.paths)
+    ? req.body.paths.filter((p: unknown): p is string => typeof p === 'string')
+    : [];
+  if (paths.length === 0) {
+    res.status(400).json({ ok: false, error: 'Не выбрано ни одного файла для архива' });
+    return;
+  }
+  const built = buildAndSavePatchZip(paths);
+  if (built.includedPaths.length === 0) {
+    res.status(400).json({ ok: false, error: 'Ни один из выбранных файлов не найден на диске' });
+    return;
+  }
+  const stamp = new Date().toISOString().slice(0, 10);
+  const downloadName = `rfid-patch-${stamp}.zip`;
+  res.setHeader('Content-Type', 'application/zip');
+  res.setHeader('Content-Disposition', `attachment; filename="${downloadName}"`);
+  res.setHeader('X-Patch-Count', String(built.includedPaths.length));
+  res.setHeader('X-Patch-Path', built.outPath);
+  res.send(built.zipBuffer);
+});
+
+app.get([`/patch-zip/${LATEST_PATCH_FILENAME}`, `/exports/${LATEST_PATCH_FILENAME}`], (_req: Request, res: Response) => {
+  if (!fs.existsSync(LATEST_PATCH_PATH)) {
+    res.status(404).send('Patch archive not generated yet. Open /admin/patch.html to build it.');
+    return;
+  }
+  res.setHeader('Content-Type', 'application/zip');
+  res.setHeader('Content-Disposition', `attachment; filename="${LATEST_PATCH_FILENAME}"`);
+  res.sendFile(LATEST_PATCH_PATH);
+});
+
+// Contact / Inquiry modal preview endpoint (local/AI Studio dev preview; production uses Netlify Forms / Zoho)
+app.post('/api/contact', express.json({ limit: '64kb' }), (req: Request, res: Response) => {
+  if (!verifySameOrigin(req)) {
+    res.status(403).json({ ok: false, error: 'Invalid origin' });
+    return;
+  }
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const botField = typeof body.botField === 'string' ? body.botField.trim() : '';
+  if (botField) {
+    res.json({ ok: true });
+    return;
+  }
+  const contact = typeof body.contact === 'string' ? body.contact.trim() : '';
+  const message = typeof body.message === 'string' ? body.message.trim() : '';
+  if (!contact || !message || contact.length > 200 || message.length > 4000) {
+    res.status(400).json({ ok: false, error: 'Missing contact or message' });
+    return;
+  }
+  res.json({ ok: true, mode: 'preview' });
 });
 
 // Multi-Language Anchor-Linked Publisher API (local filesystem mode)

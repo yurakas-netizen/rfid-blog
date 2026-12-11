@@ -295,4 +295,17 @@
       } catch (_) {}
     });
   }
+
+  if (ev.messengerAndInquiryClicks !== false) {
+    document.addEventListener('rfid:contact-open', function () {
+      cSet('lead_channel', 'contact_form');
+      cSet('lead_source_page', ctx.sku || ctx.slug || ctx.pageType || pathname);
+      cEvent('lead_contact_form_open');
+    });
+    document.addEventListener('rfid:contact-submit', function () {
+      cSet('lead_channel', 'contact_form');
+      cSet('lead_source_page', ctx.sku || ctx.slug || ctx.pageType || pathname);
+      cEvent('lead_contact_form_submit');
+    });
+  }
 })();

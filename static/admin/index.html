@@ -3390,6 +3390,84 @@
         return analyticsOverlayEl;
       }
 
+      var patchOverlayEl = null;
+
+      function ensurePatchOverlay() {
+        if (patchOverlayEl) return patchOverlayEl;
+
+        var backdrop = document.createElement('div');
+        backdrop.className = 'rfid-modal-backdrop';
+
+        var dialog = document.createElement('div');
+        dialog.className = 'rfid-modal is-registry';
+        dialog.setAttribute('role', 'dialog');
+        dialog.setAttribute('aria-modal', 'true');
+
+        var header = document.createElement('div');
+        header.className = 'rfid-modal-header';
+
+        var leftHead = document.createElement('div');
+        leftHead.style.display = 'flex';
+        leftHead.style.alignItems = 'center';
+        leftHead.style.gap = '12px';
+        var titleEl = document.createElement('h3');
+        titleEl.className = 'rfid-modal-title';
+        titleEl.textContent = 'Патч-архив для GitHub Desktop';
+        var extLink = document.createElement('a');
+        extLink.href = '/admin/patch.html';
+        extLink.target = '_blank';
+        extLink.rel = 'noopener noreferrer';
+        extLink.className = 'rfid-btn-secondary';
+        extLink.style.display = 'inline-flex';
+        extLink.style.alignItems = 'center';
+        extLink.style.height = '28px';
+        extLink.style.fontSize = '12px';
+        extLink.style.textDecoration = 'none';
+        extLink.textContent = 'Открыть в отдельной вкладке ↗';
+        leftHead.appendChild(titleEl);
+        leftHead.appendChild(extLink);
+
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'rfid-modal-close';
+        closeBtn.innerHTML = '&times;';
+        closeBtn.title = 'Закрыть';
+
+        header.appendChild(leftHead);
+        header.appendChild(closeBtn);
+
+        var iframe = document.createElement('iframe');
+        iframe.className = 'rfid-registry-frame';
+        iframe.title = 'Патч-архив для GitHub Desktop';
+
+        dialog.appendChild(header);
+        dialog.appendChild(iframe);
+        backdrop.appendChild(dialog);
+        document.body.appendChild(backdrop);
+
+        function close() {
+          backdrop.classList.remove('is-open');
+        }
+
+        closeBtn.addEventListener('click', close);
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) close();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+            close();
+          }
+        });
+
+        patchOverlayEl = {
+          open: function () {
+            iframe.src = '/admin/patch.html?t=' + Date.now();
+            backdrop.classList.add('is-open');
+          }
+        };
+        return patchOverlayEl;
+      }
+
       function attachHeaderRegistryButton(headerEl) {
         if (!headerEl || headerEl.dataset.rfidRegistryBtn === '1') return;
         headerEl.dataset.rfidRegistryBtn = '1';
@@ -3497,6 +3575,18 @@
           ensureAnalyticsOverlay().open();
         });
 
+        var patchHeaderBtn = document.createElement('button');
+        patchHeaderBtn.type = 'button';
+        patchHeaderBtn.className = 'rfid-io-btn';
+        patchHeaderBtn.style.height = '32px';
+        patchHeaderBtn.title = 'Собрать и скачать ZIP с новыми/изменёнными файлами для GitHub Desktop';
+        patchHeaderBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>' +
+          '<span>Патч (.zip)</span>';
+        patchHeaderBtn.addEventListener('click', function () {
+          ensurePatchOverlay().open();
+        });
+
         wrap.appendChild(btn);
         wrap.appendChild(homeBtn);
         wrap.appendChild(sidebarHeaderBtn);
@@ -3504,6 +3594,7 @@
         wrap.appendChild(catalogHeaderBtn);
         wrap.appendChild(manifestHeaderBtn);
         wrap.appendChild(analyticsHeaderBtn);
+        wrap.appendChild(patchHeaderBtn);
         wrap.appendChild(webpHeaderBtn);
 
         var nav = headerEl.querySelector('nav');
