@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { isValidLang, ORDERED_LANGUAGES, type LangCode } from './config.js';
 
-export type RfidULang = 'ru' | 'uk' | 'en';
+export type RfidULang = LangCode;
 
 export interface RfidULangData {
   metaTitle: string;
@@ -85,18 +86,26 @@ export interface RfidUDataset {
   appUrl: string;
   version: string;
   bridgeVersion: string;
-  langs: Record<RfidULang, RfidULangData>;
+  langs: Partial<Record<RfidULang, RfidULangData>>;
 }
 
 const DATA_PATH = path.join(process.cwd(), 'data', 'rfid_u.json');
 
-export function isSupportedRfidULang(lang: string): lang is RfidULang {
-  return lang === 'ru' || lang === 'uk' || lang === 'en';
-}
-
 export function loadRfidUDataset(): RfidUDataset {
   const raw = fs.readFileSync(DATA_PATH, 'utf-8');
   return JSON.parse(raw) as RfidUDataset;
+}
+
+export function getSupportedRfidULangs(dataset?: RfidUDataset): RfidULang[] {
+  const ds = dataset || loadRfidUDataset();
+  const langsMap = ds.langs || {};
+  return ORDERED_LANGUAGES.map((l) => l.code).filter((code) => Boolean(langsMap[code]));
+}
+
+export function isSupportedRfidULang(lang: string, dataset?: RfidUDataset): lang is RfidULang {
+  if (!isValidLang(lang)) return false;
+  const ds = dataset || loadRfidUDataset();
+  return Boolean(ds.langs && ds.langs[lang]);
 }
 
 export function getRfidUPageData(lang: string): {
@@ -107,12 +116,13 @@ export function getRfidUPageData(lang: string): {
   copy: RfidULangData;
 } {
   const dataset = loadRfidUDataset();
-  const resolvedLang: RfidULang = isSupportedRfidULang(lang) ? lang : 'en';
+  const resolvedLang: RfidULang = isSupportedRfidULang(lang, dataset) ? lang : 'en';
+  const copy = dataset.langs[resolvedLang] || dataset.langs.en || Object.values(dataset.langs)[0];
   return {
     appUrl: dataset.appUrl,
     version: dataset.version,
     bridgeVersion: dataset.bridgeVersion,
     lang: resolvedLang,
-    copy: dataset.langs[resolvedLang],
+    copy: copy!,
   };
 }

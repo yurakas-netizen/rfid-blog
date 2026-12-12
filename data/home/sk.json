@@ -12,7 +12,7 @@
     "metrics": [
       {
         "value": "20",
-        "label": "Languages"
+        "label": "Jazykových verzií"
       },
       {
         "value": "865–928 MHz",
@@ -47,7 +47,7 @@
     }
   ],
   "latest": {
-    "enabled": true,
+    "enabled": false,
     "heading": "Najnovšie technické publikácie",
     "subtitle": "Aktuálne špecifikácie, štandardy a prípadové štúdie",
     "limit": 6,

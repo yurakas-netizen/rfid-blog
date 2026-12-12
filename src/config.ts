@@ -1127,3 +1127,109 @@ export function formatDate(date: Date, lang: LangCode): string {
     return date.toISOString().slice(0, 10);
   }
 }
+
+const CONTACT_CTA_LABELS: Record<LangCode, string> = {
+  uk: "Зв'язатися з нами",
+  ru: 'Связаться с нами',
+  en: 'Contact Us',
+  da: 'Kontakt os',
+  de: 'Kontakt aufnehmen',
+  fr: 'Nous contacter',
+  pl: 'Skontaktuj się',
+  es: 'Contáctenos',
+  it: 'Contattaci',
+  nl: 'Neem contact op',
+  pt: 'Fale conosco',
+  sv: 'Kontakta oss',
+  no: 'Kontakt oss',
+  fi: 'Ota yhteyttä',
+  cs: 'Kontaktujte nás',
+  sk: 'Kontaktujte nás',
+  ro: 'Contactați-ne',
+  bg: 'Свържете се с нас',
+  et: 'Võtke ühendust',
+  lt: 'Susisiekite su mumis',
+};
+
+const LANG_HUB_CAPTIONS: Record<LangCode, string> = {
+  uk: 'Інші мовні розділи (кількість статей):',
+  ru: 'Другие языковые разделы (количество статей):',
+  en: 'Other language editions (published articles):',
+  da: 'Andre sprogudgaver (antal artikler):',
+  de: 'Weitere Sprachversionen (Anzahl der Beiträge):',
+  fr: 'Autres éditions linguistiques (nombre d’articles) :',
+  pl: 'Inne wersje językowe (liczba artykułów):',
+  es: 'Otros idiomas disponibles (artículos publicados):',
+  it: 'Altre edizioni linguistiche (numero di articoli):',
+  nl: 'Andere taalversies (aantal artikelen):',
+  pt: 'Outros idiomas disponíveis (artigos publicados):',
+  sv: 'Andra språkversioner (antal artiklar):',
+  no: 'Andre språkversjoner (antall artikler):',
+  fi: 'Muut kieliversiot (artikkelien määrä):',
+  cs: 'Další jazykové verze (počet článků):',
+  sk: 'Ďalšie jazykové verzie (počet článkov):',
+  ro: 'Alte versiuni lingvistice (număr de articole):',
+  bg: 'Други езикови версии (брой статии):',
+  et: 'Muud keeleversioonid (artiklite arv):',
+  lt: 'Kitos kalbų versijos (straipsnių skaičius):',
+};
+
+export function getContactCtaLabel(lang: LangCode): string {
+  return CONTACT_CTA_LABELS[lang] || CONTACT_CTA_LABELS.en;
+}
+
+export function getLangHubCaption(lang: LangCode): string {
+  return LANG_HUB_CAPTIONS[lang] || LANG_HUB_CAPTIONS.en;
+}
+
+export function formatArticleCount(count: number, lang: LangCode): string {
+  const n = Math.max(0, Math.floor(count));
+  const mod100 = n % 100;
+  const mod10 = n % 10;
+
+  if (lang === 'uk') {
+    const word = mod10 === 1 && mod100 !== 11 ? 'стаття' : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? 'статті' : 'статей';
+    return `${n} ${word}`;
+  }
+  if (lang === 'ru') {
+    const word = mod10 === 1 && mod100 !== 11 ? 'статья' : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? 'статьи' : 'статей';
+    return `${n} ${word}`;
+  }
+  if (lang === 'pl') {
+    const word = n === 1 ? 'artykuł' : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? 'artykuły' : 'artykułów';
+    return `${n} ${word}`;
+  }
+  if (lang === 'cs') {
+    const word = n === 1 ? 'článek' : n >= 2 && n <= 4 ? 'články' : 'článků';
+    return `${n} ${word}`;
+  }
+  if (lang === 'sk') {
+    const word = n === 1 ? 'článok' : n >= 2 && n <= 4 ? 'články' : 'článkov';
+    return `${n} ${word}`;
+  }
+  if (lang === 'bg') {
+    return `${n} ${n === 1 ? 'статия' : 'статии'}`;
+  }
+  if (lang === 'lt') {
+    const word = mod10 === 1 && mod100 !== 11 ? 'straipsnis' : mod10 >= 2 && mod10 <= 9 && (mod100 < 11 || mod100 > 19) ? 'straipsniai' : 'straipsnių';
+    return `${n} ${word}`;
+  }
+
+  const pairMap: Partial<Record<LangCode, [string, string]>> = {
+    en: ['article', 'articles'],
+    de: ['Artikel', 'Artikel'],
+    da: ['artikel', 'artikler'],
+    fr: ['article', 'articles'],
+    es: ['artículo', 'artículos'],
+    it: ['articolo', 'articoli'],
+    nl: ['artikel', 'artikelen'],
+    pt: ['artigo', 'artigos'],
+    sv: ['artikel', 'artiklar'],
+    no: ['artikkel', 'artikler'],
+    fi: ['artikkeli', 'artikkelia'],
+    ro: ['articol', 'articole'],
+    et: ['artikkel', 'artiklit'],
+  };
+  const [one, many] = pairMap[lang] || ['article', 'articles'];
+  return `${n} ${n === 1 ? one : many}`;
+}

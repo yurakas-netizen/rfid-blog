@@ -12,7 +12,7 @@
     "metrics": [
       {
         "value": "20",
-        "label": "Languages"
+        "label": "Kieliversiota"
       },
       {
         "value": "865–928 MHz",
@@ -47,7 +47,7 @@
     }
   ],
   "latest": {
-    "enabled": true,
+    "enabled": false,
     "heading": "Uusimmat tekniset julkaisut",
     "subtitle": "Tuoreet määritykset, standardit ja teollisuusratkaisut",
     "limit": 6,

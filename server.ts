@@ -91,7 +91,12 @@ import {
   generateAndWriteStaticManifests,
   safeRefreshStaticManifests,
 } from './src/manifest.js';
-import { getRfidUPageData, isSupportedRfidULang } from './src/rfid-u-data.js';
+import {
+  getRfidUPageData,
+  getSupportedRfidULangs,
+  isSupportedRfidULang,
+  loadRfidUDataset,
+} from './src/rfid-u-data.js';
 import {
   loadAnalyticsState,
   applyAnalyticsUpdate,
@@ -1383,7 +1388,7 @@ app.get(
   }
 );
 
-// Flagship Anchor Product Showcase: RFID-U (RU / UK / EN)
+// Flagship Anchor Product Showcase: RFID-U (multilingual)
 app.get(['/rfid-u', '/rfid-u/', '/:lang/rfid-u', '/:lang/rfid-u/'], async (req: Request, res: Response, next: NextFunction) => {
   const reqLang = req.params.lang ? String(req.params.lang) : undefined;
   if (reqLang && !isValidLang(reqLang)) {
@@ -1391,10 +1396,21 @@ app.get(['/rfid-u', '/rfid-u/', '/:lang/rfid-u', '/:lang/rfid-u/'], async (req: 
     return;
   }
   const lang: LangCode = reqLang && isValidLang(reqLang) ? reqLang : SITE_CONFIG.defaultLanguage;
-  if (!isSupportedRfidULang(lang)) {
+  const dataset = loadRfidUDataset();
+  if (!isSupportedRfidULang(lang, dataset)) {
     res.redirect(302, '/en/rfid-u/');
     return;
   }
+
+  const supportedLangs = getSupportedRfidULangs(dataset);
+  const customSidebarLangUrls: Partial<Record<LangCode, string>> = {};
+  const customHreflangAlternates: Array<{ lang: string; href: string }> = [];
+  for (const lc of supportedLangs) {
+    const relPath = lc === SITE_CONFIG.defaultLanguage ? '/rfid-u/' : `/${lc}/rfid-u/`;
+    customSidebarLangUrls[lc] = relPath;
+    customHreflangAlternates.push({ lang: lc, href: toAbsoluteSiteUrl(relPath) });
+  }
+  customHreflangAlternates.push({ lang: 'x-default', href: toAbsoluteSiteUrl('/en/rfid-u/') });
 
   const siteContent = loadSiteContent();
   const data = getRfidUPageData(lang);
@@ -1414,17 +1430,8 @@ app.get(['/rfid-u', '/rfid-u/', '/:lang/rfid-u', '/:lang/rfid-u/'], async (req: 
     appUrl: data.appUrl,
     rfidU: data.copy,
     rfidUDemoJson,
-    customSidebarLangUrls: {
-      uk: '/rfid-u/',
-      ru: '/ru/rfid-u/',
-      en: '/en/rfid-u/',
-    },
-    customHreflangAlternates: [
-      { lang: 'uk', href: toAbsoluteSiteUrl('/rfid-u/') },
-      { lang: 'ru', href: toAbsoluteSiteUrl('/ru/rfid-u/') },
-      { lang: 'en', href: toAbsoluteSiteUrl('/en/rfid-u/') },
-      { lang: 'x-default', href: toAbsoluteSiteUrl('/en/rfid-u/') },
-    ],
+    customSidebarLangUrls,
+    customHreflangAlternates,
   });
 });
 

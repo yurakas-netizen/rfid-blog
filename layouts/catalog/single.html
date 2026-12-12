@@ -4,6 +4,10 @@
 {{- $page := . -}}
 {{- $lang := .Language.Lang -}}
 {{- $cfg := index hugo.Data "catalog-settings" -}}
+{{- $uiAll := index hugo.Data "catalog-ui" | default dict -}}
+{{- $enUi := index $uiAll "en" | default dict -}}
+{{- $langUi := index $uiAll $lang | default dict -}}
+{{- $ui := merge $enUi $langUi -}}
 {{- $pm := "item" -}}
 {{- $defCur := "EUR" -}}
 {{- $inquiryEmail := "info@rfid.org.ua" -}}
@@ -16,9 +20,18 @@
 {{- end -}}
 
 {{- $ctype := default "reader" .Params.catalogType -}}
+{{- $typeLabel := $ui.typeReader | default "Readers" -}}
+{{- if eq $ctype "antenna" -}}{{- $typeLabel = $ui.typeAntenna | default "Antennas" -}}
+{{- else if eq $ctype "tag" -}}{{- $typeLabel = $ui.typeTag | default "Tags" -}}
+{{- else if eq $ctype "software" -}}{{- $typeLabel = $ui.typeSoftware | default "Software" -}}
+{{- else if eq $ctype "accessory" -}}{{- $typeLabel = $ui.typeAccessory | default "Accessories" -}}{{- end -}}
 {{- $sku := default "" .Params.sku -}}
 {{- $mfg := default "" .Params.manufacturer -}}
 {{- $avail := default "order" .Params.availability -}}
+{{- $availLabel := $ui.availOrder | default "Build-to-order" -}}
+{{- if eq $avail "in_stock" -}}{{- $availLabel = $ui.availInStock | default "Available for testing" -}}
+{{- else if eq $avail "discontinued" -}}{{- $availLabel = $ui.availDiscontinued | default "Legacy / Archive" -}}
+{{- else if eq $avail "software_license" -}}{{- $availLabel = $ui.availLicense | default "Commercial License / SDK" -}}{{- end -}}
 {{- $cur := default $defCur .Params.currency -}}
 {{- $showPrice := false -}}
 {{- if isset .Params "price" -}}
@@ -28,9 +41,9 @@
 
 {{- $catalogListUrl := "catalog/" | relLangURL -}}
 <div class="rfid-cat-crumb">
-  <a href="{{ $catalogListUrl }}">&larr; {{ if eq $lang "uk" }}Весь каталог обладнання{{ else if eq $lang "ru" }}Весь каталог оборудования{{ else }}All Catalog Equipment{{ end }}</a>
+  <a href="{{ $catalogListUrl }}">&larr; {{ $ui.backToCatalog | default "All Catalog Equipment" }}</a>
   <span class="rfid-cat-crumb__sep">/</span>
-  <span class="rfid-cat-mono">{{ upper $ctype }}</span>
+  <span class="rfid-cat-mono">{{ $typeLabel }}</span>
   {{- if $sku -}}<span class="rfid-cat-crumb__sep">/</span><span class="rfid-cat-mono">{{ $sku }}</span>{{- end -}}
 </div>
 
@@ -40,7 +53,7 @@
       {{- if .Params.image -}}
         <img id="catHeroImg" src="{{ .Params.image | relURL }}" alt="{{ .Title }}" class="rfid-cat-stage__img" />
       {{- else -}}
-        <div class="rfid-cat-card__placeholder">{{ $sku | default (upper $ctype) }}</div>
+        <div class="rfid-cat-card__placeholder">{{ $sku | default $typeLabel }}</div>
       {{- end -}}
     </div>
     {{ partial "article/components/translations.html" . }}
@@ -50,13 +63,13 @@
     <div class="rfid-cat-card__meta">
       <span class="rfid-cat-mono">{{ upper $lang }}</span>
       <span>&middot;</span>
-      <span class="rfid-cat-mono">{{ upper $ctype }}</span>
+      <span class="rfid-cat-mono">{{ $typeLabel }}</span>
       {{- if $sku -}}<span>&middot;</span><span class="rfid-cat-mono">{{ $sku }}</span>{{- end -}}
     </div>
 
     {{- if $mfg -}}
       <a href="{{ $catalogListUrl }}?brand={{ lower (strings.TrimSpace $mfg) | urlquery }}" class="rfid-cat-detail__brand">
-        <span class="rfid-cat-detail__brand-k">{{ if eq $lang "uk" }}Бренд{{ else if eq $lang "ru" }}Бренд{{ else if eq $lang "de" }}Marke{{ else if eq $lang "pl" }}Marka{{ else if eq $lang "fr" }}Marque{{ else if eq $lang "da" }}Mærke{{ else }}Brand{{ end }}:</span>
+        <span class="rfid-cat-detail__brand-k">{{ $ui.manufacturerLabel | default "Brand" }}:</span>
         <span>{{ $mfg }}</span>
         <span aria-hidden="true">&rarr;</span>
       </a>
@@ -66,7 +79,7 @@
     {{- with .Description -}}<p class="rfid-cat-detail__desc">{{ . }}</p>{{- end -}}
 
     <div class="rfid-cat-detail__status-line">
-      <span class="rfid-cat-status is-{{ $avail }}"><i class="rfid-cat-dot" aria-hidden="true"></i>{{ $avail }}</span>
+      <span class="rfid-cat-status is-{{ $avail }}"><i class="rfid-cat-dot" aria-hidden="true"></i>{{ $availLabel }}</span>
     </div>
 
     {{- with .Params.highlights -}}
@@ -78,16 +91,16 @@
     <div class="rfid-cat-commercial">
       <div class="rfid-cat-commercial__price">
         {{- if and $showPrice (isset .Params "price") -}}
-          <span class="rfid-cat-commercial__label">{{ if eq $lang "uk" }}Орієнтовна вартість{{ else if eq $lang "ru" }}Ориентировочная цена{{ else }}Reference price{{ end }}</span>
+          <span class="rfid-cat-commercial__label">{{ $ui.referencePrice | default "Reference price" }}</span>
           <span class="rfid-cat-commercial__value">{{ $cur }} {{ .Params.price }}{{ with .Params.priceUnit }} {{ . }}{{ end }}</span>
         {{- else -}}
-          <span class="rfid-cat-commercial__label">{{ if eq $lang "uk" }}Системна інтеграція{{ else if eq $lang "ru" }}Системная интеграция{{ else }}Engineering Specification{{ end }}</span>
-          <span class="rfid-cat-commercial__req">{{ if eq $lang "uk" }}Специфікація під проєкт{{ else if eq $lang "ru" }}Спецификация под проект{{ else }}Project / BOM specification{{ end }}</span>
+          <span class="rfid-cat-commercial__label">{{ $ui.inquiryHeading | default "Engineering Specification" }}</span>
+          <span class="rfid-cat-commercial__req">{{ $ui.priceOnRequest | default "Project / BOM specification" }}</span>
         {{- end -}}
       </div>
       <div class="rfid-cat-commercial__actions">
         <a href="mailto:{{ $inquiryEmail }}?subject={{ urlquery (printf "%s — %s" $sku .Title) }}" class="sc-btn sc-btn-primary">
-          {{ if eq $lang "uk" }}Запросити інженерний розрахунок{{ else if eq $lang "ru" }}Запросить инженерный расчёт{{ else }}Request Engineering Spec{{ end }}
+          {{ $ui.inquiryAction | default "Request Engineering Spec" }}
         </a>
         {{- if $inquiryTg -}}
           <a href="{{ $inquiryTg }}" target="_blank" rel="noopener noreferrer" class="sc-btn sc-btn-ghost">Telegram</a>
@@ -105,7 +118,7 @@
   {{- end -}}
   <section class="rfid-cat-section" id="cat-specs">
     <header class="rfid-cat-section__head">
-      <h2 class="rfid-cat-section__title">{{ if eq $lang "uk" }}Технічні характеристики{{ else if eq $lang "ru" }}Технические характеристики{{ else }}Technical Specifications{{ end }}</h2>
+      <h2 class="rfid-cat-section__title">{{ $ui.specsHeading | default "Technical Specifications" }}</h2>
       {{- if $sku -}}<span class="rfid-cat-mono rfid-cat-section__meta">{{ $sku }}</span>{{- end -}}
     </header>
     <div class="rfid-cat-specs-wrap">
@@ -131,7 +144,7 @@
 {{- with .Params.documents -}}
   <section class="rfid-cat-section" id="cat-docs">
     <header class="rfid-cat-section__head">
-      <h2 class="rfid-cat-section__title">{{ if eq $lang "uk" }}Даташити, схеми та документація{{ else if eq $lang "ru" }}Даташиты, схемы и документация{{ else }}Datasheets, CAD & Documentation{{ end }}</h2>
+      <h2 class="rfid-cat-section__title">{{ $ui.docsHeading | default "Datasheets, CAD & Documentation" }}</h2>
     </header>
     <div class="rfid-cat-docs-list">
       {{- range . -}}
@@ -142,7 +155,7 @@
           </div>
           <div class="rfid-cat-doc-row__right">
             <span class="rfid-cat-doc-row__meta">{{ .version }}{{ with .size }} · {{ . }}{{ end }}{{ with .lang }} · {{ upper . }}{{ end }}</span>
-            <span class="rfid-cat-doc-row__dl">{{ if eq $lang "uk" }}Завантажити{{ else if eq $lang "ru" }}Скачать{{ else }}Download{{ end }} &nearr;</span>
+            <span class="rfid-cat-doc-row__dl">{{ $ui.downloadFile | default "Download" }} &nearr;</span>
           </div>
         </a>
       {{- end -}}
@@ -153,11 +166,16 @@
 {{- with .Params.linkedArticles -}}
   <section class="rfid-cat-section" id="cat-articles">
     <header class="rfid-cat-section__head">
-      <h2 class="rfid-cat-section__title">{{ if eq $lang "uk" }}Огляди та інженерні порівняння{{ else if eq $lang "ru" }}Инженерные обзоры и сравнения{{ else }}Engineering Reviews & Comparisons{{ end }}</h2>
+      <h2 class="rfid-cat-section__title">{{ $ui.articlesHeading | default "Engineering Reviews & Comparisons" }}</h2>
     </header>
     <div class="rfid-cat-articles-grid">
       {{- range $ref := . -}}
         {{- $tk := $ref.translationKey -}}
+        {{- $k := default "review" $ref.kind -}}
+        {{- $kLabel := $ui.kindReview | default "Engineering Review" -}}
+        {{- if eq $k "comparison" -}}{{- $kLabel = $ui.kindComparison | default "Benchmark Comparison" -}}
+        {{- else if eq $k "guide" -}}{{- $kLabel = $ui.kindGuide | default "Integration Guide" -}}
+        {{- else if eq $k "case" -}}{{- $kLabel = $ui.kindCase | default "Field Case Study" -}}{{- end -}}
         {{- $matched := first 1 (where $page.Site.RegularPages "Params.translationKey" $tk) -}}
         {{- if not $matched -}}
           {{- range hugo.Sites -}}
@@ -169,9 +187,9 @@
         {{- range $matched -}}
           <a href="{{ .RelPermalink }}" class="rfid-cat-article-card">
             <div class="rfid-cat-article-card__meta">
-              <span class="rfid-cat-mono rfid-cat-article-card__kind">{{ upper (default "review" $ref.kind) }}</span>
+              <span class="rfid-cat-mono rfid-cat-article-card__kind">{{ $kLabel }}</span>
               <span>&middot;</span>
-              <span>{{ .ReadingTime }} min</span>
+              <span>{{ .ReadingTime }} {{ $ui.minRead | default "min" }}</span>
             </div>
             <h3 class="rfid-cat-article-card__title">{{ $ref.customTitle | default .Title }}</h3>
             <p class="rfid-cat-article-card__desc">{{ .Description | default .Summary }}</p>

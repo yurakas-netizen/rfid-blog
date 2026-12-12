@@ -1,0 +1,92 @@
+{{- $context := .Context | default . -}}
+{{- $limit := 5 -}}
+{{- if .Params -}}
+    {{- $limit = int (default 5 .Params.limit) -}}
+{{- end -}}
+{{- $lang := $context.Language.Lang -}}
+{{- $pages := where $context.Site.RegularPages "Type" "in" $context.Site.Params.mainSections -}}
+{{- $archives := $pages.GroupByDate "2006" -}}
+{{- if gt (len $archives) 0 -}}
+    {{- $archivesPage := index (where $context.Site.Pages "Layout" "==" "archives") 0 -}}
+    {{- $archivesUrl := "/archives/" -}}
+    {{- if $archivesPage -}}
+        {{- $archivesUrl = $archivesPage.RelPermalink -}}
+    {{- else if ne $lang "uk" -}}
+        {{- $archivesUrl = printf "/%s/archives/" $lang -}}
+    {{- end -}}
+    <section class="widget archives">
+        <div class="widget-icon">
+            {{ partial "helper/icon" "infinity" }}
+        </div>
+        <h2 class="widget-title section-title">
+            <a href="{{ $archivesUrl }}">{{ T "widget.archives.title" }}</a>
+        </h2>
+        <div class="widget-archive--list">
+            {{- range first $limit $archives -}}
+                {{- $n := len .Pages -}}
+                {{- $mod100 := mod $n 100 -}}
+                {{- $mod10 := mod $n 10 -}}
+                {{- $unit := "articles" -}}
+                {{- if eq $lang "uk" -}}
+                    {{- if and (eq $mod10 1) (ne $mod100 11) -}}{{- $unit = "стаття" -}}
+                    {{- else if and (ge $mod10 2) (le $mod10 4) (or (lt $mod100 12) (gt $mod100 14)) -}}{{- $unit = "статті" -}}
+                    {{- else -}}{{- $unit = "статей" -}}{{- end -}}
+                {{- else if eq $lang "ru" -}}
+                    {{- if and (eq $mod10 1) (ne $mod100 11) -}}{{- $unit = "статья" -}}
+                    {{- else if and (ge $mod10 2) (le $mod10 4) (or (lt $mod100 12) (gt $mod100 14)) -}}{{- $unit = "статьи" -}}
+                    {{- else -}}{{- $unit = "статей" -}}{{- end -}}
+                {{- else if eq $lang "pl" -}}
+                    {{- if eq $n 1 -}}{{- $unit = "artykuł" -}}
+                    {{- else if and (ge $mod10 2) (le $mod10 4) (or (lt $mod100 12) (gt $mod100 14)) -}}{{- $unit = "artykuły" -}}
+                    {{- else -}}{{- $unit = "artykułów" -}}{{- end -}}
+                {{- else if eq $lang "cs" -}}
+                    {{- if eq $n 1 -}}{{- $unit = "článek" -}}
+                    {{- else if and (ge $n 2) (le $n 4) -}}{{- $unit = "články" -}}
+                    {{- else -}}{{- $unit = "článků" -}}{{- end -}}
+                {{- else if eq $lang "sk" -}}
+                    {{- if eq $n 1 -}}{{- $unit = "článok" -}}
+                    {{- else if and (ge $n 2) (le $n 4) -}}{{- $unit = "články" -}}
+                    {{- else -}}{{- $unit = "článkov" -}}{{- end -}}
+                {{- else if eq $lang "bg" -}}
+                    {{- $unit = cond (eq $n 1) "статия" "статии" -}}
+                {{- else if eq $lang "lt" -}}
+                    {{- if and (eq $mod10 1) (ne $mod100 11) -}}{{- $unit = "straipsnis" -}}
+                    {{- else if and (ge $mod10 2) (le $mod10 9) (or (lt $mod100 11) (gt $mod100 19)) -}}{{- $unit = "straipsniai" -}}
+                    {{- else -}}{{- $unit = "straipsnių" -}}{{- end -}}
+                {{- else if eq $lang "de" -}}
+                    {{- $unit = "Artikel" -}}
+                {{- else if eq $lang "da" -}}
+                    {{- $unit = cond (eq $n 1) "artikel" "artikler" -}}
+                {{- else if eq $lang "fr" -}}
+                    {{- $unit = cond (eq $n 1) "article" "articles" -}}
+                {{- else if eq $lang "es" -}}
+                    {{- $unit = cond (eq $n 1) "artículo" "artículos" -}}
+                {{- else if eq $lang "it" -}}
+                    {{- $unit = cond (eq $n 1) "articolo" "articoli" -}}
+                {{- else if eq $lang "nl" -}}
+                    {{- $unit = cond (eq $n 1) "artikel" "artikelen" -}}
+                {{- else if eq $lang "pt" -}}
+                    {{- $unit = cond (eq $n 1) "artigo" "artigos" -}}
+                {{- else if eq $lang "sv" -}}
+                    {{- $unit = cond (eq $n 1) "artikel" "artiklar" -}}
+                {{- else if eq $lang "no" -}}
+                    {{- $unit = cond (eq $n 1) "artikkel" "artikler" -}}
+                {{- else if eq $lang "fi" -}}
+                    {{- $unit = cond (eq $n 1) "artikkeli" "artikkelia" -}}
+                {{- else if eq $lang "ro" -}}
+                    {{- $unit = cond (eq $n 1) "articol" "articole" -}}
+                {{- else if eq $lang "et" -}}
+                    {{- $unit = cond (eq $n 1) "artikkel" "artiklit" -}}
+                {{- else -}}
+                    {{- $unit = cond (eq $n 1) "article" "articles" -}}
+                {{- end -}}
+                <div class="archives-year">
+                    <a href="{{ $archivesUrl }}#{{ .Key }}">
+                        <span class="year">{{ .Key }}</span>
+                        <span class="count">{{ $n }} {{ $unit }}</span>
+                    </a>
+                </div>
+            {{- end -}}
+        </div>
+    </section>
+{{- end -}}
