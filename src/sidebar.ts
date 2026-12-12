@@ -120,6 +120,7 @@ export interface SidebarControlsConfig {
   showMobileSearch: boolean;
   showMobileCategories: boolean;
   syncHiddenLangsToHomeHub: boolean;
+  showContactCard: boolean;
 }
 
 export interface SidebarConfig {
@@ -279,6 +280,51 @@ export function buildDefaultSidebarConfig(): SidebarConfig {
   const linksLabels: Record<string, string> = {};
   const adminLabels: Record<string, string> = {};
 
+  const rfidULabels: Record<string, string> = {
+    uk: 'RFID-U Термінал',
+    ru: 'RFID-U Терминал',
+    en: 'RFID-U Terminal',
+    da: 'RFID-U-terminal',
+    de: 'RFID-U-Terminal',
+    fr: 'Terminal RFID-U',
+    es: 'Terminal RFID-U',
+    it: 'Terminale RFID-U',
+    pl: 'Terminal RFID-U',
+    nl: 'RFID-U-terminal',
+    pt: 'Terminal RFID-U',
+    sv: 'RFID-U-terminal',
+    no: 'RFID-U-terminal',
+    fi: 'RFID-U-pääte',
+    cs: 'Terminál RFID-U',
+    et: 'RFID-U terminal',
+    lt: 'RFID-U terminalas',
+    sk: 'Terminál RFID-U',
+    ro: 'Terminal RFID-U',
+    bg: 'RFID-U терминал',
+  };
+  const rfidULiveLabels: Record<string, string> = {
+    uk: 'Відкрити RFID-U App',
+    ru: 'Открыть RFID-U App',
+    en: 'Launch RFID-U App',
+    da: 'Åbn RFID-U App',
+    de: 'RFID-U App starten',
+    fr: 'Ouvrir RFID-U App',
+    es: 'Abrir RFID-U App',
+    it: 'Apri RFID-U App',
+    pl: 'Otwórz RFID-U App',
+    nl: 'Open RFID-U App',
+    pt: 'Abrir RFID-U App',
+    sv: 'Öppna RFID-U App',
+    no: 'Åpne RFID-U App',
+    fi: 'Avaa RFID-U App',
+    cs: 'Otevřít RFID-U App',
+    et: 'Ava RFID-U App',
+    lt: 'Atidaryti RFID-U App',
+    sk: 'Otvoriť RFID-U App',
+    ro: 'Deschide RFID-U App',
+    bg: 'Отвори RFID-U App',
+  };
+
   for (const l of ORDERED_LANGUAGES) {
     const t = I18N[l.code];
     titles[l.code] = l.title;
@@ -307,6 +353,7 @@ export function buildDefaultSidebarConfig(): SidebarConfig {
       showMobileSearch: true,
       showMobileCategories: true,
       syncHiddenLangsToHomeHub: true,
+      showContactCard: true,
     },
     menuItems: [
       {
@@ -331,6 +378,30 @@ export function buildDefaultSidebarConfig(): SidebarConfig {
         visibilityMode: 'all',
         visibilityLangs: [],
         labels: catalogLabels,
+        urls: {},
+      },
+      {
+        id: 'rfid-u',
+        enabled: true,
+        icon: 'sparkles',
+        defaultLabel: 'RFID-U Terminal',
+        defaultUrl: '/rfid-u/',
+        newTab: false,
+        visibilityMode: 'all',
+        visibilityLangs: [],
+        labels: rfidULabels,
+        urls: {},
+      },
+      {
+        id: 'rfid-u-live',
+        enabled: true,
+        icon: 'external',
+        defaultLabel: 'RFID-U Web App',
+        defaultUrl: 'https://rfid-u.netlify.app/',
+        newTab: true,
+        visibilityMode: 'all',
+        visibilityLangs: [],
+        labels: rfidULiveLabels,
         urls: {},
       },
       {
@@ -359,7 +430,7 @@ export function buildDefaultSidebarConfig(): SidebarConfig {
       },
       {
         id: 'links',
-        enabled: true,
+        enabled: false,
         icon: 'links',
         defaultLabel: 'Links',
         defaultUrl: '/links/',
@@ -371,7 +442,7 @@ export function buildDefaultSidebarConfig(): SidebarConfig {
       },
       {
         id: 'admin',
-        enabled: true,
+        enabled: false,
         icon: 'admin',
         defaultLabel: 'Admin (CMS)',
         defaultUrl: '/admin/',
@@ -443,6 +514,10 @@ export function normalizeSidebarConfig(raw: unknown): SidebarConfig {
       typeof rawCtrl.syncHiddenLangsToHomeHub === 'boolean'
         ? rawCtrl.syncHiddenLangsToHomeHub
         : def.controls.syncHiddenLangsToHomeHub,
+    showContactCard:
+      typeof rawCtrl.showContactCard === 'boolean'
+        ? rawCtrl.showContactCard
+        : def.controls.showContactCard,
   };
 
   // 3. Menu items

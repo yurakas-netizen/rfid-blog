@@ -213,6 +213,11 @@
             {{- end -}}
         {{- end -}}
 
+        {{- $showContactCard := true -}}
+        {{- if and $sidebar $sidebar.controls (isset $sidebar.controls "showContactCard") -}}
+            {{- $showContactCard = $sidebar.controls.showContactCard -}}
+        {{- end -}}
+        {{- if $showContactCard -}}
         {{- $sbContactMap := dict "uk" "Зв'язатися з нами" "ru" "Связаться с нами" "en" "Contact Us" "da" "Kontakt os" "de" "Kontakt aufnehmen" "fr" "Nous contacter" "pl" "Skontaktuj się" "es" "Contáctenos" "it" "Contattaci" "nl" "Neem contact op" "pt" "Fale conosco" "sv" "Kontakta oss" "no" "Kontakt oss" "fi" "Ota yhteyttä" "cs" "Kontaktujte nás" "sk" "Kontaktujte nás" "ro" "Contactați-ne" "bg" "Свържете се с нас" "et" "Võtke ühendust" "lt" "Susisiekite su mumis" -}}
         {{- $sbContactLabel := default "Contact Us" (index $sbContactMap $lang) -}}
         {{- $sbCityMap := dict "uk" "м. Київ" "ru" "г. Киев" "en" "Kyiv, Ukraine" "de" "Kiew, Ukraine" "pl" "Kijów, Ukraina" "bg" "Киев, Украйна" -}}
@@ -230,6 +235,7 @@
                 </div>
             </div>
         </li>
+        {{- end -}}
 
         <li class="menu-bottom-section">
             <ol class="menu">

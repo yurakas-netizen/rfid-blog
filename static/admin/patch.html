@@ -289,6 +289,9 @@
   <header class="topbar">
     <div class="topbar-left">
       <a href="/admin/" class="btn btn-sm">&larr; В CMS</a>
+      <a href="/admin/sidebar-builder.html" class="btn btn-sm">Панель</a>
+      <a href="/admin/rfid-u-builder.html" class="btn btn-sm">RFID-U</a>
+      <a href="/admin/home-builder.html" class="btn btn-sm">Витрина</a>
       <a href="/admin/catalog.html" class="btn btn-sm">Каталог</a>
       <a href="/admin/manifest.html" class="btn btn-sm">Карта сайта</a>
       <a href="/admin/analytics.html" class="btn btn-sm">Аналитика</a>
@@ -333,6 +336,8 @@
       <div class="toolbar">
         <div class="preset-row">
           <button type="button" class="btn btn-sm is-active" data-preset="current">Текущая правка</button>
+          <button type="button" class="btn btn-sm" data-preset="safe_all" title="Все отличия от GitHub, исключая авто-манифесты и test.html">Для GitHub (без манифестов)</button>
+          <button type="button" class="btn btn-sm" data-preset="rfidu_admin" title="Только файлы RFID-U, левого меню и админки">Только RFID-U и Админка</button>
           <button type="button" class="btn btn-sm" data-preset="recent2h">Последние 2 часа</button>
           <button type="button" class="btn btn-sm" data-preset="recent24h">За 24 часа</button>
           <button type="button" class="btn btn-sm" data-preset="frontend">Только сайт и шаблоны</button>
@@ -429,7 +434,25 @@
         state.files.forEach(function (f) {
           var age = now - f.mtimeMs;
           if (preset === 'current') {
-            if (!AUTO_GENERATED[f.path] && newestSource > 0 && newestSource - f.mtimeMs <= 45 * 60 * 1000) {
+            if (!AUTO_GENERATED[f.path] && f.path !== 'static/test.html' && newestSource > 0 && newestSource - f.mtimeMs <= 45 * 60 * 1000) {
+              next.add(f.path);
+            }
+          } else if (preset === 'safe_all') {
+            if (!AUTO_GENERATED[f.path] && f.path !== 'static/test.html') next.add(f.path);
+          } else if (preset === 'rfidu_admin') {
+            if (
+              !AUTO_GENERATED[f.path] &&
+              (f.path === 'data/rfid_u.json' ||
+                f.path === 'data/sidebar.json' ||
+                f.path === 'server.ts' ||
+                f.path.indexOf('static/admin/') === 0 ||
+                f.path.indexOf('src/rfid-u') === 0 ||
+                f.path.indexOf('src/sidebar') === 0 ||
+                f.path.indexOf('src/patch') === 0 ||
+                f.path.indexOf('layouts/') === 0 ||
+                f.path.indexOf('views/') === 0 ||
+                /\/page\/rfid-u\/index\.md$/.test(f.path))
+            ) {
               next.add(f.path);
             }
           } else if (preset === 'recent2h' && age <= 2 * 3600 * 1000) next.add(f.path);
@@ -477,11 +500,14 @@
                   ? '<span class="badge badge-add">Новый</span>'
                   : '<span class="badge badge-mod">Изменён</span>';
               var safePath = f.path.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+              var autoTag = AUTO_GENERATED[f.path]
+                ? ' <span class="badge" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;margin-left:6px;">авто-манифест</span>'
+                : '';
               return (
                 '<tr>' +
                 '<td><input type="checkbox" data-path="' + safePath + '"' + checked + ' /></td>' +
                 '<td>' + badge + '</td>' +
-                '<td class="mono">' + safePath + '</td>' +
+                '<td class="mono">' + safePath + autoTag + '</td>' +
                 '<td class="mono">' + fmtSize(f.size) + '</td>' +
                 '<td class="mono">' + fmtTime(f.mtimeMs) + '</td>' +
                 '</tr>'
@@ -533,7 +559,7 @@
             : 'Офлайн-режим (' + (data.githubError || 'нет сети') + ')';
 
           applyPreset('current');
-          if (state.selected.size === 0) applyPreset('all');
+          if (state.selected.size === 0) applyPreset('safe_all');
         } catch (err) {
           showToast('Ошибка: ' + err.message);
         } finally {

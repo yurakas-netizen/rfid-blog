@@ -2827,6 +2827,18 @@
           ensureCatalogOverlay().open();
         });
 
+        var rfidUBtn = document.createElement('button');
+        rfidUBtn.type = 'button';
+        rfidUBtn.className = 'rfid-io-btn';
+        rfidUBtn.title = 'Открыть редактор страницы RFID-U Terminal (20 языков и настройки Bridge)';
+        rfidUBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1l5.1 1.9l-5.1 1.9l-1.9 5.1l-1.9 -5.1l-5.1 -1.9l5.1 -1.9z"/><path d="M5 17l.8 2.2l2.2 .8l-2.2 .8l-.8 2.2l-.8 -2.2l-2.2 -.8l2.2 -.8z"/></svg>' +
+          '<span>RFID-U</span>';
+        rfidUBtn.addEventListener('click', function () {
+          ensureRfidUOverlay().open();
+        });
+
+        group.appendChild(rfidUBtn);
         group.appendChild(catalogBtn);
         group.appendChild(multilangBtn);
         group.appendChild(sidebarBtn);
@@ -3468,6 +3480,84 @@
         return patchOverlayEl;
       }
 
+      var rfidUOverlayEl = null;
+
+      function ensureRfidUOverlay() {
+        if (rfidUOverlayEl) return rfidUOverlayEl;
+
+        var backdrop = document.createElement('div');
+        backdrop.className = 'rfid-modal-backdrop';
+
+        var dialog = document.createElement('div');
+        dialog.className = 'rfid-modal is-registry';
+        dialog.setAttribute('role', 'dialog');
+        dialog.setAttribute('aria-modal', 'true');
+
+        var header = document.createElement('div');
+        header.className = 'rfid-modal-header';
+
+        var leftHead = document.createElement('div');
+        leftHead.style.display = 'flex';
+        leftHead.style.alignItems = 'center';
+        leftHead.style.gap = '12px';
+        var titleEl = document.createElement('h3');
+        titleEl.className = 'rfid-modal-title';
+        titleEl.textContent = 'Редактор RFID-U Terminal (20 языков и Bridge)';
+        var extLink = document.createElement('a');
+        extLink.href = '/admin/rfid-u-builder.html';
+        extLink.target = '_blank';
+        extLink.rel = 'noopener noreferrer';
+        extLink.className = 'rfid-btn-secondary';
+        extLink.style.display = 'inline-flex';
+        extLink.style.alignItems = 'center';
+        extLink.style.height = '28px';
+        extLink.style.fontSize = '12px';
+        extLink.style.textDecoration = 'none';
+        extLink.textContent = 'Открыть в отдельной вкладке ↗';
+        leftHead.appendChild(titleEl);
+        leftHead.appendChild(extLink);
+
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'rfid-modal-close';
+        closeBtn.innerHTML = '&times;';
+        closeBtn.title = 'Закрыть редактор RFID-U';
+
+        header.appendChild(leftHead);
+        header.appendChild(closeBtn);
+
+        var iframe = document.createElement('iframe');
+        iframe.className = 'rfid-registry-frame';
+        iframe.title = 'Редактор RFID-U Terminal';
+
+        dialog.appendChild(header);
+        dialog.appendChild(iframe);
+        backdrop.appendChild(dialog);
+        document.body.appendChild(backdrop);
+
+        function close() {
+          backdrop.classList.remove('is-open');
+        }
+
+        closeBtn.addEventListener('click', close);
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) close();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+            close();
+          }
+        });
+
+        rfidUOverlayEl = {
+          open: function () {
+            iframe.src = '/admin/rfid-u-builder.html?t=' + Date.now();
+            backdrop.classList.add('is-open');
+          }
+        };
+        return rfidUOverlayEl;
+      }
+
       function attachHeaderRegistryButton(headerEl) {
         if (!headerEl || headerEl.dataset.rfidRegistryBtn === '1') return;
         headerEl.dataset.rfidRegistryBtn = '1';
@@ -3587,15 +3677,41 @@
           ensurePatchOverlay().open();
         });
 
+        var rfidUHeaderBtn = document.createElement('button');
+        rfidUHeaderBtn.type = 'button';
+        rfidUHeaderBtn.className = 'rfid-io-btn';
+        rfidUHeaderBtn.style.height = '32px';
+        rfidUHeaderBtn.title = 'Открыть редактор флагманской страницы RFID-U Terminal (20 языков и настройки Bridge)';
+        rfidUHeaderBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1l5.1 1.9l-5.1 1.9l-1.9 5.1l-1.9 -5.1l-5.1 -1.9l5.1 -1.9z"/><path d="M5 17l.8 2.2l2.2 .8l-2.2 .8l-.8 2.2l-.8 -2.2l-2.2 -.8l2.2 -.8z"/></svg>' +
+          '<span>RFID-U Терминал</span>';
+        rfidUHeaderBtn.addEventListener('click', function () {
+          ensureRfidUOverlay().open();
+        });
+
+        var viewSiteLink = document.createElement('a');
+        viewSiteLink.href = '/';
+        viewSiteLink.target = '_blank';
+        viewSiteLink.rel = 'noopener noreferrer';
+        viewSiteLink.className = 'rfid-io-btn';
+        viewSiteLink.style.height = '32px';
+        viewSiteLink.style.textDecoration = 'none';
+        viewSiteLink.title = 'Открыть публичный сайт в новой вкладке';
+        viewSiteLink.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg>' +
+          '<span>Сайт ↗</span>';
+
         wrap.appendChild(btn);
         wrap.appendChild(homeBtn);
         wrap.appendChild(sidebarHeaderBtn);
+        wrap.appendChild(rfidUHeaderBtn);
         wrap.appendChild(multilangHeaderBtn);
         wrap.appendChild(catalogHeaderBtn);
         wrap.appendChild(manifestHeaderBtn);
         wrap.appendChild(analyticsHeaderBtn);
         wrap.appendChild(patchHeaderBtn);
         wrap.appendChild(webpHeaderBtn);
+        wrap.appendChild(viewSiteLink);
 
         var nav = headerEl.querySelector('nav');
         if (nav && nav.parentElement) {

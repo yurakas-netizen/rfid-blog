@@ -675,6 +675,41 @@
       padding: 0 4px;
     }
 
+    .pv-contact-card {
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.09) 0%, rgba(56, 189, 248, 0.03) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pv-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .pv-contact-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11.5px;
+      opacity: 0.85;
+    }
+    .pv-contact-meta a {
+      color: inherit;
+      text-decoration: none;
+      font-family: var(--mono);
+    }
+
     /* Modals */
     .modal-backdrop {
       position: fixed;
@@ -784,6 +819,10 @@
     <header class="topbar">
       <div class="topbar-left">
         <a href="/admin/" class="btn btn-sm">&larr; В CMS</a>
+        <a href="/admin/rfid-u-builder.html" class="btn btn-sm">RFID-U</a>
+        <a href="/admin/home-builder.html" class="btn btn-sm">Витрина</a>
+        <a href="/admin/catalog.html" class="btn btn-sm">Каталог</a>
+        <a href="/admin/patch.html" class="btn btn-sm">Патч (.zip)</a>
         <h1 class="brand-title">Конструктор левой панели</h1>
         <span id="modeBadge" class="mode-badge">Определение режима...</span>
         <span id="dirtyPill" class="dirty-pill">Нет изменений</span>
@@ -1013,6 +1052,20 @@
 
       function buildDefaultConfig() {
         var titles = {}, subtitles = {}, homeLabels = {}, catLabels = {}, archLabels = {}, searchLabels = {}, linksLabels = {}, adminLabels = {};
+        var rfidULabels = {
+          uk: 'RFID-U Термінал', ru: 'RFID-U Терминал', en: 'RFID-U Terminal', da: 'RFID-U-terminal',
+          de: 'RFID-U-Terminal', fr: 'Terminal RFID-U', es: 'Terminal RFID-U', it: 'Terminale RFID-U',
+          pl: 'Terminal RFID-U', nl: 'RFID-U-terminal', pt: 'Terminal RFID-U', sv: 'RFID-U-terminal',
+          no: 'RFID-U-terminal', fi: 'RFID-U-pääte', cs: 'Terminál RFID-U', et: 'RFID-U terminal',
+          lt: 'RFID-U terminalas', sk: 'Terminál RFID-U', ro: 'Terminal RFID-U', bg: 'RFID-U терминал'
+        };
+        var rfidULiveLabels = {
+          uk: 'Відкрити RFID-U App', ru: 'Открыть RFID-U App', en: 'Launch RFID-U App', da: 'Åbn RFID-U App',
+          de: 'RFID-U App starten', fr: 'Ouvrir RFID-U App', es: 'Abrir RFID-U App', it: 'Apri RFID-U App',
+          pl: 'Otwórz RFID-U App', nl: 'Open RFID-U App', pt: 'Abrir RFID-U App', sv: 'Öppna RFID-U App',
+          no: 'Åpne RFID-U App', fi: 'Avaa RFID-U App', cs: 'Otevřít RFID-U App', et: 'Ava RFID-U App',
+          lt: 'Atidaryti RFID-U App', sk: 'Otvoriť RFID-U App', ro: 'Deschide RFID-U App', bg: 'Отвори RFID-U App'
+        };
         SITE_LANGUAGES.forEach(function (l) {
           titles[l.code] = 'RFID Ukraine';
           subtitles[l.code] = l.defaultSubtitle;
@@ -1038,15 +1091,18 @@
             showThemeToggle: true,
             showMobileSearch: true,
             showMobileCategories: true,
-            syncHiddenLangsToHomeHub: true
+            syncHiddenLangsToHomeHub: true,
+            showContactCard: true
           },
           menuItems: [
             { id: 'home', enabled: true, icon: 'home', defaultLabel: 'Home', defaultUrl: '/', newTab: false, visibilityMode: 'all', visibilityLangs: [], labels: homeLabels, urls: {} },
             { id: 'catalog', enabled: true, icon: 'catalog', defaultLabel: 'Catalog & Hardware', defaultUrl: '/catalog/', newTab: false, visibilityMode: 'all', visibilityLangs: [], labels: catLabels, urls: {} },
+            { id: 'rfid-u', enabled: true, icon: 'sparkles', defaultLabel: 'RFID-U Terminal', defaultUrl: '/rfid-u/', newTab: false, visibilityMode: 'all', visibilityLangs: [], labels: rfidULabels, urls: {} },
+            { id: 'rfid-u-live', enabled: true, icon: 'external', defaultLabel: 'RFID-U Web App', defaultUrl: 'https://rfid-u.netlify.app/', newTab: true, visibilityMode: 'all', visibilityLangs: [], labels: rfidULiveLabels, urls: {} },
             { id: 'archives', enabled: true, icon: 'archives', defaultLabel: 'Archives', defaultUrl: '/archives/', newTab: false, visibilityMode: 'all', visibilityLangs: [], labels: archLabels, urls: {} },
             { id: 'search', enabled: true, icon: 'search', defaultLabel: 'Search', defaultUrl: '/search/', newTab: false, visibilityMode: 'all', visibilityLangs: [], labels: searchLabels, urls: {} },
-            { id: 'links', enabled: true, icon: 'links', defaultLabel: 'Links', defaultUrl: '/links/', newTab: false, visibilityMode: 'all', visibilityLangs: [], labels: linksLabels, urls: {} },
-            { id: 'admin', enabled: true, icon: 'admin', defaultLabel: 'Admin (CMS)', defaultUrl: '/admin/', newTab: false, visibilityMode: 'all', visibilityLangs: [], labels: adminLabels, urls: {} }
+            { id: 'links', enabled: false, icon: 'links', defaultLabel: 'Links', defaultUrl: '/links/', newTab: false, visibilityMode: 'all', visibilityLangs: [], labels: linksLabels, urls: {} },
+            { id: 'admin', enabled: false, icon: 'admin', defaultLabel: 'Admin (CMS)', defaultUrl: '/admin/', newTab: false, visibilityMode: 'all', visibilityLangs: [], labels: adminLabels, urls: {} }
           ],
           languages: SITE_LANGUAGES.map(function (l) {
             return { code: l.code, label: l.label, enabled: true, customUrl: '', isCustom: false };
@@ -1075,7 +1131,8 @@
           showThemeToggle: typeof rc.showThemeToggle === 'boolean' ? rc.showThemeToggle : true,
           showMobileSearch: typeof rc.showMobileSearch === 'boolean' ? rc.showMobileSearch : true,
           showMobileCategories: typeof rc.showMobileCategories === 'boolean' ? rc.showMobileCategories : true,
-          syncHiddenLangsToHomeHub: typeof rc.syncHiddenLangsToHomeHub === 'boolean' ? rc.syncHiddenLangsToHomeHub : true
+          syncHiddenLangsToHomeHub: typeof rc.syncHiddenLangsToHomeHub === 'boolean' ? rc.syncHiddenLangsToHomeHub : true,
+          showContactCard: typeof rc.showContactCard === 'boolean' ? rc.showContactCard : true
         };
 
         var menuItems = (Array.isArray(raw.menuItems) ? raw.menuItems : def.menuItems).map(function (m, idx) {
@@ -1735,6 +1792,7 @@
         flags.appendChild(logoLbl);
 
         [
+          ['showContactCard', 'Показывать блок «Связаться с нами» (телефон, почта, город)'],
           ['showThemeToggle', 'Показывать переключатель темы (Dark/Light)'],
           ['showMobileSearch', 'Показывать поиск на мобильных'],
           ['showMobileCategories', 'Показывать быстрые категории на мобильных']
@@ -1894,6 +1952,26 @@
           var nel = renderNoticeEl(n);
           if (nel) box.appendChild(nel);
         });
+
+        if (cfg.controls.showContactCard !== false) {
+          var CONTACT_LABELS = {
+            uk: 'Зв\'язатися з нами', ru: 'Связаться с нами', en: 'Contact Us', da: 'Kontakt os',
+            de: 'Kontakt aufnehmen', fr: 'Nous contacter', pl: 'Skontaktuj się', es: 'Contáctenos',
+            it: 'Contattaci', nl: 'Neem contact op', pt: 'Fale conosco', sv: 'Kontakta oss',
+            no: 'Kontakt oss', fi: 'Ota yhteyttä', cs: 'Kontaktujte nás', sk: 'Kontaktujte nás',
+            ro: 'Contactați-ne', bg: 'Свържете се с нас', et: 'Võtke ühendust', lt: 'Susisiekite su mumis'
+          };
+          var CITY_LABELS = { uk: 'м. Київ', ru: 'г. Киев', en: 'Kyiv, Ukraine', de: 'Kiew, Ukraine', pl: 'Kijów, Ukraina', bg: 'Киев, Украйна' };
+          var cCard = el('div', { className: 'pv-contact-card' });
+          var cBtn = el('a', { href: 'javascript:void(0)', className: 'pv-contact-btn' }, CONTACT_LABELS[lang] || 'Contact Us');
+          var cMeta = el('div', { className: 'pv-contact-meta' });
+          cMeta.appendChild(el('a', { href: 'javascript:void(0)' }, '+380 66 153 60 30'));
+          cMeta.appendChild(el('a', { href: 'javascript:void(0)' }, 'info@rfid.org.ua'));
+          cMeta.appendChild(el('span', {}, CITY_LABELS[lang] || 'Kyiv, Ukraine'));
+          cCard.appendChild(cBtn);
+          cCard.appendChild(cMeta);
+          box.appendChild(cCard);
+        }
 
         var activeLangs = cfg.languages.filter(function (l) { return l.enabled; });
         var hasBottom = (cfg.controls.showLanguageSwitcher && activeLangs.length > 0) ||

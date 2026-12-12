@@ -98,6 +98,10 @@ import {
   loadRfidUDataset,
 } from './src/rfid-u-data.js';
 import {
+  loadRfidUBuilderState,
+  applyRfidUUpdate,
+} from './src/rfid-u-builder.js';
+import {
   loadAnalyticsState,
   applyAnalyticsUpdate,
   buildDefaultAnalyticsConfig,
@@ -744,6 +748,46 @@ app.post('/api/sidebar-builder/apply', (req: Request, res: Response) => {
 
 app.get(['/sidebar-builder', '/sidebar-builder/'], (_req: Request, res: Response) => {
   res.redirect('/admin/sidebar-builder.html');
+});
+
+// RFID-U Terminal Builder API (local filesystem mode)
+app.use('/api/rfid-u-builder', express.json({ limit: '4mb' }));
+
+app.get('/api/rfid-u-builder/state', (_req: Request, res: Response) => {
+  const rfidUState = loadRfidUBuilderState();
+  res.json({
+    mode: 'local',
+    repo: 'yurakas-netizen/rfid-blog',
+    branch: 'master',
+    exists: rfidUState.exists,
+    relPath: rfidUState.relPath,
+    fileHash: rfidUState.fileHash,
+    dataset: rfidUState.dataset,
+    bundleStatus: rfidUState.bundleStatus,
+    siteLanguages: ORDERED_LANGUAGES.map((l) => ({
+      code: l.code,
+      shortLabel: l.shortLabel,
+      label: l.label,
+      urlPrefix: l.urlPrefix,
+    })),
+  });
+});
+
+app.post('/api/rfid-u-builder/apply', (req: Request, res: Response) => {
+  if (!verifySameOrigin(req)) {
+    res.status(403).json({ ok: false, error: 'Запрос отклонён (несовпадение Origin)' });
+    return;
+  }
+  const result = applyRfidUUpdate({
+    dataset: req.body?.dataset,
+    expectedHash: typeof req.body?.expectedHash === 'string' ? req.body.expectedHash : '',
+    syncMarkdownLangs: req.body?.syncMarkdownLangs,
+  });
+  res.status(result.status).json(result);
+});
+
+app.get(['/rfid-u-admin', '/rfid-u-admin/'], (_req: Request, res: Response) => {
+  res.redirect('/admin/rfid-u-builder.html');
 });
 
 // Analytics & Behavior Tracking Settings API (Microsoft Clarity)

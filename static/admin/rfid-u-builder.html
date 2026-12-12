@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RFID Ukraine — Редактор RFID-U Terminal (20 языков)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --ok-border: #86efac;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --err-border: #fca5a5;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-left, .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .mode-badge.is-local { background: #ecfeff; border-color: #a5f3fc; color: #0e7490; }
+    .mode-badge.is-github { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+
+    .dirty-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+    .dirty-pill.has-dirty {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-muted); border-color: #94a3b8; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-sm { height: 27px; padding: 0 9px; font-size: 11.5px; }
+    .btn-accent-soft { background: var(--accent-soft); border-color: #7dd3fc; color: var(--accent-hover); }
+
+    .auth-banner {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #eff6ff;
+      border-bottom: 1px solid #bfdbfe;
+    }
+    .auth-banner.is-visible { display: flex; }
+
+    .workspace {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 18px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .input, .select, .textarea {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .input, .select {
+      height: 32px;
+      padding: 0 9px;
+      width: 100%;
+    }
+    .textarea {
+      width: 100%;
+      padding: 8px 10px;
+      resize: vertical;
+      min-height: 64px;
+      line-height: 1.45;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.12);
+    }
+
+    .lang-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 29px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn:hover { border-color: #94a3b8; color: var(--text); }
+    .lang-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .lang-btn.is-dirty::after {
+      content: '*';
+      color: #f59e0b;
+      margin-left: 2px;
+    }
+    .lang-btn.is-active.is-dirty::after { color: #fef08a; }
+    .lang-btn.is-missing {
+      border-style: dashed;
+      border-color: #f59e0b;
+    }
+
+    .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .tab-btn {
+      border: 0;
+      border-right: 1px solid var(--border-soft);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn:last-child { border-right: 0; }
+    .tab-btn.is-active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .sub-box {
+      border: 1px solid var(--border-soft);
+      background: var(--surface-muted);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sub-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge-mono {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .code-area {
+      width: 100%;
+      min-height: 360px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      background: #0f172a;
+      color: #f8fafc;
+      resize: vertical;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal {
+      width: min(94vw, 880px);
+      max-height: 90vh;
+      background: var(--surface);
+      border-radius: 11px;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-title { margin: 0; font-size: 14.5px; font-weight: 700; }
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-foot {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--surface-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .diff-pre {
+      margin: 0;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      max-height: 360px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafafa;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diff-line.is-add { background: #ecfdf5; color: #166534; display: block; }
+    .diff-line.is-del { background: #fef2f2; color: #991b1b; display: block; }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 200;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+      display: none;
+    }
+    .toast.is-visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/admin/" class="btn btn-sm">&larr; В CMS</a>
+        <a href="/admin/sidebar-builder.html" class="btn btn-sm">Панель</a>
+        <a href="/admin/home-builder.html" class="btn btn-sm">Витрина</a>
+        <a href="/admin/catalog.html" class="btn btn-sm">Каталог</a>
+        <a href="/admin/patch.html" class="btn btn-sm">Патч (.zip)</a>
+        <h1 class="brand-title">RFID-U Terminal · Редактор</h1>
+        <span id="modeBadge" class="mode-badge">Загрузка...</span>
+        <span id="dirtyPill" class="dirty-pill">Нет изменений</span>
+      </div>
+      <div class="topbar-actions">
+        <a id="openPublicBtn" href="/rfid-u/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Открыть страницу &nearr;</a>
+        <button type="button" id="ioModalBtn" class="btn">Экспорт / Импорт JSON</button>
+        <button type="button" id="saveBtn" class="btn btn-primary" disabled>Сохранить изменения</button>
+      </div>
+    </header>
+
+    <div id="githubAuthBanner" class="auth-banner">
+      <strong>GitHub API:</strong>
+      <input type="text" id="ghRepoInput" class="input" style="width:210px;" value="yurakas-netizen/rfid-blog" placeholder="owner/repo" />
+      <input type="text" id="ghBranchInput" class="input" style="width:100px;" value="master" placeholder="branch" />
+      <input type="password" id="ghTokenInput" class="input" style="width:230px;" placeholder="GitHub Token (или сессия CMS)" />
+      <button type="button" id="ghConnectBtn" class="btn btn-primary btn-sm">Подключиться</button>
+      <button type="button" id="ghFromDecapBtn" class="btn btn-sm">Из сессии CMS</button>
+      <span id="ghAuthStatus" style="font-size:12px; color:var(--text-muted);"></span>
+    </div>
+
+    <main class="workspace">
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Глобальные параметры RFID-U и статус 20 языков</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <span id="bundleStatusHint" class="badge-mono">content/*/page/rfid-u/index.md</span>
+            <button type="button" id="fillMissingBtn" class="btn btn-sm btn-accent-soft" title="Заполнить пустые поля выбранного языка значениями из EN">Дозаполнить пустое из EN</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label class="field-label" for="globalAppUrl">URL живого приложения (appUrl)</label>
+            <input type="url" id="globalAppUrl" class="input" placeholder="https://rfid-u.netlify.app/" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="globalVersion">Версия PWA (version)</label>
+            <input type="text" id="globalVersion" class="input" placeholder="1.5" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="globalBridgeVersion">Версия Urovo Bridge (bridgeVersion)</label>
+            <input type="text" id="globalBridgeVersion" class="input" placeholder="1.0-RC" />
+          </div>
+        </div>
+        <div class="lang-strip" id="langStrip"></div>
+      </section>
+
+      <div class="subbar">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" data-tab="hero">Hero, SEO и CTA</button>
+          <button type="button" class="tab-btn" data-tab="stage">Стейдж и вкладки</button>
+          <button type="button" class="tab-btn" data-tab="demo">Демо-экран UI</button>
+          <button type="button" class="tab-btn" data-tab="modules">Возможности и 9 модулей</button>
+          <button type="button" class="tab-btn" data-tab="bridge">Bridge, WS (:5084) и Шаги</button>
+          <button type="button" class="tab-btn" data-tab="json">JSON</button>
+        </div>
+        <span id="activeLangLabel" style="font-size:12px; color:var(--text-soft); font-family:var(--mono);">Язык: UK</span>
+      </div>
+
+      <div id="tabBody"></div>
+    </main>
+  </div>
+
+  <!-- Import / Export Modal -->
+  <div id="ioModalBackdrop" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ioModalTitle">
+      <div class="modal-head">
+        <h3 id="ioModalTitle" class="modal-title">Пакетный экспорт / импорт data/rfid_u.json</h3>
+        <button type="button" id="ioCloseBtn" class="btn btn-sm">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+          <div class="tabs">
+            <button type="button" class="tab-btn is-active" data-iomode="export">Экспорт (скачать)</button>
+            <button type="button" class="tab-btn" data-iomode="import">Импорт (загрузить)</button>
+          </div>
+          <input type="file" id="ioFileInput" accept=".json,application/json" style="display:none; font-size:12px;" />
+        </div>
+        <div id="ioSummary" style="font-size:12px; color:var(--text-muted);"></div>
+        <textarea id="ioTextarea" class="code-area" spellcheck="false"></textarea>
+      </div>
+      <div class="modal-foot">
+        <span id="ioStatus" style="font-size:12px; color:var(--text-muted);"></span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="ioCopyBtn" class="btn">Копировать JSON</button>
+          <button type="button" id="ioDownloadBtn" class="btn btn-primary">Скачать rfid_u.json</button>
+          <button type="button" id="ioApplyBtn" class="btn btn-primary" style="display:none;">Применить импорт</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save / Diff Modal -->
+  <div id="saveModalBackdrop" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+      <div class="modal-head">
+        <h3 id="saveModalTitle" class="modal-title">Сохранение конфигурации RFID-U (data/rfid_u.json)</h3>
+        <button type="button" id="saveCloseBtn" class="btn btn-sm">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="check-row">
+          <input type="checkbox" id="syncMarkdownChk" checked />
+          <span>Синхронизировать SEO title/description в <code>content/&lt;lang&gt;/page/rfid-u/index.md</code> для изменённых языков</span>
+        </label>
+        <div id="saveCommitWrap" class="field" style="display:none;">
+          <label class="field-label" for="saveCommitMsg">Сообщение коммита (GitHub):</label>
+          <input type="text" id="saveCommitMsg" class="input" value="feat(rfid-u): update localized RFID-U Terminal content" />
+        </div>
+        <div id="saveSummaryNote" style="font-size:12px; color:var(--text-muted);"></div>
+        <div id="saveDiffPre" class="diff-pre"></div>
+      </div>
+      <div class="modal-foot">
+        <span id="saveModalStatus" style="font-size:12px; color:var(--text-muted);"></span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="saveCancelBtn" class="btn">Отмена</button>
+          <button type="button" id="saveConfirmBtn" class="btn btn-primary">Подтвердить и сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var SITE_LANGUAGES = [
+        { code: 'uk', shortLabel: 'UA', label: 'Українська (UA)', urlPrefix: '' },
+        { code: 'en', shortLabel: 'EN', label: 'English (EN)', urlPrefix: '/en' },
+        { code: 'da', shortLabel: 'DA', label: 'Dansk (DA)', urlPrefix: '/da' },
+        { code: 'de', shortLabel: 'DE', label: 'Deutsch (DE)', urlPrefix: '/de' },
+        { code: 'fr', shortLabel: 'FR', label: 'Français (FR)', urlPrefix: '/fr' },
+        { code: 'ru', shortLabel: 'RU', label: 'Русский (RU)', urlPrefix: '/ru' },
+        { code: 'pl', shortLabel: 'PL', label: 'Polski (PL)', urlPrefix: '/pl' },
+        { code: 'es', shortLabel: 'ES', label: 'Español (ES)', urlPrefix: '/es' },
+        { code: 'it', shortLabel: 'IT', label: 'Italiano (IT)', urlPrefix: '/it' },
+        { code: 'nl', shortLabel: 'NL', label: 'Nederlands (NL)', urlPrefix: '/nl' },
+        { code: 'pt', shortLabel: 'PT', label: 'Português (PT)', urlPrefix: '/pt' },
+        { code: 'sv', shortLabel: 'SV', label: 'Svenska (SV)', urlPrefix: '/sv' },
+        { code: 'no', shortLabel: 'NO', label: 'Norsk (NO)', urlPrefix: '/no' },
+        { code: 'fi', shortLabel: 'FI', label: 'Suomi (FI)', urlPrefix: '/fi' },
+        { code: 'cs', shortLabel: 'CS', label: 'Čeština (CS)', urlPrefix: '/cs' },
+        { code: 'sk', shortLabel: 'SK', label: 'Slovenčina (SK)', urlPrefix: '/sk' },
+        { code: 'ro', shortLabel: 'RO', label: 'Română (RO)', urlPrefix: '/ro' },
+        { code: 'bg', shortLabel: 'BG', label: 'Български (BG)', urlPrefix: '/bg' },
+        { code: 'et', shortLabel: 'ET', label: 'Eesti (ET)', urlPrefix: '/et' },
+        { code: 'lt', shortLabel: 'LT', label: 'Lietuvių (LT)', urlPrefix: '/lt' }
+      ];
+
+      var state = {
+        mode: 'local',
+        activeLang: 'uk',
+        activeTab: 'hero',
+        ioMode: 'export',
+        dataset: null,
+        originalDataset: null,
+        originalJson: '',
+        fileHash: '',
+        exists: false,
+        bundleStatus: {},
+        ghRepo: 'yurakas-netizen/rfid-blog',
+        ghBranch: 'master',
+        ghToken: '',
+        ghHeadCommitSha: '',
+        ghHeadTreeSha: ''
+      };
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('is-visible');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function () { t.classList.remove('is-visible'); }, 3400);
+      }
+
+      function el(tag, attrs, text) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (k === 'className') node.className = attrs[k];
+            else if (k === 'style') node.setAttribute('style', attrs[k]);
+            else if (k === 'checked') node.checked = Boolean(attrs[k]);
+            else if (k === 'disabled') node.disabled = Boolean(attrs[k]);
+            else if (k === 'value') node.value = attrs[k];
+            else node.setAttribute(k, attrs[k]);
+          });
+        }
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function makeField(labelText, control) {
+        var f = el('div', { className: 'field' });
+        f.appendChild(el('label', { className: 'field-label' }, labelText));
+        f.appendChild(control);
+        return f;
+      }
+
+      function makeInput(value, onInput, placeholder) {
+        var inp = el('input', { type: 'text', className: 'input', value: value || '' });
+        if (placeholder) inp.placeholder = placeholder;
+        inp.addEventListener('input', function () {
+          onInput(this.value);
+          onMutate(false);
+        });
+        return inp;
+      }
+
+      function makeTextarea(value, onInput, rows) {
+        var ta = el('textarea', { className: 'textarea' });
+        ta.rows = rows || 3;
+        ta.value = value || '';
+        ta.addEventListener('input', function () {
+          onInput(this.value);
+          onMutate(false);
+        });
+        return ta;
+      }
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function yamlEscape(val) {
+        return String(val || '')
+          .replace(/\\/g, '\\\\')
+          .replace(/"/g, '\\"')
+          .replace(/\r?\n/g, ' ')
+          .trim();
+      }
+
+      function isSafeHttpUrl(val) {
+        return /^https?:\/\/\S+$/i.test(String(val || '').trim());
+      }
+
+      function isDirty() {
+        if (!state.dataset) return false;
+        return JSON.stringify(state.dataset) !== state.originalJson;
+      }
+
+      function isLangDirty(code) {
+        if (!state.dataset || !state.originalDataset) return false;
+        var a = state.dataset.langs && state.dataset.langs[code];
+        var b = state.originalDataset.langs && state.originalDataset.langs[code];
+        return JSON.stringify(a || null) !== JSON.stringify(b || null);
+      }
+
+      function getChangedLangs() {
+        var out = [];
+        SITE_LANGUAGES.forEach(function (l) {
+          if (isLangDirty(l.code)) out.push(l.code);
+        });
+        return out;
+      }
+
+      function updateStatusUI() {
+        var dirty = isDirty();
+        var pill = document.getElementById('dirtyPill');
+        pill.textContent = dirty ? 'Есть несохранённые правки' : 'Нет изменений';
+        pill.className = 'dirty-pill' + (dirty ? ' has-dirty' : '');
+        document.getElementById('saveBtn').disabled = !dirty;
+
+        var langInfo = SITE_LANGUAGES.find(function (l) { return l.code === state.activeLang; }) || SITE_LANGUAGES[0];
+        document.getElementById('activeLangLabel').textContent = 'Язык: ' + langInfo.label;
+        document.getElementById('openPublicBtn').href = (langInfo.urlPrefix || '') + '/rfid-u/';
+
+        var bs = state.bundleStatus && state.bundleStatus[state.activeLang];
+        var bHint = document.getElementById('bundleStatusHint');
+        if (bs) {
+          bHint.textContent = bs.relPath + (bs.exists ? ' (OK)' : ' (будет создан)');
+        } else {
+          bHint.textContent = 'content/' + state.activeLang + '/page/rfid-u/index.md';
+        }
+      }
+
+      function onMutate(reRenderLangStrip) {
+        updateStatusUI();
+        if (reRenderLangStrip !== false) renderLangStrip();
+        else {
+          var strip = document.getElementById('langStrip');
+          var btns = strip.querySelectorAll('.lang-btn');
+          btns.forEach(function (b) {
+            var code = b.getAttribute('data-lang');
+            b.classList.toggle('is-dirty', isLangDirty(code));
+          });
+        }
+      }
+
+      function ensureActiveLangEntry() {
+        if (!state.dataset) return null;
+        if (!state.dataset.langs) state.dataset.langs = {};
+        if (!state.dataset.langs[state.activeLang]) {
+          var fallback = state.dataset.langs.en || state.dataset.langs.uk || Object.values(state.dataset.langs)[0];
+          if (!fallback) return null;
+          state.dataset.langs[state.activeLang] = deepClone(fallback);
+        }
+        return state.dataset.langs[state.activeLang];
+      }
+
+      function renderGlobalFields() {
+        if (!state.dataset) return;
+        var appUrlEl = document.getElementById('globalAppUrl');
+        var verEl = document.getElementById('globalVersion');
+        var brEl = document.getElementById('globalBridgeVersion');
+        appUrlEl.value = state.dataset.appUrl || '';
+        verEl.value = state.dataset.version || '';
+        brEl.value = state.dataset.bridgeVersion || '';
+      }
+
+      function renderLangStrip() {
+        var strip = document.getElementById('langStrip');
+        strip.innerHTML = '';
+        if (!state.dataset || !state.dataset.langs) return;
+
+        SITE_LANGUAGES.forEach(function (l) {
+          var exists = Boolean(state.dataset.langs[l.code]);
+          var cls = 'lang-btn';
+          if (l.code === state.activeLang) cls += ' is-active';
+          if (isLangDirty(l.code)) cls += ' is-dirty';
+          if (!exists) cls += ' is-missing';
+          var btn = el('button', { type: 'button', className: cls, 'data-lang': l.code, title: l.label }, l.shortLabel);
+          btn.addEventListener('click', function () {
+            state.activeLang = l.code;
+            renderLangStrip();
+            updateStatusUI();
+            renderActiveTab();
+          });
+          strip.appendChild(btn);
+        });
+      }
+
+      function renderHeroTab(entry) {
+        var wrap = el('div', { style: 'display:flex; flex-direction:column; gap:14px;' });
+
+        var seoCard = el('section', { className: 'card' });
+        var seoHead = el('div', { className: 'card-head' });
+        seoHead.appendChild(el('h3', { className: 'card-title' }, 'SEO и шапка страницы (Hero)'));
+        seoCard.appendChild(seoHead);
+
+        seoCard.appendChild(makeField('SEO Title (metaTitle)', makeInput(entry.metaTitle, function (v) { entry.metaTitle = v; })));
+        seoCard.appendChild(makeField('SEO Description (metaDescription)', makeTextarea(entry.metaDescription, function (v) { entry.metaDescription = v; }, 2)));
+
+        var g1 = el('div', { className: 'grid-2' });
+        g1.appendChild(makeField('Надзаголовок (eyebrow)', makeInput(entry.eyebrow, function (v) { entry.eyebrow = v; })));
+        g1.appendChild(makeField('Заголовок H1 (title)', makeInput(entry.title, function (v) { entry.title = v; })));
+        seoCard.appendChild(g1);
+
+        seoCard.appendChild(makeField('Подзаголовок (lead)', makeTextarea(entry.lead, function (v) { entry.lead = v; }, 3)));
+
+        var gCta = el('div', { className: 'grid-3' });
+        gCta.appendChild(makeField('Главная кнопка (ctaPrimary)', makeInput(entry.ctaPrimary, function (v) { entry.ctaPrimary = v; })));
+        gCta.appendChild(makeField('Вторая кнопка (ctaSecondary)', makeInput(entry.ctaSecondary, function (v) { entry.ctaSecondary = v; })));
+        gCta.appendChild(makeField('Кнопка запроса (ctaInquiry)', makeInput(entry.ctaInquiry, function (v) { entry.ctaInquiry = v; })));
+        seoCard.appendChild(gCta);
+
+        var statsGrid = el('div', { className: 'grid-4' });
+        (entry.heroStats || []).forEach(function (st, idx) {
+          var box = el('div', { className: 'sub-box' });
+          box.appendChild(el('div', { className: 'sub-box-head' }, 'Метрика Hero #' + (idx + 1)));
+          box.appendChild(makeField('Значение', makeInput(st.val, function (v) { st.val = v; })));
+          box.appendChild(makeField('Подпись', makeInput(st.label, function (v) { st.label = v; })));
+          statsGrid.appendChild(box);
+        });
+        seoCard.appendChild(statsGrid);
+        wrap.appendChild(seoCard);
+
+        var bannerCard = el('section', { className: 'card' });
+        var bannerHead = el('div', { className: 'card-head' });
+        bannerHead.appendChild(el('h3', { className: 'card-title' }, 'Нижний CTA-баннер'));
+        bannerCard.appendChild(bannerHead);
+        bannerCard.appendChild(makeField('Заголовок баннера (ctaBannerTitle)', makeInput(entry.ctaBannerTitle, function (v) { entry.ctaBannerTitle = v; })));
+        bannerCard.appendChild(makeField('Текст баннера (ctaBannerText)', makeTextarea(entry.ctaBannerText, function (v) { entry.ctaBannerText = v; }, 2)));
+        var gB = el('div', { className: 'grid-2' });
+        gB.appendChild(makeField('Кнопка Email (ctaBannerMail)', makeInput(entry.ctaBannerMail, function (v) { entry.ctaBannerMail = v; })));
+        gB.appendChild(makeField('Кнопка Telegram (ctaBannerTg)', makeInput(entry.ctaBannerTg, function (v) { entry.ctaBannerTg = v; })));
+        bannerCard.appendChild(gB);
+        wrap.appendChild(bannerCard);
+
+        return wrap;
+      }
+
+      function renderStageTab(entry) {
+        var card = el('section', { className: 'card' });
+        var head = el('div', { className: 'card-head' });
+        head.appendChild(el('h3', { className: 'card-title' }, 'Интерактивный стейдж и вкладки экранов'));
+        card.appendChild(head);
+
+        var gTop = el('div', { className: 'grid-2' });
+        gTop.appendChild(makeField('Заголовок стейджа (stageTitle)', makeInput(entry.stageTitle, function (v) { entry.stageTitle = v; })));
+        gTop.appendChild(makeField('Внешняя ссылка (openExternal)', makeInput(entry.openExternal, function (v) { entry.openExternal = v; })));
+        card.appendChild(gTop);
+        card.appendChild(makeField('Подзаголовок стейджа (stageSubtitle)', makeTextarea(entry.stageSubtitle, function (v) { entry.stageSubtitle = v; }, 2)));
+
+        var gModes = el('div', { className: 'grid-3' });
+        gModes.appendChild(makeField('Режим 1 (modeInteractive)', makeInput(entry.modeInteractive, function (v) { entry.modeInteractive = v; })));
+        gModes.appendChild(makeField('Режим 2 (modeLive)', makeInput(entry.modeLive, function (v) { entry.modeLive = v; })));
+        gModes.appendChild(makeField('Подпись темы UI (themeLabel)', makeInput(entry.themeLabel, function (v) { entry.themeLabel = v; })));
+        gModes.appendChild(makeField('Десктоп (deviceDesktop)', makeInput(entry.deviceDesktop, function (v) { entry.deviceDesktop = v; })));
+        gModes.appendChild(makeField('Планшет (deviceTablet)', makeInput(entry.deviceTablet, function (v) { entry.deviceTablet = v; })));
+        gModes.appendChild(makeField('Телефон / Urovo (devicePhone)', makeInput(entry.devicePhone, function (v) { entry.devicePhone = v; })));
+        card.appendChild(gModes);
+
+        card.appendChild(makeField('Предупреждение для Live-iframe (liveNotice)', makeTextarea(entry.liveNotice, function (v) { entry.liveNotice = v; }, 2)));
+
+        var tabsGrid = el('div', { className: 'grid-3' });
+        (entry.screenTabs || []).forEach(function (t) {
+          var box = el('div', { className: 'sub-box' });
+          var bh = el('div', { className: 'sub-box-head' });
+          bh.appendChild(document.createTextNode('Вкладка'));
+          bh.appendChild(el('span', { className: 'badge-mono' }, t.id));
+          box.appendChild(bh);
+          box.appendChild(makeField('Название вкладки', makeInput(t.label, function (v) { t.label = v; })));
+          tabsGrid.appendChild(box);
+        });
+        card.appendChild(tabsGrid);
+        return card;
+      }
+
+      function renderDemoTab(entry) {
+        var wrap = el('div', { style: 'display:flex; flex-direction:column; gap:14px;' });
+        var d = entry.uiDemo || {};
+
+        var topCard = el('section', { className: 'card' });
+        var head = el('div', { className: 'card-head' });
+        head.appendChild(el('h3', { className: 'card-title' }, 'Статус-бар и панель управления демо-терминала'));
+        topCard.appendChild(head);
+        var g1 = el('div', { className: 'grid-3' });
+        g1.appendChild(makeField('brandSub', makeInput(d.brandSub, function (v) { d.brandSub = v; })));
+        g1.appendChild(makeField('wsConnected', makeInput(d.wsConnected, function (v) { d.wsConnected = v; })));
+        g1.appendChild(makeField('offlineReady', makeInput(d.offlineReady, function (v) { d.offlineReady = v; })));
+        g1.appendChild(makeField('tenantBadge', makeInput(d.tenantBadge, function (v) { d.tenantBadge = v; })));
+        g1.appendChild(makeField('shiftPin', makeInput(d.shiftPin, function (v) { d.shiftPin = v; })));
+        g1.appendChild(makeField('simulateScan', makeInput(d.simulateScan, function (v) { d.simulateScan = v; })));
+        topCard.appendChild(g1);
+        topCard.appendChild(makeField('triggerHint', makeInput(d.triggerHint, function (v) { d.triggerHint = v; })));
+        wrap.appendChild(topCard);
+
+        var hubCard = el('section', { className: 'card' });
+        var hubHead = el('div', { className: 'card-head' });
+        hubHead.appendChild(el('h3', { className: 'card-title' }, 'Экран Command Hub и Аудиты'));
+        hubCard.appendChild(hubHead);
+        var gH = el('div', { className: 'grid-2' });
+        gH.appendChild(makeField('hubTitle', makeInput(d.hubTitle, function (v) { d.hubTitle = v; })));
+        gH.appendChild(makeField('auditsTitle', makeInput(d.auditsTitle, function (v) { d.auditsTitle = v; })));
+        hubCard.appendChild(gH);
+
+        var kpiGrid = el('div', { className: 'grid-4' });
+        (d.hubKpis || []).forEach(function (kpi, idx) {
+          var box = el('div', { className: 'sub-box' });
+          box.appendChild(el('div', { className: 'sub-box-head' }, 'KPI #' + (idx + 1)));
+          box.appendChild(makeField('Заголовок (k)', makeInput(kpi.k, function (v) { kpi.k = v; })));
+          box.appendChild(makeField('Значение (v)', makeInput(kpi.v, function (v) { kpi.v = v; })));
+          box.appendChild(makeField('Подпись (sub)', makeInput(kpi.sub, function (v) { kpi.sub = v; })));
+          kpiGrid.appendChild(box);
+        });
+        hubCard.appendChild(kpiGrid);
+
+        var stGrid = el('div', { className: 'grid-3' });
+        (d.auditStates || []).forEach(function (st) {
+          var box = el('div', { className: 'sub-box' });
+          var bh = el('div', { className: 'sub-box-head' });
+          bh.appendChild(document.createTextNode('Статус'));
+          bh.appendChild(el('span', { className: 'badge-mono' }, st.code + ' · ' + st.tone));
+          box.appendChild(bh);
+          var sg = el('div', { className: 'grid-2' });
+          sg.appendChild(makeField('Подпись (label)', makeInput(st.label, function (v) { st.label = v; })));
+          sg.appendChild(makeField('Счётчик (count)', makeInput(st.count, function (v) { st.count = v; })));
+          box.appendChild(sg);
+          stGrid.appendChild(box);
+        });
+        hubCard.appendChild(stGrid);
+
+        var rowsGrid = el('div', { className: 'grid-2' });
+        (d.auditRows || []).forEach(function (rw, idx) {
+          var box = el('div', { className: 'sub-box' });
+          var bh = el('div', { className: 'sub-box-head' });
+          bh.appendChild(document.createTextNode('Строка ведомости #' + (idx + 1)));
+          bh.appendChild(el('span', { className: 'badge-mono' }, rw.state));
+          box.appendChild(bh);
+          var rg = el('div', { className: 'grid-2' });
+          rg.appendChild(makeField('Актив (name)', makeInput(rw.name, function (v) { rw.name = v; })));
+          rg.appendChild(makeField('EPC', makeInput(rw.epc, function (v) { rw.epc = v; })));
+          rg.appendChild(makeField('Помещение (room)', makeInput(rw.room, function (v) { rw.room = v; })));
+          rg.appendChild(makeField('RSSI / Tamper', makeInput(rw.tamper, function (v) { rw.tamper = v; })));
+          box.appendChild(rg);
+          box.appendChild(makeField('RSSI (dBm)', makeInput(rw.rssi, function (v) { rw.rssi = v; })));
+          rowsGrid.appendChild(box);
+        });
+        hubCard.appendChild(rowsGrid);
+        wrap.appendChild(hubCard);
+
+        var labCard = el('section', { className: 'card' });
+        var labHead = el('div', { className: 'card-head' });
+        labHead.appendChild(el('h3', { className: 'card-title' }, 'Tamper Lab, Радар Гейгера, 1С Sync и Bridge'));
+        labCard.appendChild(labHead);
+        var gLab = el('div', { className: 'grid-2' });
+        gLab.appendChild(makeField('tamperTitle', makeInput(d.tamperTitle, function (v) { d.tamperTitle = v; })));
+        gLab.appendChild(makeField('tamperWord', makeInput(d.tamperWord, function (v) { d.tamperWord = v; })));
+        gLab.appendChild(makeField('tamperLoopClosed', makeInput(d.tamperLoopClosed, function (v) { d.tamperLoopClosed = v; })));
+        gLab.appendChild(makeField('tamperLoopBroken', makeInput(d.tamperLoopBroken, function (v) { d.tamperLoopBroken = v; })));
+        gLab.appendChild(makeField('tamperToggle', makeInput(d.tamperToggle, function (v) { d.tamperToggle = v; })));
+        gLab.appendChild(makeField('radarTitle', makeInput(d.radarTitle, function (v) { d.radarTitle = v; })));
+        gLab.appendChild(makeField('radarTarget', makeInput(d.radarTarget, function (v) { d.radarTarget = v; })));
+        gLab.appendChild(makeField('radarPulse', makeInput(d.radarPulse, function (v) { d.radarPulse = v; })));
+        gLab.appendChild(makeField('syncTitle', makeInput(d.syncTitle, function (v) { d.syncTitle = v; })));
+        gLab.appendChild(makeField('syncCol1', makeInput(d.syncCol1, function (v) { d.syncCol1 = v; })));
+        gLab.appendChild(makeField('syncCol2', makeInput(d.syncCol2, function (v) { d.syncCol2 = v; })));
+        gLab.appendChild(makeField('syncCol3', makeInput(d.syncCol3, function (v) { d.syncCol3 = v; })));
+        gLab.appendChild(makeField('syncCol4', makeInput(d.syncCol4, function (v) { d.syncCol4 = v; })));
+        gLab.appendChild(makeField('bridgeTitle', makeInput(d.bridgeTitle, function (v) { d.bridgeTitle = v; })));
+        gLab.appendChild(makeField('bridgePkg', makeInput(d.bridgePkg, function (v) { d.bridgePkg = v; })));
+        gLab.appendChild(makeField('bridgePower', makeInput(d.bridgePower, function (v) { d.bridgePower = v; })));
+        labCard.appendChild(gLab);
+        wrap.appendChild(labCard);
+
+        return wrap;
+      }
+
+      function renderModulesTab(entry) {
+        var wrap = el('div', { style: 'display:flex; flex-direction:column; gap:14px;' });
+
+        var pCard = el('section', { className: 'card' });
+        var pHead = el('div', { className: 'card-head' });
+        pHead.appendChild(el('h3', { className: 'card-title' }, '4 инженерных столпа (Pillars)'));
+        pCard.appendChild(pHead);
+        pCard.appendChild(makeField('Заголовок секции (pillarsTitle)', makeInput(entry.pillarsTitle, function (v) { entry.pillarsTitle = v; })));
+        pCard.appendChild(makeField('Лид секции (pillarsLead)', makeTextarea(entry.pillarsLead, function (v) { entry.pillarsLead = v; }, 2)));
+        var pGrid = el('div', { className: 'grid-2' });
+        (entry.pillars || []).forEach(function (p, idx) {
+          var box = el('div', { className: 'sub-box' });
+          box.appendChild(el('div', { className: 'sub-box-head' }, 'Pillar #' + (idx + 1)));
+          box.appendChild(makeField('Надзаголовок (kicker)', makeInput(p.kicker, function (v) { p.kicker = v; })));
+          box.appendChild(makeField('Заголовок (title)', makeInput(p.title, function (v) { p.title = v; })));
+          box.appendChild(makeField('Описание (text)', makeTextarea(p.text, function (v) { p.text = v; }, 3)));
+          pGrid.appendChild(box);
+        });
+        pCard.appendChild(pGrid);
+        wrap.appendChild(pCard);
+
+        var mCard = el('section', { className: 'card' });
+        var mHead = el('div', { className: 'card-head' });
+        mHead.appendChild(el('h3', { className: 'card-title' }, '9 модулей рабочей среды'));
+        mCard.appendChild(mHead);
+        mCard.appendChild(makeField('Заголовок секции (modulesTitle)', makeInput(entry.modulesTitle, function (v) { entry.modulesTitle = v; })));
+        mCard.appendChild(makeField('Лид секции (modulesLead)', makeTextarea(entry.modulesLead, function (v) { entry.modulesLead = v; }, 2)));
+        var mGrid = el('div', { className: 'grid-3' });
+        (entry.modules || []).forEach(function (m, idx) {
+          var box = el('div', { className: 'sub-box' });
+          box.appendChild(el('div', { className: 'sub-box-head' }, 'Модуль #' + (idx + 1)));
+          var mg = el('div', { className: 'grid-2' });
+          mg.appendChild(makeField('Номер', makeInput(m.num, function (v) { m.num = v; })));
+          mg.appendChild(makeField('Название', makeInput(m.name, function (v) { m.name = v; })));
+          box.appendChild(mg);
+          box.appendChild(makeField('Описание (desc)', makeTextarea(m.desc, function (v) { m.desc = v; }, 3)));
+          mGrid.appendChild(box);
+        });
+        mCard.appendChild(mGrid);
+        wrap.appendChild(mCard);
+
+        return wrap;
+      }
+
+      function renderBridgeTab(entry) {
+        var wrap = el('div', { style: 'display:flex; flex-direction:column; gap:14px;' });
+
+        var bCard = el('section', { className: 'card' });
+        var bHead = el('div', { className: 'card-head' });
+        bHead.appendChild(el('h3', { className: 'card-title' }, 'Спецификация Urovo Android Bridge'));
+        bCard.appendChild(bHead);
+        bCard.appendChild(makeField('Заголовок (bridgeSectionTitle)', makeInput(entry.bridgeSectionTitle, function (v) { entry.bridgeSectionTitle = v; })));
+        bCard.appendChild(makeField('Лид (bridgeSectionLead)', makeTextarea(entry.bridgeSectionLead, function (v) { entry.bridgeSectionLead = v; }, 2)));
+        var bGrid = el('div', { className: 'grid-2' });
+        (entry.bridgeSpecs || []).forEach(function (sp, idx) {
+          var box = el('div', { className: 'sub-box' });
+          box.appendChild(el('div', { className: 'sub-box-head' }, 'Параметр #' + (idx + 1)));
+          box.appendChild(makeField('Параметр (k)', makeInput(sp.k, function (v) { sp.k = v; })));
+          box.appendChild(makeField('Значение (v)', makeInput(sp.v, function (v) { sp.v = v; })));
+          bGrid.appendChild(box);
+        });
+        bCard.appendChild(bGrid);
+        wrap.appendChild(bCard);
+
+        var wsCard = el('section', { className: 'card' });
+        var wsHead = el('div', { className: 'card-head' });
+        wsHead.appendChild(el('h3', { className: 'card-title' }, 'WebSocket-протокол (:5084)'));
+        wsCard.appendChild(wsHead);
+        wsCard.appendChild(makeField('Заголовок таблицы (wsTitle)', makeInput(entry.wsTitle, function (v) { entry.wsTitle = v; })));
+        var wh = entry.wsHeaders || ['', '', ''];
+        var hGrid = el('div', { className: 'grid-3' });
+        hGrid.appendChild(makeField('Колонка 1', makeInput(wh[0], function (v) { wh[0] = v; })));
+        hGrid.appendChild(makeField('Колонка 2', makeInput(wh[1], function (v) { wh[1] = v; })));
+        hGrid.appendChild(makeField('Колонка 3', makeInput(wh[2], function (v) { wh[2] = v; })));
+        wsCard.appendChild(hGrid);
+
+        (entry.wsRows || []).forEach(function (rw, idx) {
+          var box = el('div', { className: 'sub-box' });
+          box.appendChild(el('div', { className: 'sub-box-head' }, 'Команда #' + (idx + 1)));
+          var rg = el('div', { className: 'grid-2' });
+          rg.appendChild(makeField('Команда (cmd)', makeInput(rw.cmd, function (v) { rw.cmd = v; })));
+          rg.appendChild(makeField('Направление (dir)', makeInput(rw.dir, function (v) { rw.dir = v; })));
+          box.appendChild(rg);
+          box.appendChild(makeField('Назначение (desc)', makeInput(rw.desc, function (v) { rw.desc = v; })));
+          wsCard.appendChild(box);
+        });
+        wrap.appendChild(wsCard);
+
+        var dCard = el('section', { className: 'card' });
+        var dHead = el('div', { className: 'card-head' });
+        dHead.appendChild(el('h3', { className: 'card-title' }, 'Быстрое развёртывание (4 шага)'));
+        dCard.appendChild(dHead);
+        dCard.appendChild(makeField('Заголовок секции (deployTitle)', makeInput(entry.deployTitle, function (v) { entry.deployTitle = v; })));
+        var dGrid = el('div', { className: 'grid-2' });
+        (entry.deploySteps || []).forEach(function (st, idx) {
+          var box = el('div', { className: 'sub-box' });
+          box.appendChild(el('div', { className: 'sub-box-head' }, 'Шаг #' + (idx + 1)));
+          var sg = el('div', { className: 'grid-2' });
+          sg.appendChild(makeField('Номер', makeInput(st.step, function (v) { st.step = v; })));
+          sg.appendChild(makeField('Заголовок', makeInput(st.title, function (v) { st.title = v; })));
+          box.appendChild(sg);
+          box.appendChild(makeField('Текст', makeTextarea(st.text, function (v) { st.text = v; }, 2)));
+          dGrid.appendChild(box);
+        });
+        dCard.appendChild(dGrid);
+        wrap.appendChild(dCard);
+
+        return wrap;
+      }
+
+      function renderJsonTab(entry) {
+        var card = el('section', { className: 'card' });
+        var head = el('div', { className: 'card-head' });
+        head.appendChild(el('h3', { className: 'card-title' }, 'JSON выбранного языка (' + state.activeLang.toUpperCase() + ')'));
+        var applyBtn = el('button', { type: 'button', className: 'btn btn-primary btn-sm' }, 'Применить JSON языка');
+        head.appendChild(applyBtn);
+        card.appendChild(head);
+
+        var ta = el('textarea', { className: 'code-area', style: 'min-height:480px;' });
+        ta.value = JSON.stringify(entry, null, 2);
+        var errEl = el('div', { style: 'font-size:12px; color:#be123c;' });
+
+        applyBtn.addEventListener('click', function () {
+          try {
+            var parsed = JSON.parse(ta.value);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+              throw new Error('Ожидается JSON-объект языка');
+            }
+            state.dataset.langs[state.activeLang] = parsed;
+            errEl.textContent = '';
+            onMutate(true);
+            showToast('JSON языка ' + state.activeLang.toUpperCase() + ' применён');
+          } catch (err) {
+            errEl.textContent = 'Ошибка JSON: ' + err.message;
+          }
+        });
+
+        card.appendChild(ta);
+        card.appendChild(errEl);
+        return card;
+      }
+
+      function renderActiveTab() {
+        var body = document.getElementById('tabBody');
+        body.innerHTML = '';
+        var entry = ensureActiveLangEntry();
+        if (!entry) {
+          body.appendChild(el('div', { className: 'card' }, 'Данные data/rfid_u.json не загружены.'));
+          return;
+        }
+        if (state.activeTab === 'hero') body.appendChild(renderHeroTab(entry));
+        else if (state.activeTab === 'stage') body.appendChild(renderStageTab(entry));
+        else if (state.activeTab === 'demo') body.appendChild(renderDemoTab(entry));
+        else if (state.activeTab === 'modules') body.appendChild(renderModulesTab(entry));
+        else if (state.activeTab === 'bridge') body.appendChild(renderBridgeTab(entry));
+        else body.appendChild(renderJsonTab(entry));
+      }
+
+      function renderAll() {
+        renderGlobalFields();
+        renderLangStrip();
+        updateStatusUI();
+        renderActiveTab();
+      }
+
+      function fillMissingFromObject(target, fallback) {
+        var filled = 0;
+        if (!fallback || typeof fallback !== 'object') return 0;
+        Object.keys(fallback).forEach(function (k) {
+          var fv = fallback[k];
+          var tv = target[k];
+          if (typeof fv === 'string') {
+            if (typeof tv !== 'string' || !tv.trim()) {
+              target[k] = fv;
+              filled++;
+            }
+          } else if (Array.isArray(fv)) {
+            if (!Array.isArray(tv) || tv.length === 0) {
+              target[k] = deepClone(fv);
+              filled++;
+            } else {
+              for (var i = 0; i < fv.length; i++) {
+                if (typeof fv[i] === 'string') {
+                  if (typeof tv[i] !== 'string' || !tv[i].trim()) {
+                    tv[i] = fv[i];
+                    filled++;
+                  }
+                } else if (fv[i] && typeof fv[i] === 'object') {
+                  if (!tv[i] || typeof tv[i] !== 'object') {
+                    tv[i] = deepClone(fv[i]);
+                    filled++;
+                  } else {
+                    filled += fillMissingFromObject(tv[i], fv[i]);
+                  }
+                }
+              }
+            }
+          } else if (fv && typeof fv === 'object') {
+            if (!tv || typeof tv !== 'object') {
+              target[k] = deepClone(fv);
+              filled++;
+            } else {
+              filled += fillMissingFromObject(tv, fv);
+            }
+          }
+        });
+        return filled;
+      }
+
+      function readDecapToken() {
+        var keys = ['decap-cms-user', 'netlify-cms-user'];
+        for (var i = 0; i < keys.length; i++) {
+          try {
+            var raw = localStorage.getItem(keys[i]);
+            if (!raw) continue;
+            var obj = JSON.parse(raw);
+            if (obj && obj.token) return { token: String(obj.token), login: obj.login || '' };
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      function decodeBase64Utf8(b64) {
+        var bin = atob(String(b64 || '').replace(/\s+/g, ''));
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      async function loadFromGithub() {
+        var repo = document.getElementById('ghRepoInput').value.trim() || state.ghRepo;
+        var branch = document.getElementById('ghBranchInput').value.trim() || state.ghBranch;
+        var tokenIn = document.getElementById('ghTokenInput').value.trim();
+        if (tokenIn) state.ghToken = tokenIn;
+        state.ghRepo = repo;
+        state.ghBranch = branch;
+
+        var statusEl = document.getElementById('ghAuthStatus');
+        var headers = { Accept: 'application/vnd.github+json' };
+        if (state.ghToken) headers.Authorization = 'Bearer ' + state.ghToken;
+
+        statusEl.textContent = 'Загрузка data/rfid_u.json из GitHub...';
+        var refRes = await fetch('https://api.github.com/repos/' + repo + '/git/ref/heads/' + encodeURIComponent(branch), { headers: headers });
+        if (!refRes.ok) throw new Error('GitHub HTTP ' + refRes.status);
+        var refJson = await refRes.json();
+        state.ghHeadCommitSha = refJson.object.sha;
+
+        var commitRes = await fetch('https://api.github.com/repos/' + repo + '/git/commits/' + state.ghHeadCommitSha, { headers: headers });
+        if (!commitRes.ok) throw new Error('Не удалось загрузить commit');
+        var commitJson = await commitRes.json();
+        state.ghHeadTreeSha = commitJson.tree.sha;
+
+        var fileRes = await fetch('https://api.github.com/repos/' + repo + '/contents/data/rfid_u.json?ref=' + encodeURIComponent(branch), { headers: headers });
+        if (!fileRes.ok) throw new Error('GitHub HTTP ' + fileRes.status);
+        var fileJson = await fileRes.json();
+        var text = decodeBase64Utf8(fileJson.content || '');
+        var parsed = JSON.parse(text);
+        state.dataset = deepClone(parsed);
+        state.originalDataset = deepClone(parsed);
+        state.originalJson = JSON.stringify(parsed);
+        state.exists = true;
+        statusEl.textContent = 'Загружен data/rfid_u.json';
+
+        state.mode = 'github';
+        var badge = document.getElementById('modeBadge');
+        badge.className = 'mode-badge is-github';
+        badge.textContent = 'GitHub · ' + repo + '@' + branch;
+        renderAll();
+      }
+
+      async function loadState() {
+        try {
+          var res = await fetch('/api/rfid-u-builder/state');
+          if (res.ok) {
+            var json = await res.json();
+            if (json && json.mode === 'local') {
+              state.mode = 'local';
+              state.exists = Boolean(json.exists);
+              state.fileHash = json.fileHash || '';
+              state.bundleStatus = json.bundleStatus || {};
+              state.dataset = deepClone(json.dataset);
+              state.originalDataset = deepClone(json.dataset);
+              state.originalJson = JSON.stringify(json.dataset);
+              var badge = document.getElementById('modeBadge');
+              badge.className = 'mode-badge is-local';
+              badge.textContent = 'Локальный диск · data/rfid_u.json';
+              document.getElementById('githubAuthBanner').classList.remove('is-visible');
+              renderAll();
+              return;
+            }
+          }
+        } catch (_) {}
+
+        state.mode = 'github';
+        document.getElementById('modeBadge').className = 'mode-badge is-github';
+        document.getElementById('modeBadge').textContent = 'GitHub API режим';
+        document.getElementById('githubAuthBanner').classList.add('is-visible');
+
+        var decap = readDecapToken();
+        if (decap && decap.token) {
+          state.ghToken = decap.token;
+          await loadFromGithub().catch(function (err) {
+            document.getElementById('ghAuthStatus').textContent = 'Ошибка: ' + err.message;
+          });
+        } else {
+          document.getElementById('ghAuthStatus').textContent = 'Войдите в CMS или введите GitHub Token и нажмите «Подключиться»';
+        }
+      }
+
+      function computeLineDiff(beforeText, afterText) {
+        var a = beforeText ? beforeText.split('\n') : [];
+        var b = afterText ? afterText.split('\n') : [];
+        var max = Math.max(a.length, b.length);
+        var out = [];
+        for (var i = 0; i < max; i++) {
+          if (a[i] === b[i]) continue;
+          if (a[i] !== undefined) out.push({ type: 'del', text: a[i] });
+          if (b[i] !== undefined) out.push({ type: 'add', text: b[i] });
+          if (out.length >= 120) break;
+        }
+        return out;
+      }
+
+      function openSaveModal() {
+        if (!isDirty()) return;
+        if (!isSafeHttpUrl(state.dataset.appUrl)) {
+          showToast('Некорректный appUrl — укажите полный https:// или http:// адрес');
+          return;
+        }
+
+        var changedLangs = getChangedLangs();
+        document.getElementById('saveCommitWrap').style.display = state.mode === 'github' ? 'flex' : 'none';
+        document.getElementById('saveModalStatus').textContent = 'Обновление data/rfid_u.json';
+        document.getElementById('saveConfirmBtn').disabled = false;
+        document.getElementById('saveSummaryNote').textContent = changedLangs.length
+          ? 'Изменены языки: ' + changedLangs.map(function (c) { return c.toUpperCase(); }).join(', ')
+          : 'Изменены глобальные поля (appUrl / version / bridgeVersion).';
+
+        var beforePretty = state.originalDataset ? JSON.stringify(state.originalDataset, null, 2) : '';
+        var afterPretty = JSON.stringify(state.dataset, null, 2);
+        var diffLines = computeLineDiff(beforePretty, afterPretty);
+
+        var pre = document.getElementById('saveDiffPre');
+        pre.innerHTML = '';
+        if (!diffLines.length) {
+          pre.textContent = 'Изменения форматирования.';
+        } else {
+          diffLines.forEach(function (dl) {
+            pre.appendChild(el('span', { className: 'diff-line is-' + dl.type }, (dl.type === 'del' ? '- ' : '+ ') + dl.text));
+          });
+        }
+        document.getElementById('saveModalBackdrop').classList.add('is-open');
+      }
+
+      async function confirmSave() {
+        var btn = document.getElementById('saveConfirmBtn');
+        var statusEl = document.getElementById('saveModalStatus');
+        btn.disabled = true;
+        statusEl.textContent = 'Сохранение...';
+
+        var syncLangs = document.getElementById('syncMarkdownChk').checked ? getChangedLangs() : [];
+
+        try {
+          if (state.mode === 'local') {
+            var res = await fetch('/api/rfid-u-builder/apply', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                expectedHash: state.fileHash,
+                dataset: state.dataset,
+                syncMarkdownLangs: syncLangs
+              })
+            });
+            var json = await res.json();
+            if (!res.ok || !json.ok) throw new Error(json.error || 'Ошибка сохранения');
+            document.getElementById('saveModalBackdrop').classList.remove('is-open');
+            var msg = 'Конфигурация RFID-U сохранена';
+            if (Array.isArray(json.syncedBundles) && json.syncedBundles.length) {
+              msg += ' + синхронизировано .md: ' + json.syncedBundles.length;
+            }
+            showToast(msg);
+            await loadState();
+          } else {
+            var repo = state.ghRepo;
+            var branch = state.ghBranch;
+            var headers = {
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + state.ghToken
+            };
+            var refCheck = await fetch('https://api.github.com/repos/' + repo + '/git/ref/heads/' + encodeURIComponent(branch), { headers: headers });
+            if (!refCheck.ok) throw new Error('Не удалось проверить HEAD ветки');
+            var refData = await refCheck.json();
+            if (refData.object.sha !== state.ghHeadCommitSha) {
+              throw new Error('В ветке появились новые коммиты — перезагрузите страницу');
+            }
+
+            async function createBlob(contentStr) {
+              var br = await fetch('https://api.github.com/repos/' + repo + '/git/blobs', {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({ content: contentStr, encoding: 'utf-8' })
+              });
+              if (!br.ok) throw new Error('Ошибка создания blob в GitHub');
+              return (await br.json()).sha;
+            }
+
+            var treeEntries = [];
+            var jsonSha = await createBlob(JSON.stringify(state.dataset, null, 2) + '\n');
+            treeEntries.push({ path: 'data/rfid_u.json', mode: '100644', type: 'blob', sha: jsonSha });
+
+            for (var i = 0; i < syncLangs.length; i++) {
+              var lc = syncLangs[i];
+              var ent = state.dataset.langs[lc];
+              if (!ent) continue;
+              var md =
+                '---\n' +
+                'title: "' + yamlEscape(ent.metaTitle) + '"\n' +
+                'description: "' + yamlEscape(ent.metaDescription) + '"\n' +
+                'slug: "rfid-u"\n' +
+                'layout: "rfid-u"\n' +
+                'translationKey: "rfid-u-platform"\n' +
+                '---\n';
+              var mdSha = await createBlob(md);
+              treeEntries.push({ path: 'content/' + lc + '/page/rfid-u/index.md', mode: '100644', type: 'blob', sha: mdSha });
+            }
+
+            var treeRes = await fetch('https://api.github.com/repos/' + repo + '/git/trees', {
+              method: 'POST',
+              headers: headers,
+              body: JSON.stringify({ base_tree: state.ghHeadTreeSha, tree: treeEntries })
+            });
+            if (!treeRes.ok) throw new Error('Ошибка создания Git tree');
+            var treeJson = await treeRes.json();
+
+            var commitMsg = document.getElementById('saveCommitMsg').value.trim() || 'feat(rfid-u): update RFID-U Terminal configuration';
+            var commitRes = await fetch('https://api.github.com/repos/' + repo + '/git/commits', {
+              method: 'POST',
+              headers: headers,
+              body: JSON.stringify({ message: commitMsg, tree: treeJson.sha, parents: [state.ghHeadCommitSha] })
+            });
+            if (!commitRes.ok) throw new Error('Ошибка создания коммита');
+            var commitJson = await commitRes.json();
+
+            var patchRes = await fetch('https://api.github.com/repos/' + repo + '/git/refs/heads/' + encodeURIComponent(branch), {
+              method: 'PATCH',
+              headers: headers,
+              body: JSON.stringify({ sha: commitJson.sha, force: false })
+            });
+            if (!patchRes.ok) throw new Error('Ошибка обновления ветки (HTTP ' + patchRes.status + ')');
+
+            document.getElementById('saveModalBackdrop').classList.remove('is-open');
+            showToast('Создан коммит ' + commitJson.sha.slice(0, 7));
+            await loadFromGithub();
+          }
+        } catch (err) {
+          statusEl.textContent = 'Ошибка: ' + err.message;
+          btn.disabled = false;
+        }
+      }
+
+      function refreshIoModal() {
+        var ta = document.getElementById('ioTextarea');
+        var sum = document.getElementById('ioSummary');
+        var fileIn = document.getElementById('ioFileInput');
+        var copyBtn = document.getElementById('ioCopyBtn');
+        var dlBtn = document.getElementById('ioDownloadBtn');
+        var applyBtn = document.getElementById('ioApplyBtn');
+
+        if (state.ioMode === 'export') {
+          ta.readOnly = true;
+          fileIn.style.display = 'none';
+          copyBtn.style.display = 'inline-flex';
+          dlBtn.style.display = 'inline-flex';
+          applyBtn.style.display = 'none';
+          ta.value = JSON.stringify(state.dataset, null, 2);
+          var lc = state.dataset && state.dataset.langs ? Object.keys(state.dataset.langs).length : 0;
+          sum.textContent = 'Полный пакет data/rfid_u.json (языков: ' + lc + ').';
+        } else {
+          ta.readOnly = false;
+          fileIn.style.display = 'inline-block';
+          copyBtn.style.display = 'none';
+          dlBtn.style.display = 'none';
+          applyBtn.style.display = 'inline-flex';
+          sum.textContent = 'Вставьте полный JSON data/rfid_u.json или выберите файл с диска.';
+        }
+      }
+
+      /* ---------- Wire Events ---------- */
+      document.getElementById('globalAppUrl').addEventListener('input', function () {
+        if (!state.dataset) return;
+        state.dataset.appUrl = this.value;
+        onMutate(false);
+      });
+      document.getElementById('globalVersion').addEventListener('input', function () {
+        if (!state.dataset) return;
+        state.dataset.version = this.value;
+        onMutate(false);
+      });
+      document.getElementById('globalBridgeVersion').addEventListener('input', function () {
+        if (!state.dataset) return;
+        state.dataset.bridgeVersion = this.value;
+        onMutate(false);
+      });
+
+      document.getElementById('fillMissingBtn').addEventListener('click', function () {
+        if (!state.dataset || !state.dataset.langs || !state.dataset.langs.en) return;
+        var entry = ensureActiveLangEntry();
+        if (!entry) return;
+        var count = fillMissingFromObject(entry, state.dataset.langs.en);
+        onMutate(true);
+        renderActiveTab();
+        showToast(count > 0 ? ('Заполнено полей из EN: ' + count) : 'Все поля выбранного языка уже заполнены');
+      });
+
+      document.querySelectorAll('.tab-btn[data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn[data-tab]').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.activeTab = btn.getAttribute('data-tab');
+          renderActiveTab();
+        });
+      });
+
+      document.getElementById('ioModalBtn').addEventListener('click', function () {
+        document.getElementById('ioStatus').textContent = '';
+        refreshIoModal();
+        document.getElementById('ioModalBackdrop').classList.add('is-open');
+      });
+      document.getElementById('ioCloseBtn').addEventListener('click', function () {
+        document.getElementById('ioModalBackdrop').classList.remove('is-open');
+      });
+      document.querySelectorAll('.tab-btn[data-iomode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn[data-iomode]').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.ioMode = btn.getAttribute('data-iomode');
+          if (state.ioMode === 'import') document.getElementById('ioTextarea').value = '';
+          refreshIoModal();
+        });
+      });
+      document.getElementById('ioFileInput').addEventListener('change', function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () { document.getElementById('ioTextarea').value = String(r.result || ''); };
+        r.readAsText(f, 'utf-8');
+      });
+      document.getElementById('ioCopyBtn').addEventListener('click', function () {
+        var ta = document.getElementById('ioTextarea');
+        navigator.clipboard.writeText(ta.value).then(function () {
+          document.getElementById('ioStatus').textContent = 'Скопировано в буфер обмена';
+        }).catch(function () {
+          ta.select();
+          document.execCommand('copy');
+          document.getElementById('ioStatus').textContent = 'Скопировано';
+        });
+      });
+      document.getElementById('ioDownloadBtn').addEventListener('click', function () {
+        var blob = new Blob([document.getElementById('ioTextarea').value], { type: 'application/json;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'rfid_u.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+      document.getElementById('ioApplyBtn').addEventListener('click', function () {
+        try {
+          var parsed = JSON.parse(document.getElementById('ioTextarea').value);
+          if (!parsed || typeof parsed !== 'object' || !parsed.langs || typeof parsed.langs !== 'object') {
+            throw new Error('В JSON отсутствует объект langs');
+          }
+          state.dataset = parsed;
+          document.getElementById('ioModalBackdrop').classList.remove('is-open');
+          renderAll();
+          showToast('JSON импортирован — проверьте и сохраните изменения');
+        } catch (err) {
+          document.getElementById('ioStatus').textContent = 'Ошибка: ' + err.message;
+        }
+      });
+
+      document.getElementById('saveBtn').addEventListener('click', openSaveModal);
+      document.getElementById('saveCloseBtn').addEventListener('click', function () {
+        document.getElementById('saveModalBackdrop').classList.remove('is-open');
+      });
+      document.getElementById('saveCancelBtn').addEventListener('click', function () {
+        document.getElementById('saveModalBackdrop').classList.remove('is-open');
+      });
+      document.getElementById('saveConfirmBtn').addEventListener('click', confirmSave);
+
+      document.getElementById('ghConnectBtn').addEventListener('click', function () {
+        loadFromGithub().catch(function (err) {
+          document.getElementById('ghAuthStatus').textContent = 'Ошибка: ' + err.message;
+        });
+      });
+      document.getElementById('ghFromDecapBtn').addEventListener('click', function () {
+        var decap = readDecapToken();
+        if (decap && decap.token) {
+          state.ghToken = decap.token;
+          loadFromGithub().catch(function (err) {
+            document.getElementById('ghAuthStatus').textContent = 'Ошибка: ' + err.message;
+          });
+        } else {
+          document.getElementById('ghAuthStatus').textContent = 'Сессия Decap CMS не найдена';
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.getElementById('ioModalBackdrop').classList.remove('is-open');
+          document.getElementById('saveModalBackdrop').classList.remove('is-open');
+        }
+      });
+
+      loadState();
+    })();
+  </script>
+</body>
+</html>
