@@ -6,7 +6,7 @@
 {{- $langs := $ds.langs -}}
 {{- $copy := index $langs $lang -}}
 {{- if not $copy -}}{{- $copy = index $langs "en" -}}{{- end -}}
-{{- $appUrl := $ds.appUrl | default "https://rfid-u.netlify.app/" -}}
+{{- $appUrl := $ds.appUrl | default "https://u.rfid.org.ua/" -}}
 
 <section class="rfidu-card rfidu-hero">
   <div class="rfidu-eyebrow">{{ $copy.eyebrow }}</div>

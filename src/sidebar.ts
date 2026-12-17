@@ -397,7 +397,7 @@ export function buildDefaultSidebarConfig(): SidebarConfig {
         enabled: true,
         icon: 'external',
         defaultLabel: 'RFID-U Web App',
-        defaultUrl: 'https://rfid-u.netlify.app/',
+        defaultUrl: 'https://u.rfid.org.ua/',
         newTab: true,
         visibilityMode: 'all',
         visibilityLangs: [],

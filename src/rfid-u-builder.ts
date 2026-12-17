@@ -46,7 +46,7 @@ function readExistingDataset(): {
       exists: false,
       fileHash: '',
       dataset: {
-        appUrl: 'https://rfid-u.netlify.app/',
+        appUrl: 'https://u.rfid.org.ua/',
         version: '1.5',
         bridgeVersion: '1.0-RC',
         langs: {},
@@ -373,7 +373,7 @@ export function applyRfidUUpdate(input: {
   }
 
   const nextDataset: RfidUDataset = {
-    appUrl: cleanSafeHttpUrl(raw.appUrl, current.dataset.appUrl || 'https://rfid-u.netlify.app/'),
+    appUrl: cleanSafeHttpUrl(raw.appUrl, current.dataset.appUrl || 'https://u.rfid.org.ua/'),
     version: cleanStr(raw.version, 24, current.dataset.version || '1.5'),
     bridgeVersion: cleanStr(raw.bridgeVersion, 32, current.dataset.bridgeVersion || '1.0-RC'),
     langs: nextLangs,

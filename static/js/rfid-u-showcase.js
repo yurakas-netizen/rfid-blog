@@ -14,7 +14,7 @@
 
   if (!DATA || typeof DATA !== 'object') return;
 
-  var APP_URL = DATA.appUrl || 'https://rfid-u.netlify.app/';
+  var APP_URL = DATA.appUrl || 'https://u.rfid.org.ua/';
   var DEMO = DATA.uiDemo || {};
   var SCREEN_TABS = Array.isArray(DATA.screenTabs) ? DATA.screenTabs : [];
 
@@ -26,7 +26,7 @@
 
   if (!stageOuter || !scaleSlot || !bezel || !bezelScreen) return;
 
-  // Default to LIVE embedded app (https://rfid-u.netlify.app/ allows framing directly)
+  // Default to LIVE embedded app (https://u.rfid.org.ua/ allows framing directly)
   var state = {
     mode: 'live',          // 'live' | 'interactive'
     device: 'desktop',     // 'desktop' | 'tablet' | 'phone'

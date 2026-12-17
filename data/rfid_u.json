@@ -1,5 +1,5 @@
 {
-  "appUrl": "https://rfid-u.netlify.app/",
+  "appUrl": "https://u.rfid.org.ua/",
   "version": "1.5",
   "bridgeVersion": "1.0-RC",
   "langs": {
@@ -21,12 +21,12 @@
       "stageTitle": "Живой обзор интерфейса RFID-U v1.5",
       "stageSubtitle": "Переключайте форм-фактор (ПК, планшет iPad, терминал Urovo), выбирайте одну из 4 производственных тем оформления или откройте живое приложение.",
       "modeInteractive": "Интерактивные экраны",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Десктоп 1280×800",
       "deviceTablet": "Планшет 768×1024",
       "devicePhone": "Телефон / Urovo 390×844",
       "themeLabel": "Тема UI:",
-      "liveNotice": "Живое окно загружает реальное приложение rfid-u.netlify.app. Если вход через Google OAuth ограничен политикой iframe в браузере, используйте «Интерактивные экраны» или откройте приложение в отдельной вкладке.",
+      "liveNotice": "Живое окно загружает реальное приложение u.rfid.org.ua. Если вход через Google OAuth ограничен политикой iframe в браузере, используйте «Интерактивные экраны» или откройте приложение в отдельной вкладке.",
       "openExternal": "Открыть в новой вкладке",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -140,7 +140,7 @@
       ],
       "deployTitle": "Быстрое развёртывание за 4 шага",
       "deploySteps": [
-        { "step": "01", "title": "Откройте Web-терминал", "text": "Войдите на rfid-u.netlify.app через Google-аккаунт в режиме Sandbox или активированного тенанта." },
+        { "step": "01", "title": "Откройте Web-терминал", "text": "Войдите на u.rfid.org.ua через Google-аккаунт в режиме Sandbox или активированного тенанта." },
         { "step": "02", "title": "Установите RFID-U Bridge", "text": "Разверните APK на Urovo DT50/RT40/CT58, переведите батарею в режим Unrestricted и привяжите кнопку курка." },
         { "step": "03", "title": "Загрузите справочник из 1С / Excel", "text": "Вставьте таблицу через Ctrl+V или импортируйте XLSX/CSV — формулы очистятся, а привязанные EPC сохранятся." },
         { "step": "04", "title": "Проведите аудит по комнатам", "text": "Считывайте входную метку [RFID:...], контролируйте статусы FOUND / TAMPER / MISPLACED и зафиксируйте акт." }
@@ -168,12 +168,12 @@
       "stageTitle": "Живий огляд інтерфейсу RFID-U v1.5",
       "stageSubtitle": "Перемикайте форм-фактор (ПК, планшет iPad, термінал Urovo), обирайте одну з 4 виробничих тем оформлення або відкрийте живий застосунок.",
       "modeInteractive": "Інтерактивні екрани",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Десктоп 1280×800",
       "deviceTablet": "Планшет 768×1024",
       "devicePhone": "Телефон / Urovo 390×844",
       "themeLabel": "Тема UI:",
-      "liveNotice": "Живе вікно завантажує реальний застосунок rfid-u.netlify.app. Якщо вхід через Google OAuth обмежено політикою iframe у браузері, скористайтеся режимом «Інтерактивні екрани» або відкрийте у новій вкладці.",
+      "liveNotice": "Живе вікно завантажує реальний застосунок u.rfid.org.ua. Якщо вхід через Google OAuth обмежено політикою iframe у браузері, скористайтеся режимом «Інтерактивні екрани» або відкрийте у новій вкладці.",
       "openExternal": "Відкрити у новій вкладці",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -287,7 +287,7 @@
       ],
       "deployTitle": "Швидке розгортання за 4 кроки",
       "deploySteps": [
-        { "step": "01", "title": "Відкрийте Web-термінал", "text": "Увійдіть на rfid-u.netlify.app через Google-акаунт у режимі Sandbox або активованого тенанта." },
+        { "step": "01", "title": "Відкрийте Web-термінал", "text": "Увійдіть на u.rfid.org.ua через Google-акаунт у режимі Sandbox або активованого тенанта." },
         { "step": "02", "title": "Встановіть RFID-U Bridge", "text": "Розгорніть APK на Urovo DT50/RT40/CT58, переведіть батарею в режим Unrestricted та прив'яжіть кнопку курка." },
         { "step": "03", "title": "Завантажте довідник з 1С / Excel", "text": "Вставте таблицю через Ctrl+V або імпортуйте XLSX/CSV — формули очистяться, а прив'язані EPC збережуться." },
         { "step": "04", "title": "Проведіть аудит по кімнатах", "text": "Зчитайте вхідну мітку [RFID:...], контролюйте статуси FOUND / TAMPER / MISPLACED та зафіксуйте акт." }
@@ -315,12 +315,12 @@
       "stageTitle": "Interactive Multi-Device Showcase — RFID-U v1.5",
       "stageSubtitle": "Switch between Desktop, Tablet, and Urovo Phone form factors, test the 4 built-in industrial UI themes, or load the live application directly.",
       "modeInteractive": "Interactive Screens",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Tablet 768×1024",
       "devicePhone": "Phone / Urovo 390×844",
       "themeLabel": "App Theme:",
-      "liveNotice": "Live frame embeds rfid-u.netlify.app. Because Google OAuth sign-in may restrict embedded iframes, use Interactive Screens to explore full workflows or open the live app in a dedicated tab.",
+      "liveNotice": "Live frame embeds u.rfid.org.ua. Because Google OAuth sign-in may restrict embedded iframes, use Interactive Screens to explore full workflows or open the live app in a dedicated tab.",
       "openExternal": "Open in New Tab",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -434,7 +434,7 @@
       ],
       "deployTitle": "4-Step Field Deployment",
       "deploySteps": [
-        { "step": "01", "title": "Launch Web Terminal", "text": "Sign in at rfid-u.netlify.app using Google OAuth in Sandbox mode or an activated enterprise tenant." },
+        { "step": "01", "title": "Launch Web Terminal", "text": "Sign in at u.rfid.org.ua using Google OAuth in Sandbox mode or an activated enterprise tenant." },
         { "step": "02", "title": "Install RFID-U Bridge", "text": "Deploy the APK onto Urovo DT50/RT40/CT58, set battery optimization to Unrestricted, and bind the trigger key." },
         { "step": "03", "title": "Import ERP / Excel Data", "text": "Paste directly via Ctrl+V or upload XLSX/CSV — formulas are sanitized while bound EPC tags remain intact." },
         { "step": "04", "title": "Execute Room Audits", "text": "Scan [RFID:...] doorway tags, verify FOUND / TAMPER / MISPLACED items, and lock the final report." }
@@ -462,12 +462,12 @@
       "stageTitle": "Vetrina interattiva multi-dispositivo — RFID-U v1.5",
       "stageSubtitle": "Alterna tra formato Desktop, Tablet e terminale Urovo, prova i 4 temi industriali integrati oppure avvia l'applicazione live.",
       "modeInteractive": "Schermate interattive",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Tablet 768×1024",
       "devicePhone": "Telefono / Urovo 390×844",
       "themeLabel": "Tema UI:",
-      "liveNotice": "Il riquadro live carica l'applicazione reale rfid-u.netlify.app. Se l'accesso Google OAuth è limitato nei frame del browser, usa «Schermate interattive» o apri l'app in una nuova scheda.",
+      "liveNotice": "Il riquadro live carica l'applicazione reale u.rfid.org.ua. Se l'accesso Google OAuth è limitato nei frame del browser, usa «Schermate interattive» o apri l'app in una nuova scheda.",
       "openExternal": "Apri in una nuova scheda",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -581,7 +581,7 @@
       ],
       "deployTitle": "Distribuzione operativa in 4 passaggi",
       "deploySteps": [
-        { "step": "01", "title": "Avvia il terminale Web", "text": "Accedi su rfid-u.netlify.app con Google OAuth in modalità Sandbox oppure su un tenant aziendale attivato." },
+        { "step": "01", "title": "Avvia il terminale Web", "text": "Accedi su u.rfid.org.ua con Google OAuth in modalità Sandbox oppure su un tenant aziendale attivato." },
         { "step": "02", "title": "Installa RFID-U Bridge", "text": "Distribuisci l'APK su Urovo DT50/RT40/CT58, imposta la batteria su Unrestricted e associa il tasto grilletto." },
         { "step": "03", "title": "Importa i dati da ERP / Excel", "text": "Incolla direttamente con Ctrl+V o carica XLSX/CSV — le formule vengono sanitizzate e gli EPC associati restano intatti." },
         { "step": "04", "title": "Esegui gli audit per locale", "text": "Scansiona i tag di ingresso [RFID:...], verifica gli stati FOUND / TAMPER / MISPLACED e blocca il verbale finale." }
@@ -609,12 +609,12 @@
       "stageTitle": "Interaktive Multi-Device-Vorschau — RFID-U v1.5",
       "stageSubtitle": "Wechseln Sie zwischen Desktop-, Tablet- und Urovo-Handheld-Format, testen Sie die 4 integrierten Industrie-Themes oder laden Sie direkt die Live-Anwendung.",
       "modeInteractive": "Interaktive Ansichten",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Tablet 768×1024",
       "devicePhone": "Smartphone / Urovo 390×844",
       "themeLabel": "UI-Theme:",
-      "liveNotice": "Das Live-Fenster lädt die produktive Anwendung rfid-u.netlify.app. Falls Google OAuth im Browser-Iframe eingeschränkt ist, nutzen Sie «Interaktive Ansichten» oder öffnen Sie die App in einem neuen Tab.",
+      "liveNotice": "Das Live-Fenster lädt die produktive Anwendung u.rfid.org.ua. Falls Google OAuth im Browser-Iframe eingeschränkt ist, nutzen Sie «Interaktive Ansichten» oder öffnen Sie die App in einem neuen Tab.",
       "openExternal": "In neuem Tab öffnen",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -728,7 +728,7 @@
       ],
       "deployTitle": "Inbetriebnahme in 4 Schritten",
       "deploySteps": [
-        { "step": "01", "title": "Web-Terminal öffnen", "text": "Melden Sie sich unter rfid-u.netlify.app per Google OAuth im Sandbox-Modus oder in einem aktivierten Mandanten an." },
+        { "step": "01", "title": "Web-Terminal öffnen", "text": "Melden Sie sich unter u.rfid.org.ua per Google OAuth im Sandbox-Modus oder in einem aktivierten Mandanten an." },
         { "step": "02", "title": "RFID-U Bridge installieren", "text": "Installieren Sie die APK auf Urovo DT50/RT40/CT58, setzen Sie die Akkuoptimierung auf Unrestricted und verknüpfen Sie die Trigger-Taste." },
         { "step": "03", "title": "ERP- / Excel-Daten importieren", "text": "Per Strg+V einfügen oder XLSX/CSV hochladen — Formeln werden bereinigt, verknüpfte EPC-Tags bleiben erhalten." },
         { "step": "04", "title": "Raum-Audits durchführen", "text": "Eingangs-Tag [RFID:...] erfassen, Status FOUND / TAMPER / MISPLACED prüfen und das Protokoll final sperren." }
@@ -756,12 +756,12 @@
       "stageTitle": "Vitrine interactive multi-appareils — RFID-U v1.5",
       "stageSubtitle": "Basculez entre les formats Desktop, Tablette et terminal Urovo, testez les 4 thèmes industriels intégrés ou chargez directement l'application réelle.",
       "modeInteractive": "Écrans interactifs",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Bureau 1280×800",
       "deviceTablet": "Tablette 768×1024",
       "devicePhone": "Téléphone / Urovo 390×844",
       "themeLabel": "Thème UI :",
-      "liveNotice": "La fenêtre live charge l'application réelle rfid-u.netlify.app. Si l'authentification Google OAuth est restreinte en iframe par le navigateur, utilisez « Écrans interactifs » ou ouvrez l'app dans un nouvel onglet.",
+      "liveNotice": "La fenêtre live charge l'application réelle u.rfid.org.ua. Si l'authentification Google OAuth est restreinte en iframe par le navigateur, utilisez « Écrans interactifs » ou ouvrez l'app dans un nouvel onglet.",
       "openExternal": "Ouvrir dans un nouvel onglet",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -875,7 +875,7 @@
       ],
       "deployTitle": "Déploiement sur le terrain en 4 étapes",
       "deploySteps": [
-        { "step": "01", "title": "Lancer le terminal Web", "text": "Connectez-vous sur rfid-u.netlify.app via Google OAuth en mode Sandbox ou sur un tenant d'entreprise activé." },
+        { "step": "01", "title": "Lancer le terminal Web", "text": "Connectez-vous sur u.rfid.org.ua via Google OAuth en mode Sandbox ou sur un tenant d'entreprise activé." },
         { "step": "02", "title": "Installer RFID-U Bridge", "text": "Déployez l'APK sur Urovo DT50/RT40/CT58, passez la batterie en mode Unrestricted et associez la touche gâchette." },
         { "step": "03", "title": "Importer vos données ERP / Excel", "text": "Collez via Ctrl+V ou importez en XLSX/CSV — les formules sont nettoyées et les EPC existants restent préservés." },
         { "step": "04", "title": "Exécuter l'audit par salle", "text": "Scannez le tag de porte [RFID:...], vérifiez les statuts FOUND / TAMPER / MISPLACED et verrouillez le rapport final." }
@@ -903,12 +903,12 @@
       "stageTitle": "Escaparate interactivo multidispositivo — RFID-U v1.5",
       "stageSubtitle": "Alterna entre formato Escritorio, Tablet y handheld Urovo, prueba los 4 temas industriales integrados o carga la aplicación en vivo.",
       "modeInteractive": "Pantallas interactivas",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Escritorio 1280×800",
       "deviceTablet": "Tablet 768×1024",
       "devicePhone": "Móvil / Urovo 390×844",
       "themeLabel": "Tema UI:",
-      "liveNotice": "La ventana en vivo carga la aplicación real rfid-u.netlify.app. Si el acceso con Google OAuth está restringido dentro de iframes en tu navegador, usa «Pantallas interactivas» o abre la app en una pestaña aparte.",
+      "liveNotice": "La ventana en vivo carga la aplicación real u.rfid.org.ua. Si el acceso con Google OAuth está restringido dentro de iframes en tu navegador, usa «Pantallas interactivas» o abre la app en una pestaña aparte.",
       "openExternal": "Abrir en nueva pestaña",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -1022,7 +1022,7 @@
       ],
       "deployTitle": "Despliegue en campo en 4 pasos",
       "deploySteps": [
-        { "step": "01", "title": "Abre el terminal Web", "text": "Inicia sesión en rfid-u.netlify.app con Google OAuth en modo Sandbox o con un tenant empresarial activado." },
+        { "step": "01", "title": "Abre el terminal Web", "text": "Inicia sesión en u.rfid.org.ua con Google OAuth en modo Sandbox o con un tenant empresarial activado." },
         { "step": "02", "title": "Instala RFID-U Bridge", "text": "Despliega el APK en Urovo DT50/RT40/CT58, configura la batería en Unrestricted y asigna la tecla del gatillo." },
         { "step": "03", "title": "Importa datos ERP / Excel", "text": "Pega con Ctrl+V o sube un archivo XLSX/CSV — las fórmulas se sanean y los EPC vinculados permanecen intactos." },
         { "step": "04", "title": "Ejecuta auditorías por sala", "text": "Escanea la etiqueta de puerta [RFID:...], revisa estados FOUND / TAMPER / MISPLACED y bloquea el informe final." }
@@ -1050,12 +1050,12 @@
       "stageTitle": "Interaktywny przegląd na wielu urządzeniach — RFID-U v1.5",
       "stageSubtitle": "Przełączaj między trybem Desktop, Tablet i terminalem Urovo, testuj 4 wbudowane motywy przemysłowe lub uruchom aplikację na żywo.",
       "modeInteractive": "Ekrany interaktywne",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Tablet 768×1024",
       "devicePhone": "Telefon / Urovo 390×844",
       "themeLabel": "Motyw UI:",
-      "liveNotice": "Okno na żywo ładuje rzeczywistą aplikację rfid-u.netlify.app. Jeśli logowanie Google OAuth jest ograniczone przez politykę iframe w przeglądarce, użyj widoku «Ekrany interaktywne» lub otwórz aplikację w nowej karcie.",
+      "liveNotice": "Okno na żywo ładuje rzeczywistą aplikację u.rfid.org.ua. Jeśli logowanie Google OAuth jest ograniczone przez politykę iframe w przeglądarce, użyj widoku «Ekrany interaktywne» lub otwórz aplikację w nowej karcie.",
       "openExternal": "Otwórz w nowej karcie",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -1169,7 +1169,7 @@
       ],
       "deployTitle": "Wdrożenie w 4 krokach",
       "deploySteps": [
-        { "step": "01", "title": "Uruchom Web Terminal", "text": "Zaloguj się na rfid-u.netlify.app przez Google OAuth w trybie Sandbox lub na aktywowanym koncie firmowym." },
+        { "step": "01", "title": "Uruchom Web Terminal", "text": "Zaloguj się na u.rfid.org.ua przez Google OAuth w trybie Sandbox lub na aktywowanym koncie firmowym." },
         { "step": "02", "title": "Zainstaluj RFID-U Bridge", "text": "Wgraj plik APK na Urovo DT50/RT40/CT58, ustaw baterię na Unrestricted i przypisz przycisk spustu." },
         { "step": "03", "title": "Zaimportuj dane z ERP / Excel", "text": "Wklej tabelę przez Ctrl+V lub wgraj XLSX/CSV — formuły zostaną oczyszczone, a powiązane EPC pozostaną nienaruszone." },
         { "step": "04", "title": "Przeprowadź audyt pomieszczeń", "text": "Zeskanuj znacznik drzwiowy [RFID:...], zweryfikuj statusy FOUND / TAMPER / MISPLACED i zablokuj raport." }
@@ -1197,12 +1197,12 @@
       "stageTitle": "Interactieve Multi-Device Showcase — RFID-U v1.5",
       "stageSubtitle": "Schakel tussen Desktop-, Tablet- en Urovo-handheldweergave, test de 4 ingebouwde industriële UI-thema's of laad direct de live applicatie.",
       "modeInteractive": "Interactieve schermen",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Tablet 768×1024",
       "devicePhone": "Telefoon / Urovo 390×844",
       "themeLabel": "UI-thema:",
-      "liveNotice": "Het live venster laadt de echte app rfid-u.netlify.app. Als Google OAuth binnen een browser-iframe wordt geblokkeerd, gebruik dan «Interactieve schermen» of open de app in een nieuw tabblad.",
+      "liveNotice": "Het live venster laadt de echte app u.rfid.org.ua. Als Google OAuth binnen een browser-iframe wordt geblokkeerd, gebruik dan «Interactieve schermen» of open de app in een nieuw tabblad.",
       "openExternal": "Open in nieuw tabblad",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -1316,7 +1316,7 @@
       ],
       "deployTitle": "Uitrol op locatie in 4 stappen",
       "deploySteps": [
-        { "step": "01", "title": "Start Web Terminal", "text": "Meld u aan op rfid-u.netlify.app via Google OAuth in Sandbox-modus of op een geactiveerde bedrijfs-tenant." },
+        { "step": "01", "title": "Start Web Terminal", "text": "Meld u aan op u.rfid.org.ua via Google OAuth in Sandbox-modus of op een geactiveerde bedrijfs-tenant." },
         { "step": "02", "title": "Installeer RFID-U Bridge", "text": "Installeer de APK op Urovo DT50/RT40/CT58, zet batterijbeheer op Unrestricted en koppel de trigger-knop." },
         { "step": "03", "title": "Importeer ERP / Excel-data", "text": "Plak via Ctrl+V of upload XLSX/CSV — formules worden opgeschoond terwijl gekoppelde EPC-tags behouden blijven." },
         { "step": "04", "title": "Voer ruimte-audits uit", "text": "Scan [RFID:...]-deurtags, controleer FOUND / TAMPER / MISPLACED items en vergrendel het eindrapport." }
@@ -1344,12 +1344,12 @@
       "stageTitle": "Demonstração interativa multidispositivo — RFID-U v1.5",
       "stageSubtitle": "Alterne entre os formatos Desktop, Tablet e terminal Urovo, experimente os 4 temas industriais integrados ou carregue diretamente a aplicação em tempo real.",
       "modeInteractive": "Ecrãs interativos",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Tablet 768×1024",
       "devicePhone": "Telemóvel / Urovo 390×844",
       "themeLabel": "Tema da UI:",
-      "liveNotice": "A janela ao vivo carrega a aplicação real rfid-u.netlify.app. Caso o início de sessão Google OAuth esteja limitado em iframes no seu navegador, utilize «Ecrãs interativos» ou abra a app num novo separador.",
+      "liveNotice": "A janela ao vivo carrega a aplicação real u.rfid.org.ua. Caso o início de sessão Google OAuth esteja limitado em iframes no seu navegador, utilize «Ecrãs interativos» ou abra a app num novo separador.",
       "openExternal": "Abrir num novo separador",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -1463,7 +1463,7 @@
       ],
       "deployTitle": "Implementação no terreno em 4 passos",
       "deploySteps": [
-        { "step": "01", "title": "Abra o terminal Web", "text": "Inicie sessão em rfid-u.netlify.app com Google OAuth em modo Sandbox ou num tenant empresarial ativado." },
+        { "step": "01", "title": "Abra o terminal Web", "text": "Inicie sessão em u.rfid.org.ua com Google OAuth em modo Sandbox ou num tenant empresarial ativado." },
         { "step": "02", "title": "Instale o RFID-U Bridge", "text": "Implemente o APK no Urovo DT50/RT40/CT58, defina a bateria como Unrestricted e associe o botão do gatilho." },
         { "step": "03", "title": "Importe dados ERP / Excel", "text": "Cole via Ctrl+V ou carregue XLSX/CSV — as fórmulas são higienizadas e as etiquetas EPC associadas mantêm-se intactas." },
         { "step": "04", "title": "Execute auditorias por divisão", "text": "Leia a etiqueta de porta [RFID:...], valide os estados FOUND / TAMPER / MISPLACED e bloqueie o relatório final." }
@@ -1491,12 +1491,12 @@
       "stageTitle": "Interaktivní ukázka pro více zařízení — RFID-U v1.5",
       "stageSubtitle": "Přepínejte mezi formáty Desktop, Tablet a terminálem Urovo, otestujte 4 vestavěná průmyslová témata UI nebo rovnou načtěte živou aplikaci.",
       "modeInteractive": "Interaktivní obrazovky",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Tablet 768×1024",
       "devicePhone": "Telefon / Urovo 390×844",
       "themeLabel": "Téma UI:",
-      "liveNotice": "Živé okno načítá reálnou aplikaci rfid-u.netlify.app. Pokud je přihlášení Google OAuth v prohlížeči omezeno politikou iframe, použijte režim «Interaktivní obrazovky» nebo aplikaci otevřete na nové kartě.",
+      "liveNotice": "Živé okno načítá reálnou aplikaci u.rfid.org.ua. Pokud je přihlášení Google OAuth v prohlížeči omezeno politikou iframe, použijte režim «Interaktivní obrazovky» nebo aplikaci otevřete na nové kartě.",
       "openExternal": "Otevřít na nové kartě",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -1610,7 +1610,7 @@
       ],
       "deployTitle": "Nasazení v terénu ve 4 krocích",
       "deploySteps": [
-        { "step": "01", "title": "Otevřete Webový terminál", "text": "Přihlaste se na rfid-u.netlify.app přes Google OAuth v režimu Sandbox nebo do aktivovaného firemního tenanta." },
+        { "step": "01", "title": "Otevřete Webový terminál", "text": "Přihlaste se na u.rfid.org.ua přes Google OAuth v režimu Sandbox nebo do aktivovaného firemního tenanta." },
         { "step": "02", "title": "Nainstalujte RFID-U Bridge", "text": "Nasaďte APK na Urovo DT50/RT40/CT58, nastavte správu baterie na Unrestricted a namapujte tlačítko spouště." },
         { "step": "03", "title": "Importujte data z ERP / Excelu", "text": "Vložte tabulku přes Ctrl+V nebo nahrajte XLSX/CSV — vzorce se vyčistí a přiřazené EPC tagy zůstanou zachovány." },
         { "step": "04", "title": "Proveďte inventuru místností", "text": "Načtěte vstupní značku [RFID:...], zkontrolujte stavy FOUND / TAMPER / MISPLACED a finální zápis uzamkněte." }
@@ -1638,12 +1638,12 @@
       "stageTitle": "Interaktiv Multi-Device Showcase — RFID-U v1.5",
       "stageSubtitle": "Skift mellem Desktop-, Tablet- og Urovo-håndholdt format, test de 4 indbyggede industrielle UI-temaer, eller indlæs selve live-applikationen direkte.",
       "modeInteractive": "Interaktive skærme",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Tablet 768×1024",
       "devicePhone": "Telefon / Urovo 390×844",
       "themeLabel": "UI-tema:",
-      "liveNotice": "Live-vinduet indlæser den rigtige app rfid-u.netlify.app. Hvis Google OAuth-login er begrænset i browserens iframe, kan du bruge «Interaktive skærme» eller åbne appen i en ny fane.",
+      "liveNotice": "Live-vinduet indlæser den rigtige app u.rfid.org.ua. Hvis Google OAuth-login er begrænset i browserens iframe, kan du bruge «Interaktive skærme» eller åbne appen i en ny fane.",
       "openExternal": "Åbn i ny fane",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -1757,7 +1757,7 @@
       ],
       "deployTitle": "Udrulning i marken på 4 trin",
       "deploySteps": [
-        { "step": "01", "title": "Start Web-terminalen", "text": "Log ind på rfid-u.netlify.app med Google OAuth i Sandbox-tilstand eller på en aktiveret virksomheds-tenant." },
+        { "step": "01", "title": "Start Web-terminalen", "text": "Log ind på u.rfid.org.ua med Google OAuth i Sandbox-tilstand eller på en aktiveret virksomheds-tenant." },
         { "step": "02", "title": "Installér RFID-U Bridge", "text": "Udrul APK'en på Urovo DT50/RT40/CT58, sæt batterioptimering til Unrestricted og tilknyt triggerknappen." },
         { "step": "03", "title": "Importér ERP / Excel-data", "text": "Indsæt via Ctrl+V eller upload XLSX/CSV — formler renses automatisk, mens tilknyttede EPC-tags bevares." },
         { "step": "04", "title": "Udfør rumvis audit", "text": "Scan dørmarkøren [RFID:...], kontrollér FOUND / TAMPER / MISPLACED-status og lås slutrapporten." }
@@ -1785,12 +1785,12 @@
       "stageTitle": "Interaktiv Multi-Device Showcase — RFID-U v1.5",
       "stageSubtitle": "Växla mellan Desktop-, Surfplatte- och Urovo-handdatorvy, testa de 4 inbyggda industriella UI-temana eller ladda live-applikationen direkt.",
       "modeInteractive": "Interaktiva vyer",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Surfplatta 768×1024",
       "devicePhone": "Telefon / Urovo 390×844",
       "themeLabel": "UI-tema:",
-      "liveNotice": "Live-fönstret laddar den riktiga appen rfid-u.netlify.app. Om Google OAuth-inloggning begränsas i webbläsarens iframe, använd «Interaktiva vyer» eller öppna appen i en ny flik.",
+      "liveNotice": "Live-fönstret laddar den riktiga appen u.rfid.org.ua. Om Google OAuth-inloggning begränsas i webbläsarens iframe, använd «Interaktiva vyer» eller öppna appen i en ny flik.",
       "openExternal": "Öppna i ny flik",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -1904,7 +1904,7 @@
       ],
       "deployTitle": "Driftsättning i fält i 4 steg",
       "deploySteps": [
-        { "step": "01", "title": "Starta webbterminalen", "text": "Logga in på rfid-u.netlify.app med Google OAuth i Sandbox-läge eller i en aktiverad företags-tenant." },
+        { "step": "01", "title": "Starta webbterminalen", "text": "Logga in på u.rfid.org.ua med Google OAuth i Sandbox-läge eller i en aktiverad företags-tenant." },
         { "step": "02", "title": "Installera RFID-U Bridge", "text": "Installera APK:n på Urovo DT50/RT40/CT58, ställ batterioptimering på Unrestricted och mappa triggerknappen." },
         { "step": "03", "title": "Importera ERP / Excel-data", "text": "Klistra in direkt via Ctrl+V eller ladda upp XLSX/CSV — formler saneras medan kopplade EPC-taggar bevaras." },
         { "step": "04", "title": "Genomför rumsvis revision", "text": "Skanna dörrmarkören [RFID:...], verifiera FOUND / TAMPER / MISPLACED-poster och lås slutrapporten." }
@@ -1932,12 +1932,12 @@
       "stageTitle": "Interaktiv Multi-Device Showcase — RFID-U v1.5",
       "stageSubtitle": "Bytt mellom Desktop-, Nettbrett- og Urovo-håndholdt format, test de 4 innebygde industrielle UI-temaene eller last inn live-applikasjonen direkte.",
       "modeInteractive": "Interaktive skjermer",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Nettbrett 768×1024",
       "devicePhone": "Telefon / Urovo 390×844",
       "themeLabel": "UI-tema:",
-      "liveNotice": "Live-vinduet laster den ekte appen rfid-u.netlify.app. Dersom Google OAuth-innlogging er begrenset i nettleserens iframe, bruk «Interaktive skjermer» eller åpne appen i en egen fane.",
+      "liveNotice": "Live-vinduet laster den ekte appen u.rfid.org.ua. Dersom Google OAuth-innlogging er begrenset i nettleserens iframe, bruk «Interaktive skjermer» eller åpne appen i en egen fane.",
       "openExternal": "Åpne i ny fane",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -2051,7 +2051,7 @@
       ],
       "deployTitle": "Utrulling i felt i 4 steg",
       "deploySteps": [
-        { "step": "01", "title": "Start nettterminalen", "text": "Logg inn på rfid-u.netlify.app med Google OAuth i Sandbox-modus eller på en aktivert bedrifts-tenant." },
+        { "step": "01", "title": "Start nettterminalen", "text": "Logg inn på u.rfid.org.ua med Google OAuth i Sandbox-modus eller på en aktivert bedrifts-tenant." },
         { "step": "02", "title": "Installer RFID-U Bridge", "text": "Distribuer APK-en på Urovo DT50/RT40/CT58, sett batteribruk til Unrestricted og koble til avtrekkerknappen." },
         { "step": "03", "title": "Importer ERP / Excel-data", "text": "Lim inn via Ctrl+V eller last opp XLSX/CSV — formler blir renset mens tilknyttede EPC-brikker beholdes." },
         { "step": "04", "title": "Utfør romtellinger", "text": "Skann [RFID:...]-dørbrikken, kontroller FOUND / TAMPER / MISPLACED-statuser og lås sluttrapporten." }
@@ -2079,12 +2079,12 @@
       "stageTitle": "Interaktiivinen monilaite-esittely — RFID-U v1.5",
       "stageSubtitle": "Vaihda Desktop-, Tabletti- ja Urovo-käsipäätetilojen välillä, kokeile 4 sisäänrakennettua teollisuusulkoasua tai avaa varsinainen live-sovellus suoraan.",
       "modeInteractive": "Interaktiiviset näkymät",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Työpöytä 1280×800",
       "deviceTablet": "Tabletti 768×1024",
       "devicePhone": "Puhelin / Urovo 390×844",
       "themeLabel": "UI-teema:",
-      "liveNotice": "Live-ikkuna lataa oikean rfid-u.netlify.app-sovelluksen. Jos Google OAuth -kirjautuminen on estetty selaimen iframessa, käytä «Interaktiiviset näkymät» -tilaa tai avaa sovellus uudessa välilehdessä.",
+      "liveNotice": "Live-ikkuna lataa oikean u.rfid.org.ua-sovelluksen. Jos Google OAuth -kirjautuminen on estetty selaimen iframessa, käytä «Interaktiiviset näkymät» -tilaa tai avaa sovellus uudessa välilehdessä.",
       "openExternal": "Avaa uudessa välilehdessä",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -2198,7 +2198,7 @@
       ],
       "deployTitle": "Kenttäkäyttöönotto 4 vaiheessa",
       "deploySteps": [
-        { "step": "01", "title": "Avaa verkkopääte", "text": "Kirjaudu osoitteeseen rfid-u.netlify.app Google OAuthilla Sandbox-tilassa tai aktivoidussa yritystenantissa." },
+        { "step": "01", "title": "Avaa verkkopääte", "text": "Kirjaudu osoitteeseen u.rfid.org.ua Google OAuthilla Sandbox-tilassa tai aktivoidussa yritystenantissa." },
         { "step": "02", "title": "Asenna RFID-U Bridge", "text": "Asenna APK Urovo DT50/RT40/CT58 -päätteeseen, aseta akun optimointi tilaan Unrestricted ja sido liipaisinpainike." },
         { "step": "03", "title": "Tuo ERP / Excel-tiedot", "text": "Liitä suoraan Ctrl+V:llä tai lataa XLSX/CSV — kaavat sanitoidaan ja liitetyt EPC-tunnisteet säilyvät koskemattomina." },
         { "step": "04", "title": "Suorita huoneinventaariot", "text": "Lue [RFID:...]-ovitunniste, tarkista FOUND / TAMPER / MISPLACED -tilat ja lukitse loppuraportti." }
@@ -2226,12 +2226,12 @@
       "stageTitle": "Interaktiivne mitme seadme esitlus — RFID-U v1.5",
       "stageSubtitle": "Vaheta Desktopi, tahvelarvuti ja Urovo käsiterminali vahel, proovi 4 sisseehitatud tööstuslikku UI-teemat või laadi otse päris rakendus.",
       "modeInteractive": "Interaktiivsed ekraanid",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Tahvelarvuti 768×1024",
       "devicePhone": "Telefon / Urovo 390×844",
       "themeLabel": "UI teema:",
-      "liveNotice": "Live-aken laadib päris rakenduse rfid-u.netlify.app. Kui Google OAuth sisselogimine on brauseri iframe'is piiratud, kasuta «Interaktiivsed ekraanid» või ava rakendus uuel vahelehel.",
+      "liveNotice": "Live-aken laadib päris rakenduse u.rfid.org.ua. Kui Google OAuth sisselogimine on brauseri iframe'is piiratud, kasuta «Interaktiivsed ekraanid» või ava rakendus uuel vahelehel.",
       "openExternal": "Ava uuel vahelehel",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -2345,7 +2345,7 @@
       ],
       "deployTitle": "Kasutuselevõtt 4 sammuga",
       "deploySteps": [
-        { "step": "01", "title": "Käivita veebiterminal", "text": "Logi sisse aadressil rfid-u.netlify.app Google OAuthiga Sandbox-režiimis või aktiveeritud ettevõtte üürnikus." },
+        { "step": "01", "title": "Käivita veebiterminal", "text": "Logi sisse aadressil u.rfid.org.ua Google OAuthiga Sandbox-režiimis või aktiveeritud ettevõtte üürnikus." },
         { "step": "02", "title": "Paigalda RFID-U Bridge", "text": "Paigalda APK seadmesse Urovo DT50/RT40/CT58, sea aku optimeerimine olekusse Unrestricted ja seosta päästikunupp." },
         { "step": "03", "title": "Impordi ERP / Exceli andmed", "text": "Kleebi otse Ctrl+V abil või laadi üles XLSX/CSV — valemid puhastatakse ja seotud EPC-märgised jäävad puutumata." },
         { "step": "04", "title": "Teosta ruumipõhised auditid", "text": "Loe [RFID:...]-uksemärgist, kontrolli FOUND / TAMPER / MISPLACED olekuid ja lukusta lõpparuanne." }
@@ -2373,12 +2373,12 @@
       "stageTitle": "Interaktyvi kelių įrenginių vitrina — RFID-U v1.5",
       "stageSubtitle": "Perjunkite tarp kompiuterio, planšetės ir Urovo terminalo formų, išbandykite 4 integruotas pramonines temas arba paleiskite tikrąją programą.",
       "modeInteractive": "Interaktyvūs ekranai",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Darbastalis 1280×800",
       "deviceTablet": "Planšetė 768×1024",
       "devicePhone": "Telefonas / Urovo 390×844",
       "themeLabel": "UI tema:",
-      "liveNotice": "Tiesioginis rėmelis įkelia veikiančią programą rfid-u.netlify.app. Jei Google OAuth prisijungimas ribojamas įterptame rėmelyje, naudokite «Interaktyvius ekranus» arba atidarykite programą naujame skirtuke.",
+      "liveNotice": "Tiesioginis rėmelis įkelia veikiančią programą u.rfid.org.ua. Jei Google OAuth prisijungimas ribojamas įterptame rėmelyje, naudokite «Interaktyvius ekranus» arba atidarykite programą naujame skirtuke.",
       "openExternal": "Atidaryti naujame skirtuke",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -2492,7 +2492,7 @@
       ],
       "deployTitle": "Diegimas per 4 žingsnius",
       "deploySteps": [
-        { "step": "01", "title": "Paleiskite Web terminalą", "text": "Prisijunkite prie rfid-u.netlify.app naudodami Google OAuth Sandbox režimu arba aktyvuotame įmonės nuomininke." },
+        { "step": "01", "title": "Paleiskite Web terminalą", "text": "Prisijunkite prie u.rfid.org.ua naudodami Google OAuth Sandbox režimu arba aktyvuotame įmonės nuomininke." },
         { "step": "02", "title": "Įdiekite RFID-U Bridge", "text": "Įdiekite APK į Urovo DT50/RT40/CT58, nustatykite baterijos optimizavimą į Unrestricted ir susiekite gaiduko mygtuką." },
         { "step": "03", "title": "Importuokite ERP / Excel duomenis", "text": "Įklijuokite tiesiai per Ctrl+V arba įkelkite XLSX/CSV — formulės išvalomos, o susietos EPC žymos išlieka." },
         { "step": "04", "title": "Atlikite patalpų auditą", "text": "Nuskaitykite [RFID:...] durų žymas, patikrinkite FOUND / TAMPER / MISPLACED būsenas ir užrakinkite ataskaitą." }
@@ -2520,12 +2520,12 @@
       "stageTitle": "Interaktívna ukážka pre viac zariadení — RFID-U v1.5",
       "stageSubtitle": "Prepínajte medzi zobrazením pre Desktop, Tablet a terminál Urovo, vyskúšajte 4 priemyselné témy rozhrania alebo načítajte živú aplikáciu.",
       "modeInteractive": "Interaktívne obrazovky",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Tablet 768×1024",
       "devicePhone": "Telefón / Urovo 390×844",
       "themeLabel": "Téma UI:",
-      "liveNotice": "Živý rámec načítava produkčnú aplikáciu rfid-u.netlify.app. Ak je prihlásenie Google OAuth vo vloženom rámci obmedzené, použite «Interaktívne obrazovky» alebo otvorte aplikáciu na novej karte.",
+      "liveNotice": "Živý rámec načítava produkčnú aplikáciu u.rfid.org.ua. Ak je prihlásenie Google OAuth vo vloženom rámci obmedzené, použite «Interaktívne obrazovky» alebo otvorte aplikáciu na novej karte.",
       "openExternal": "Otvoriť na novej karte",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -2639,7 +2639,7 @@
       ],
       "deployTitle": "Nasadenie v 4 krokoch",
       "deploySteps": [
-        { "step": "01", "title": "Spustite Web terminál", "text": "Prihláste sa na rfid-u.netlify.app cez Google OAuth v režime Sandbox alebo v aktivovanom podnikovom nájomcovi." },
+        { "step": "01", "title": "Spustite Web terminál", "text": "Prihláste sa na u.rfid.org.ua cez Google OAuth v režime Sandbox alebo v aktivovanom podnikovom nájomcovi." },
         { "step": "02", "title": "Nainštalujte RFID-U Bridge", "text": "Nasaďte APK na Urovo DT50/RT40/CT58, nastavte optimalizáciu batérie na Unrestricted a priraďte tlačidlo spúšte." },
         { "step": "03", "title": "Importujte dáta z ERP / Excelu", "text": "Vložte priamo cez Ctrl+V alebo nahrajte XLSX/CSV — vzorce sa vyčistia a priradené EPC štítky zostanú zachované." },
         { "step": "04", "title": "Vykonajte audity miestností", "text": "Načítajte dverové štítky [RFID:...], overte stavy FOUND / TAMPER / MISPLACED a uzamknite správu." }
@@ -2667,12 +2667,12 @@
       "stageTitle": "Vitrină interactivă multi-dispozitiv — RFID-U v1.5",
       "stageSubtitle": "Comutați între formatele Desktop, Tabletă și terminal Urovo, testați cele 4 teme industriale integrate sau încărcați aplicația live.",
       "modeInteractive": "Ecrane interactive",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Desktop 1280×800",
       "deviceTablet": "Tabletă 768×1024",
       "devicePhone": "Telefon / Urovo 390×844",
       "themeLabel": "Temă UI:",
-      "liveNotice": "Cadrul live încarcă aplicația reală rfid-u.netlify.app. Dacă autentificarea Google OAuth este restricționată în iframe, folosiți «Ecrane interactive» sau deschideți aplicația într-o filă nouă.",
+      "liveNotice": "Cadrul live încarcă aplicația reală u.rfid.org.ua. Dacă autentificarea Google OAuth este restricționată în iframe, folosiți «Ecrane interactive» sau deschideți aplicația într-o filă nouă.",
       "openExternal": "Deschide în filă nouă",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -2786,7 +2786,7 @@
       ],
       "deployTitle": "Implementare în teren în 4 pași",
       "deploySteps": [
-        { "step": "01", "title": "Deschideți terminalul Web", "text": "Autentificați-vă pe rfid-u.netlify.app cu Google OAuth în modul Sandbox sau într-un tenant enterprise activat." },
+        { "step": "01", "title": "Deschideți terminalul Web", "text": "Autentificați-vă pe u.rfid.org.ua cu Google OAuth în modul Sandbox sau într-un tenant enterprise activat." },
         { "step": "02", "title": "Instalați RFID-U Bridge", "text": "Instalați APK pe Urovo DT50/RT40/CT58, setați optimizarea bateriei pe Unrestricted și asociați butonul trăgaciului." },
         { "step": "03", "title": "Importați datele ERP / Excel", "text": "Lipiți direct cu Ctrl+V sau încărcați XLSX/CSV — formulele sunt curățate, iar etichetele EPC asociate rămân intacte." },
         { "step": "04", "title": "Efectuați auditurile pe camere", "text": "Scanați etichetele de ușă [RFID:...], verificați stările FOUND / TAMPER / MISPLACED și blocați raportul final." }
@@ -2814,12 +2814,12 @@
       "stageTitle": "Интерактивна витрина за различни устройства — RFID-U v1.5",
       "stageSubtitle": "Превключвайте между Desktop, Tablet и Urovo телефон, тествайте 4-те вградени индустриални теми или заредете живото приложение.",
       "modeInteractive": "Интерактивни екрани",
-      "modeLive": "Live App (rfid-u.netlify.app)",
+      "modeLive": "Live App (u.rfid.org.ua)",
       "deviceDesktop": "Десктоп 1280×800",
       "deviceTablet": "Таблет 768×1024",
       "devicePhone": "Телефон / Urovo 390×844",
       "themeLabel": "UI тема:",
-      "liveNotice": "Живият прозорец зарежда реалното приложение rfid-u.netlify.app. Ако входът с Google OAuth е ограничен във вградена рамка, използвайте «Интерактивни екрани» или отворете приложението в нов раздел.",
+      "liveNotice": "Живият прозорец зарежда реалното приложение u.rfid.org.ua. Ако входът с Google OAuth е ограничен във вградена рамка, използвайте «Интерактивни екрани» или отворете приложението в нов раздел.",
       "openExternal": "Отвори в нов раздел",
       "screenTabs": [
         { "id": "hub", "label": "Command Hub" },
@@ -2933,7 +2933,7 @@
       ],
       "deployTitle": "Внедряване в 4 стъпки",
       "deploySteps": [
-        { "step": "01", "title": "Отворете уеб терминала", "text": "Влезте в rfid-u.netlify.app с Google OAuth в режим Sandbox или в активиран корпоративен тенант." },
+        { "step": "01", "title": "Отворете уеб терминала", "text": "Влезте в u.rfid.org.ua с Google OAuth в режим Sandbox или в активиран корпоративен тенант." },
         { "step": "02", "title": "Инсталирайте RFID-U Bridge", "text": "Инсталирайте APK на Urovo DT50/RT40/CT58, задайте оптимизацията на батерията на Unrestricted и обвържете бутона на спусъка." },
         { "step": "03", "title": "Импортирайте ERP / Excel данни", "text": "Поставете директно с Ctrl+V или качете XLSX/CSV — формулите се изчистват, а обвързаните EPC етикети остават непокътнати." },
         { "step": "04", "title": "Извършете ревизия по помещения", "text": "Сканирайте вратните маркери [RFID:...], проверете статусите FOUND / TAMPER / MISPLACED и заключете протокола." }
