@@ -9,6 +9,7 @@ catalogType: "tag"
 sku: "NEOTAG-PLUG-868"
 manufacturer: "Neosid"
 availability: "order"
+image: "/uploads/catalog/neosid-uhf-neotag-plug-series/neosid_Neotag_G10340_1.jpg_1920x1920.webp"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ pcs"
@@ -83,6 +84,12 @@ specs:
   - group: "Verpackung & Anwendung"
     label: "Anwendungsgebiete"
     value: "Werkzeugmanagement, Steckverbinder (Smart Connect), Wartung & Instandhaltung, Produktionsrückverfolgung & Plagiatschutz"
+documents:
+  - title: "neosid-datenblatt-2b0ee61fe27688edd734745204926080707030e83ccee79a3bf98eecc9afdbc6"
+    docType: "datasheet"
+    file: "/uploads/catalog/neosid-uhf-neotag-plug-series/neosid-datenblatt-2b0ee61fe27688edd734745204926080707030e83ccee79a3bf98eecc9afdbc6.pdf"
+    version: "v1.0"
+    lang: "DE"
 ---
 Die UHF 868 MHz NeoTAG® Plug Serie des deutschen Spezialisten NEOSID Pemetzrieder GmbH & Co. KG ist eine Familie ultraminiaturisierter, RoHS-konformer passiver UHF-RFID-Transponder für das direkte Einpressen in Sacklochbohrungen metallischer und nichtmetallischer Industriebauteile. Vollautomatisch in Deutschland gefertigt und zu 100% auf Arbeitsfrequenz und Funktion geprüft, ermöglicht der NeoTAG® Plug eine unsichtbare, oberflächenbündige Kennzeichnung für CNC-Werkzeugmanagement, Smart-Connect-Steckverbinder, Produktionsrückverfolgung, Plagiatschutz sowie Wartung und Instandhaltung in der Industrie 4.0.
 

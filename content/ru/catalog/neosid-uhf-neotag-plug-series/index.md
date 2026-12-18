@@ -9,6 +9,7 @@ catalogType: "tag"
 sku: "NEOTAG-PLUG-868"
 manufacturer: "Neosid"
 availability: "order"
+image: "/uploads/catalog/neosid-uhf-neotag-plug-series/neosid_Neotag_G10340_1.jpg_1920x1920.webp"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ pcs"
@@ -83,6 +84,12 @@ specs:
   - group: "Упаковка и применение"
     label: "Сфера применения"
     value: "Управление инструментом, разъемы и гнезда Smart Connect, ТОиР, прослеживаемость производства и защита от подделок"
+documents:
+  - title: "neosid-datenblatt-2b0ee61fe27688edd734745204926080707030e83ccee79a3bf98eecc9afdbc6"
+    docType: "datasheet"
+    file: "/uploads/catalog/neosid-uhf-neotag-plug-series/neosid-datenblatt-2b0ee61fe27688edd734745204926080707030e83ccee79a3bf98eecc9afdbc6.pdf"
+    version: "v1.0"
+    lang: "DE"
 ---
 Серия UHF 868 MHz NeoTAG® Plug от немецкого производителя NEOSID Pemetzrieder GmbH & Co. KG — линейка ультраминиатюрных RoHS-совместимых пассивных UHF RFID-транспондеров, разработанных для прямой запрессовки в просверленные глухие отверстия как в металлических, так и в неметаллических промышленных деталях. Изготовленные на полностью автоматизированных линиях в Германии со 100% выходным контролем рабочей частоты и функциональности, метки NeoTAG® Plug обеспечивают скрытую идентификацию заподлицо с поверхностью для учета инструмента ЧПУ, промышленных соединителей Smart Connect, прослеживаемости производства, защиты от контрафакта и процессов Индустрии 4.0.
 
