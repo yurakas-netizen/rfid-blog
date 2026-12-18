@@ -9,7 +9,7 @@ catalogType: "tag"
 sku: "WOW-2-IMPACT"
 manufacturer: "TROI LLC"
 availability: "order"
-image: "/uploads/catalog/troi-llc-wow-2-impact/WoW-2_thin_side-removebg-preview.webp"
+image: "/uploads/catalog/troi-llc-wow-2-impact/WoW-2_impact_side_view-removebg-preview.webp"
 showPrice: false
 currency: "EUR"
 priceUnit: "/ pcs"
